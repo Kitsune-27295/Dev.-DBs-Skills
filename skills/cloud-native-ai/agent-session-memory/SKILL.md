@@ -96,6 +96,12 @@ Compaction keeps a summary and drops detail; only what is on disk is guaranteed.
 
 ---
 
+## 6b. Cache safety for memory and logs
+
+Memory text that is loaded at session start joins the stable prefix, so treat it as append-only for that session: rewrite hot context only at wrap-up (the next session starts a new prefix), never mid-session, and keep dates and ids in the entry body, not in the opening lines. Do not rewrite volatile values (UUIDs, timestamps) inside stored text to "tidy" it; flag them for the writer. When shortening an entry that is too large, keep the full text under an id (a file or row) and leave a stub with the id, so the shortening is reversible. Log types, ids and counts about memory reads and writes, never entry contents. Invariants and tests: `agent-skills-context-engineering` (`references/cache-safe-context-handling.md`).
+
+---
+
 ## 7. Mapping to a harness
 
 The channels are product-neutral. In Claude Code, auto memory (an index plus topic files; on by default in local sessions and machine-local, so not shared across machines) fits lessons and hot, the project instruction file carries rules that must hold every session, and `/memory` lets a person inspect and edit all of it; limits and load order are owned by `skill-orchestrator`. Other harnesses with a memory tool or a notes file map the same way. Pick one home per channel: a fact living in two places will drift apart (`ssot-and-dry`).
@@ -121,6 +127,7 @@ The channels are product-neutral. In Claude Code, auto memory (an index plus top
 | Hot memory that only grows | Rewrite it at wrap-up; finished items go to the journal |
 | Handoff with plausible filler for an unknown | Required fields, explicit "none" or "nothing decided" |
 | Replayed old handoff | Mark consumed on read |
+| Rewriting loaded memory mid-session, or logging entry text | Rewrite at wrap-up only; log types, ids and counts |
 | Writing elsewhere because the memory tool is missing | Stop and say which tool is missing (P5) |
 | Editing a past record to "fix" it | Append a correcting row that refers to it |
 | Agent marks its own decision accepted | Leave it `proposed`; a person accepts |

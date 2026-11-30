@@ -92,6 +92,7 @@ PACK = (
     "dependency-management-and-versioning",
     "software-supply-chain-security",
     "skill-creation-workflow",
+    "codebase-automation-recommender",
 )
 NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
