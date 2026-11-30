@@ -26,6 +26,8 @@ Language, framework, ORM or query builder, auth mechanism, frontend, deploy file
 - Record what is **correct** too (e.g. "router X checks ownership in every handler"): it proves coverage and gives the strengths section.
 - Note exploitability conditions (feature flags, insecure config required).
 - Unverifiable item: write "not verified" and the reason.
+- **Try to disprove each finding before reporting it.** Look for the validator, ownership check, framework default or off flag that would stop it; where evidence is missing, the finding is "not verified", not "likely". A reported finding names source, sink and the missing mitigation, each with `file:line`.
+- Judge reachability, impact and existing defenses as separate questions; the severity and verdict tally follows a fixed rule, not an overall impression: lenses and tally in `vulnerability-triage` (`references/adversarial-verification-and-tally.md`).
 
 ## Deliverable
 
@@ -54,7 +56,7 @@ When the target is a change, not the whole repository, ask whether the diff intr
 - [ ] Did I walk every route handler for ownership checks rather than a sample?
 - [ ] Does the server re-check every permission that the front end hides?
 - [ ] Did I search git history and the front-end bundle for keys, and require revocation?
-- [ ] Is each finding verified in real code with file, lines, snippet and severity, and unverifiable items marked "not verified"?
+- [ ] Is each finding verified in real code with file, lines, snippet and severity, did I try to disprove it first, and are unverifiable items marked "not verified"?
 - [ ] Did I also record what is correct, and was the whole report read, not just the summary?
 - [ ] Before deploy: every listing filters by user or tenant, every user input is sanitized before becoming HTML, and findings became issues (hardening) or a private advisory (exploitable)?
 

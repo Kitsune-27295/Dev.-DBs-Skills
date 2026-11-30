@@ -65,6 +65,8 @@ A hot key expiring, or a flush, sends every concurrent miss to the origin at onc
 
 Default for a hot, must-be-fresh key: coalescing plus lock plus jitter. For staleness-tolerant keys: stale-while-revalidate. Always bound lock waits and keep a fallback. Details: [references/stampede-and-thundering-herd.md](references/stampede-and-thundering-herd.md).
 
+A cache that answers "may I use this?" (quota, entitlement) must fail closed: unknown means exclude, refresh in the background, cap concurrent refreshes ([references/fail-closed-quota-cache.md](references/fail-closed-quota-cache.md)).
+
 A cold cache is a normal mode (restart, failover, deploy), so also cap concurrent rebuilds with a bulkhead or limiter (`rate-limiter-throttler`, `circuit-breaker-retry-telemetry`).
 
 ## 6. HTTP Caching (RFC 9111) in Five Rules
@@ -113,6 +115,7 @@ Track hit ratio per key class, miss latency, origin QPS just after expiry or flu
 - [references/cache-aside-and-write-strategies.md](references/cache-aside-and-write-strategies.md): read when choosing a pattern or fixing stale-after-write bugs.
 - [references/stampede-and-thundering-herd.md](references/stampede-and-thundering-herd.md): read when hot keys, flushes or bulk TTLs cause origin spikes.
 - [references/distributed-cache-design.md](references/distributed-cache-design.md): read when choosing private vs shared caches, availability, concurrency or cache security.
+- [references/fail-closed-quota-cache.md](references/fail-closed-quota-cache.md): read when a cache decides eligibility, quota or entitlement and a wrong "yes" is costly.
 - [references/http-caching-rfc9111.md](references/http-caching-rfc9111.md): read when setting Cache-Control, ETag, Vary, or serving stale.
 - [references/trigger-evals.md](references/trigger-evals.md): read when tuning the description or checking neighbor boundaries.
 - [references/sources.md](references/sources.md): retrieved status of every source, reading limits and claims not adopted.

@@ -40,6 +40,8 @@ Prompt engineering optimizes static wording; **context engineering** curates the
 - **Hybrid just-in-time retrieval:** pre-load a small stable core (for example `CLAUDE.md`), keep lightweight handles (paths, queries, links) for the rest, and let the agent load on demand; folder names and timestamps act as relevance signals.
 - **Long-horizon tasks (details and selection rule in [references/long-horizon-context-strategies.md](references/long-horizon-context-strategies.md)):** (1) **compaction** (keep decisions and open bugs, drop redundant tool output; tune for recall first, then precision; clearing old tool results is the lightest form), (2) **structured note-taking** outside the window, (3) **sub-agent isolation**, where a clean-window specialist explores and returns a condensed summary (the article says often 1,000 to 2,000 tokens).
 
+Cache safety: where prompt caching is in use, never mutate the stable prefix (append only; volatile data goes last), detect UUIDs and timestamps without rewriting them, make compaction reversible with a retrieval handle, and log types, ids and counts, never payloads: [references/cache-safe-context-handling.md](references/cache-safe-context-handling.md).
+
 ## 3. Outer harness engineering (`Agent = Model + Harness`)
 
 Source: Birgitta Böckeler on martinfowler.com (2026-04-02). "Harness" here means the user-built controls around a coding agent, so a human can supervise less.
@@ -61,6 +63,7 @@ Operating rules (full text: [references/harness-guides-sensors-and-steering.md](
 - **Feedforward only:** strict `AGENTS.md` or `SKILL.md` rules with no fast sensor to catch violations.
 - **Unsafe skill execution:** third-party instructions or scripts treated as trusted with no sandbox or approval gate.
 - **Unbounded history:** tens of thousands of tokens of raw tool logs kept in a long task instead of clearing, notes, compaction or delegation.
+- **Trimming the prefix in place:** editing or reordering early context to save tokens invalidates the cache for the whole conversation.
 - **A quiet sensor taken as proof:** a sensor that never fires may mean good quality or weak detection; seed a known defect to find out.
 
 ## Quick Decision Checklist
@@ -78,6 +81,7 @@ Operating rules (full text: [references/harness-guides-sensors-and-steering.md](
 - [Skill Runtime, Providers and Security](references/skill-runtime-providers-and-security.md): read when hosting skills in an agent runtime (sources, caching, approval, tenant isolation) or auditing third-party skills.
 - [Long-Horizon Context Strategies](references/long-horizon-context-strategies.md): read when a task outgrows one window: compaction, notes, sub-agents, just-in-time retrieval.
 - [Harness Guides, Sensors and the Steering Loop](references/harness-guides-sensors-and-steering.md): read when designing feedforward and feedback controls for coding agents.
+- [Cache-Safe Context Handling](references/cache-safe-context-handling.md): read when code trims, rewrites or logs context for a model: prefix stability, volatile-content detection, reversible compaction, logging rules.
 - [Tool Definition Context Economy](references/tool-definition-context-economy.md): read when writing or trimming tool definitions: minimal context, rules on the parameter, bounded outputs, first-turn token measurement.
 - [Skill Admission, Contract Checklist and Baseline-First Authoring](references/skill-admission-and-baseline-first.md): read before adding or reviewing a skill: admission questions, contract checklist, baseline-first evals.
 - [Context Stack Audit (Report-Only)](references/context-stack-audit-report.md): read when asked to audit always-loaded context: token ranking, risk classes, delta against the previous report.

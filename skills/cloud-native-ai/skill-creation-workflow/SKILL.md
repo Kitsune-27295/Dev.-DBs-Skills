@@ -72,18 +72,18 @@ Commands and caveats: [references/validation-packaging-and-host-paths.md](refere
 
 **Output eval** (is the result better?): 2 or 3 realistic test prompts first; run each **with the skill** and **without it** (or with a snapshot of the previous version when improving), each in a fresh context; record tokens and duration; add objective assertions after seeing the first outputs; grade with evidence; drop assertions that pass in both arms; review a few outputs by hand; fix the underlying cause, not the single example; rerun in a new iteration directory. Stop when feedback is empty or gains flatten.
 
-Test on every model tier you plan to support (see `model-effort-routing`).
+Test on every model tier you plan to support (see `model-effort-routing`). Isolated harness, pinned model, blind judge, release gate and multi-turn persistence checks: [references/eval-isolation-checklist.md](references/eval-isolation-checklist.md).
 
 ## 9. Package, install, record provenance
 
-- Ship the folder (or a zip with the folder as the single top-level entry). Install location is host-specific; see the table in [references/validation-packaging-and-host-paths.md](references/validation-packaging-and-host-paths.md) (Claude Code, Claude.ai and API, Antigravity, Codex, Microsoft Agent Framework). Surfaces mostly do not sync skills (see the table).
+- Ship the folder (or a zip with the folder as the single top-level entry). Install location is host-specific, and surfaces mostly do not sync skills: see the table in [references/validation-packaging-and-host-paths.md](references/validation-packaging-and-host-paths.md).
 - Frontmatter portable across hosts: `name`, `description`, and optionally `license`, `compatibility`, `metadata`, `allowed-tools`. Claude-Code-only keys can break uploads elsewhere; keep them out of a portable skill.
 - Write `references/sources.md` while you research: URL, real retrieved status, what it contributed, reading limits, claims **not** adopted, and the licence of anything reused. Reuse third-party text only with a confirmed licence; otherwise take ideas and rewrite in your own words.
 - Before installing someone else's skill, review it as third-party code (`software-supply-chain-security`, `oss-deep-audit`, runtime and approval rules in `agent-skills-context-engineering`).
 
 ## 10. Boundary: skills, MCP and A2A are different things
 
-A **skill** is a folder of instructions and resources an agent loads on demand. **MCP** is a protocol connecting a model host to tools, resources and prompts (it also has an optional "Skills over MCP" extension for serving skills). **A2A** is an agent-to-agent protocol; its "AgentSkill" belongs to an Agent Card and describes a capability an agent advertises to other agents. Same word, different artifact: do not apply this procedure to an A2A AgentSkill, and do not model a skill as an MCP tool.
+A **skill** is a folder of instructions and resources an agent loads on demand. **MCP** connects a model host to tools, resources and prompts (an optional extension can serve skills). **A2A** is an agent-to-agent protocol whose "AgentSkill" is a capability on an Agent Card. Same word, different artifact: do not apply this procedure to an A2A AgentSkill, and do not model a skill as an MCP tool.
 
 ## Skeleton SKILL.md
 
@@ -146,6 +146,7 @@ One idea: <single sentence>.
 
 - [references/creation-workflow-and-degrees-of-freedom.md](references/creation-workflow-and-degrees-of-freedom.md): intent capture, baseline, content placement, freedom calibration, gotchas, a worked example. Read in steps 1 to 6.
 - [references/description-writing-and-trigger-evals.md](references/description-writing-and-trigger-evals.md): description patterns, real limits, eval set design, train/validation loop, output-eval layout. Read in steps 4 and 8.
+- [references/eval-isolation-checklist.md](references/eval-isolation-checklist.md): harness isolation, pinned model, blind judge, release gate, persistence scenarios. Read in step 8 for comparisons.
 - [references/validation-packaging-and-host-paths.md](references/validation-packaging-and-host-paths.md): validators, packaging, install paths and limits per host. Read in steps 7 and 9.
 - [references/reference-repos-audit-notes.md](references/reference-repos-audit-notes.md): what the public skills repositories actually contain (licence, structure, validators). Read before borrowing from them.
 - [references/redundancy-review.md](references/redundancy-review.md): script pass, reviewer protocol, applying cuts, guard. Read in steps 2 and 7.
