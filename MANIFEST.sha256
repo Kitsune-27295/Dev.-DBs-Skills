@@ -238,11 +238,12 @@ faf725cef0f3fe5110f29f3173692dc7f87c3ef39d3f12723186a486f1c8a90f  skills/cloud-n
 2fa563d1953fef04a1e215934dac064a4b80f7c7abc45233b1a1e0fdf21c6ee1  skills/cloud-native-ai/parallel-change-expand-contract/SKILL.md
 08f07ce13227b60eaea1eb2dc4d73c984478c2cde1ea09d04b70814e12777160  skills/cloud-native-ai/skill-creation-workflow/references/creation-workflow-and-degrees-of-freedom.md
 0a5e6fc3f2c998251e314cb8fa1f5e759467aaca59d246d4e1d10a7cd4e7947f  skills/cloud-native-ai/skill-creation-workflow/references/description-writing-and-trigger-evals.md
+6d5af863c526609be2c72d77a257693c84c5781cdf724eaac4072fb8a2c5a7d5  skills/cloud-native-ai/skill-creation-workflow/references/eval-isolation-checklist.md
 abb01f349dfbbd30d34fe744628d32ce261b4f87246cc53d0ea999cf7970bd20  skills/cloud-native-ai/skill-creation-workflow/references/redundancy-review.md
 7ceabe99fa85881b03100685273e31e706e8400db35ddc2988285642d185b4f5  skills/cloud-native-ai/skill-creation-workflow/references/reference-repos-audit-notes.md
 01a783147b1cea7ba908da6b43cc989a4453c30feb65af04b31c589900509525  skills/cloud-native-ai/skill-creation-workflow/references/sources.md
 6f7ea054c23cb9ca326b606b1edca83dd5da55d5fad4fd383299380ccb82bc29  skills/cloud-native-ai/skill-creation-workflow/references/validation-packaging-and-host-paths.md
-5745916a8ceea32b2aec3bda6175bc4f70737f09b101ee08152437e906722d5b  skills/cloud-native-ai/skill-creation-workflow/SKILL.md
+cb18a47f0e1a312ed293de5b704a65b4446ceb23405b899dab6243f538305f9b  skills/cloud-native-ai/skill-creation-workflow/SKILL.md
 a6e655a7d46bcee8a8aa0cbc807e26069e001f47c25560b1db3aef981ece6aa3  skills/cloud-native-ai/testing-pyramid-and-shapes/references/duplication-pipeline-and-test-code-hygiene.md
 271759029d02a5660d4adbe7ce8d944c7f41e3c88d758010064b16770df5717e  skills/cloud-native-ai/testing-pyramid-and-shapes/references/practical-pyramid-layer-by-layer.md
 2237e4857637829b1814eae3eddab97268d0446d4165084beb1fa11e5f0e7d5e  skills/cloud-native-ai/testing-pyramid-and-shapes/references/shapes-debate-and-integration-first.md

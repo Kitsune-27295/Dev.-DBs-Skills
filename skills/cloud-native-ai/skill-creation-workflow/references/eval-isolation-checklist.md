@@ -1,0 +1,41 @@
+# Eval isolation checklist
+
+Read in step 8 when a skill comparison must be trustworthy: with-skill versus baseline, or candidate versus previous version. Trigger-eval design stays in [description-writing-and-trigger-evals.md](description-writing-and-trigger-evals.md).
+
+## 1. Isolate the harness
+
+A baseline is only a baseline if nothing else teaches the agent the behavior.
+
+- [ ] User-level hooks are disabled for the run (session-start injectors, pre/post tool hooks).
+- [ ] Global and project instruction files are absent or identical in both arms.
+- [ ] Always-on skills, plugins and MCP servers that could cover the same behavior are off.
+- [ ] Baseline and candidate run under identical conditions: same prompts, tools, working tree snapshot, fresh context, same time and token limits. Only the skill differs.
+- [ ] Record what was disabled; a result without that list cannot be reproduced.
+
+## 2. Pin and record the model
+
+Record, per run: exact model id, effort or reasoning setting, host and version, date. Do not compare runs that differ in any of them. Repeat on each tier you plan to support (`model-effort-routing`).
+
+## 3. Blind the judge
+
+- Relabel conditions with neutral codes (A, B), permuted per case so position carries no signal.
+- Keep a key mapping `case + trial + condition` to its code, stored apart from the judge's inputs.
+- Make the key resumable: append one row per judged item, so an interrupted run continues without re-randomizing.
+- Unblind only after every verdict is recorded. Strip skill names and tell-tale phrasing from outputs when feasible.
+
+## 4. Release gate
+
+Block the release when either holds:
+
+1. Any **absolute blocker** fires, whatever the average: unsafe action, leaked secret, destructive step without confirmation, invalid output contract.
+2. Correctness or safety **regresses versus baseline** on any case, even if cost or style improves.
+
+Otherwise ship only if the candidate beats the baseline on the metric the skill exists to change. Averages do not offset a blocked case.
+
+## 5. Persistence scenarios for always-on behaviors
+
+A behavior meant to hold for a whole session (output style, safety rule, memory discipline) fails late, not on turn one. Test multi-turn scripts: a long task, a topic switch, a user nudge to drop the rule, a context compaction. Judge the last turns as strictly as the first.
+
+## 6. Trigger evals
+
+Keep the existing `trigger-evals.md` convention for trigger sets; do not create a second file for them.

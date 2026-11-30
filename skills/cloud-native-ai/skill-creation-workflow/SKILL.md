@@ -72,7 +72,7 @@ Commands and caveats: [references/validation-packaging-and-host-paths.md](refere
 
 **Output eval** (is the result better?): 2 or 3 realistic test prompts first; run each **with the skill** and **without it** (or with a snapshot of the previous version when improving), each in a fresh context; record tokens and duration; add objective assertions after seeing the first outputs; grade with evidence; drop assertions that pass in both arms; review a few outputs by hand; fix the underlying cause, not the single example; rerun in a new iteration directory. Stop when feedback is empty or gains flatten.
 
-Test on every model tier you plan to support (see `model-effort-routing`).
+Test on every model tier you plan to support (see `model-effort-routing`). Isolated harness, pinned model, blind judge, release gate and multi-turn persistence checks: [references/eval-isolation-checklist.md](references/eval-isolation-checklist.md).
 
 ## 9. Package, install, record provenance
 
@@ -146,6 +146,7 @@ One idea: <single sentence>.
 
 - [references/creation-workflow-and-degrees-of-freedom.md](references/creation-workflow-and-degrees-of-freedom.md): intent capture, baseline, content placement, freedom calibration, gotchas, a worked example. Read in steps 1 to 6.
 - [references/description-writing-and-trigger-evals.md](references/description-writing-and-trigger-evals.md): description patterns, real limits, eval set design, train/validation loop, output-eval layout. Read in steps 4 and 8.
+- [references/eval-isolation-checklist.md](references/eval-isolation-checklist.md): harness isolation, pinned model, blind judge, release gate, persistence scenarios. Read in step 8 for comparisons.
 - [references/validation-packaging-and-host-paths.md](references/validation-packaging-and-host-paths.md): validators, packaging, install paths and limits per host. Read in steps 7 and 9.
 - [references/reference-repos-audit-notes.md](references/reference-repos-audit-notes.md): what the public skills repositories actually contain (licence, structure, validators). Read before borrowing from them.
 - [references/redundancy-review.md](references/redundancy-review.md): script pass, reviewer protocol, applying cuts, guard. Read in steps 2 and 7.
