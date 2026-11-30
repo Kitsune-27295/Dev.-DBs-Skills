@@ -21,6 +21,8 @@ Two rules: every schema change is a numbered file in the repository, and a comma
 - **Default to the development** database in every script and example; production needs an explicit, separate step.
 - Never run a migration against production yourself: hand the owner the command and its expected effect; the owner runs it.
 - A migration already applied is never edited; add a new one (Flyway's docs give the same advice once a migration reached a permanent environment; Prisma warns about modified applied migrations).
+- Verify schema-history parity in CI on a throwaway database: a fresh install must produce the same normalized catalog declarations (`sqlite_master` / `pg_catalog`) as stepping through every recorded migration, catching retroactive edits to shipped migrations.
+- Any migration that alters an existing large table (backfill, rebuild, new index or trigger) requires a measured runtime benchmark on representative volume before merge.
 - Never drop a column, index or table that exists only in the live database without the owner's OK.
 - Show the plan and the environment table before creating or changing files.
 - Objects the ORM cannot express (checks, filtered indexes, denies) are reconciled in SQL and verified from the catalog after a table rebuild; never verify a change against a shared database unless asked, and refuse push or reset commands there (see the ORM-gaps reference).
@@ -36,6 +38,7 @@ Source: the handout of the second database lesson of mano deyvin (prompt "migrat
 - [ ] Do scripts and examples default to the development database, with production a separate explicit step?
 - [ ] Does the app user have only the grants it needs, with migrations under a separate owner-level credential?
 - [ ] Am I leaving migrations against production to the owner and never editing an applied migration?
+- [ ] Does a throwaway-DB parity check confirm fresh install matches step-by-step migration history, and are large-table migrations benchmarked?
 - [ ] Will I avoid dropping live-only objects without the owner's OK, and show the plan first?
 
 ## Deep references
