@@ -62,3 +62,4 @@ Gap         G-04  library entry point `runBatch` not traced (unread, would need 
 - Diff releases by file set and digest first, behavior second, and call "added/removed" only after reading both sides completely.
 - Mark every absence claim with scope; downgrade to `unknown` when coverage was partial.
 - Do not import binary-analysis vocabulary into a source audit; borrow only the evidence, coverage and gap vocabulary.
+- Scope pointer: for a shipped artifact, packaged app or rebuild (not a source repo) use `artifact-clean-room-playbook`; it reuses this ledger format and hands source-repo questions back here.

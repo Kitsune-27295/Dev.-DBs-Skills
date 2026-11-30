@@ -1,0 +1,6 @@
+{"checks": [
+  {"id": "w390-h1-height", "dimension": "layout", "width": 390, "state": "default", "value": 64, "unit": "px", "tolerance": 2},
+  {"id": "w390-nav-items", "dimension": "layout", "width": 390, "state": "menu-open", "value": 5},
+  {"id": "w1440-h1-height", "dimension": "layout", "width": 1440, "state": "default", "value": 48, "unit": "px", "tolerance": 2},
+  {"id": "out-sample-1", "dimension": "output", "value": "9f2c"}
+]}

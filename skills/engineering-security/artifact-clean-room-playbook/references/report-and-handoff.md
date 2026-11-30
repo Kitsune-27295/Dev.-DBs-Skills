@@ -36,7 +36,13 @@ Run `python -I scripts/secret_path_scan.py REPORT_FOLDER`. Fix every finding: re
 
 Keep evidence only as long as the questions need it and in a place with the access you declared in the gate. Do not publish the artifact, extracted proprietary code, decompiled listings or samples of malware. Share hashes, rule ids, locations and the report. Results of analysis grant no rights to the original program.
 
-## 6. Closure checklist
+## 6. Hand-off with `oss-deep-audit`
+
+The boundary runs both ways. A **source repository** (clone, manifests, history) belongs to `oss-deep-audit`; a **shipped artifact, binary, packaged app or rebuild** belongs here. When both exist (an app and its public repo), split the work: the repo audit answers what the source says, this playbook answers what the shipped build contains and does; a mismatch between them (a release asset that is not the tagged source, extra files, minified blobs) is recorded as a Gap in both reports, never resolved by assuming one side.
+
+Both skills share one ledger format: Observation, Inference, Gap, with evidence, coverage and confidence ([ledger-template](../assets/ledger-template.md)). Carry row ids across the hand-off by prefixing them (`ART-F3`, `REPO-F7`) so a claim can cite the other report. Hand-off note: the question, the other skill's findings you rely on (as Inference at most until you re-read them), the artifact hash and the repository commit being compared. Never pass the artifact or captures into a repo-audit session, or repo text into an observer session that must stay clean-room.
+
+## 7. Closure checklist
 
 - [ ] Every request question has a status and its rows.
 - [ ] Every Gap says what would resolve it.
