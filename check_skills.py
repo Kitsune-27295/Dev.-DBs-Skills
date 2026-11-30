@@ -9,7 +9,7 @@ Skill folders are found one or two levels deep, so both the pack layout (`skills
 installed folder (`<name>/`) work; a skill name must be unique across categories. When the folder is this pack's own
 `skills/`, every category folder must also be listed in `.claude-plugin/marketplace.json`.
 For every `<folder>/SKILL.md` it checks: front matter present, `name` equal to the folder name and a valid name,
-a non-empty `description` (at most 1024 characters), every relative Markdown link resolving inside the skill folder,
+a non-empty `description` (at most 1024 characters), for this pack's own skills at most 500 lines, every relative Markdown link resolving inside the skill folder,
 and every mention of another skill of this pack (in backticks) naming a skill that is installed. Exit code 1 on error.
 """
 
@@ -99,6 +99,7 @@ NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
 BACKTICK = re.compile(r"`([a-z0-9-]+)`")
 MAX_DESCRIPTION = 1024
+MAX_BODY_LINES = 500  # recommended limit; enforced for this pack's own skills only
 
 
 def front_matter(text: str) -> dict[str, str] | None:
@@ -253,6 +254,9 @@ def check(root: pathlib.Path) -> list[str]:
             problems.append(f"{where}: empty description")
         elif len(description) > MAX_DESCRIPTION:
             problems.append(f"{where}: description is {len(description)} characters (limit {MAX_DESCRIPTION})")
+        body_lines = len(text.splitlines())
+        if root.resolve() == (PACK_DIR / "skills").resolve() and body_lines > MAX_BODY_LINES:
+            problems.append(f"{where}: {body_lines} lines (limit {MAX_BODY_LINES}); move detail to references/")
         for md in [folder / "SKILL.md", *sorted(folder.rglob("*.md"))]:
             for target in LINK.findall(md.read_text(encoding="utf-8")):
                 if re.match(r"^[a-z][a-z0-9+.-]*:", target):
