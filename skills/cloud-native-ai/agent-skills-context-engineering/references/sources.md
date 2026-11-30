@@ -21,6 +21,7 @@ Every URL below was re-fetched with WebFetch during the 2026-11-27 rebuild (Fire
 | 15 | `obra/superpowers`, https://github.com/obra/superpowers and `skills/writing-skills/SKILL.md` (raw) | 200 OK both | MIT repository (Jesse Vincent); RED/GREEN/REFACTOR method and when not to create a skill, restated in new words |
 | 16 | `garrytan/gbrain`, https://github.com/garrytan/gbrain and `skills/context-audit/SKILL.md` (raw) | 200 OK both | MIT repository; report-only audit shape, 2.8 bytes-per-token divisor, green/yellow/red classes |
 | 17 | Host pages used to confirm facts owned by `skill-creation-workflow`: https://antigravity.google/docs/skills/ , https://developers.openai.com/api/docs/guides/tools-skills , https://learn.chatgpt.com/docs/build-skills | 200 OK each | Install paths and API limits matched that skill's host table (no discrepancy except the Claude Code sync note below) |
+| 18 | Anthropic Engineering (Thariq Shihipar), "The new rules of context engineering for Claude 5 generation models", https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models | read 2026-11-30 | Published 2026-07-24: over 80% of the Claude Code system prompt removed with no measurable loss on its coding evaluations; over-constraint also in CLAUDE.md files and skills; `/doctor` rightsizing |
 
 ## Reading limits
 - The Claude Code skills page and the Microsoft page were read only up to the 100,000-character window; the Claude Code tail (about 21,000 characters) and the last 228 characters of the Microsoft page were not read.
@@ -36,3 +37,4 @@ Every URL below was re-fetched with WebFetch during the 2026-11-27 rebuild (Fire
 - The `~100 tokens`, `5,000 tokens`, `500 lines` and `1,000-2,000 token` figures are recommendations or typical values from the sources, not hard parser limits.
 - The five admission questions, the "delete obvious constraints / say every fact once" framing and the typosquatting caution are this skill's own synthesis, not quotations.
 - Open-source repo contents beyond the pages read (for example the full `anthropics/skills` license terms for `skill-creator`) were not confirmed.
+- The advice to "delete your skills and hooks and see what the model does" and a model guide line that "never" is taken literally come from a video summary of a talk and were not re-read in a primary source; the off-switch test is this skill's own synthesis of the blog post above.

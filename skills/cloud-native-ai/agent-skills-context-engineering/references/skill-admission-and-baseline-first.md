@@ -1,12 +1,13 @@
 # Skill Admission, Contract Checklist and Baseline-First Authoring
 
-Sources: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices · https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md · https://github.com/obra/superpowers (MIT, writing-skills) · Last verified 2026-11-27
+Sources: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices · https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md · https://github.com/obra/superpowers (MIT, writing-skills) · https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models (read 2026-11-30) · Last verified 2026-11-30
 
 ## Contents
 - Admission questions
 - Skill-contract checklist
 - Baseline-first method
 - Evals and description tuning
+- Retiring instructions: the off-switch test
 - How an agent should apply this
 
 The creation procedure itself (intent capture, trigger evals, packaging) is owned by `skill-creation-workflow`; this file owns the admission gate and the contract lens.
@@ -46,9 +47,19 @@ That skill lists when not to create a skill: one-off solutions, practices alread
 ## Evals and description tuning
 The `skill-creator` skill in the public Anthropic skills repository runs each test case twice in the same turn, with the skill and against a baseline (no skill for a new skill, a snapshot of the old version when improving), and warns against running the baselines later. It has a separate description-optimization step because Claude tends to undertrigger skills: about 20 realistic queries mixing should-trigger and near-miss cases, split into train and held-out sets, with the best description picked by held-out score. Its folders (`agents`, `scripts`, `eval-viewer`, `references`) were read from its `SKILL.md`. Treat its details as upstream behavior and read them there; the pack's own trigger-eval procedure is in `skill-creation-workflow`.
 
+## Retiring instructions: the off-switch test
+Instructions written for an older model can become dead weight for a newer one ("hobbling": the model already knows how, and the harness gets in the way). Anthropic reports removing over 80% of Claude Code's system prompt for the Claude 5 generation with no measurable loss on its coding evaluations, and says it was also over-constraining through CLAUDE.md files and skills; `/doctor` in Claude Code applies its rightsizing rules (blog post above). Test, do not purge:
+1. Pick three or more real tasks the skill or instruction is meant for.
+2. Run each twice in fresh sessions with the same model and effort: skill on, skill off (Claude Code's `/skills` menu can switch one off; check your version).
+3. Compare the same tasks on a fixed rubric: pass or fail, errors, corrections you had to make, time. With few tasks, report "inconclusive", not a verdict.
+4. Decide: off equal or better means drop; on clearly better means keep; mixed means trim to the lines that earn their cost, each with its scope and reason.
+5. While reading, flag emphatic directives (`NEVER`, `ALWAYS`, capitals) given without a reason, explanations of what the model already knows, and cautions whose cause no longer exists.
+Repeat after every model change. It is an experiment, not a cleanup: remove, measure, bring back only what is missed.
+
 ## How an agent should apply this
 - Run the five admission questions first; stop at the first honest "no".
 - Capture the baseline failure before writing; keep the skill to those gaps.
 - Walk the four contract stages and report findings by severity.
 - For an edit to an existing skill, compare against a snapshot of the old version.
 - Test with the models you will actually route to (the guide suggests Haiku, Sonnet and Opus).
+- After a model upgrade, run the off-switch test on each skill and instruction file before keeping it.
