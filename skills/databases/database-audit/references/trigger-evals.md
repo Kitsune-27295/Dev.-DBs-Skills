@@ -1,5 +1,7 @@
 # Trigger evals: database-audit
 
+> **Scored run, 2026-12-01 (single blind pass).** A haiku-class router saw only the 112 name+description lines and the anonymized prompts of all 15 merged skills. Should-trigger passed 26/39; should-not-trigger passed 7/8 (a pass means the skill was, or was not, among the up to 3 skills chosen). Labels were derived from each case's `Expected` text; a few cases are mislabeled near-misses or sit between two skills, so read misses against the case, not as defects by default. One run per prompt, no train/validation split yet.
+
 Last verified 2026-11-27 (mental test against the description; not run in a host).
 
 ## Should trigger (router and whole audit)

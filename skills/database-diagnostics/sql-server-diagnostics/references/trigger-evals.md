@@ -1,5 +1,7 @@
 # Trigger evals: sql-server-diagnostics (Mode A scripts and Mode B signed audit)
 
+> **Scored run, 2026-12-01 (single blind pass).** A haiku-class router saw only the 112 name+description lines and the anonymized prompts of all 15 merged skills. Should-trigger passed 7/8; should-not-trigger passed 3/3 (a pass means the skill was, or was not, among the up to 3 skills chosen). Labels were derived from each case's `Expected` text; a few cases are mislabeled near-misses or sit between two skills, so read misses against the case, not as defects by default. One run per prompt, no train/validation split yet.
+
 Last verified 2026-12-01. Run in a fresh context, about 3 times each; a prompt passes at a trigger rate above 0.5.
 
 ## Should trigger

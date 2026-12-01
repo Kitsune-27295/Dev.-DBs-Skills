@@ -1,5 +1,7 @@
 # Trigger Evals - monolith-architecture
 
+> **Scored run, 2026-12-01 (single blind pass).** A haiku-class router saw only the 112 name+description lines and the anonymized prompts of all 15 merged skills. Should-trigger passed 6/6; should-not-trigger passed 0/0 (a pass means the skill was, or was not, among the up to 3 skills chosen). Labels were derived from each case's `Expected` text; a few cases are mislabeled near-misses or sit between two skills, so read misses against the case, not as defects by default. One run per prompt, no train/validation split yet.
+
 Last verified 2026-11-27 (near-misses between the two modes added at merge). Starting-point set, not a scored run.
 
 ## Should trigger: single deployable and Monolith First
