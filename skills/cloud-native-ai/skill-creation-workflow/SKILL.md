@@ -57,7 +57,7 @@ Answer five questions before writing; stop at the first honest "no": (1) which t
 | `assets/` | Output templates, static data, images | Loaded when the step needs them |
 
 - Say *when* to read each linked file ("read X if Y"), not "see references". Prefer procedures that generalize over answers for one instance.
-- Add a script only when traces show the agent re-inventing the same logic, or a step must be deterministic. It prints specific, actionable errors, avoids unexplained constants, states its dependencies and is labelled **run** or **read**. A validator that checks a plan file before a batch or destructive step is the highest-value script. Never assume network or package installs on the target host.
+- Add a script only when traces show the agent re-inventing the same logic, or a step must be deterministic (interface rules and one-off vs bundled: [references/scripts-for-agents.md](references/scripts-for-agents.md)). It prints specific, actionable errors, avoids unexplained constants, states its dependencies and is labelled **run** or **read**. A validator that checks a plan file before a batch or destructive step is the highest-value script. Never assume network or package installs on the target host.
 
 ## 4. Write the description
 
@@ -177,6 +177,7 @@ One idea: <single sentence>.
 - [references/eval-isolation-checklist.md](references/eval-isolation-checklist.md): harness isolation, pinned model, blind judge, release gate, persistence scenarios. Read in step 8 for comparisons.
 - [references/validation-packaging-and-host-paths.md](references/validation-packaging-and-host-paths.md): validators, packaging, install paths and limits per host. Read in steps 6 and 9.
 - [references/skill-runtime-providers-and-security.md](references/skill-runtime-providers-and-security.md): runtime stages, skill sources, provider pipeline, approval, security checklist. Read in step 10.
+- [references/scripts-for-agents.md](references/scripts-for-agents.md): one-off command vs bundled script, inline dependencies, agent-friendly script interface. Read in step 3 when adding a script.
 - [references/redundancy-review.md](references/redundancy-review.md): script pass, reviewer protocol, applying cuts, guard. Read in step 11.
 - [references/reference-repos-audit-notes.md](references/reference-repos-audit-notes.md): what the public skills repositories contain (licence, structure, validators). Read before borrowing from them.
 - [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss prompts for this skill's description. Read when editing the description.
