@@ -42,3 +42,11 @@ Every URL below was checked during skill authoring (2026-11-22; re-fetched and r
 - Spectral support for AsyncAPI 3.x.
 - Any claim that tools in the Fern article beyond the spec-level facts are best choices; it is a vendor source.
 - That generated AsyncAPI docs always omit all six gaps; the article says "consistently", which is not measured.
+
+## Merge from ECC observation (2026-12-01)
+
+| Origin (ECC) | Ficha | Licence | Taken as |
+|---|---|---|---|
+| `contract-first` (skill; rejected as a new skill, about 60% covered here, in `parallel-change-expand-contract` and in `dto-mapper-anti-corruption-layer`) | ECC-skills-S01.md, 'MERGE / REJECT (resumo)' | ok per ficha; the ECC slice ships no licence file; no text copied | Contract rule 5: one canonical versioned artefact per boundary, consumer-first, minimal and task-oriented, propose-approve-migrate, no private fields, skip inside one module. |
+
+Already covered, not duplicated: generating stubs and SDKs from the spec and failing the build on drift (rule 2); supplier verified against the contract (section 4, "Implementation versus contract"). Evolution of an existing contract stays in `parallel-change-expand-contract` (linked only).

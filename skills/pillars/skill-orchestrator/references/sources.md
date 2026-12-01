@@ -79,3 +79,11 @@ Every URL below was re-fetched on 2026-11-27 (WebFetch; Firecrawl unavailable). 
 - The original social-media post behind the Karpathy-derived file was not read; only the README's quotes of it.
 - Third-party listing pages may lag the repositories they describe.
 - Scripts, SQL and data files: this skill has none; nothing was run.
+
+## ECC synthesis merge (2026-12-01)
+
+Idea only, own words, no source text copied. Licence: marked "ok" in the ficha.
+
+| Origin id | Ficha | Adopted | Not adopted |
+|---|---|---|---|
+| `orch-pipeline` (skill) | idea-level observation notes (not published), "Deltas dos MERGE" | Four-class size classifier by the highest of three signals, security or public API raising the floor, class deciding the phases, two human gates (`SKILL.md` section 9, a new last section; no section renamed or renumbered) | The source's fixed agent roster and any instruction to invoke agents always or proactively (contradicts sections 1 and 8 here and the pillar `model-effort-routing`) |

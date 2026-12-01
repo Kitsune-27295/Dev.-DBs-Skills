@@ -7,7 +7,7 @@ description: "Make a slow screen, endpoint, job, build or interaction faster wit
 
 One idea: **speed is a property of a user-visible journey, and every change must be justified by a measurement of that journey, not by a suspicion about the code.** Optimize only the part that dominates the time, prove the effect with the same measurement that exposed it, and keep the proof as a gate so the gain does not erode. Sources and claims not adopted: [references/sources.md](references/sources.md).
 
-Boundaries (one owner per rule): SQL plans, indexes and query rewrites belong to `database-audit`; cache design, invalidation and HTTP caching belong to `caching-strategies`; a wrong or stale value (not a slow one) is `cross-layer-value-trace`; the general debugging loop is `diagnosing-bugs`; completion evidence is `verification-loop`; accessibility regressions from speed work are `ui-audit`. This skill owns the **method and the end-to-end triage order** that decides which of those to open.
+Boundaries (one owner per rule): SQL plans, indexes and query rewrites belong to `database-audit`; cache design, invalidation and HTTP caching belong to `caching-strategies`; a wrong or stale value (not a slow one) is `cross-layer-value-trace`; the general debugging loop is `diagnosing-bugs`; the bounded iterate-on-a-metric loop (variants, frozen judge, run ledger) is `benchmark-optimization-loop`; completion evidence is `verification-loop`; accessibility regressions from speed work are `ui-audit`. This skill owns the **method and the end-to-end triage order** that decides which of those to open.
 
 ---
 
@@ -44,6 +44,7 @@ Rules:
 - Measure **cold and warm separately**; never let setup warm a cold scenario.
 - **Backend and browser are separate measurements.** A fast API does not prove fast paint, scrolling or input response.
 - Run the unoptimized workload **before** changing production code and save it. A "before" taken after the edit is worthless.
+- Persist the baseline as **versioned JSON** (workload, revision, raw samples, percentiles, build or job times) so before/after is a file comparison, not a memory. Latency percentiles (p50, p95, p99) and build times are metrics in their own right.
 
 Details and the measurement card: [references/measurement-and-evidence.md](references/measurement-and-evidence.md).
 
@@ -64,6 +65,8 @@ Split the journey's time into **owned** and **not owned** before ranking anythin
 5. **Name each candidate** with: the production code path that runs it, the repeated work, the share `p`, the smallest falsifiable change, and the behavior that must not change. A suspicious loop, an unused cache or a large file is not evidence by itself.
 
 Method details and worked examples: [references/finding-the-dominant-cost.md](references/finding-the-dominant-cost.md).
+
+A data pipeline or a freshness-sensitive hot path has its own stages and metrics: [references/pipeline-and-latency-critical-paths.md](references/pipeline-and-latency-critical-paths.md) (read when the journey is a load job, an extract-transfer-load flow or a p99 or staleness target).
 
 ## 5. Triage order for a slow screen or endpoint
 
@@ -135,6 +138,7 @@ N+1 hides in single-request profiles: count the queries or calls per request and
 
 - [Measurement and evidence](references/measurement-and-evidence.md) — when you design the measurement: journeys, measurement card, lab vs field, percentiles, benchmarks and CI budgets
 - [Finding the dominant cost](references/finding-the-dominant-cost.md) — when you must rank candidates: USE method, Amdahl and Little, profilers, flame graphs, one slow vs many fast
+- [Pipeline and latency-critical paths](references/pipeline-and-latency-critical-paths.md) — when the journey is a data pipeline or a hot path with percentile and freshness targets
 - [Triage order and fix patterns](references/triage-order-and-fix-patterns.md) — when you have a slow screen or endpoint and need the order of suspects and the smallest fix for each
 - [Frontend and browser cost](references/frontend-and-browser-cost.md) — when the slow part is in the browser: Core Web Vitals, LCP subparts, INP phases, DevTools, bundles
 - [Sources and claims not adopted](references/sources.md) — when you must check what was read and which figures are not facts

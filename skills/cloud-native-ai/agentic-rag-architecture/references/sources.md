@@ -26,3 +26,11 @@ Every URL below was re-fetched during the 2026-11-27 rebuild (WebFetch; Firecraw
 - "Full block replacements or anchored edits" as Anthropic's tool-format advice: not on the page; only the diff and JSON-escaping examples are.
 - "Same embedding model at index and query time": plausible general practice, not on the pages read.
 - The five-rung ladder is this skill's synthesis, not a vendor taxonomy.
+
+## Merge from ECC observation (2026-12-01)
+
+| Origin (ECC) | Ficha | Licence | Taken as |
+|---|---|---|---|
+| `iterative-retrieval` (skill) | ECC-skills-S02.md, 'Deltas MERGE' | ok per ficha; the ECC slice ships no licence file; no text copied | Dispatch-evaluate-refine-repeat loop for context-free subagents, about three cycles (rule 8; reference section). Partly overlapping: the generic "no more than three searches per sub-question" stop rule was already in the loop-control list and is not repeated. |
+
+Not adopted: the `rag-pipeline-reviewer` agent (MERGE without delta). The three-cycle figure is the origin's rule of thumb, not a measured value.

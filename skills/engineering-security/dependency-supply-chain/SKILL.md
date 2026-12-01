@@ -44,15 +44,17 @@ Boundaries: whether one CVE is reachable and how urgent it is belongs to `vulner
 
 CI hardening: default token read-only, raise per job; pin third-party actions to an immutable commit id from the original repo; never interpolate untrusted fields (PR title, branch name, issue text) into shell, pass them via environment variables and quote; no untrusted PR code in triggers that carry secrets; prefer short-lived federated credentials; publishing credentials separate from test jobs, scoped to one package, behind 2FA. Never run install or build of an untrusted repository on a machine holding credentials.
 
+**Unpinned runners and subprocess environments.** A package runner invoked without a pinned version (`npx some-tool`, `npx -y`, `@latest`, or a local-binary call such as `npx tsc` without the flag that forbids installing) can fall back to fetching a same-named package from the registry, which is a typosquat and confusion path: pin an exact version, or require the already-installed local binary and fail when it is missing. Install with lifecycle scripts disabled and allow-list the few that need them. When launching subprocesses (MCP servers, hooks, build tools), build the child environment from an allow-list and refuse variables that inject code or redirect lookup: library and module loaders (`LD_PRELOAD`, `DYLD_INSERT_LIBRARIES`, `NODE_OPTIONS`, `PYTHONPATH`-style module paths) and `PATH` rewrites.
+
 - **SLSA v1.0 (Build track only).** L0 none; L1 provenance exists (forgeable); L2 hosted build with signed provenance; L3 hardened, isolated builds with the signing secret out of reach of build steps. Provenance counts only if a consumer verifies signer, builder identity and external parameters. Claim a level only when you can name the platform producing the evidence.
 - **SBOM.** An inventory of components and relationships for one build or release; formats CycloneDX (JSON/XML) and SPDX. Generate from the build or lockfile, not from memory; record tool, time and scope; state completeness honestly (CycloneDX compositions: complete, incomplete, unknown). One generated after the fact may not match what was built. Store next to the release; sign or hash it.
 - **OSV.** `POST https://api.osv.dev/v1/query` (batch: `/v1/querybatch`); body `{"package":{"name":"lodash","ecosystem":"npm"},"version":"4.17.20"}`; ecosystem names are case-sensitive; follow `next_page_token` until it disappears; set the version in one place only. A hit feeds `vulnerability-triage`; a miss means "not in OSV", not "safe".
 
 ## 1. Before adding a dependency (one list)
 
-1. Need: can the standard library or code already in the repo do it in a few lines? Then do not add. Give a stated reason.
+1. Need and prior art: can the standard library or code already in the repo do it in a few lines? Then do not add. Otherwise, before writing a utility or integration yourself, look for an existing package, MCP server, skill or repository, reading primary sources (the project's own docs, registry page, repo) before a wide web search, then decide adopt, extend or build and say why. `kiss-yagni-aha` links here for this step.
 2. Name: verify against the official project page, not a search result or a model's memory; check age, owner and download history for typosquats.
-3. Maintenance: recent releases, responsive issues, stable major. A dead package is a future fork.
+3. Maintenance and fitness: recent releases, responsive issues, stable major; a license compatible with your use; a dependency footprint you can afford. A dead package is a future fork.
 4. Weight: inspect what it pulls in (`cargo tree`, `go list -m all`, the lockfile diff); fewer dependencies, fewer diamonds.
 5. License and vulnerabilities: apply sections 4 and 5 below.
 6. Install scripts: disable or allow-list; record the owner of each exception.

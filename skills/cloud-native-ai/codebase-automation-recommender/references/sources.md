@@ -16,3 +16,7 @@ Last verified 2026-11-30.
 ## Claims not adopted
 
 - Any fixed list of "must-have" automations per language: it would be fashion, not evidence from the repo at hand.
+
+## Merge 47 (added 2026-12-01)
+
+Ideas only, no text copied, from ECC v2.2.3 (MIT) observation fichas: `workspace-surface-audit` (ECC-skills-S05.md, "MERGE / REJECT"): inventory the machine's MCP servers, plugins, env and connectors read-only before recommending (section 1). `codebase-onboarding` (ECC-skills-S00.md, "MERGE / REJECT"; rejected as a standalone skill, about 60% covered here plus `codebase-design`): optional entry guide with confirm-before-write and no-overwrite rules (section 5). Section 5 is the only step that may write, and only on request.

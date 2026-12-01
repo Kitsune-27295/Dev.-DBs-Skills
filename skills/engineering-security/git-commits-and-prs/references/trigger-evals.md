@@ -21,6 +21,11 @@ Merged from two origins. Hand-written prompts, last verified 2026-11-27 (not run
 1. "Split this diff into commits, then give me the PR description that goes with them." (both blocks, commits first)
 2. "We squash-merge: what should the PR title be so the commit subject is right?" (title is the commit subject; use the commit block)
 
+## Should trigger: branching and integration (added 2026-12-01)
+
+1. "We are four developers deploying several times a day. Which branching strategy fits?" (block 14 table)
+2. "Should I merge or rebase my feature branch onto main? Two teammates already pulled it." (block 14, never rewrite published history)
+
 ## Near-misses (expected skill in brackets)
 
 1. "Review my diff for bugs and standards." [`code-review`]

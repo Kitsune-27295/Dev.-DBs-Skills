@@ -13,11 +13,13 @@ While building each slice:
 - Enforce types, immutability, and explicit error pipelines at boundaries (`defensive-domain-modeling`) and avoid premature abstraction (`solid-principles`).
 - When a slice touches money, auth/permissions, shared stock/quotas, webhooks, or multi-table writes, apply the guardrails in `never-trust-the-client`, `write-integrity-fix`.
 
-Run typechecking regularly, single test files regularly, and the full test suite once at the end.
+After each task run a layered check, cheapest first: lint, types, the tests for that slice, then the build; on any failure stop and fix before starting the next task. Run the full test suite once at the end.
+
+Size decides process depth (trivial, small, large): `skill-orchestrator`. A reported defect needs a failing regression test before the fix: `diagnosing-bugs`.
 
 Once done, call the Skill tool with `code-review` (ideally in a fresh context window or clean parallel reviewer subagents) to review the work before finalizing.
 
-Commit your work to the current branch.
+Commit to the current branch only after the user has confirmed the result (or has already authorised commits for this run); show the diff summary and the check results, then ask.
 
 > Sources & MIT attribution: [references/sources.md](references/sources.md).
 

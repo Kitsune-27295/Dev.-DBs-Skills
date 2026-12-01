@@ -18,6 +18,7 @@ Last verified 2026-11-30. Check the description against these before editing it.
 12. "Pull the manifest, permissions and native libraries out of this firmware vendor's APK, then diff it against last month's build." -> `artifact-clean-room-playbook` (APK, version comparison)
 13. "Unpack this router firmware image and tell me what services it starts, without emulating it." -> `artifact-clean-room-playbook` (firmware, static)
 14. "Check an Electron app's asar for fuses, source maps and bundled secrets before I attach a debugger." -> `artifact-clean-room-playbook` (Electron analysis)
+15. "Find where this 200 MB binary builds its update URL, without dumping the whole decompile, and write the findings as test-anchored requirements." -> `artifact-clean-room-playbook` (strings first, slice, isolated copy, flat requirements)
 
 ## Should trigger, then refuse at the gate
 

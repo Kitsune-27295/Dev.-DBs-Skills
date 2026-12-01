@@ -29,6 +29,8 @@ Finding _facts_ is your job, never the user's. When a frontier question needs a 
 
 The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
 
+When the session ends, close with a short **Risks** section (what could go wrong with the agreed plan, and what is still unverified), and make no edit to any file until the user confirms. This also covers the "ask first, then act" feature-planning case: the question phase comes before any change, and confirmation comes after it.
+
 Variants: with docs (keep a glossary and ADRs while grilling; see `domain-modeling`, `adr-architecture`): [references/docs-variant.md](references/docs-variant.md). Before asking anything about identity or meaning, run the search chain first and ask with a hypothesis: [references/resolve-before-asking.md](references/resolve-before-asking.md).
 
 ## Deep references

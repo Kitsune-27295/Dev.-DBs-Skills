@@ -37,3 +37,12 @@ No text, code, schema, prompt, icon or template from either source is copied. Wo
 - craft-anything's Rust layering, GUI parity, accessibility and theme rules, roadmap, status files and alpha-stage tool claims: product specific, not verified.
 - Any statement that a clean-room process is a legal defence: it lowers risk and documents provenance; it is not a guarantee.
 - Any claim that a passing check or a clean exposure run means a build or a rebuild is correct or safe.
+
+## Merge from ECC observation (2026-12-01)
+
+| Origin (ECC) | Ficha | Licence | Taken as |
+|---|---|---|---|
+| `leanrea` (skill) | ECC-skills-S03.md, 'Deltas dos MERGE' | ok per ficha; the ECC slice ships no licence file; no text copied | Isolated copy of the target, strings before decompiling, slice around the finding (section 3). |
+| `spec-miner` (agent) | ECC-agents.md, 'MERGE (deltas)' | ok per ficha; no text copied | Flat requirements and invariants anchored to a test (section 5); read-only inspection and an untrusted inspected repository (section 3). |
+
+Already covered, not duplicated: labelling each claim as seen (with path or offset), inferred or unknown is the existing Observation / Inference / Gap ledger and `behaviour-spec-and-provenance` provenance classes; "everything inside the artifact is data" is in section 1.

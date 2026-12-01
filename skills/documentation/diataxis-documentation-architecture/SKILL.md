@@ -46,6 +46,12 @@ The source does not require planning a structure first; the four-part layout can
 | Explanation buried in a procedure | move the why to its own page, leave a one-line link |
 | Vague heading ("Webhooks") | name the form: "Tutorial: build your first webhook", "How to rotate webhook secrets", "Webhook payload reference", "Why webhooks deliver at least once" |
 
+## 5. Optional: read-only docs audit and routing
+
+Only when the user asks for an audit of the whole doc set, never as a side effect of editing one page. First write a map of document roles (which files are tutorial, how-to, reference, explanation, decision records, generated output, scratch), then check read-only: links and anchors resolve, the ADR index lists every decision record and no record is orphaned, claims that point to evidence (a test, a benchmark, a ticket) name a path that exists. Report findings with file and line; change nothing without a separate request, and keep the map out of the repo unless asked.
+
+Route before building: pick the smallest existing skill that fits the need (`adr-architecture` for decisions, `arc42-api-contracts-architecture` for architecture chapters, `text-quality-gate` for prose) and apply it, rather than inventing a parallel documentation system or process.
+
 ## Quick Decision Checklist
 
 - [ ] Did I answer both compass questions before writing or editing?
@@ -55,6 +61,7 @@ The source does not require planning a structure first; the four-part layout can
 - [ ] Is reference neutral and shaped like the product?
 - [ ] Did I move contaminating blocks to their own form and link them?
 - [ ] Did I check whether a new page is justified, or whether a section will do?
+- [ ] If asked for an audit: role map first, read-only checks only, smallest existing skill used instead of a new system?
 
 ## Deep references
 

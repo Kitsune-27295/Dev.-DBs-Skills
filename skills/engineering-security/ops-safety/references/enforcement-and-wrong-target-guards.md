@@ -53,3 +53,15 @@ Cloud well-architected guides list "plan for unsuccessful changes" as a standard
 ## Reading limits
 
 The AWS page is a script-rendered shell: the fetch on 2026-11-27 again returned only a generic title, so no text from it was read. The paragraph above is labeled general practice, not read from source.
+
+## Running an agent as a service
+
+For an agent that runs unattended or for many users, the gate above needs an operating frame around it.
+
+- **Lifecycle:** define start, pause, stop and restart as separate, tested operations, and what state each leaves behind (open tasks, half-done batches). A pause that cannot resume cleanly is a stop.
+- **Kill switch:** one action, reachable without the agent's cooperation, that halts it and revokes its credentials. Test it on a schedule.
+- **Least-privilege scopes:** give the agent the narrowest credentials per task, separate for read and write, expiring where possible (see the credentials row above).
+- **Rollout and rollback:** release changes to its instructions, tools or model in steps, keep the previous version one command away, and write an audit log of each rollout and rollback.
+- **Metrics:** track success rate and cost per task, so a rollout that gets worse or dearer is visible before it spreads.
+
+The advice modes (careful, freeze, guard) in `SKILL.md` section 1 stay convention; a service needs the controls in this table and list to carry the risk.

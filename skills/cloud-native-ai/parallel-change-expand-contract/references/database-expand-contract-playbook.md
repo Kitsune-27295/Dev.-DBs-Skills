@@ -36,6 +36,11 @@ This guide targets Prisma ORM 8, which it labels a release candidate, and links 
 - **DROP COLUMN:** the column is only made invisible; space is not reclaimed until rows are rewritten, and indexes and constraints on it go with it. `CASCADE` is needed if views or foreign keys outside the table depend on it. The page names no lock, so assume `ACCESS EXCLUSIVE`.
 - Other engines (MySQL, SQL Server) behave differently and were not checked; read their docs before applying these rules.
 
+## Index builds and backfill placement (not re-fetched; check the current PostgreSQL docs)
+- `CREATE INDEX CONCURRENTLY` avoids blocking writes but cannot run inside a transaction block, so it needs its own migration step; if it fails it leaves an invalid index to drop and retry.
+- Keep each backfill batch in its own short transaction, apart from the DDL step: one transaction around DDL plus a full-table `UPDATE` holds locks for the whole run.
+- Forward-only: a bad expand step is fixed by a new migration, not by editing or reversing the applied one.
+
 ## Sketch (rename column, generic SQL; my own design, not from the pages)
 ```
 -- expand

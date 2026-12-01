@@ -97,3 +97,18 @@ Rows that repeat a URL already in origin A are listed once above in A; their B-s
 - The advice to "delete your skills and hooks and see what the model does" and a model guide line that "never" is taken literally come from a video summary of a talk and were not re-read in a primary source; the off-switch test is this skill's own synthesis of the blog post above.
 - The earlier draft's "unique lowercase filenames because MCP archives collide on `Guide.md` vs `guide.md`" has no support in the sources (only OpenAI's `SKILL.md` match is case-insensitive); removed.
 - "Description must end with Use when ..." and "body at most 13 KB" are pack conventions or old pack budgets, not in the specification; the first is kept as a pack convention, the second is dropped.
+
+## ECC merge deltas (2026-12-01, ticket 79)
+
+Origin: the ECC observation fichas (ECC repo v2.2.3, MIT; ideas only, no source text copied, source not read by this builder). The `origin: auto-extracted` field the learn commands write is a template field, not a source licence (per the ficha).
+
+| Origin id | Ficha pointer | Delta taken | Where it lives |
+|---|---|---|---|
+| `skill-stocktake` (skill) | ECC-skills-S05.md, "MERGE / REJECT (max 2 linhas)" | Quick vs full mode with resumable cache; batch subagent verdicts; junk folders excluded | `references/stocktake-and-learned-skills.md` section 1; `SKILL.md` step 11 |
+| `learn-eval` (command) | ECC-commands.md, "Duplicados do fluxo mattpocock (resumo)" | Self-evaluation gate, scope (project when in doubt), slug and traversal check, absorb into existing, redact secrets | same file, section 2 |
+| `skill-host-compat` (command) | ECC-commands.md, same section | Portability lint and substitution notes | same file, section 3; `SKILL.md` step 9 |
+| `skill-create` (command) | ECC-commands.md, same section | Candidate skills from recurring patterns in local git history | same file, section 4; `SKILL.md` step 1 |
+
+Already covered, not added: admission questions and baseline-first (step 2), overlap review and the cut decisions (step 11, `references/redundancy-review.md`), portable frontmatter and host paths (`references/validation-packaging-and-host-paths.md`). Spec rules keep their single owner, `references/skill-spec-and-authoring-rules.md`; the new file links to it and states no spec number. The evolve and skill-health commands have no stated delta.
+
+Claims not adopted: that git-history repetition shows a skill is worthwhile (only the admission check and a baseline show that).

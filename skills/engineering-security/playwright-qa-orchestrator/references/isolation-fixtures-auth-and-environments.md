@@ -25,6 +25,9 @@ export const test = base.extend<{ cart: CartPage }>({
 });
 ```
 
+## Page objects
+Group a page's locators and actions in a small class used by fixtures when several tests drive the same screen; keep assertions in the tests, and keep LOC order inside it. Do not wrap a screen used by one test (YAGNI). Own advice, not from a page read.
+
 ## Projects, dependencies, environments
 
 Projects group tests sharing config (browser, device, baseURL, retries, timeout). `--project=<name>` selects one. `dependencies` run first; if a dependency fails, dependents do not run. A project's `teardown` runs after all dependents. Filters (`--grep`, `--shard`, file paths) still pull in dependencies; `--no-deps` skips them. `testMatch`/`testIgnore` split suites (e.g. smoke vs default). Environment split (inference, not stated in one place): make `baseURL` come from an env var per project so the same specs run against local, staging or CI; best practices also says to test against a stable staging environment and stub third parties with `page.route()` + `route.fulfill()`.

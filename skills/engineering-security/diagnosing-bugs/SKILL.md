@@ -54,6 +54,10 @@ The goal is not a clean repro but a **higher reproduction rate**. Loop the trigg
 
 Stop and say so explicitly. List what you tried. Ask the user for: (a) access to whatever environment reproduces it, (b) a redacted captured artifact (HAR file, log dump, core dump, screen recording with timestamps), or (c) permission to add temporary production instrumentation. Do **not** proceed to hypothesise without a loop.
 
+### When the broken thing is an agent run
+
+When the failure is an AI agent session that stalled, looped or went wrong, capture it as a failure record first (goal, last good step, observed repetition, environment assumptions), then map the symptom to a usual cause. Table and the no-fake-recovery rule: [references/agent-run-failures.md](references/agent-run-failures.md). The red-capable loop requirement above still applies to the fix.
+
 ### Completion criterion: a tight loop that goes red
 
 Phase 1 is done when the loop is **tight** and **red-capable**: you can name **one command** (a script path, a test invocation, a curl) that you have **already run at least once** (show the invocation and its output, redacted), and that is:

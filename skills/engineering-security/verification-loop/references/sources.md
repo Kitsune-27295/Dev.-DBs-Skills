@@ -31,3 +31,13 @@ Dropped: Wikipedia "Independent verification and validation" (404); the Google 2
 - That an independent verifier always catches what the maker missed: sources show independence adds value, not a guarantee.
 - That mutation score or coverage proves test quality: sources say they are signals only.
 - Any rate or threshold for retry caps beyond the "maximum number of iterations" principle.
+
+## Merge deltas (2026-12-01, ticket 78)
+
+| Origin | Licence | Ficha | Adopted idea (own words) |
+|---|---|---|---|
+| `agent-self-evaluation` (ECC skill) | MIT (ECC v2.2.3) per the ficha; idea only, no text copied | `ECC-skills-S00.md`, "MERGE / REJECT (deltas e razoes)" | Rule E8: sub-maximum score needs evidence and one improvement per weak axis; self-score is not acceptance proof. |
+| `loop-design-check` (ECC skill) | MIT (ECC v2.2.3); idea only | `ECC-skills-S03.md`, "Deltas dos MERGE" | Four-condition gate, machine-decidable objective, human sign-off, damping, five failure modes, three-phase adoption (new reference). |
+| `santa-method` / `santa-loop` (ECC skill + command) | Third-party or ECC per ficha; idea only (lead to confirm) | `ECC-skills-S04.md`, "MERGE (deltas)" | Dual review with shared rubric, isolated contexts, structured verdict, both must approve; capped fix-and-review loop with human escalation. |
+
+Already covered (no change): the numbered acceptance-criteria format is owned by `to-spec` (linked, not copied). The `checkpoint` and `quality-gate` commands and skill add nothing further. The five failure-mode names beyond the three in the ficha, and the phase names, are this skill's own wording.

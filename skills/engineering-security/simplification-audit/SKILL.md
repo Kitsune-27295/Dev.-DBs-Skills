@@ -85,7 +85,7 @@ Replacing home-grown machinery with a dependency counts only if you can name the
 
 ## 8. Hand off the removal safely
 
-- Unreachable and unread: delete in small steps, run the suite, ship.
+- Unreachable and unread: delete in small steps, run the suite, ship. When the user asked for the cleanup, grade each item SAFE, CAUTION or DANGER and run a delete, test, revert-on-failure loop per item: [levels and loop](references/safe-removal-and-delegation.md).
 - Published or used by consumers you cannot edit: `parallel-change-expand-contract` (expand, migrate, contract), with an advisory or compulsory deprecation plan: [references/safe-removal-and-delegation.md](references/safe-removal-and-delegation.md).
 - Entangled in a large file: `layered-refactor` first.
 - Report: areas surveyed, supported candidates, meaningful rejections and deferrals, commands actually run, and what was **not** searched. Never call an unverified search exhaustive.

@@ -12,6 +12,18 @@ Sources: https://abseil.io/resources/swe-book/html/ch15.html · https://refactor
 | Replacing a whole dependency or subsystem gradually | Branch by Abstraction, owned by `parallel-change-expand-contract` |
 | Candidate buried in an oversized file | Split with `layered-refactor` first, then remove |
 
+## Cleanup levels and the per-item loop
+
+Only when the user asked for the cleanup (a survey alone never deletes). Grade each candidate from its evidence record, then act per grade:
+
+| Level | Meaning | Action |
+|---|---|---|
+| SAFE | complete consumer evidence, private, no dynamic or public reach | remove it in the loop below |
+| CAUTION | possible dynamic, generated or downstream reach, or thin test coverage | gather more evidence first; remove only when it upgrades, else hand to Parallel Change or deprecation |
+| DANGER | published surface, trust-boundary validation, auth, data or migration code, or anything you cannot test | no removal here: report with the reason, owner decision needed |
+
+Loop, one item at a time: run the suite for a green baseline; delete the item; run the suite and the type or build check; green means keep it as its own small commit, red means revert that item at once and downgrade it to CAUTION with the failure as evidence. Never batch several deletions into one red run, and never edit a test to make a deletion pass (that is a capability loss, section 3 of `SKILL.md`).
+
 ## Parallel Change
 
 Expand, migrate, contract: the recipe, variants and the warning about never skipping contract are owned by `parallel-change-expand-contract`. For an audit, plan the contract step in the proposal so the old path does not linger.

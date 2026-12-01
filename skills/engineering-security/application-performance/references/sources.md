@@ -40,3 +40,17 @@ Every URL below was re-checked on 2026-11-27 (WebFetch; Firecrawl unavailable).
 - The web.dev default budget numbers (TTI under 5 s, 170 KB): they assume baseline devices and networks and may not suit your audience.
 - The triage order: a heuristic from experience, not a published standard.
 - "Worker overhead dominates small tasks": my judgment, not stated by MDN.
+
+## ECC merge deltas (2026-12-01, ticket 73)
+
+Origin: the ECC observation fichas (ECC repo v2.2.3, MIT; ideas only, no source text copied, nothing of the source read by this builder).
+
+| Origin id | Ficha pointer | Delta taken | Where it lives |
+|---|---|---|---|
+| `benchmark` (skill) | ECC-skills-S00.md, "MERGE / REJECT (deltas e razoes)" | Versioned JSON baseline; percentiles and build times as metrics | `SKILL.md` section 2 |
+| `data-throughput-accelerator` (skill) | ECC-skills-S01.md, "MERGE / REJECT (resumo)" | Stage separation, live tail first, manifest-driven idempotent writes, accounting block | `references/pipeline-and-latency-critical-paths.md` section 1 |
+| `latency-critical-systems` (skill) | ECC-skills-S03.md, "Deltas dos MERGE" | p50/p95/p99, freshness and queue depth as separate metrics; segment map; optimisation order; stale-data canaries | same file, section 2 |
+
+Already covered, not added: percentiles beyond averages and raw-sample recording (section 2), one-change-per-measurement and negative control (sections 6 and 7), cache design (`caching-strategies`). The performance-optimizer agent adds nothing; the iterate-on-a-metric loop is `benchmark-optimization-loop` (linked, not restated).
+
+Claims not adopted: the optimisation order in the latency section is a heuristic ordering from the ficha, not a published standard.

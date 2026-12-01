@@ -32,3 +32,11 @@ Every URL below was re-fetched on 2026-11-27 (earlier check: 2026-11-24). Status
 - That a good IDE finds all dead code: only static, in-project references; dynamic and external consumers need the search and runtime methods in the skill.
 - Any specific count of removable items from third-party material: not transferred.
 - Brownouts and renames as probes are practices described in the deprecation chapter for a large organization; their cost-benefit in a small project is untested here.
+
+## ECC synthesis merge (2026-12-01)
+
+Idea only, own words, no source text copied. Licence: marked "ok" in the ficha.
+
+| Origin id | Ficha | Adopted | Not adopted |
+|---|---|---|---|
+| `refactor-clean` (command) | idea-level observation notes (not published), "Duplicados do fluxo mattpocock (resumo)" | SAFE / CAUTION / DANGER levels and the delete, test, revert loop ([safe removal](safe-removal-and-delegation.md)) | The code-simplifier and refactor-cleaner agents add nothing beyond this |

@@ -16,7 +16,7 @@ Language, framework, ORM or query builder, auth mechanism, frontend, deploy file
 1. **Database without a lock (tenant or owner isolation).** Name the project's isolation mechanism first (row-level security, tenant middleware, manual `user_id` filter, ORM scope), then find where it is missing or holey. With row-level security, also check views, the table owner and policy-less tables ([references/tenant-isolation-and-rls-checks.md](references/tenant-isolation-and-rls-checks.md)). Look for listing, search, aggregate, report and export queries that do not filter by the authenticated user or their organization. For a database reachable through an API, its open port, policies and grants have their own checklist: `database-audit`.
 2. **Permission decided in the browser.** Privileged operations (admin, settings, user management, writes) where the UI hides things by role (`isAdmin`, `canEdit`) but the server does not check the same privilege. Cross every front-end gate with its endpoint.
 3. **IDOR.** Routes that fetch, change or delete an object by id (path, query or body) without checking it belongs to the caller. Sequential ids make it trivial: change 105 to 106 and the next person's data arrives, and it is easy to automate when no rate limit exists. Random ids are only defense in depth, never a substitute for the ownership check (OWASP). Walk **every** route handler, not a sample.
-4. **Exposed keys.** API keys, tokens, passwords, signing secrets (JWT, webhooks), private keys and default credentials in source, config, compose files, charts, CI, scripts and docs. Watch public defaults that become real secrets when not overridden (`${VAR:-default}`) and the absence of a startup check that rejects them. Search **git history** (a deleted key is still there; revoke it, deleting is not enough) and the front-end bundle (every client variable is readable JavaScript).
+4. **Exposed keys.** API keys, tokens, passwords, signing secrets (JWT, webhooks), private keys and default credentials in source, config, compose files, charts, CI, scripts and docs. Watch public defaults that become real secrets when not overridden (`${VAR:-default}`) and the absence of a startup check that fails fast when a required secret is missing or still a default. Search **git history** (a deleted key is still there; revoke it, deleting is not enough) and the front-end bundle (every client variable is readable JavaScript).
 5. **Unhandled input (XSS).** Front end: `innerHTML`, `dangerouslySetInnerHTML`, `v-html`, `[innerHTML]`, unsanitized markdown or HTML, user-controlled `href`/`src` (`javascript:`), `eval`, `new Function`. Back end: user input in e-mail HTML, templates or responses without escaping. Check whether a sanitization library exists and is applied where found. Also uploads with no type or content check and admin fields that accept raw HTML or script that then runs on every page. Treat everything the user types as hostile: validate, clean, limit.
 
 ## Audit rules
@@ -32,6 +32,14 @@ Language, framework, ORM or query builder, auth mechanism, frontend, deploy file
 ## Deliverable
 
 A report and ready-to-paste issue drafts (each with checkable acceptance criteria), in the language of the project's team; format in [references/report-and-issues.md](references/report-and-issues.md). Fixes follow `never-trust-the-client` (rules, secrets, policies, ownership, input); to sequence them against other concerns use `fundamentals-audit`.
+
+## Add-ons (only when in scope, same read-only rules)
+
+- **Agent surfaces** (hooks, tool servers, permissions, instruction files, secrets) and controls that exist only in a prompt: [references/agent-surfaces-and-code-level-validation.md](references/agent-surfaces-and-code-level-validation.md).
+- **Passive perimeter** (headers, edge cache, exposed files, disclosure), with the explicit list of what it does not prove: [references/passive-perimeter-audit.md](references/passive-perimeter-audit.md).
+- **Cloud infrastructure files:** [references/cloud-infrastructure-checklist.md](references/cloud-infrastructure-checklist.md).
+
+Done means: no critical or high finding without an issue or advisory, no live secret left unrotated, and the report states what was not covered. Common false positives to discard first: [cross-class false positives](references/five-classes-attack-and-detection-patterns.md). A confirmed leaked secret triggers the response and sweep in the [secrets reference](references/secrets-in-git-history-and-rotation.md).
 
 ## Free tools to add
 
@@ -69,4 +77,7 @@ When the target is a change, not the whole repository, ask whether the diff intr
 - [Tenant isolation and RLS checks](references/tenant-isolation-and-rls-checks.md) — read when auditing row-level security or tenant filters.
 - [Secrets in git history and rotation](references/secrets-in-git-history-and-rotation.md) — read when scanning history and triaging leaked keys.
 - [XSS and output encoding checks](references/xss-and-output-encoding-checks.md) — read when tracing sinks, uploads and admin HTML fields.
+- [Agent surfaces and code-level validation](references/agent-surfaces-and-code-level-validation.md) — read when the target is or hosts an AI agent.
+- [Passive perimeter audit](references/passive-perimeter-audit.md) — read when asked what the site exposes from outside.
+- [Cloud infrastructure checklist](references/cloud-infrastructure-checklist.md) — read when the repo has Terraform, Helm, compose or CI files.
 - [Diff review mode](references/diff-review-mode.md) — read when reviewing a pull request or diff: risk classification, absent-control hunting, OWASP-derived checks, introduced vs pre-existing findings.

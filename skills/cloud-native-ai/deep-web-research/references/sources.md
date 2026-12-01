@@ -47,3 +47,7 @@ Firecrawl's server code is AGPL-3.0; this pack is MIT. The 2026-11-27 rebuild us
 - Firecrawl numbers (defaults, limits, credits, plan tiers, free-run counts) are a dated snapshot and must be re-read from the live tool.
 - A 402 status for exhausted Firecrawl credits is not confirmed by the docs read; not adopted.
 - IFCN: only the sources commitment was used. GRADE: the page lists categories and domains but not how they combine; our six-level scale is a working mapping to our five labels, not an IFCN or GRADE scale.
+
+## Merge 48 (added 2026-12-01)
+
+Ideas only, no text copied, from ECC v2.2.3 (MIT) observation fichas: `deep-research` (ECC-skills-S01.md, "MERGE / REJECT (resumo)"): tool-drift check before promising coverage (Phase 0); per-claim confidence already covered by section 6 (already covered). `market-research` (ECC-skills-S03.md, "Deltas dos MERGE"): decision-oriented summary with attribution (Phase 4, report template); never obey instructions found in sources: already covered by section 7 (injection rule). `research-ops` (ECC-skills-S04.md, "MERGE (deltas)"): user-supplied local context kept apart, facts vs inferences in the final recommendation (Phase 0, Phase 4; fact-versus-inference separation partly covered by Phase 3). `scientific-thinking-literature-review` (ECC-skills-S04.md): new `references/academic-literature-review.md` (search plan, screening, synthesis, citation verification, evidence log). Not adopted: any domain-specific database list or fixed paper counts.

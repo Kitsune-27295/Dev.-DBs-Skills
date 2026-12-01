@@ -24,3 +24,7 @@ Pages were read through a summarizing fetch, not verbatim. Pages on complex hier
 - That a tutorial must succeed on the first try with no branching "guaranteed": the source says each step should produce a comprehensible result and side paths should be left out.
 - That ADRs belong in explanation: a pack convention, not a source statement.
 - Earlier analogy table (driving lesson, recipe, encyclopedia): not re-confirmed on the pages read; removed.
+
+## Merge 51 (added 2026-12-01)
+
+Ideas only, no text copied, from the ECC v2.2.3 (MIT) observation fiche for `docs-governance` (ECC-skills-S01.md, "MERGE / REJECT (resumo)"): opt-in read-only audit over a map of document roles, and a router that picks the smallest existing skill (new section 5). The `update-docs` command had no stated delta (not adopted). Neither idea is part of Diátaxis; both are pack conventions.

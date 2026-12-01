@@ -41,3 +41,16 @@ Every URL below was re-fetched on 2026-11-27 with WebFetch. Last verified 2026-1
 - OWASP Code Review Guide process steps (risk classification of the file list, introduced vs pre-existing findings, output shape) are this skill's synthesis.
 - Auto-caption name errors in the capture ("Cloud Code", "Supas", "Gitliaks", "Open Grab") were corrected against real sources.
 - ZAP maintainer: docs credit Checkmarx; do not repeat the video's non-profit foundation claim.
+
+## ECC synthesis merge (2026-12-01)
+
+Ideas only, own words, no source text copied. Licence: marked "ok" in the observation notes. Notes: idea-level observation notes (not published).
+
+| Origin id | Ficha | Adopted | Not adopted |
+|---|---|---|---|
+| `agent-security-hardening` (skill) | ECC-skills-S00.md, "MERGE / REJECT (deltas e razoes)" | Code-level validation, path containment, redaction, bounded tool output ([agent surfaces](agent-surfaces-and-code-level-validation.md)) | Zone-guard link: no such skill in this pack, mentioned only as a generic sandbox tool |
+| `security-reviewer` (agent) | ECC-agents.md, "MERGE (deltas)" | False-positive list, immediate leak response, done criteria (five-classes file, secrets file, `SKILL.md`) | none |
+| `security-review` (skill) | ECC-skills-S05.md, "MERGE / REJECT (max 2 linhas)" | Cloud infrastructure checklist as a separate reference | Generic checklist, already covered by the five classes |
+| `web-perimeter-owasp-2025-audit` (skill) | ECC-skills-S05.md, same section | [Passive perimeter audit](passive-perimeter-audit.md) with its explicit non-proof statement | none |
+| `common/security` (rule) | ECC-rules.md, "Common - detalhe" | Startup secret validation, sweep after a leak (`SKILL.md` class 4, secrets reference) | Generic pre-commit checklist |
+| `security-scan` (command) | ECC-commands.md, "Duplicados do fluxo mattpocock (resumo)" | Audit agent surfaces: hooks, MCP, permissions, secrets | The specific external scanner and its auto-fix (unpinned `npx` supply-chain risk) |

@@ -26,3 +26,9 @@ Every URL below was re-checked on 2026-11-27 (Last verified 2026-11-27). Fetched
 - The earlier draft's absolute "immutable once Accepted": Henderson reports dated amendments worked better in practice; the skill now forbids only changing the decision text.
 - The exact wording of the Y-statement template: originating article unreachable; only the short and long forms are described.
 - Any measured benefit of ADRs: Nygard's experience is anecdotal.
+
+## Merge from ECC observation (2026-12-01)
+
+| Origin | Kind | Licence | Ficha | What changed here |
+|---|---|---|---|---|
+| `architecture-decision-records` (ECC) | skill, idea only | ok per ficha; the ECC slice ships no licence file; no text copied | ECC-skills-S00.md, 'MERGE / REJECT (deltas e razoes)' | Explicit trigger phrases (section 2), numbered index (section 4). "Alternatives considered as a required section": already covered (section 3, item 2). |

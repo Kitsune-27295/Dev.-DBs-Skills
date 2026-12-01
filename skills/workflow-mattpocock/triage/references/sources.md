@@ -25,3 +25,12 @@ Only the upstream files named above were read; no upstream history or issues wer
 ## Claims not adopted as fact
 
 None beyond the upstream text itself; other local copies were compared only to decide which generic additions to keep (none kept unless listed above).
+
+## Merge deltas (2026-12-01, ticket 70)
+
+| Origin | Licence | Ficha | Adopted idea (own words) |
+|---|---|---|---|
+| `issue-review` (ECC skill + command) | MIT (ECC v2.2.3); idea only, no text copied | `ECC-skills-S02.md`, "Deltas MERGE" | Untrusted-content section; duplicate and earlier-fix check by root cause; triage report (completeness, severity, verdict, suspicious content, reply draft); publishing opt-in only. |
+
+Already covered (no change): verifying the claim against the current code (steps 1 and 3 of "Triage a specific issue or PR").
+

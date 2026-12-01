@@ -103,6 +103,17 @@ const toProblem = (e: AppError): Problem => {
 
 Unknown/unexpected exceptions go through the global handler to `{ type: "about:blank", title: "Internal Server Error", status: 500 }` plus `instance` for log correlation.
 
+## 7. Quiet failures and the user interface
+
+Hunt these targets when reviewing a diff or a module; each one turns a failure into silence:
+
+- **Empty catch** (or a catch that only continues): nobody learns the step failed.
+- **Fallback that hides the failure**: a default value, cached copy or alternate path used without a log line, metric or visible degraded state.
+- **Log line without context**: no operation, input identity, correlation id or cause; unusable at 3 a.m.
+- **Error turned into an empty value**: `null`, `[]`, `0` or `false` returned for "failed", so the caller cannot tell it from a real empty answer. Return a typed failure instead (section 4).
+
+In a UI, place **error boundaries** around independent regions (route, widget, list item) so one crash degrades that region, not the page; the boundary reports the technical error to logs and shows a neutral fallback with a retry or back action. Keep the **user-facing message** separate from the technical error: the user gets what happened in their terms and what to do next; the cause, stack and ids go to logs, with a correlation id the user can quote. This is the screen-side twin of sections 3 and 6.
+
 ## Quick Decision Checklist
 
 1. Classify each failure: expected (return) or unexpected (throw to the global handler).
@@ -113,6 +124,7 @@ Unknown/unexpected exceptions go through the global handler to `{ type: "about:b
 6. 4xx vs 5xx chosen by who can fix it; 5xx monitored.
 7. One total mapping from typed errors to problem details; exhaustive matching.
 8. ROP pipelines share one error type; exceptions become failures only at defined boundaries.
+9. No empty catch, silent fallback, context-free log line or failure-as-empty-value; UI regions have error boundaries and show user-facing text apart from the technical error.
 
 ## Deep references
 

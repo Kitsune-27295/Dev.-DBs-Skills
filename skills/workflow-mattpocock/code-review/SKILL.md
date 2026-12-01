@@ -20,6 +20,10 @@ Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main
 
 Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the merge-base). Also note the list of commits via `git log <fixed-point>..HEAD --oneline`.
 
+Ask for a review only when the branch is ready for one: CI green, conflicts resolved, branch up to date with its base. Otherwise say what blocks it instead of reviewing a moving target.
+
+Work in this order: read the recent diff, run the project's own verifiers (tests, lint, types) and trust their output over eyeballing, then spend attention on the changed files rather than the whole repo.
+
 Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not inside two parallel sub-agents.
 
 ### 2. Identify the spec source
@@ -78,6 +82,10 @@ If the spec is missing, skip the Spec sub-agent and note this in the final repor
 ### 5. Aggregate
 
 Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).
+
+Give each finding a severity and tie it to an action: critical or high blocks, medium warns, low informs, a nit is a note. Drop findings you cannot back with a quoted hunk or a cited rule (confidence filter: a likely false positive costs the author more than it helps). The overall verdict follows the worst surviving finding **per axis**: approve (nothing critical or high, nothing medium), warn (medium only), block (any critical or high). Numeric limits (function length, file length, coverage target) are not verdicts on their own; apply them only when the repo documents them.
+
+When a finding is a bug, check the other callers of the same code before accepting a local guard: the fix belongs in the shared function when every caller shares the cause, not in a guard repeated at each call site.
 
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
 

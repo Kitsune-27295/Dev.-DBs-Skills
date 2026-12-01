@@ -9,13 +9,20 @@ The issue tracker and domain docs layout should have been configured (`docs/agen
 
 ## Process
 
-1. **Explore & align domain language:** Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary (`GLOSSARY.md`) throughout the spec, and respect any ADRs in `docs/adr/` (see `adr-architecture`). Where significant architectural or API/schema choices were made in the conversation, reference `architecture-decision-trees-tradeoffs`, `arc42-api-contracts-architecture`, or `database-audit`.
+1. **Explore & align domain language:** Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary (`GLOSSARY.md`) throughout the spec, and respect any ADRs in `docs/adr/` (see `adr-architecture`). Where significant architectural or API/schema choices were made in the conversation, reference `architecture-decision-trees-tradeoffs`, `arc42-api-contracts-architecture`, or `database-audit`. Two checks belong here, before any writing: **extract the patterns** the codebase already uses for this kind of change (structure, naming, error handling, existing tests) so the spec follows them; and, for work spanning several services or modules, **collect the invariants, interfaces and unresolved decisions** and put them in Implementation Decisions (the spec doubles as the implementation-requirements PRD).
 
 2. **Sketch testing seams:** Sketch out the seams at which you're going to test the feature (using `codebase-design` vocabulary: **module**, **interface**, **seam**). Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better — the ideal number is one. Where deciding between unit, DB-backed route integration, or contract seams, align with `testing-pyramid-and-shapes` and `integration-tests`.
 
 Check with the user that these seams match their expectations (and note what each seam catches and what it misses); if the user requested an autonomous end-to-end workflow, document the chosen seams directly in the spec and proceed.
 
 3. **Write & publish:** Write the spec using the template below, then publish it to the project issue tracker (GitHub, GitLab, or `.scratch/<feature-slug>/spec.md`). Apply the `ready-for-agent` triage label when using a tracker with triage labels — no need for additional triage.
+
+## Depth, assumptions and revisions
+
+- **Two depths.** Quick capture: 3-7 acceptance criteria, for small or low-risk changes. Full brief (every section below, plus phases): for high risk (security, data loss, irreversible migration, cost, several services). Say which depth you chose and why.
+- **Problem first.** Lead with the problem and the hypotheses behind it. Questions you could not answer from context go in Further Notes as open questions; asking them in rounds is `grilling`, not this skill.
+- **Never infer business rules from code.** Pricing, compliance, entitlement or policy rules seen in code are listed as **assumptions to confirm**, not written as requirements.
+- **Revisions.** If a criterion fails because of an architectural constraint, mark it `revised`, bump the spec revision and re-present only that delta. Block implementation only for material risk (security, data loss, irreversible migration, cost); otherwise proceed with the revision noted.
 
 <spec-template>
 
@@ -54,6 +61,14 @@ A list of implementation decisions that were made. This can include:
 Do NOT include specific file paths or code snippets. They may end up being outdated very quickly.
 
 Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the relevant decision and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
+
+## Acceptance Criteria
+
+Numbered. Each criterion states its initial condition, trigger, expected result, forbidden effect (what must NOT happen) and verification method (test at an agreed seam, command, or manual check). `verification-loop` consumes this list as its ledger.
+
+## Phases
+
+Only for the full depth: an ordered list of phases (implementation order, each independently shippable where possible); `to-tickets` slices from it.
 
 ## Testing Decisions
 

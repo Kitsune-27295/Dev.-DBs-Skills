@@ -33,6 +33,9 @@ export default defineConfig({
 
 Classes and decisions are in `failure-analysis-and-root-cause-discipline.md`. Cues this page's tools add: a flaky label from the runner (failed first, passed on retry), a strict-mode violation or missing await in the log (test side), a trace showing the UI or API really misbehaving (product side), timeouts everywhere or expired auth (environment).
 
+## Quarantine with a root cause
+A test proven flaky (class D) may be quarantined so it stops blocking the main run: tag it, run it in a separate non-blocking job, and open a flaky-test ticket (template in `report-and-plan-templates.md`) with an owner and a date. Quarantine is not a fix and not a waiver: the root cause is still owed, and a quarantined test that is never repaired or deleted is a skipped assertion (INTEG).
+
 ## How an agent should apply this
 
 - Apply RETRY: configure retries as the docs example does and name every flaky test in the report.

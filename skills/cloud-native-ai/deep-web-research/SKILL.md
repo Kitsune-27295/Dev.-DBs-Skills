@@ -17,6 +17,7 @@ Each rule has one home: this file states it, the linked reference holds the mech
 |---|---|
 | One fact, one known page | One search or read, answer inline. |
 | Sources must agree: comparison, state of the art, vendor or API claim, a decision rests on it | This skill. |
+| Academic corpus (papers, systematic or narrative review) | This skill's collection and ledger, plus [references/academic-literature-review.md](references/academic-literature-review.md). |
 | Audit of an external repository | `oss-deep-audit`. |
 | Designing a retrieval or RAG system | `agentic-rag-architecture`. |
 | Managing the context window and memory | `context-and-harness-engineering`. |
@@ -56,6 +57,8 @@ stop criterion: <what an adequate answer is>
 mode + budget: <block from section 2>
 ```
 
+Before promising coverage, list the search and read tools actually configured in this session (tool lists drift between sessions and hosts) and name any missing capability in the brief. If the user supplied local context (notes, constraints, current setup), record it as its own input: it enriches the question but is not evidence for the web claims.
+
 **Phase 1 — decompose.** Split into 3-5 independent sub-questions; volatile facts (versions, prices, people in office) need a live read and a recent date. Query kinds and the loop: [references/deep-research-algorithm-replicated.md](references/deep-research-algorithm-replicated.md).
 
 **Phase 2 — collect in waves.** Launch the wave-1 gather subagents together, one per sub-question or group; they read full pages, never answer from snippets. Wave 2 (deep modes) targets named gaps only. Memory layout, merge by theme, dedupe by origin: [references/subagent-waves-and-memory.md](references/subagent-waves-and-memory.md).
@@ -64,7 +67,7 @@ Sub-agent brief template (fill the fields, send nothing else): [references/subag
 
 **Phase 3 — verify and triage.** Re-open the page behind each decisive or single-source claim. Separate Verified facts (direct URL, read by you) from community consensus and from your own inference, and label each. Record conflicts, never pick silently. Check publication dates. Mechanics: section 6.
 
-**Phase 4 — synthesize.** The lead writes the report from the ledger, never from memory of pages (section 8).
+**Phase 4 — synthesize.** The lead writes the report from the ledger, never from memory of pages (section 8). When the user needs a decision, lead with the answer for that decision, attribute each supporting claim to its source, and keep a final recommendation that separates three things: facts (ledger rows), inferences (yours, labeled) and local context (the user's, unverified by you).
 
 ## 4. Tool contract and fallback ladder
 
@@ -117,9 +120,10 @@ Save to `./research/<topic>-<date>.md`; give the user the path and the headline.
 ```
 # <Topic> — <date>
 Answer status: fully | partially | not answerable   (one line why)
-## Executive summary        (the answer first, with its confidence)
+## Executive summary        (the answer first, decision-oriented, with its confidence)
 ## <Axis 1 ... N>           (findings, each claim inline [Source](https://example.org/page), tier, confidence label)
 ## Evidence matrix          (claim x sources x tier x status)
+## Recommendation          (only if a decision was asked: facts | inferences | local context, kept apart)
 ## Contradictions and open points   (both positions, tiers, what would settle it)
 ## Limitations and failed angles    (blocked pages with real status, queries tried)
 ## Budget and tools         (mode, used versus allowed, tool per source)
@@ -166,6 +170,7 @@ Evidence quality
 - [Verification gates and provenance](references/verification-gates-and-provenance.md) — read for six confidence levels, producer is not verifier, delivery block, archive-then-synthesize, local-first.
 
 Tools
+- [Academic literature review](references/academic-literature-review.md) — read when the corpus is papers: search plan, screening, synthesis, citation check, evidence log.
 - [Research tool contract](references/research-tool-contract.md) — read when implementing an operation on any backend.
 - [Tool selection and fallback ladder](references/tool-selection-and-fallback-ladder.md) — read when a page is blocked, credits run out, or you pick a tool.
 - [Firecrawl tool surface analysis](references/firecrawl-tool-surface-analysis.md) — read for what each Firecrawl tool does, its limits, credits and plan tiers (dated snapshot).

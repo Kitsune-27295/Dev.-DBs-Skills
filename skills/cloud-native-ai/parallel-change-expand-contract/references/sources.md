@@ -23,3 +23,11 @@ Every URL below was checked during skill authoring (2026-11-27), read with WebFe
 - "Kafka or RabbitMQ event payload changes": no source read; kept only as a labeled inference.
 - "500 rows per batch": an example number with no source; removed.
 - Whether the Prisma Data Guide is still current: it carries no date.
+
+## ECC synthesis merge (2026-12-01)
+
+Idea only, restated in own words; no source text copied. Licence: marked "ok" in the ficha.
+
+| Origin id | Ficha | Adopted | Not adopted |
+|---|---|---|---|
+| `database-migrations` (skill) | idea-level observation notes (not published), "MERGE / REJECT (resumo)" | Forward-only production history (rule 3); concurrent index builds and batched backfill outside the DDL transaction (rule 5, playbook section). The concurrency facts come from general PostgreSQL knowledge and were not re-fetched; marked so in the playbook | Per-ORM checklists |

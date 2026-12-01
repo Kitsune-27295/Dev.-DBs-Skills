@@ -44,6 +44,10 @@ arc42 also offers a one-page **Canvas** for small systems. Write "just enough": 
    - **Ordering and delivery**: at-least-once or at-most-once, per-channel or global order, duplicates; consumer-side duplicate handling is `write-integrity-fix`.
    - **Backpressure**: whether a slow consumer is buffered, dropped or disconnected.
 4. **Embed contracts in the docs build.** Store `openapi.yaml` and `asyncapi.yaml` in the repo, link them from sections 3 and 5, and render them in the same pipeline (an arc42 toolchain, an OpenAPI renderer, or an event catalog). Retyping field lists in prose is the duplication `ssot-and-dry` forbids.
+5. **One consumer-driven, versioned contract per boundary.** Each boundary that has an independent consumer (HTTP, events, RPC, JSON documents) gets one canonical, versioned artefact. The consumer states what it needs first; the supplier then implements. Keep the contract minimal and task-oriented, not a mirror of the storage model (translation at the seam: `dto-mapper-anti-corruption-layer`).
+   - Consumer types and clients are generated from the artefact, never hand-written; the supplier is verified against the contract, because compile-time types alone do not prove the service matches it (section 4).
+   - A field change goes propose, approve, migrate; no private fields outside the contract. Changing a contract already in use: `parallel-change-expand-contract` (not restated here).
+   - Skip this inside one module with no independent consumer: a plain function signature is enough.
 
 Details and sources: [OpenAPI schema registry and validation](references/openapi-schema-registry-and-validation.md), [AsyncAPI document model and pipeline](references/asyncapi-document-model-and-pipeline.md), [generated-docs gaps and docs-as-code integration](references/generated-docs-gaps-and-docs-as-code-integration.md).
 
@@ -78,6 +82,7 @@ A green schema check proves the document is well formed, not that the service ma
 - [ ] Are schemas kept in the spec files and linked, not copied into prose?
 - [ ] OpenAPI for HTTP request-response, AsyncAPI 3.x for events, queues and WebSockets?
 - [ ] OpenAPI 3.1+ validated with `schema-base`?
+- [ ] Does each boundary with an independent consumer have one minimal, versioned contract that the consumer asked for, with generated client types?
 - [ ] Does CI lint the specs and fail on breaking changes or implementation drift?
 - [ ] Are the six operational gaps written next to the generated reference?
 - [ ] Goals, constraints, context, strategy and glossary filled first?

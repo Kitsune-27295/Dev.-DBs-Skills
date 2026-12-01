@@ -7,6 +7,8 @@ Should trigger (expected: this skill)
 2. "Should each stage of the image pipeline get its own queue or can they run in one process?"
 3. "Can I move the validation step after the publish step in this ETL chain?"
 
+4. "We build a feed for each user and context: candidates, fetch data, drop ineligible, score, take top 20, then log. How do we structure the stages, and does the same shape fit our RAG reranker?"
+
 Near-miss (expected: neighbor)
 1. "Webhook fired twice and the customer was charged twice" -> `write-integrity-fix`
 2. "Design the worker pool and poison-message handling for this job queue" -> `background-worker-job-scheduler`

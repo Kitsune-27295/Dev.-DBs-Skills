@@ -69,3 +69,11 @@ Every URL below was checked during skill authoring (2026-11-24) and re-fetched o
 - Which smells LLM output shows most (inference, not a measurement).
 - Any numeric limit as universal; each stays a per-source trigger.
 - Ousterhout's deep-module idea (background knowledge, not read from a source here).
+
+## Merge from ECC observation (2026-12-01)
+
+| Origin (ECC) | Ficha | Licence | Taken as |
+|---|---|---|---|
+| `coding-standards` (skill) | ECC-skills-S00.md, 'MERGE / REJECT (deltas e razoes)' | ok per ficha; the ECC slice ships no licence file; no text copied | Immutability as a review lens (section 4); naming as a review lens (section 4, pointing at the existing NAM rules); framework rules pointed to per-framework skills or docs instead of restated (before the rule-id paragraph). |
+
+Already covered, not duplicated: naming rules (NAM-01 to NAM-05). No catalog skill covers per-framework rules today, so the pointer is generic.

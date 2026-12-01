@@ -39,6 +39,13 @@ If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The m
 
 Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
 
+### Module-local files
+
+Before adding a glossary, ADR folder or rules file inside one module, discover its boundary first: what it is responsible for, what it is explicitly not responsible for, which state it owns, and who really consumes it (check the code, not the folder name). Then apply two limits:
+
+- Module-local rules only **add** to the global ones (stricter or more specific); they never waive or contradict them. A local exception belongs in a decision record that cites the global rule.
+- Do not create a local file that only restates the global one: if there is nothing module-specific to say, create nothing.
+
 ## During the session
 
 ### Challenge against the glossary

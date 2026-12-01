@@ -7,6 +7,7 @@ Last verified 2026-11-27 (mental test of the description against these six promp
 1. "Write an ADR for moving from REST polling to a message broker." Expected: adr-architecture.
 2. "We reversed our caching decision; how do I record that without losing the old reasoning?" Expected: adr-architecture.
 3. "Review this ADR: it lists only benefits and one option." Expected: adr-architecture.
+4. "Record this decision: we will keep sessions in Redis." (no ADR word) Expected: adr-architecture; also checks that the index row is added.
 
 ## Near misses
 

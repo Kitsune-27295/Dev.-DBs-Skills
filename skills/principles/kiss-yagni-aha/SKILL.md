@@ -93,6 +93,12 @@ Practical AHA loop: copy -> note how the copies differ -> wait for another real 
 - "These two blocks change for different actors; I would keep them separate." (Coincidental similarity)
 - "Please delete the extension point until a second implementation exists."
 
+## 8. Exceptions and limits
+
+- **Deliberate boundary.** The second-caller rule does not forbid a seam you place on purpose, for example a repository that isolates storage or a thin wrapper around an external service. Name the boundary and the reason in one line; this is not licence for speculative extension points inside it.
+- **File-length ceiling.** A size limit on source files is a smell detector for hand-written code; test files and generated files are exempt.
+- **Before writing new code,** check whether an existing library or in-repo helper already does it: the research-and-reuse step is owned by `dependency-supply-chain`.
+
 ## Quick Decision Checklist
 
 1. Is there a real caller for this capability today? If not, delete it.
@@ -101,6 +107,7 @@ Practical AHA loop: copy -> note how the copies differ -> wait for another real 
 4. Are callers passing mode flags? Inline and reduce instead of adding another flag.
 5. Did the same fix land in 3+ places recently? Pain justifies extraction now.
 6. Is the "fix" a new abstraction on top of a failing one? Go back (inline) first.
+7. Is the extra layer a named, deliberate boundary (section 8)? If not, it waits for a second caller.
 
 ## Deep references
 

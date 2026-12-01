@@ -40,6 +40,7 @@ Microsoft's own ladder has three levels (direct call, single agent with tools, m
 5. **Use hybrid search where exact identifiers matter** (SKUs, error codes, clause numbers). The reason is lexical matching, which vector-only similarity does not guarantee; this is the skill's inference, not a measured claim from the pages read.
 6. **Bound every loop:** cap tool calls per request (the guide calls 5 to 10 typical), budget tokens, set timeouts and a fallback, and gate consequential or destructive actions behind a human.
 7. **Do not adopt a framework blind.** Anthropic advises starting with direct API calls and reading the prompts and responses any framework sends.
+8. **Cold-start retrieval subagents get a bounded refine loop:** dispatch, score the relevance of what came back, derive new search terms from the uncovered gaps, repeat, stop at about three cycles or once enough high-relevance context exists. Steps: [agentic RAG tools, loop and evaluation](references/agentic-rag-tools-loop-and-evaluation.md).
 
 ## 4. Evaluate in stages
 

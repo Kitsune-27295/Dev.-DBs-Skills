@@ -75,3 +75,10 @@ Every URL below was re-fetched on 2026-11-27 (earlier check: 2026-11-24). Status
 - No numeric claims from third-party skills (stage percentages, grading ranges) are adopted.
 
 - The Conventional Commits spec does not define types beyond `feat` and `fix`; the longer type list is the Angular-derived convention and is not presented here as part of the specification (corrected 2026-11-27).
+
+## Origin: git-workflow (ECC skill; merged 2026-12-01, ticket 55, no source text copied)
+
+- Licence: not re-checked; idea only. Ficha: ECC-skills-S02.md, section "Deltas MERGE".
+- Taken: branching-strategy table by team size and cadence; merge versus rebase with the never-rewrite-published-history rule (SKILL.md block 14).
+- "Ja coberto": tidying local commits before merge (interactive squash/fixup on an unshared branch) is already blocks 5-6 and `staging-and-history-rewriting.md`; block 14 only links to it.
+- Not adopted: the source note that turns off the co-author trailer (attribution lines come from the session; block 14 covers them). common/git-workflow, pr, prp-commit and the commit-reviewer agent add nothing beyond this.

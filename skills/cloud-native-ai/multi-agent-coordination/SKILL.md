@@ -7,7 +7,7 @@ description: "Run several agents on one parallelizable task without losing contr
 
 One idea: several agents are worth their cost only when the work splits into pieces that can truly proceed independently; then one **coordinator delegates and judges but never does the work**, and the group runs on a shared append-only **board**, disjoint **file ownership**, a **stall monitor**, independent **cross-review**, explicit **merge rules** and hard **stop conditions**. Everything else (more agents, more chat) is overhead. Sources and claims: [references/sources.md](references/sources.md).
 
-Boundaries (one owner per rule): `model-effort-routing` owns model tier, effort, the minimum delegation brief, escalation and the cost-cap numbers; this skill only adds the group protocol on top and never restates them. `skill-orchestrator` decides which skills and instructions apply at task start. `agent-memory` owns durable memory and handoff between sessions. `verification-loop` owns acceptance criteria, the evidence ledger and the completion states.
+Boundaries (one owner per rule): `model-effort-routing` owns model tier, effort, the minimum delegation brief, escalation and the cost-cap numbers; this skill only adds the group protocol on top and never restates them. `skill-orchestrator` decides which skills and instructions apply at task start. `agent-memory` owns durable memory and handoff between sessions. `verification-loop` owns acceptance criteria, the evidence ledger and the completion states. `council` owns multi-voice decision support (not a work split).
 
 ---
 
@@ -34,6 +34,7 @@ Product snapshot, checked 2026-11-27 and liable to change: Claude Code agent tea
 - **Keep turns short**: brief, reply, end the turn; park without sleeping inside a long task of your own.
 - **Do not start implementing while members run.** If the coordinator catches itself doing a member's work, stop and wait or re-brief.
 - **Keep the plan outside the context**: goal, slices, owners, caps and rulings live in a file or on the board, so a compaction or a replacement coordinator can resume.
+- **Completion contract:** a member's final message is its deliverable; the delegator collects it, nothing is fire-and-forget at any depth, and a task already sized for one agent is not delegated again.
 - **Own the user channel.** Members talk to the coordinator and the board; one voice answers the user.
 
 ## 3. Roles
@@ -64,7 +65,8 @@ One append-only log; every entry has a **sequence number** (`#41`), author, one 
 2. **Two writers on one file is a design error**, not something to manage: re-split, or give the shared file to one owner and make the rest request changes on the board.
 3. Concurrent writers get their own **branch or working copy**; read-only members need none.
 4. Write the **shared decisions** (names, interfaces, formats, style) once, and put them in every brief. Parallel members decide on unstated assumptions and the results clash.
-5. A member that needs a change outside its paths posts `[question]` to the owner or the coordinator; it does not edit.
+5. One integrator resolves conflicts; when several models participate, only one writes to the filesystem and the rest return proposals. Work cards, lane matrix and merge queue: [lanes, pipelines and loops](references/lanes-pipelines-and-loops.md) (read when planning the split, running a merge queue or a loop).
+6. A member that needs a change outside its paths posts `[question]` to the owner or the coordinator; it does not edit.
 
 ## 6. Briefs: coordination fields only
 
@@ -106,6 +108,7 @@ Set these **before launch**, write them on the board, and enforce them.
 - **Success stop**: every slice has verified evidence and the integrated check passes.
 - **Hard stops**: user says stop; budget or time cap reached; fix-round cap reached; no progress (board head unchanged for N monitor ticks); a destructive or ambiguous decision needs a human.
 - **Caps**: max members, max rounds per slice, wall-clock, posts per member. Numbers and quota-aware limits live in `model-effort-routing`; this skill only requires that each cap exists and has an owner.
+- **Long loops**: a stop condition is mandatory and tests are green before iteration one; safe vs fast mode, claim stamps and generator-evaluator pairs are in the lanes reference.
 - **Shutdown**: ask each member to stop and wait for acknowledgment; record the final state and what was not done.
 
 See [stop conditions and cost control](references/stop-conditions-and-cost-control.md).
@@ -140,6 +143,7 @@ See [stop conditions and cost control](references/stop-conditions-and-cost-contr
 
 - [When multi-agent pays off](references/when-multi-agent-pays-off.md) — read before launching: evidence for and against, pattern choice, sizing.
 - [Board protocol and roles](references/board-protocol-and-roles.md) — read when designing the board, entries, roles and ownership table.
+- [Lanes, pipelines and loops](references/lanes-pipelines-and-loops.md) — read when planning lanes, a merge queue, an unattended loop or a generator-evaluator pair.
 - [Stall detection and monitor](references/stall-detection-and-monitor.md) — read when a run is silent or when adding a monitor.
 - [Cross-review, merge and conflicts](references/cross-review-merge-and-conflicts.md) — read when integrating results or arbitrating a clash.
 - [Stop conditions and cost control](references/stop-conditions-and-cost-control.md) — read when setting caps, resuming after failure or shutting down.

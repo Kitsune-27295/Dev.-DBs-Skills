@@ -1,6 +1,6 @@
 ---
 name: adr-architecture
-description: "Record why an architecture decision was made so later readers neither accept it blindly nor reverse it blindly: decide whether a choice is significant enough, write one short Architecture Decision Record (Nygard form, MADR or a Y-statement) with forces, considered options and honest consequences, keep it in Git, supersede instead of rewriting, and attach an automated check where possible. Use when a significant technical decision must be recorded, an ADR drafted or reviewed, an old ADR superseded, ADR process set up for a team, or when judging whether an old decision still holds. Not for choosing among styles or technologies (use architecture-decision-trees-tradeoffs), the domain glossary and terms captured in conversation (use domain-modeling) or full architecture documentation (use arc42-api-contracts-architecture)."
+description: "Record why an architecture decision was made so later readers neither accept it blindly nor reverse it blindly: decide whether a choice is significant enough, write one short Architecture Decision Record (Nygard form, MADR or a Y-statement) with forces, considered options and honest consequences, keep it in Git, supersede instead of rewriting, and attach an automated check where possible. Use when a significant technical decision must be recorded (including a plain \"record this decision\" or \"why did we choose X\" request), an ADR drafted or reviewed, an old ADR superseded, ADR process set up for a team, or when judging whether an old decision still holds. Not for choosing among styles or technologies (use architecture-decision-trees-tradeoffs), the domain glossary and terms captured in conversation (use domain-modeling) or full architecture documentation (use arc42-api-contracts-architecture)."
 ---
 
 # Architecture Decision Records (ADRs)
@@ -20,7 +20,7 @@ One idea: **a short, version-controlled record of each significant decision, wit
 
 ## 2. Decide whether to write one
 
-Write an ADR when future developers will need the "why", or the decision affects coordination, maintainability or an external interface. Skip non-architectural, tiny, low-risk or single-developer choices, decisions already covered by a standard, and temporary workarounds or experiments (Henderson). A new decision that replaces or invalidates an earlier one always gets a new record. Whether to choose A or B at all: `architecture-decision-trees-tradeoffs`.
+Write an ADR when future developers will need the "why", or the decision affects coordination, maintainability or an external interface. Skip non-architectural, tiny, low-risk or single-developer choices, decisions already covered by a standard, and temporary workarounds or experiments (Henderson). A new decision that replaces or invalidates an earlier one always gets a new record. Phrases that mean "write one" even without the word ADR: "record this decision", "document why we chose X", "we just decided ...", "we are reversing ..."; offer a draft, do not write it silently. Whether to choose A or B at all: `architecture-decision-trees-tradeoffs`.
 
 ## 3. Write the record
 
@@ -56,6 +56,7 @@ Y-statement short form, one sentence: use case, concern, chosen option, quality 
 ## 4. Name, number and place
 
 - Nygard: `doc/arch/adr-NNN.md`, numbers sequential and never reused. MADR: `NNNN-title-with-dashes.md` under `docs/decisions/`. Henderson: a present-tense imperative verb phrase, lowercase, dashes (`choose-database.md`). Pick one convention per repository and keep it.
+- Keep one numbered **index** (`README.md` or `index.md` beside the records): number, title, status, and a superseded-by link on replaced rows. Add the row in the same change as the record, so the log is readable without opening every file.
 - Store the record in the repository next to the code and review it in the pull request that builds the change (own recommendation).
 
 ## 5. Change, supersede, amend

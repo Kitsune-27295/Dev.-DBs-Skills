@@ -98,3 +98,16 @@ Not reached (kept as written, still dated 2026-11-23 or 2026-11-24, not re-fetch
 - Local baseline (60 of 999 built-in launches named a model): one machine, one date; and documented skill-header behaviors were not locally measured.
 - Code Mode figures (about 21% lower cost, about half the tokens and round trips; longer wall time): one run per arm of one sponsored video, measured by the presenter's own script; anecdotal. The 98.7% (150,000 to 2,000 tokens) figure is a vendor worked example of a best case. Neither is a general rate.
 - Code Mode facts depend on Claude Code 2.1.332 and a feature marked experimental that "may change or be removed in any release"; the changelog was read only for its newest four entries, and the Gist with the video's prompts was not opened.
+
+## ECC synthesis merge (2026-12-01)
+
+Ideas only, restated in the pack's own words; no source text copied. Licence: marked "ok" (no restriction) in the fichas. Notes: idea-level observation notes (not published).
+
+| Origin id | Ficha | Adopted (body location) | Already covered or not adopted |
+|---|---|---|---|
+| `agentic-engineering` (skill) | ECC-skills-S00.md, "MERGE / REJECT (deltas e razoes)" | Check before work; units with their own check (section 1, item 2) | Route by cost and difficulty: already sections 2 and 3 |
+| `cost-aware-llm-pipeline` (skill) | ECC-skills-S01.md, "MERGE / REJECT (resumo)" | Threshold routers with forced override and immutable cost state (section 7); transient-only retry (section 6) | Dated model ids in the example: not copied |
+| `model-route` (command) | ECC-commands.md, "Duplicados do fluxo mattpocock (resumo)" | Decision record with model, effort, confidence, reason, fallback (section 6) | none |
+| `common/performance` (rule) | ECC-rules.md, "Common - detalhe" | Nearly full context window before a multi-file refactor (section 7) | Per-model effort configuration: already [effort levels](effort-levels-by-provider.md), verified against vendor docs there; the source model table (cost and capability claims) is stale and unverifiable: not adopted |
+
+The ECC advice to invoke agents always or proactively contradicts sections 2 and 5 (named benefit, break-even): not adopted.

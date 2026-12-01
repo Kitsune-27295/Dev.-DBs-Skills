@@ -21,3 +21,10 @@ Pages were read as small-model extractions, not line by line; wording is paraphr
 - That callers "often turn out quite different" after inlining, and the observe-then-re-extract steps: this skill's advice, not confirmed on the Metz page.
 - Fowler's "availability bias" remark on yagni failures: not re-confirmed, removed.
 - The KISS construct ordering (SKILL.md section 2) and the detection list: own synthesis.
+
+## Merge 2026-12-01 (ticket 59, ECC observation fichas; no source text copied)
+
+- Origins: ECC rules `common/coding-style` and `common/development-workflow` (ficha: ECC-rules.md, section "Common - detalhe"); licence not re-checked, idea only.
+- Taken (SKILL.md section 8): deliberate-boundary exception to the second-caller rule; tests and generated files exempt from the file-length ceiling; one-line link to the research-and-reuse step owned by `dependency-supply-chain`.
+- "Ja coberto": "nothing speculative before the second caller" is already sections 1-3; only the exception was added.
+- Not adopted: absolute immutability (language packs contradict it, for example Go).

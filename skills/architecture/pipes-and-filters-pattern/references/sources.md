@@ -22,3 +22,13 @@ Last verified 2026-11-27. All pages re-fetched with WebFetch on that date; summa
 ## Nuances
 
 - Source 3 presents the pipeline as a monolithic style, while source 1 spreads the same idea across queues; the skill's answer is to start in-process and separate on a named reason.
+
+## ECC synthesis merge (2026-12-01)
+
+Idea only, own words, no source text copied. Licence: the ficha marks it as MIT/Apache with attribution.
+
+| Origin id | Ficha | Adopted | Not adopted |
+|---|---|---|---|
+| `recsys-pipeline-architect` (skill) | idea-level observation notes (not published), "MERGE (deltas)" | Six-filter variant for top-K per (user, context); fit for RAG rerankers and task prioritisation (section 5) | Recommender-specific detail |
+
+Credit kept: the source attributes its pattern to a third-party (xAI) pipeline design released under Apache-2.0; this skill restates only the generic stage ordering.

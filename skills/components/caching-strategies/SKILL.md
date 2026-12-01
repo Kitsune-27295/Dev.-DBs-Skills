@@ -97,6 +97,16 @@ An unsafe method (POST, PUT, DELETE) invalidates only the target URI, and `Locat
 
 Track hit ratio per key class, miss latency, origin QPS just after expiry or flush, eviction count, memory use, lock wait time and stale-served count. A hit-ratio drop together with an origin-QPS rise is the stampede signature (our heuristic). Test cold start and cache-down scenarios explicitly. Metric and trace conventions: `circuit-breaker-retry-telemetry`.
 
+## 9. Content-hash keys for expensive derived results
+
+For a costly pure computation over file or blob content (parse, transcode, embed, scan), key the cache by a **hash of the content**, not by its name, path or timestamp:
+- Renaming or moving a file is a **hit**; editing it changes the hash, so the old entry is never served (invalidation by construction, no TTL race). Include the function version in the key so a code change also misses (see versioned keys, section 4).
+- **A corrupted or unreadable entry counts as a miss:** recompute and overwrite, never raise. Keep the check cheap (parse failure, length or checksum mismatch).
+- **Keep the cache a service layer around the pure function**, not inside it: the function stays testable without a cache, and the wrapper owns key derivation, read, write and the corruption rule.
+- Hashing cost must stay well below recompute cost; for very large inputs hash a stable summary only if collisions are acceptable.
+
+Caching of provider prompt prefixes (LLM prompt caching) is a different mechanism with its own pricing and layout rules: `prompt-caching-strategy`.
+
 ## Quick Decision Checklist
 
 - [ ] Is the data read-heavy, repeated and tolerant of a stated staleness? If not, skip caching.
@@ -108,6 +118,7 @@ Track hit ratio per key class, miss latency, origin QPS just after expiry or flu
 - [ ] Cache outage handled (timeout, fallback, breaker) without swamping the origin?
 - [ ] No sensitive or per-user data in shared keys; `private`, `public` and `Vary` correct?
 - [ ] HTTP responses carry explicit `Cache-Control` plus a validator; `no-cache` and `no-store` not confused?
+- [ ] Content-derived results keyed by content hash plus function version, corrupt entry treated as a miss, cache kept outside the pure function?
 - [ ] Metrics and cold-start tests exist?
 
 ## Deep references

@@ -6,6 +6,9 @@ Last verified 2026-11-27. Starting points for a description check, not a measure
 1. "Split the migration across five parallel agents with one lead; they keep colliding on the same files."
 2. "My agent team went quiet for ten minutes: everyone is waiting and nothing is done. What do I do?"
 3. "Should I spin up a swarm to review this PR from security, performance and test angles, and how do I cap the cost?"
+4. "Mark which lanes of this migration can run in parallel, which are sequential and which gated, and how we merge them safely."
+5. "I want an unattended loop that keeps fixing test failures overnight; what must exist before I start it?"
+6. "Set up a generator agent and a strict evaluator that tests the running app against a rubric for a big feature."
 
 ## Near-misses (other skill)
 1. "Which model and effort level should the helper use for this log-search subtask?" -> `model-effort-routing`
