@@ -293,7 +293,7 @@ Fusões que removem nomes antigos (o conteúdo foi preservado em `references/` d
 Execute antes de abrir *pull requests* ou após sincronizar atualizações:
 
 ```bash
-# 1. Validar frontmatter YAML, links relativos e referências cruzadas das 112 skills
+# 1. Validar frontmatter YAML, links relativos e referências cruzadas das 112 skills e o MANIFEST.sha256 (após editar qualquer arquivo em skills/: python check_skills.py --write-manifest)
 python check_skills.py skills
 
 # 2. Redundância: parágrafos repetidos entre skills (cópia quase literal falha; o resto vai para revisão)

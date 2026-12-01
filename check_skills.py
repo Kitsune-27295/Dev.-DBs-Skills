@@ -7,7 +7,7 @@
 
 Skill folders are found one or two levels deep, so both the pack layout (`skills/<category>/<name>/`) and a flat
 installed folder (`<name>/`) work; a skill name must be unique across categories. When the folder is this pack's own
-`skills/`, every category folder must also be listed in `.claude-plugin/marketplace.json`.
+`skills/`, every category folder must also be listed in `.claude-plugin/marketplace.json` and `MANIFEST.sha256` must match the files on disk.
 For every `<folder>/SKILL.md` it checks: front matter present, `name` equal to the folder name and a valid name,
 a non-empty `description` (at most 1024 characters), for this pack's own skills at most 500 lines, every relative Markdown link resolving inside the skill folder,
 and every mention of another skill of this pack (in backticks) naming a skill that is installed. Exit code 1 on error.
@@ -148,12 +148,31 @@ def marketplace_problems(root: pathlib.Path) -> list[str]:
     return [f"marketplace.json: category `{c}` is not listed as ./skills/{c}" for c in categories if f"./skills/{c}" not in listed]
 
 
-def write_manifest() -> int:
+def manifest_lines() -> list[str]:
     files = sorted((p for p in (PACK_DIR / "skills").rglob("*") if p.is_file()), key=lambda p: p.relative_to(PACK_DIR).as_posix().lower())
-    lines = [f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(PACK_DIR).as_posix()}" for p in files]
+    return [f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(PACK_DIR).as_posix()}" for p in files]
+
+
+def write_manifest() -> int:
+    lines = manifest_lines()
     (PACK_DIR / "MANIFEST.sha256").write_bytes(("\n".join(lines) + "\n").encode())
     print(f"MANIFEST.sha256: {len(lines)} file(s)")
     return 0
+
+
+def manifest_problems(root: pathlib.Path) -> list[str]:
+    """For this pack's own skills/: MANIFEST.sha256 must list exactly the files on disk with their current hashes."""
+    manifest = PACK_DIR / "MANIFEST.sha256"
+    if root.resolve() != (PACK_DIR / "skills").resolve() or not manifest.is_file():
+        return []
+    recorded = dict(reversed(line.split("  ", 1)) for line in manifest.read_text(encoding="utf-8").splitlines() if "  " in line)
+    actual = dict(reversed(line.split("  ", 1)) for line in manifest_lines())
+    problems = [f"MANIFEST.sha256: {name} is not listed" for name in sorted(actual.keys() - recorded.keys())]
+    problems += [f"MANIFEST.sha256: {name} is listed but missing on disk" for name in sorted(recorded.keys() - actual.keys())]
+    problems += [f"MANIFEST.sha256: {name} changed since the manifest was written" for name in sorted(actual.keys() & recorded.keys()) if actual[name] != recorded[name]]
+    if problems:
+        problems.append("MANIFEST.sha256: run `python check_skills.py --write-manifest` and commit it (files are hashed as stored, with LF endings)")
+    return problems
 
 
 REDUNDANCY_SKIP_FILES = {"sources.md", "trigger-evals.md"}
@@ -231,7 +250,7 @@ def check(root: pathlib.Path) -> list[str]:
     skills, duplicates = skill_folders(root)
     if not skills:
         return [f"{root}: no skill folders (a folder with a SKILL.md) found"]
-    problems = [f"{name}: skill name used by more than one folder" for name in duplicates] + marketplace_problems(root)
+    problems = [f"{name}: skill name used by more than one folder" for name in duplicates] + marketplace_problems(root) + manifest_problems(root)
     installed = {p.name for p in skills}
     for folder in skills:
         text = (folder / "SKILL.md").read_text(encoding="utf-8")
