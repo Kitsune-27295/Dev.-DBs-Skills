@@ -2,11 +2,11 @@
 
 Sources: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents (Anthropic Engineering, published 2025-09-29) · https://code.claude.com/docs/en/best-practices · https://code.claude.com/docs/en/memory · https://github.com/TechSpokes/agency-specifications-files-agents-md (secondary, ordering idea only) · Last verified 2026-11-27
 
-Boundary: general context-engineering theory is owned by `agent-skills-context-engineering` (section 2) and model/effort and cost routing by `model-effort-routing`. This file only places instruction-file content; every mechanism it names is owned by the file linked in the table, and the rule ids are in [rule-registry.md](rule-registry.md).
+Boundary: general context-engineering theory is owned by `context-and-harness-engineering` (section 2) and model/effort and cost routing by `model-effort-routing`. This file only places instruction-file content; every mechanism it names is owned by the file linked in the table, and the rule ids are in [rule-registry.md](rule-registry.md).
 
 ## 1. What the Anthropic article contributes here
 
-The article's theory (attention budget and context rot, right altitude, just-in-time retrieval, compaction, note-taking, sub-agents) is not restated; read `agent-skills-context-engineering`. Instruction-file facts it supports: it names CLAUDE.md as the example of the small upfront load in a hybrid strategy (verified), and it gives no line count for instruction files. The 200-line target comes from the Claude Code docs (see [claude-md-official-guidance-and-limits.md](claude-md-official-guidance-and-limits.md), SIZE-01).
+The article's theory (attention budget and context rot, right altitude, just-in-time retrieval, compaction, note-taking, sub-agents) is not restated; read `context-and-harness-engineering`. Instruction-file facts it supports: it names CLAUDE.md as the example of the small upfront load in a hybrid strategy (verified), and it gives no line count for instruction files. The 200-line target comes from the Claude Code docs (see [claude-md-official-guidance-and-limits.md](claude-md-official-guidance-and-limits.md), SIZE-01).
 
 ## 2. Which mechanism carries which load
 
@@ -56,4 +56,4 @@ Example of the cheap pointer pattern:
 - Before adding a line to an always-loaded file, ask: is it needed on every task, and not derivable from the code? If not, place it by the table in section 2.
 - Replace pasted content with a path or command.
 - Write one statement per rule, grouped under headers, hard constraints first.
-- Defer theory to `agent-skills-context-engineering` and cost or effort decisions to `model-effort-routing`.
+- Defer theory to `context-and-harness-engineering` and cost or effort decisions to `model-effort-routing`.

@@ -70,4 +70,4 @@ Each `stage` clears the screen so only the current step is visible: keep a stage
 - `diagnosing-bugs` (its human-in-the-loop script template follows the same idea).
 - `twelve-factor-cloud-native` for where configuration and secrets should live.
 - `security-audit` and `never-trust-the-client` before committing any setup script that handles credentials.
-- `git-atomic-commits` when the wizard is committed to the repo.
+- `git-commits-and-prs` when the wizard is committed to the repo.

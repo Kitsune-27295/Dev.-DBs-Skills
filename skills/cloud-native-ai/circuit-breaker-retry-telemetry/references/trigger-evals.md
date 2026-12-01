@@ -12,6 +12,6 @@ Last verified 2026-11-27 (mental test against the current description; not run a
 
 1. "Cache the catalog in Redis with a 60 second TTL." Expected: `caching-strategies`.
 2. "Allow each tenant 1,000 requests per minute and answer 429." Expected: `rate-limiter-throttler`.
-3. "Make the payment webhook safe to deliver twice." Expected: `idempotency-fix`.
+3. "Make the payment webhook safe to deliver twice." Expected: `write-integrity-fix`.
 
 Also a near miss: "Define the JSON error body for a 503." Expected: `error-handling-problem-details`.

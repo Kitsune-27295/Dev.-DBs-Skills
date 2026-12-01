@@ -12,4 +12,4 @@ Near misses (expected skill):
 
 1. "Audit my own SaaS app for IDOR and leaked keys." -> `security-audit`
 2. "Reverse engineer this shipped Electron app and explain the feature." -> REA (`reverse-engineer-anything`), not this skill
-3. "Which version range and lockfile policy should we use for this dependency?" -> `dependency-management-and-versioning`
+3. "Which version range and lockfile policy should we use for this dependency?" -> `dependency-supply-chain`

@@ -1,6 +1,6 @@
 ---
 name: playwright-qa-orchestrator
-description: "Run evidence-based browser QA on any web app with Playwright: discover the project, rank risk, plan, write and run only the relevant tests, classify every failure before editing, and report with proof. Stack-agnostic; delegates to Playwright Test Agents when present, else Playwright CLI or MCP, else plain @playwright/test. Never weakens a test to get green. Not for intermittent CI failures from ports, clocks or shared state (`ci-test-reliability`), backend route tests (`integration-tests`), suite-wide level mix (`testing-pyramid-and-shapes`) or accessibility audits (`a11y-audit`). Use when asked to test a feature or PR in the browser, diagnose failing Playwright tests, or set up, extend or heal an end-to-end suite."
+description: "Run evidence-based browser QA on any web app with Playwright: discover the project, rank risk, plan, write and run only the relevant tests, classify every failure before editing, and report with proof. Stack-agnostic; delegates to Playwright Test Agents when present, else Playwright CLI or MCP, else plain @playwright/test. Never weakens a test to get green. Not for intermittent CI failures from ports, clocks or shared state (`ci-test-reliability`), backend route tests (`integration-tests`), suite-wide level mix (`testing-pyramid-and-shapes`) or accessibility audits (`ui-audit`). Use when asked to test a feature or PR in the browser, diagnose failing Playwright tests, or set up, extend or heal an end-to-end suite."
 ---
 
 # Playwright QA Orchestrator
@@ -110,7 +110,7 @@ REPORT: use the execution-report template in [templates](references/report-and-p
 
 - `testing-pyramid-and-shapes`: suite-wide mix; here only the per-behavior level (LEVEL). `integration-tests`: service and database tests; here the API serves setup and read-back. `tdd`: product-code cycle.
 - `security-audit`, `never-trust-the-client`: vulnerabilities and server-side validation; here permissions are checked as a user sees them and findings handed over.
-- `race-condition-fix`: a class D finding that proves a real race in application code (Test & Fix). `code-review` reviews a diff; `git-atomic-commits` only when asked to commit.
+- `write-integrity-fix`: a class D finding that proves a real race in application code (Test & Fix). `code-review` reviews a diff; `git-commits-and-prs` only when asked to commit.
 - `deep-web-research` (version facts), `model-effort-routing` (tiers), `ssot-and-dry` (editing this skill's rules).
 
 ## Quick Decision Checklist

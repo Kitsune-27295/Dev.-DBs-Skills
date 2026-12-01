@@ -8,6 +8,6 @@ Should trigger (expected skill: `playwright-qa-orchestrator`):
 Near misses (expected skill in brackets):
 1. "Our tests fail only on CI when two jobs share a port." [`ci-test-reliability`]
 2. "Write route-level tests for the payment webhook against a real database." [`integration-tests`]
-3. "Audit this page for WCAG contrast and keyboard order." [`a11y-audit`]
+3. "Audit this page for WCAG contrast and keyboard order." [`ui-audit`]
 
 Last verified 2026-11-27 (reasoned against the description; not run on a host).

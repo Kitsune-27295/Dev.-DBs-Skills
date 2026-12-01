@@ -139,8 +139,8 @@ Required before declaring done:
 
 ## Related skills in this pack
 
-- `race-condition-fix`, `transaction-fix`, `idempotency-fix`: once the loop is red and the cause class is known (concurrent read-decide-write, partial multi-table writes, retries and duplicates).
-- `query-performance`: the SQL side of the performance branch (query plans, missing indexes).
+- `write-integrity-fix`: once the loop is red and the cause class is known (concurrent read-decide-write, partial multi-table writes, retries and duplicates).
+- `database-audit`: the SQL side of the performance branch (query plans, missing indexes).
 - `tdd`: seams and anti-patterns for the Phase 5 regression test.
 - `playwright-qa-orchestrator`: headless browser loops, traces and failure classification for web apps.
 - `code-review`: reviewing the fix before it ships.

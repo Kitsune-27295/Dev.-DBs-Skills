@@ -11,5 +11,5 @@ Should trigger `application-performance`:
 Near misses (expected owner in parentheses):
 
 1. "Yesterday's deploy made checkout slow and nobody knows why." (`diagnosing-bugs`)
-2. "This SQL query does a sequential scan; which index should I add?" (`query-performance`)
+2. "This SQL query does a sequential scan; which index should I add?" (`database-audit`)
 3. "Design cache invalidation for the product API." (`caching-strategies`)

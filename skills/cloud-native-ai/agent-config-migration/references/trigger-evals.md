@@ -11,5 +11,5 @@ Last verified 2026-11-27. Check the description against these before editing it.
 ## Near misses (another skill owns it)
 
 1. "Which rules should live in CLAUDE.md and which should be hooks?" -> `skill-orchestrator`
-2. "Restructure my SKILL.md so it loads lean." -> `agent-skills-context-engineering`
+2. "Restructure my SKILL.md so it loads lean." -> `skill-creation-workflow`
 3. "Create a new skill from scratch for our release process." -> `skill-creation-workflow`

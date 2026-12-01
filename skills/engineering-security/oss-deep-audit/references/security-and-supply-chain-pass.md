@@ -2,7 +2,7 @@
 
 Sources: https://github.com/Consensys/repo-security-review · https://docs.npmjs.com/cli/v11/using-npm/scripts · https://docs.github.com/en/actions/reference/security/secure-use · https://code.claude.com/docs/en/skills · Last verified 2026-11-27
 
-Phase 3 of `oss-deep-audit`, and the whole of the security-focused variant. Boundary: `security-audit` covers the user's own code; leaked credentials in the user's history go to `database-exposure`; here the target is someone else's repo and the output is an adoption risk assessment.
+Phase 3 of `oss-deep-audit`, and the whole of the security-focused variant. Boundary: `security-audit` covers the user's own code; leaked credentials in the user's history go to `database-audit`; here the target is someone else's repo and the output is an adoption risk assessment.
 
 ## 1. What the reference pipeline does (summarized)
 
@@ -27,7 +27,7 @@ Ideas adopted here: separate finder from judge; keep a Needs Review bucket and a
 
 ## 3. Dependencies
 
-Observe and report; the controls and rules are owned elsewhere: threat classes, pinning, OSV queries and SBOM in `software-supply-chain-security`; ranges, lockfiles and version choice in `dependency-management-and-versioning`; triage of one scanner alert in `vulnerability-triage`.
+Observe and report; the controls and rules are owned elsewhere: threat classes, pinning, OSV queries and SBOM in `dependency-supply-chain`; ranges, lockfiles and version choice in `dependency-supply-chain`; triage of one scanner alert in `vulnerability-triage`.
 
 - Inventory direct dependencies from manifests and the lockfile; note whether a lockfile is committed.
 - Flag: abandoned or archived upstream, heavy transitive tree for a small feature, redundant libraries, git/URL/path dependencies, wide ranges, very new or look-alike names.

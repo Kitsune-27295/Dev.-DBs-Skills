@@ -21,7 +21,7 @@ Before acting, compare 2-3 routes and take the cheapest that clears the check: (
 - **Reuse**: prior results, cached output, existing helpers; do not re-derive or re-fetch.
 - **No repeated identical checks** and no redundant agents; one run of a check per unchanged input.
 - **Minimal briefs** to subagents and summaries back, not transcripts (see delegation-brief-templates).
-- **Caching and context size often beat tiering**: agents resend context each step, and output plus thinking cost several times input (see the `caching-strategies` and `agent-skills-context-engineering` skills).
+- **Caching and context size often beat tiering**: agents resend context each step, and output plus thinking cost several times input (see the `caching-strategies` and `skill-creation-workflow` skills).
 
 ## Failure modes
 

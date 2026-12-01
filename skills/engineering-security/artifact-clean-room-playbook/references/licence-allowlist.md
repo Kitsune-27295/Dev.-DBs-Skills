@@ -2,7 +2,7 @@
 
 Read before choosing dependencies, fonts, images or fixtures for a rebuild. Sources: [sources.md](sources.md) · Last verified 2026-11-30
 
-Not legal advice: licences have conditions and jurisdictions differ; confirm with the owner or counsel when a product ships. For ecosystem mechanics (lockfiles, SBOM, scanners) see `software-supply-chain-security` and `dependency-management-and-versioning`; this file is only the policy a clean-room rebuild needs.
+Not legal advice: licences have conditions and jurisdictions differ; confirm with the owner or counsel when a product ships. For ecosystem mechanics (lockfiles, SBOM, scanners) see `dependency-supply-chain`; this file is only the policy a clean-room rebuild needs.
 
 ## 1. Allowlist for code linked into the rebuild
 

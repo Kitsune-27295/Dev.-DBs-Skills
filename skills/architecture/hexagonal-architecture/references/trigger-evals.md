@@ -11,5 +11,5 @@ Last verified 2026-11-27 (mental test of the description against these six promp
 ## Near misses
 
 1. "Explain the Dependency Rule across entities, use cases and frameworks circles." Expected: clean-architecture.
-2. "Constructor vs setter injection, and where should the container be built?" Expected: dependency-inversion-composition-root.
+2. "Constructor vs setter injection, and where should the container be built?" Expected: solid-principles.
 3. "Should I organize folders by feature slice instead of by layer?" Expected: vertical-slice-architecture.

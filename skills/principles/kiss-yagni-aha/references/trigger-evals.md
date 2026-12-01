@@ -12,4 +12,4 @@ Last verified 2026-11-27. Prompts checked by reading against the description.
 
 1. "Is the Customer model duplicated across our billing and shipping services?" -> `ssot-and-dry`
 2. "Should we build a multi-region layer before launch? Weigh build, delay, carry, repair costs." -> `yagni-evolutionary-architecture`
-3. "Where should `new PostgresRepo()` be called?" -> `dependency-inversion-composition-root`
+3. "Where should `new PostgresRepo()` be called?" -> `solid-principles`

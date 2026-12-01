@@ -1,12 +1,12 @@
 # Notice: where these skills come from
 
-This repository combines five families of self-contained engineering skills (133 skills total):
+This repository combines five families of self-contained engineering skills (112 skills total):
 
 ## 1. Software Architecture, Design Principles & Documentation Skills (65 skills)
 
 Distilled from canonical software architecture literature, official cloud architecture guides, reference repositories, and primary engineering blogs/handbooks. Each skill folder carries its own `references/sources.md` table mapping specific claims, URLs (including retrieval HTTP status), and trade-offs to their primary authors:
 
-- **`pragmatic-solid-and-ssot`**: Thomas & Hunt (*The Pragmatic Programmer* 20th Anniv. — DRY chapter), Martin Fowler (*BoundedContext*, *Yagni*), Robert C. Martin (*SOLID Relevance*, *SRP*, *OCP*, *Interface Considered Harmful*), Sandi Metz (*The Wrong Abstraction*), Kent C. Dodds (*AHA Programming*), and Harvard Kempner Institute (*Software Design Principles*).
+- **`solid-principles`**: Thomas & Hunt (*The Pragmatic Programmer* 20th Anniv. — DRY chapter), Martin Fowler (*BoundedContext*, *Yagni*), Robert C. Martin (*SOLID Relevance*, *SRP*, *OCP*, *Interface Considered Harmful*), Sandi Metz (*The Wrong Abstraction*), Kent C. Dodds (*AHA Programming*), and Harvard Kempner Institute (*Software Design Principles*).
 - **`defensive-domain-modeling`**: Alexis King (*Parse, Don't Validate*), Scott Wlaschin (*Designing with Types: Making Illegal States Unrepresentable*, *Railway Oriented Programming*, *Recipe Part 2*, example repo), Martin Fowler (*ValueObject*, *TellDontAsk*, *CommandQuerySeparation*, *Guard Clauses*), Lieberherr & Holland / C2 Wiki (*Law of Demeter*).
 - **`mermaid`**: Official Mermaid syntax docs (Flowchart, Sequence, ER, State, Class, C4, Architecture, Syntax Reference), GitHub Docs (*Creating diagrams*, *Copilot Cookbook*), `mermaid-js/mermaid-cli` (`mmdc`), and workflow/semantic-preservation rules adapted from the official Mermaid Chart VS Code extension (MIT; account-bound features omitted).
 - **Software Components & Foundational Principles (19 skills: `router-front-controller-routing` … `error-handling-problem-details`)**: sources listed per skill in `references/sources.md` (Martin Fowler's EAA catalog, Enterprise Integration Patterns, Microsoft Azure Architecture Center, OWASP Cheat Sheets, IETF/HTTPWG RFCs 9110, 9111, 9457, 9700, 6749, Robert C. Martin, Mark Seemann, Sandi Metz, Scott Wlaschin, Alexis King, OpenFeature, Stately). Pages were read through WebFetch digests; unread pages are flagged in each file.
@@ -18,11 +18,11 @@ The fifteen engineering fundamentals and database governance skills are procedur
 
 | Source | Used for |
 |---|---|
-| "FUNDAMENTOS DE ENGENHARIA DE SOFTWARE PARA VIBE CODERS" (mano deyvin, 2026-10-27), https://www.youtube.com/watch?v=G8SeOH0qerk, and its prompts post | `fundamentals-audit`, `race-condition-fix`, `idempotency-fix`, `never-trust-the-client`, `layered-refactor`, `integration-tests` |
+| "FUNDAMENTOS DE ENGENHARIA DE SOFTWARE PARA VIBE CODERS" (mano deyvin, 2026-10-27), https://www.youtube.com/watch?v=G8SeOH0qerk, and its prompts post | `fundamentals-audit`, `write-integrity-fix`, `never-trust-the-client`, `layered-refactor`, `integration-tests` |
 | "USOU VIBE CODING? TÁ CORRENDO RISCO" (mano deyvin, 2026-08-10), https://www.youtube.com/watch?v=6DJFl-g83dM | `security-audit`, and the second pass of `never-trust-the-client` |
-| "BANCO DE DADOS - FUNDAMENTOS PARA VIBE CODERS #EP2" (mano deyvin), https://www.youtube.com/watch?v=TL4T9ZESamI, and its handout of prompts | `database-audit`, `database-exposure`, `backup-restore-drill`, `database-cost-guard`, `transaction-fix`, `schema-and-constraints`, `migrations-and-environments`, `query-performance` |
+| "BANCO DE DADOS - FUNDAMENTOS PARA VIBE CODERS #EP2" (mano deyvin), https://www.youtube.com/watch?v=TL4T9ZESamI, and its handout of prompts | `database-audit`, `write-integrity-fix`, `database-audit` |
 | The pack author's SQL Server 2022 best-practice files (private); SQL Server 2019/2025 ports; PostgreSQL and SQLite follow-ups. Verification sources, read 2026-11-16 and 2026-11-24: Microsoft Learn (SQL Server 2019, 2022, 2025), PostgreSQL 16-18 documentation, sqlite.org | `sql-server-diagnostics`, `postgres-diagnostics`, `sqlite-diagnostics`: original queries over documented views; the official pages confirm the documented behavior and version differences (see each skill's `references/sources.md`), and the scripts were run as each README states |
-| Martin Kleppmann, "How to do distributed locking" (2016), cited inside `race-condition-fix` | the reasoning for a database-side check instead of an external lock |
+| Martin Kleppmann, "How to do distributed locking" (2016), cited inside `write-integrity-fix` | the reasoning for a database-side check instead of an external lock |
 
 Facts about PostgreSQL (money and timestamp types, foreign-key indexes, `CREATE INDEX CONCURRENTLY`, `pg_dump`/`pg_restore`), the Firebase budget alerts, the Google Cloud billing overrun (The Register, 2020), the GitLab 2017 postmortem and the UpGuard Supabase count were checked against their public pages on 2026-11-16; the SaaStr database deletion is the founder's account, not verified.
 

@@ -33,7 +33,7 @@ Quarantine record (own template): test id, first-seen date, failure signature, s
 Rules for the agent:
 
 1. Quarantine only a test with evidence of non-determinism (both outcomes on the same code); a consistent failure is a real failure.
-2. Before parking, read the failure: if it could be a product race, route it to `race-condition-fix`.
+2. Before parking, read the failure: if it could be a product race, route it to `write-integrity-fix`.
 3. The quarantine suite still runs on a schedule and reports; expiry triggers fix-or-delete with written reasoning.
 4. Do not bypass the golden rule in `integration-tests` (no deleting, skipping or loosening to get green).
 

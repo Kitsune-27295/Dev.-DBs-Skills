@@ -1,6 +1,6 @@
 ---
 name: codebase-design
-description: Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.
+description: Shared vocabulary for designing deep modules. Not for modelling domain language (use `domain-modeling`), ring-by-ring dependency rules (use `clean-architecture`) or class-level responsibility rules (use `solid-principles`). Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.
 ---
 
 # Codebase Design
@@ -62,7 +62,7 @@ When designing an interface, ask:
 - **Depth is a property of the interface, not the implementation.** A deep module can be internally composed of small, mockable, swappable parts; they just aren't part of the interface. A module can have **internal seams** (private to its implementation, used by its own tests) as well as the **external seam** at its interface.
 - **The deletion test.** Imagine deleting the module. If complexity vanishes, it was a pass-through. If complexity reappears across N callers, it was earning its keep.
 - **The interface is the test surface.** Callers and tests cross the same seam. If you want to test *past* the interface, the module is probably the wrong shape.
-- **One adapter means a hypothetical seam. Two adapters means a real one.** Don't introduce a seam or `IFoo` port unless something actually varies across it (`pragmatic-solid-and-ssot`).
+- **One adapter means a hypothetical seam. Two adapters means a real one.** Don't introduce a seam or `IFoo` port unless something actually varies across it (`solid-principles`).
 
 ## Designing for testability
 
@@ -80,7 +80,7 @@ Good interfaces make testing natural:
    }
    ```
 
-2. **Return results, don't produce side effects.** (Aligns with pure core / CQS in `defensive-domain-modeling` and `pragmatic-solid-and-ssot`.)
+2. **Return results, don't produce side effects.** (Aligns with pure core / CQS in `defensive-domain-modeling` and `solid-principles`.)
 
    ```typescript
    // Testable

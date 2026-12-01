@@ -18,7 +18,7 @@ Sources: https://learn.microsoft.com/en-us/azure/architecture/patterns/pipes-and
 | Ordering | Parallel instances and retries reorder messages. Prefer order-insensitive filters; else group by a business key and preserve order at every stage. |
 | Payload size | Pipes have size limits; use Claim Check (store payload, pass a reference), accepting storage, retrieval and cleanup duties. |
 | Access control | Least privilege per filter; filters in one process or function app share one security boundary, so use separate hosts and managed identities when permissions must differ. |
-| Idempotency | A filter may emit its result and crash before acknowledging, so retries duplicate output. Reprocessing must equal processing once (watermarking twice is the page's example). Broker duplicate detection (Service Bus is the page's example) helps, but filters still need idempotent processing. Mechanics: `idempotency-fix`. |
+| Idempotency | A filter may emit its result and crash before acknowledging, so retries duplicate output. Reprocessing must equal processing once (watermarking twice is the page's example). Broker duplicate detection (Service Bus is the page's example) helps, but filters still need idempotent processing. Mechanics: `write-integrity-fix`. |
 | Context/state | Each filter runs in isolation; give it the context it needs. Reloading external state in every filter is costly. |
 | Message tolerance | Act on relevant fields, pass unknown fields through unchanged. |
 | Error handling | Retry transient faults with delay and a cap; set aside invalid or exhausted messages so other work continues, visible to operators; attach a tracking id to every item and log it in every filter. |

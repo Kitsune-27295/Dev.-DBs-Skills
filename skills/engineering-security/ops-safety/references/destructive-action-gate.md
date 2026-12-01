@@ -30,7 +30,7 @@ Three tiers, in order of how much you can trust them:
 2. The backup job reports success. Weak evidence: in the GitLab case the daily dump job ran for a long time while the storage bucket stayed empty, because it was calling a client binary of the wrong version and the error notification was itself rejected by the mail layer. A green job and a usable file are different facts.
 3. "It should be there": a replica, a snapshot taken for another purpose, a provider default. Treat as unverified. A replica copies deletions. A snapshot taken for staging may be the only recent copy and still be the wrong shape for recovery.
 
-If the best available tier is 2 or 3, say so on the card and propose taking and checking a fresh copy before the action. Setting that up is `backup-restore-drill`.
+If the best available tier is 2 or 3, say so on the card and propose taking and checking a fresh copy before the action. Setting that up is `database-audit`.
 
 ## What a yes covers
 
@@ -47,7 +47,7 @@ Soft delete (a flag, a trash folder, a retention window) turns an irreversible a
 
 ## Logging after the fact
 
-One short entry per executed destructive action: timestamp, what, how many, where, who said yes (role or message reference, not a secret), and the recovery path. Keep row contents and credentials out of the log. The log is for the next person who asks "where did it go?" and for the postmortem if something was wrong (`blameless-postmortem`).
+One short entry per executed destructive action: timestamp, what, how many, where, who said yes (role or message reference, not a secret), and the recovery path. Keep row contents and credentials out of the log. The log is for the next person who asks "where did it go?" and for the postmortem if something was wrong (`incident-handling`).
 
 ## How an agent should apply this
 

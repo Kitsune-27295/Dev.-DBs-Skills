@@ -2,7 +2,7 @@
 
 Sources: https://learn.microsoft.com/en-us/sql/relational-databases/system-dynamic-management-views/sys-dm-exec-query-stats-transact-sql · https://learn.microsoft.com/en-us/sql/relational-databases/performance/monitoring-performance-by-using-the-query-store · https://learn.microsoft.com/en-us/sql/relational-databases/system-catalog-views/sys-query-store-runtime-stats-transact-sql · https://learn.microsoft.com/en-us/sql/sql-server/what-s-new-in-sql-server-2022 · https://learn.microsoft.com/en-us/sql/sql-server/what-s-new-in-sql-server-2025 · Last verified 2026-11-27
 
-Scripts covered: `queries/top_queries_cpu`, `top_queries_duration`, `top_queries_reads`. The pack has no Query Store script; this file explains where the cache-based scripts stop and when to ask for Query Store data. Generic tuning workflow belongs to `query-performance`.
+Scripts covered: `queries/top_queries_cpu`, `top_queries_duration`, `top_queries_reads`. The pack has no Query Store script; this file explains where the cache-based scripts stop and when to ask for Query Store data. Generic tuning workflow belongs to `database-audit`.
 
 ## 1. What `sys.dm_exec_query_stats` is
 
@@ -55,4 +55,4 @@ FROM sys.database_query_store_options;   -- run in each user database
 - Check Query Store state and version default before assuming history exists (2019 databases usually have none).
 - Convert units explicitly (microseconds to milliseconds, pages to MB) in the report.
 - Never force a plan or change Query Store settings; propose, with the query id and plan ids as evidence.
-- Hand generic tuning (rewrites, hints) to `query-performance`.
+- Hand generic tuning (rewrites, hints) to `database-audit`.

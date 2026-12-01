@@ -1,6 +1,6 @@
 ---
 name: hexagonal-architecture
-description: "Keep business logic independent of technology with Ports & Adapters (hexagonal architecture, Cockburn 2005): classify actors as driver or driven, shape ports by purpose, put adapters outside, wire everything in one composition root, build and test the core first against in-memory fakes, and guard the dependency direction with a test. Use when adding a use case, a driver adapter (CLI, HTTP, agent tool), a driven adapter (database, file system, network, model provider) or a port, when a dependency points the wrong way (a use case importing a driver or SQL), or before deciding whether a module needs ports at all. Not for ring-by-ring layering rules (use clean-architecture), the injection mechanics (use dependency-inversion-composition-root) or slicing by feature (use vertical-slice-architecture)."
+description: "Keep business logic independent of technology with Ports & Adapters (hexagonal architecture, Cockburn 2005): classify actors as driver or driven, shape ports by purpose, put adapters outside, wire everything in one composition root, build and test the core first against in-memory fakes, and guard the dependency direction with a test. Not for ring-by-ring layering rules (use clean-architecture), the injection mechanics (use solid-principles) or slicing by feature (use vertical-slice-architecture). Use when adding a use case, a driver adapter (CLI, HTTP, agent tool), a driven adapter (database, file system, network, model provider) or a port, when a dependency points the wrong way (a use case importing a driver or SQL), or before deciding whether a module needs ports at all."
 ---
 
 # Hexagonal architecture (Ports & Adapters)
@@ -30,7 +30,7 @@ Ports belong to the hexagon, not to the adapter. The flow is `actor -> adapter -
 5. The pattern prescribes no layers inside the hexagon (Cockburn criticizes layer drawings; Garrido lists "three layers" as a misreading). Choose internal structure freely, keep rule 1 true. Ring-by-ring layer rules: `clean-architecture`.
 6. Map at the adapter boundary; keep ORM or transport annotations off domain objects when you can afford the mapping.
 
-Asymmetry: a driver adapter knows the application; the application knows its driven ports but never the adapter behind them. Injection mechanics: `dependency-inversion-composition-root`.
+Asymmetry: a driver adapter knows the application; the application knows its driven ports but never the adapter behind them. Injection mechanics: `solid-principles`.
 
 ## 3. Ports: classify, then name
 

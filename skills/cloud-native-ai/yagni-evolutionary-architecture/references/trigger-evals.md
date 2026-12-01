@@ -9,5 +9,5 @@ Last verified 2026-11-27. Mental test of the description, not a measured run.
 
 ## Near-miss (belongs elsewhere)
 1. "Should I add this boolean parameter to the helper now?" -> `kiss-yagni-aha`
-2. "Monolith or microservices for our team of six?" -> `monolithic-architecture` / `microservices-architecture`
+2. "Monolith or microservices for our team of six?" -> `monolith-architecture` / `microservices-architecture`
 3. "Two helpers look alike; should I merge them?" -> `kiss-yagni-aha` / `ssot-and-dry`

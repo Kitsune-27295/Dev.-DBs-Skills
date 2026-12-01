@@ -38,7 +38,7 @@ Agent-design guidance supports the same shape: stopping conditions such as a max
 - Long runs overflow context: summarize finished phases, store essentials outside the context, and when near the limit start a fresh member with a clean context handed off through the stored plan and summary. Members can return lightweight references to artifacts instead of copying content through the coordinator.
 - Non-determinism makes identical runs diverge, so debugging needs the log (the board) and traces of decision patterns, not memory.
 - Evaluate by **end state** and checkpoints for stateful work, not by exact path; a small set of representative cases already shows large effects.
-- Session-level resumption can be weak in a product's team mode (members are not restored); design so a new member can pick up from the board and artifacts. For cross-session durability use `agent-session-memory`.
+- Session-level resumption can be weak in a product's team mode (members are not restored); design so a new member can pick up from the board and artifacts. For cross-session durability use `agent-memory`.
 
 ## Shutdown protocol
 

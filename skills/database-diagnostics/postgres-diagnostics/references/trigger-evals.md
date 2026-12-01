@@ -10,6 +10,6 @@ Should trigger `postgres-diagnostics`:
 
 Near misses (expected owner in brackets):
 
-1. "This one orders query takes 3 s, read its plan and fix it." [`query-performance`]
+1. "This one orders query takes 3 s, read its plan and fix it." [`database-audit`]
 2. "Audit our app's database for exposure, backups and schema constraints." [`database-audit`]
 3. "Health check for our SQL Server 2022 instance." [`sql-server-diagnostics`]

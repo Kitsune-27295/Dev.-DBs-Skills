@@ -11,5 +11,5 @@ Last verified 2026-11-27. Check the description against these before editing it.
 ## Near misses (another skill owns it)
 
 1. "Which model and effort should my subagents use to cut cost?" -> `model-effort-routing`
-2. "My CLAUDE.md is huge; how do I shrink what loads each session?" -> `agent-skills-context-engineering`
+2. "My CLAUDE.md is huge; how do I shrink what loads each session?" -> `context-and-harness-engineering`
 3. "Design a cache layer for my API's database reads." -> `caching-strategies`

@@ -31,7 +31,7 @@ def invoice_header(o): return f"{o.name}\n{o.street}"   # may diverge
 
 ### CF-03 Prefer polymorphism / DI / value objects (G) vs Grug "no fake abstraction"
 - G recommends them as defaults; Grug and the Guru smells (Speculative Generality, Lazy Class) flag them when used early.
-- Decision: use a pattern when the variation or invariant already exists (two types, two environments, a repeated validation). One case: plain code, no interface. Owners: `open-closed-principle`, `dependency-inversion-composition-root`, `value-objects-type-invariants`.
+- Decision: use a pattern when the variation or invariant already exists (two types, two environments, a repeated validation). One case: plain code, no interface. Owners: `solid-principles`, `defensive-domain-modeling`.
 
 ### CF-04 Comments
 - V says avoid comments and refactor; G allows several comment kinds; Google, kernel and TigerStyle generally ask for why-comments and sometimes more.

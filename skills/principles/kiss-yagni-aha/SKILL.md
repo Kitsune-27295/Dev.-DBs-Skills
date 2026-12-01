@@ -1,13 +1,13 @@
 ---
 name: kiss-yagni-aha
-description: "Decide, per edit, whether to build or abstract now: KISS ordering of constructs, small-scale YAGNI for parameters, fields, hooks and interfaces added for later, duplication triage with the Rule of Three as a default and not a law, Wrong Abstraction (Sandi Metz) recovery by inlining, and AHA (Kent C. Dodds) differences-become-arguments, plus smells such as flag parameters and speculative generality. Overview lives in `pragmatic-solid-and-ssot`, the YAGNI cost model in `yagni-evolutionary-architecture`, one-fact-one-home in `ssot-and-dry`. Use when about to extract a helper or base class, add a parameter or extension point for later, extend a shared function with another boolean flag, or choose between duplicating and unifying code."
+description: "Decide, per edit, whether to build or abstract now: KISS ordering of constructs, small-scale YAGNI for parameters, fields, hooks and interfaces added for later, duplication triage with the Rule of Three as a default and not a law, Wrong Abstraction (Sandi Metz) recovery by inlining, and AHA (Kent C. Dodds) differences-become-arguments, plus smells such as flag parameters and speculative generality. Overview lives in `solid-principles`, the YAGNI cost model in `yagni-evolutionary-architecture`, one-fact-one-home in `ssot-and-dry`. Use when about to extract a helper or base class, add a parameter or extension point for later, extend a shared function with another boolean flag, or choose between duplicating and unifying code."
 ---
 
 # KISS, YAGNI & AHA — Code-Level Decision Procedure
 
 One idea: every line of shared code is a bet that its callers will keep changing for the **same reason**; make that bet only when you have evidence (real call sites, real differences between them), and undo it cheaply when it loses. Sources and fetch status: [references/sources.md](references/sources.md).
 
-Boundaries (do not redo here): the four YAGNI costs, Design Stamina and Sacrificial Architecture live in `yagni-evolutionary-architecture`; the one-page overview of DRY/SSOT, SOLID and Rule of Three lives in `pragmatic-solid-and-ssot`; DRY-as-single-source-of-truth mechanics belong to `ssot-and-dry`. This skill is the **per-edit procedure** and the **refactoring recipes**.
+Boundaries (do not redo here): the four YAGNI costs, Design Stamina and Sacrificial Architecture live in `yagni-evolutionary-architecture`; the one-page overview of DRY/SSOT, SOLID and Rule of Three lives in `solid-principles`; DRY-as-single-source-of-truth mechanics belong to `ssot-and-dry`. This skill is the **per-edit procedure** and the **refactoring recipes**.
 
 ---
 

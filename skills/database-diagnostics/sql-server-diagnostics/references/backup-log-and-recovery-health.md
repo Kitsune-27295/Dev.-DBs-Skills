@@ -2,7 +2,7 @@
 
 Sources: https://learn.microsoft.com/en-us/sql/relational-databases/system-tables/backupset-transact-sql · https://learn.microsoft.com/en-us/sql/relational-databases/system-dynamic-management-views/sys-dm-db-log-info-transact-sql · https://learn.microsoft.com/en-us/sql/t-sql/functions/databasepropertyex-transact-sql · https://learn.microsoft.com/en-us/sql/sql-server/what-s-new-in-sql-server-2022 · Last verified 2026-11-27
 
-Scripts covered: `backup/backup_status`, `backup/backup_history`, `databases/vlf_counts`, `databases/database_inventory` (last good CHECKDB). Proving a restore actually works is `backup-restore-drill`; broader exposure and audit checks are `database-audit` and `database-exposure`. This file explains what the history tables can and cannot prove.
+Scripts covered: `backup/backup_status`, `backup/backup_history`, `databases/vlf_counts`, `databases/database_inventory` (last good CHECKDB). Proving a restore actually works is `database-audit` (restore drill); broader exposure and audit checks are `database-audit` and `database-audit`. This file explains what the history tables can and cannot prove.
 
 ## 1. `msdb.dbo.backupset`
 
@@ -52,9 +52,9 @@ Also on the page: the `Status` property can say ONLINE while the database is sti
 
 ## How an agent should apply this
 
-- Report backup coverage per database with recovery model, and treat FULL recovery without a recent log backup as high risk.
+- Report backup coverage per database with recovery model, and treat FULL recovery without a recent log backup as HIGH severity (SKILL.md scale).
 - Exclude or label copy-only fulls and say which rows were filtered by `server_name`.
-- State that history is not a restore test; recommend `backup-restore-drill` for proof, and give the RTO/RPO question back to the owner.
+- State that history is not a restore test; recommend `database-audit` (restore drill) for proof, and give the RTO/RPO question back to the owner.
 - Show VLF counts with growth context and the 2022 formula caveat; do not apply a universal VLF limit.
 - Treat `1900-01-01` for CHECKDB as "never recorded" and ask for the CHECKDB job; do not run CHECKDB yourself.
-- Send encryption and exposure aspects of backup files to `database-audit` or `database-exposure`.
+- Send encryption and exposure aspects of backup files to `database-audit`.

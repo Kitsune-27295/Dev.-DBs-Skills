@@ -1,0 +1,84 @@
+---
+name: context-and-harness-engineering
+description: "Owns context engineering and harness engineering for LLM agents: the smallest high-signal context per turn, just-in-time retrieval, compaction, structured notes, sub-agent isolation, cache-safe trimming and logging, lean tool definitions, feedforward guides and feedback sensors for coding agents, and report-only audits of always-loaded context. Not for writing, testing, admitting, packaging or hosting an Agent Skill, or SKILL.md spec limits (use skill-creation-workflow), instruction-file routing (use skill-orchestrator), model and effort choice (use model-effort-routing) or RAG and agent topologies (use agentic-rag-architecture). Use when a long task outgrows the context window, a prompt cache keeps invalidating, tool definitions cost too many tokens, an agent repeats the same mistakes, or you must audit what an agent loads on every turn."
+---
+
+# Context & Harness Engineering
+
+One idea: **model attention is a finite resource and recall degrades as the window fills ("context rot")**, so deliver the **smallest high-signal token set** each turn (**context engineering**) and govern the agent with an outer loop of **feedforward guides and feedback sensors** (**harness engineering**). Skill format, authoring, admission and hosting are not here: they live in `skill-creation-workflow`. Sources, retrieved statuses and claims not adopted: [references/sources.md](references/sources.md).
+
+> **Scope boundary:** runtime LLM application topologies (workflows vs agents, hybrid RAG, tool ergonomics at application level): `agentic-rag-architecture`. Writing, testing, packaging, admitting or hosting a skill and every SKILL.md spec number: `skill-creation-workflow`. Instruction-file routing: `skill-orchestrator`. Model, effort and spend levers: `model-effort-routing`.
+
+## Use cases
+
+| Task or symptom | Go to |
+|---|---|
+| "Context fills up on long tasks" / "agent forgets earlier decisions" | Section 2 and the long-horizon reference |
+| "Our prompt cache keeps getting invalidated" / code that trims or logs context | Cache-safe block and reference |
+| "Tool definitions eat the first turn" / "trim this tool schema" | Tool-definition reference |
+| "The agent keeps repeating the same mistake" / "what checks should run after it edits" | Section 3 (guides and sensors) |
+| "What do we load on every turn, and what should go?" | Context-stack audit reference |
+| "How do skills fit the context budget?" | Section 1 (pointer only) |
+
+## 1. Skills as a context mechanism (pointer only)
+
+A skill is a progressive-disclosure module: only its name and description are resident, the body loads on activation, references and scripts load on demand. The stages, token figures and size recommendations are specification facts owned by `skill-creation-workflow` (`references/skill-spec-and-authoring-rules.md`); do not restate them here. What this skill adds is the budget view: every always-on token is paid every turn, so detail that matters to one workflow belongs on the on-demand side.
+
+## 2. Context engineering principles
+
+Prompt engineering optimizes static wording; **context engineering** curates the whole token state (system prompt, tool definitions, retrieved data, message history, tool outputs) on every turn. Source: Anthropic's context-engineering article.
+
+- **Altitude:** avoid both brittle hardcoded if-else logic and vague guidance. Use clear sections, start from a minimal prompt on the strongest model, and add instructions only for observed failure modes.
+- **Examples over edge-case lists:** a few diverse canonical examples anchor behavior better than long rule lists.
+- **Tools:** self-contained, clearly scoped, token-efficient; overlapping tools make selection ambiguous. Trimming definitions: [references/tool-definition-context-economy.md](references/tool-definition-context-economy.md) (read when writing or trimming tool definitions: minimal context, rules on the parameter, bounded outputs, first-turn token measurement).
+- **Hybrid just-in-time retrieval:** pre-load a small stable core (for example `CLAUDE.md`), keep lightweight handles (paths, queries, links) for the rest, and let the agent load on demand; folder names and timestamps act as relevance signals.
+- **Long-horizon tasks** (selection rule and failure modes: [references/long-horizon-context-strategies.md](references/long-horizon-context-strategies.md), read when a task outgrows one window): (1) **compaction** (keep decisions and open bugs, drop redundant tool output; tune for recall first, then precision; clearing old tool results is the lightest form), (2) **structured note-taking** outside the window, (3) **sub-agent isolation**, where a clean-window specialist explores and returns a condensed summary (the article says often 1,000 to 2,000 tokens).
+
+### Cache-safe handling (block)
+
+Where prompt caching is in use: never mutate the stable prefix (append only; volatile data goes last); detect UUIDs and timestamps without rewriting them; make compaction reversible with a retrieval handle; log types, ids and counts, never payloads. Invariants, detection, handle design, logging rules and tests: [references/cache-safe-context-handling.md](references/cache-safe-context-handling.md) (read when code trims, rewrites or logs context for a model).
+
+## 3. Outer harness engineering (`Agent = Model + Harness`)
+
+Source: Birgitta Böckeler on martinfowler.com (2026-04-02). "Harness" means the user-built controls around a coding agent, so a human can supervise less.
+
+| | **Feedforward: Guides** (before the agent acts) | **Feedback: Sensors** (after it acts) |
+|---|---|---|
+| **Computational** (deterministic, fast, CPU) | LSP and code intelligence, codemod recipes, scaffolds | Tests, type checkers, linters, structural tests (ArchUnit-style), mutation tests |
+| **Inferential** (semantic, slower, non-deterministic) | `AGENTS.md`, skills, conventions in prose | AI code review, LLM-as-judge |
+
+Operating rules (full text: [references/harness-guides-sensors-and-steering.md](references/harness-guides-sensors-and-steering.md), read when designing feedforward and feedback controls):
+1. **Pair them.** Guides alone never learn whether the rules worked; sensors alone let the agent repeat predictable mistakes.
+2. **Keep quality left.** Cheap computational sensors before integration; expensive inferential ones and mutation testing later, plus continuous drift sensors (dead code, dependency rot, SLO signals).
+3. **Three regulation categories:** maintainability (easiest today, mature tooling), architecture fitness (fitness functions: performance, import direction, observability), behavior (the "elephant in the room": a green AI-written test suite is weak evidence; anchor with a spec, approved fixtures, contract tests and human review).
+4. **Harnessability:** strong typing, explicit module boundaries and opinionated frameworks make sensors easier to build. The human job is steering: turn a recurring failure into a tighter guide or a new sensor.
+
+## 4. Context-stack audit (report-only)
+
+To audit what an agent loads on every turn (instruction files, auto-loaded memory, hook-injected rules, skill metadata, tool definitions): rank by token cost, classify risk, report the delta against the previous report and change nothing. Procedure and report shape: [references/context-stack-audit-report.md](references/context-stack-audit-report.md) (read when asked to audit always-loaded context). Governance of the instruction files themselves: `skill-orchestrator`.
+
+## Mistakes to Catch
+
+- **Bloated always-on context:** a vague description or an oversized always-loaded file puts detail nobody needs into every turn and dilutes the task.
+- **Feedforward only:** strict `AGENTS.md` or skill rules with no fast sensor to catch violations.
+- **Unbounded history:** tens of thousands of tokens of raw tool logs kept in a long task instead of clearing, notes, compaction or delegation.
+- **Trimming the prefix in place:** editing or reordering early context to save tokens invalidates the cache for the whole conversation.
+- **A quiet sensor taken as proof:** a sensor that never fires may mean good quality or weak detection; seed a known defect to find out.
+
+## Quick Decision Checklist
+
+- [ ] Does every always-loaded piece earn its per-turn cost, with the rest behind on-demand loading?
+- [ ] Is every feedforward guide paired with a fast computational sensor?
+- [ ] For a long task, are old tool results cleared, notes kept, or work delegated to a clean sub-agent?
+- [ ] Does code that trims or logs context keep the prefix byte-stable and avoid logging payloads?
+- [ ] Are AI-generated green tests anchored by specs, fixtures, contract tests or human review?
+
+## Deep references
+
+- [Long-Horizon Context Strategies](references/long-horizon-context-strategies.md): read when a task outgrows one window: compaction, notes, sub-agents, just-in-time retrieval.
+- [Cache-Safe Context Handling](references/cache-safe-context-handling.md): read when code trims, rewrites or logs context for a model: prefix stability, volatile-content detection, reversible compaction, logging rules.
+- [Tool Definition Context Economy](references/tool-definition-context-economy.md): read when writing or trimming tool definitions: minimal context, rules on the parameter, bounded outputs, first-turn token measurement.
+- [Harness Guides, Sensors and the Steering Loop](references/harness-guides-sensors-and-steering.md): read when designing feedforward and feedback controls for coding agents.
+- [Context Stack Audit (Report-Only)](references/context-stack-audit-report.md): read when asked to audit always-loaded context: token ranking, risk classes, delta against the previous report.
+- [Trigger Evals](references/trigger-evals.md): should-trigger and near-miss prompts for this skill's description.
+- [Sources](references/sources.md): every URL with retrieved status, reading limits and claims not adopted.

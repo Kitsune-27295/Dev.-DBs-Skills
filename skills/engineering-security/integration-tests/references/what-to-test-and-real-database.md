@@ -8,7 +8,7 @@ The video places the test between two familiar kinds. A unit test checks one fun
 
 ## Behavior sentences
 
-The `it` sentence documents the feature in readable words: "when the same event arrives twice, enable the plan once". The human reads and approves the sentences; the AI fills in the body. The video's two sample sentences (same event twice; both copies together) directly test idempotency and concurrency, linking to `idempotency-fix` and `race-condition-fix`.
+The `it` sentence documents the feature in readable words: "when the same event arrives twice, enable the plan once". The human reads and approves the sentences; the AI fills in the body. The video's two sample sentences (same event twice; both copies together) directly test idempotency and concurrency, linking to `write-integrity-fix`.
 
 The handout lists five groups to cover per flow: happy path, expected errors, repetition, limits, improper access. Critical flows named: signup, login, checkout, webhooks, anything touching money, permission or another user's data.
 

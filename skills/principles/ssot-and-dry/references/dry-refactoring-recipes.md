@@ -36,7 +36,7 @@ A parity test is the cheapest SSOT when generation is not practical (inference).
 @property
 def total(self): return self.subtotal + self.tax
 ```
-If the DB must store it for queries, use a generated column or trigger-free constraint (`schema-and-constraints`). If you cache for performance, keep the cache private and recomputed in the single mutator, as in the source's `Line` example.
+If the DB must store it for queries, use a generated column or trigger-free constraint (`database-audit`). If you cache for performance, keep the cache private and recomputed in the single mutator, as in the source's `Line` example.
 
 ## Recipe 4 — Comment to name
 
@@ -53,11 +53,11 @@ def validate(d): assert all(isinstance(d.get(k), t) for k, t in REQUIRED.items()
 
 ## Detection
 
-The signal list lives in `SKILL.md` section 6. One addition that belongs only here: a parallel `switch` on one discriminator in several files means the variant list is scattered (fix: `open-closed-principle`).
+The signal list lives in `SKILL.md` section 6. One addition that belongs only here: a parallel `switch` on one discriminator in several files means the variant list is scattered (fix: `solid-principles`).
 
 ## When NOT to apply
 
-- Fewer than three occurrences and no shared owner: duplicate (see `pragmatic-solid-and-ssot`, `kiss-yagni-aha`).
+- Fewer than three occurrences and no shared owner: duplicate (see `solid-principles`, `kiss-yagni-aha`).
 - Occurrences are in different Bounded Contexts: translate instead.
 - The "shared" version needs a mode flag: coincidence.
 

@@ -7,5 +7,5 @@ Should trigger (`never-trust-the-client`):
 
 Near misses (another skill):
 1. "Audit this whole vibe-coded repo for the top SaaS flaws, change nothing." -> `security-audit`
-2. "Which Supabase tables are readable by anon, and is the DB port open?" -> `database-exposure`
+2. "Which Supabase tables are readable by anon, and is the DB port open?" -> `database-audit`
 3. "Design refresh-token rotation and per-object permission checks." -> `authn-authz-guard`

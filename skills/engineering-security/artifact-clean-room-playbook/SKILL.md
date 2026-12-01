@@ -7,7 +7,7 @@ description: "Study a lawfully obtained artifact you did not build from source (
 
 One idea: **study an artifact you may lawfully inspect, record what you saw as a behaviour spec with provenance for every value, rebuild from the spec alone without copying, and prove parity with numbers, never with a claim.** Authorization comes before any byte is read; inspecting never permits executing. Method ideas from REA and craft-anything; wording and scripts are original ([sources](references/sources.md)).
 
-Boundary: a **source repository** is `oss-deep-audit`; shipped artifacts, binaries, packaged apps and rebuilds are this skill. If a source repo exists, audit it with `oss-deep-audit`; both share one Observation, Inference, Gap ledger ([ledger-template](assets/ledger-template.md); hand-off: [report-and-handoff](references/report-and-handoff.md)). The user's **own code** is `security-audit`; leaked credentials in git history `database-exposure`; irreversible actions `ops-safety`; a diff `code-review`; commit shaping `git-atomic-commits`.
+Boundary: a **source repository** is `oss-deep-audit`; shipped artifacts, binaries, packaged apps and rebuilds are this skill. If a source repo exists, audit it with `oss-deep-audit`; both share one Observation, Inference, Gap ledger ([ledger-template](assets/ledger-template.md); hand-off: [report-and-handoff](references/report-and-handoff.md)). The user's **own code** is `security-audit`; leaked credentials in git history `database-audit`; irreversible actions `ops-safety`; a diff `code-review`; commit shaping `git-commits-and-prs`.
 
 ## 1. Gate first: authorization and use boundary
 

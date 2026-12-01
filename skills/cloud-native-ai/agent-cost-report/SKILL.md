@@ -1,13 +1,13 @@
 ---
 name: agent-cost-report
-description: "Measure what a coding-agent session, task, week or project cost from local transcripts: read per-reply token usage, de-duplicate repeated lines, price tokens against a dated vendor price list and label every dollar ESTIMATED, price cache reads and 5-minute and 1-hour cache writes separately, break totals down per model, session, task and day, and state the limits (unstable log format, pruned history, subscription versus API billing, other machines). A method of about 40 lines of script plus reporting rules, not a product. Use when asked what an agent session or period cost, when comparing models or routing with numbers, when reconciling an estimate with a bill or usage screen. For choosing models or cutting cost use model-effort-routing; for trimming context use agent-skills-context-engineering."
+description: "Measure what a coding-agent session, task, week or project cost from local transcripts: read per-reply token usage, de-duplicate repeated lines, price tokens against a dated vendor price list and label every dollar ESTIMATED, price cache reads and 5-minute and 1-hour cache writes separately, break totals down per model, session, task and day, and state the limits (unstable log format, pruned history, subscription versus API billing, other machines). A method of about 40 lines of script plus reporting rules, not a product. Use when asked what an agent session or period cost, when comparing models or routing with numbers, when reconciling an estimate with a bill or usage screen. For choosing models or cutting cost use model-effort-routing; for trimming context use context-and-harness-engineering."
 ---
 
 # Agent Cost Report
 
 One idea: a cost report from transcripts is **measured tokens multiplied by a dated price list**, so it is an **estimate** and must say so; the useful work is counting each reply once, pricing cache reads and writes at their own rates, never pricing an unknown model as zero, and stating what the numbers cannot cover. Sources and claims: [references/sources.md](references/sources.md).
 
-Boundary: choosing models, effort and delegation to cut cost is `model-effort-routing` (it owns the cost levers; this skill only measures). Shaping context to use fewer tokens is `agent-skills-context-engineering`. How a prompt cache works as an application cache is `caching-strategies`; here only its token accounting matters.
+Boundary: choosing models, effort and delegation to cut cost is `model-effort-routing` (it owns the cost levers; this skill only measures). Shaping context to use fewer tokens is `context-and-harness-engineering`. How a prompt cache works as an application cache is `caching-strategies`; here only its token accounting matters.
 
 ---
 

@@ -1,6 +1,6 @@
 # Redundancy Review: Keeping a Skill Pack Free of Needless Repetition
 
-Sources: this pack's own review of 131 skills (2026-11-27: detector run, then eight cluster reviewers, 71 decisions); the single-owner rule in `ssot-and-dry`; the admission checklist in `agent-skills-context-engineering` · Last verified 2026-11-27
+Sources: this pack's own review of 131 skills (2026-11-27: detector run, then eight cluster reviewers, 71 decisions); the single-owner rule in `ssot-and-dry`; the admission checklist in [skill-admission-and-baseline-first.md](skill-admission-and-baseline-first.md) · Last verified 2026-11-27
 
 A pack stays small and trustworthy when each rule has one owner. This file is the procedure for finding and removing repetition, and the guard that keeps it from coming back. It is the owner of the procedure; `ssot-and-dry` owns the principle.
 

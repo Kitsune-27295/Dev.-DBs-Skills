@@ -11,5 +11,5 @@ Last verified 2026-11-27. Mental test set for the description; rerun it after an
 ## Near misses
 
 1. "Move the price calculation out of the React component to the server." Expected: `never-trust-the-client`.
-2. "Our Supabase API port and grants are open to the internet; harden them." Expected: `database-exposure`.
+2. "Our Supabase API port and grants are open to the internet; harden them." Expected: `database-audit`.
 3. "Triage this Dependabot alert and decide severity." Expected: `vulnerability-triage`.

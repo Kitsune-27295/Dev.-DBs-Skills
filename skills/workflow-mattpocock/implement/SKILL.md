@@ -10,8 +10,8 @@ If the user passes a ticket reference, fetch it from the issue tracker (or `.scr
 Call the Skill tool with `tdd` where possible, at pre-agreed seams (or read `tdd/SKILL.md` directly if your harness has no Skill tool).
 
 While building each slice:
-- Enforce types, immutability, and explicit error pipelines at boundaries (`defensive-domain-modeling`) and avoid premature abstraction (`pragmatic-solid-and-ssot`).
-- When a slice touches money, auth/permissions, shared stock/quotas, webhooks, or multi-table writes, apply the guardrails in `never-trust-the-client`, `transaction-fix`, `race-condition-fix`, and `idempotency-fix`.
+- Enforce types, immutability, and explicit error pipelines at boundaries (`defensive-domain-modeling`) and avoid premature abstraction (`solid-principles`).
+- When a slice touches money, auth/permissions, shared stock/quotas, webhooks, or multi-table writes, apply the guardrails in `never-trust-the-client`, `write-integrity-fix`.
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 

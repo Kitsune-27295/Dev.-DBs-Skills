@@ -21,7 +21,7 @@ One idea: separate a **minimal, stable Core System** (the microkernel that owns 
 
 1. **The Independent Plug-in Principle:** Plug-ins must be **mutually independent**. Plug-in A must never import, call, or depend on the presence or execution order of Plug-in B. If two plug-ins need to coordinate, they must do so through the Core System's documented extension points or event bus.
 2. **The Standard Interface Principle:** The Core System must never contain `if (plugin.name === 'SpecialVendor')` branches or custom adapters per plug-in. Every plug-in of a given capability must implement the **exact same standard Plug-in Interface** owned by the Core.
-3. **One-way knowledge:** the Core knows the contract, never the concrete plug-ins. Adding a plug-in needs **zero source changes** to the Core (the open-closed idea at architecture scale: `open-closed-principle`).
+3. **One-way knowledge:** the Core knows the contract, never the concrete plug-ins. Adding a plug-in needs **zero source changes** to the Core (the open-closed idea at architecture scale: `solid-principles`).
 4. **Treat the Plug-in Interface as an immutable public product:** Once external teams or third parties build against an extension point, a breaking change strands the ecosystem. Version contracts explicitly (`v1`, `v2`), support capability negotiation, and deprecate with adapters rather than mutating signatures in place.
 5. **Turn the Isolation Dial to match trust and blast radius:**
    - Trusted first-party plug-ins: in-process modules/packages registered at startup.
@@ -54,7 +54,7 @@ One idea: separate a **minimal, stable Core System** (the microkernel that owns 
 
 - **Cross-plug-in dependencies:** Plug-in A importing a helper or state directly from Plug-in B — turning independent plug-ins into a coupled monolith that cannot be loaded or upgraded separately.
 - **Bloated Core ("Fat Microkernel"):** Leaving half of the volatile business rules inside the Core System and adding special-case hooks for individual plug-ins.
-- **Running untrusted third-party plug-ins in-process with host privileges:** one compromised plug-in becomes a supply-chain incident (arc42). Supply-chain controls: `software-supply-chain-security`.
+- **Running untrusted third-party plug-ins in-process with host privileges:** one compromised plug-in becomes a supply-chain incident (arc42). Supply-chain controls: `dependency-supply-chain`.
 - **No timeout or circuit breaker around plug-in calls:** a slow synchronous plug-in can stall the whole pipeline (`circuit-breaker-retry-telemetry`).
 - **Leaking handles across reload/unload cycles:** Failing to enforce a `dispose()` contract so hot-reloading plug-ins leaks event listeners, memory, or child processes until the host OOMs.
 

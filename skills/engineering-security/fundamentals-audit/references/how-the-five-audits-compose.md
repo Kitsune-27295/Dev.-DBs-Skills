@@ -8,8 +8,8 @@ Sources: author handout, sections on safety rules, run order and the combined re
 |---|---|---|
 | Integration tests | Silent regressions from AI edits | `integration-tests` |
 | Never trust the client | Tampered prices, leaked keys, loose policies | `never-trust-the-client` |
-| Race condition | Double-spend of limited resources | `race-condition-fix` |
-| Idempotency | Repeated deliveries causing repeated effects | `idempotency-fix` |
+| Race condition | Double-spend of limited resources | `write-integrity-fix` |
+| Idempotency | Repeated deliveries causing repeated effects | `write-integrity-fix` |
 | Separation of responsibilities | Tangled files where every edit has side effects | `layered-refactor` |
 
 ## The recommended order and the reasoning given

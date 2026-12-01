@@ -8,6 +8,6 @@ Should trigger `sqlite-diagnostics`:
 3. "Check this SQLite file for orphan rows and missing indexes before we migrate, read-only."
 
 Near-misses (expected owner):
-1. "This query on SQLite is slow, why?" -> `query-performance` (EXPLAIN QUERY PLAN on the statement).
-2. "Add foreign keys and NOT NULL to our SQLite schema." -> `schema-and-constraints`.
-3. "Prove we can restore our SQLite backup." -> `backup-restore-drill`.
+1. "This query on SQLite is slow, why?" -> `database-audit` (EXPLAIN QUERY PLAN on the statement).
+2. "Add foreign keys and NOT NULL to our SQLite schema." -> `database-audit`.
+3. "Prove we can restore our SQLite backup." -> `database-audit`.

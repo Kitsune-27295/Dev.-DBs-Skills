@@ -42,7 +42,7 @@ The `id` is the only shared knowledge; it is carried as a reference, not as a cl
 ## Failure modes
 
 - **God model:** one `Customer`/`User` whose invariants conflict; every change risks unrelated teams.
-- **Shared database tables as shared model:** couples contexts through schema; prefer owned data plus published contracts (`modular-monolith-architecture`, `microservices-architecture`).
+- **Shared database tables as shared model:** couples contexts through schema; prefer owned data plus published contracts (`monolith-architecture`, `microservices-architecture`).
 - **Premature microservice split** to "enforce" contexts when module boundaries would do.
 
 ## Use when / avoid when

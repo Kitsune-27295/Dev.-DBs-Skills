@@ -17,7 +17,7 @@ it('when tenant B asks for tenant A order, returns not found and no data', async
 })
 ```
 
-Also test writes: B updating or deleting A's row must change nothing (count the rows after). If the database enforces row-level security, run the test through the same role the application uses: the PostgreSQL documentation says superusers and `BYPASSRLS` roles always skip row security and table owners normally do (unless the table uses `FORCE ROW LEVEL SECURITY`), so a test run as such a role passes for the wrong reason. Policy design stays in `database-exposure`; the real, non-production test database rule stays in `SKILL.md`.
+Also test writes: B updating or deleting A's row must change nothing (count the rows after). If the database enforces row-level security, run the test through the same role the application uses: the PostgreSQL documentation says superusers and `BYPASSRLS` roles always skip row security and table owners normally do (unless the table uses `FORCE ROW LEVEL SECURITY`), so a test run as such a role passes for the wrong reason. Policy design stays in `database-audit`; the real, non-production test database rule stays in `SKILL.md`.
 
 ## If you need the database to test arithmetic, the logic is in the wrong layer
 

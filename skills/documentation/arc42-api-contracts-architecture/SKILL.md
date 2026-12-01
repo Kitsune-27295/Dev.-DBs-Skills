@@ -41,7 +41,7 @@ arc42 also offers a one-page **Canvas** for small systems. Write "just enough": 
    - **Authentication handshake**: credential in the upgrade URL, an `Authorization` header or the first frame. The token and authorization rules themselves belong to `authn-authz-guard`.
    - **Reconnection and resumption**: resume from a cursor, replay from a sequence, or restart with a gap; backoff rules.
    - **Error frames and close codes**: the exact envelope and custom close codes; HTTP error bodies follow `error-handling-problem-details`.
-   - **Ordering and delivery**: at-least-once or at-most-once, per-channel or global order, duplicates; consumer-side duplicate handling is `idempotency-fix`.
+   - **Ordering and delivery**: at-least-once or at-most-once, per-channel or global order, duplicates; consumer-side duplicate handling is `write-integrity-fix`.
    - **Backpressure**: whether a slow consumer is buffered, dropped or disconnected.
 4. **Embed contracts in the docs build.** Store `openapi.yaml` and `asyncapi.yaml` in the repo, link them from sections 3 and 5, and render them in the same pipeline (an arc42 toolchain, an OpenAPI renderer, or an event catalog). Retyping field lists in prose is the duplication `ssot-and-dry` forbids.
 

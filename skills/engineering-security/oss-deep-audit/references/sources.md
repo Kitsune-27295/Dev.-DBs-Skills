@@ -42,5 +42,5 @@ Rebuilt and re-verified 2026-11-27. "Re-read" means fetched again that day with 
 - The Cubic blog numbers and any "local-only" claim beyond SECURITY.md wording.
 - That `git -c core.hooksPath=/dev/null` is required: git does not copy hooks on clone, so it is an extra guard only.
 - Exact osv-scanner command syntax: not confirmed; check `--help`.
-- Whether `ignore-scripts` blocks every lifecycle script: not confirmed on the npm page; owned by `software-supply-chain-security`.
+- Whether `ignore-scripts` blocks every lifecycle script: not confirmed on the npm page; owned by `dependency-supply-chain`.
 - The report-folder layout is our own design; no public standard prescribes it.

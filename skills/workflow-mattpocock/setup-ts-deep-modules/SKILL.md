@@ -116,6 +116,6 @@ Then add a **context pointer** to it from the repo's agent-instructions file (`C
 ## Related skills in this pack
 
 - `codebase-design` (deep modules, seams) and `package-by-feature-component` (folder layout).
-- `modular-monolith-architecture` and `hexagonal-architecture` for layering rules to fill in the config stub.
-- `dependency-inversion-composition-root` for wiring packages together.
+- `monolith-architecture` and `hexagonal-architecture` for layering rules to fill in the config stub.
+- `solid-principles` for wiring packages together.
 - `tdd` for testing through the public interface.

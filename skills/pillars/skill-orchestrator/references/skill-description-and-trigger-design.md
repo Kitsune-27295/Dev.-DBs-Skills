@@ -2,7 +2,7 @@
 
 Sources: https://agentskills.io/specification · https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices · https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf · https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md · https://blakecrosley.com/pt-BR/guides/agent-architecture (Portuguese, paraphrased) · Last verified 2026-11-27
 
-The description is the only text the router sees before choosing. Authoring basics (structure, size, bodies) live in `agent-skills-context-engineering`; this page covers description-as-routing-condition, collisions and trigger tests.
+The description is the only text the router sees before choosing. Authoring basics (structure, size, bodies) live in `skill-creation-workflow`; this page covers description-as-routing-condition, collisions and trigger tests.
 
 ## 1. What the sources agree on
 
@@ -19,7 +19,7 @@ Write it as a predicate: capability clause + trigger clause + exclusion clause.
 ```
 Audits SQL schemas for missing constraints and risky types.
 Use when reviewing or designing tables, keys or migrations.
-Not for query tuning (use query-performance) or backups.
+Not for query tuning (use database-audit) or backups.
 ```
 
 Rules of thumb (mine, derived from the sources):

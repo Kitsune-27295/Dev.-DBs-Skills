@@ -1,6 +1,6 @@
 ---
 name: clean-architecture
-description: Keep business rules independent of frameworks, UI and database by arranging code in concentric circles (entities, use cases, interface adapters, frameworks and drivers) where source dependencies point only inward. Covers the Dependency Rule, output ports and presenters, DTOs across boundaries, test layers, a .NET project mapping and when the structure is not worth its cost. Use when designing, reviewing or refactoring a codebase for inward dependencies. For the ports-and-adapters vocabulary use `hexagonal-architecture`; for DI forms and the composition root use `dependency-inversion-composition-root`; for folder naming use `screaming-architecture`.
+description: Keep business rules independent of frameworks, UI and database by arranging code in concentric circles (entities, use cases, interface adapters, frameworks and drivers) where source dependencies point only inward. Covers the Dependency Rule, output ports and presenters, DTOs across boundaries, test layers, a .NET project mapping and when the structure is not worth its cost. Not for the ports-and-adapters vocabulary (use `hexagonal-architecture`), DI forms and the composition root (use `solid-principles`) or folder naming (use `package-by-feature-component`). Use when designing, reviewing or refactoring a codebase for inward dependencies.
 ---
 
 # Clean Architecture
@@ -20,7 +20,7 @@ One idea: organize software into concentric circles — **Entities** (enterprise
 ## The Dependency Rule (what to check on every change)
 
 1. **Inward-only source dependencies:** Nothing in an inner circle can know anything at all about something in an outer circle. No name declared in an outer circle (functions, classes, variables, ORM annotations, framework types) may be mentioned by the code in an inner circle.
-2. **Invert control across boundaries:** When a Use Case (inner) needs to call a Presenter or Database Gateway (outer), the Use Case defines an **interface (Output Port)** inside the Use Case circle, and the outer Adapter implements it (Dependency Inversion Principle; wiring and DI forms are in `dependency-inversion-composition-root`).
+2. **Invert control across boundaries:** When a Use Case (inner) needs to call a Presenter or Database Gateway (outer), the Use Case defines an **interface (Output Port)** inside the Use Case circle, and the outer Adapter implements it (Dependency Inversion Principle; wiring and DI forms are in `solid-principles`).
 3. **Pass simple, isolated data structures across boundaries:** Never pass ORM rows, database records, or raw HTTP request objects inward. Data crossing a boundary must always be simple data structures (DTOs, Request/Response models, value structs) in the form most convenient for the **inner** circle.
 4. **Frameworks are details, not the architecture:** Keep web frameworks, ORMs, and vendor SDKs in the outermost ring. Do not let framework base classes or annotations infect Entities or Use Cases.
 5. **Four circles are a schematic, not a hard limit:** You may have more than four circles if needed, provided the Dependency Rule holds: dependencies always point toward higher-level policy (inward).

@@ -7,7 +7,7 @@ description: "Keep foreign data shapes and vocabularies out of your domain model
 
 One idea: **every boundary gets its own data shape, and one translator owns the conversion, so no model leaks past the adapter that speaks it.** DTOs shape data for the wire, mappers translate, and an Anti-Corruption Layer (ACL) is a mapper-plus-port strategy for protecting your model from a foreign one. Sources and retrieval status: [references/sources.md](references/sources.md).
 
-Boundary: this skill owns boundary data shapes and translation between models and contexts. Persistence abstraction and transactions are `repository-unit-of-work`; input validation and parsing rules are `validator-input-parser`; invariants inside domain types are `value-objects-type-invariants`; error body formats are `error-handling-problem-details`; contract governance is `arc42-api-contracts-architecture`; BFF response shaping is `bff-pattern`.
+Boundary: this skill owns boundary data shapes and translation between models and contexts. Persistence abstraction and transactions are `repository-unit-of-work`; input validation and parsing rules are `validator-input-parser`; invariants inside domain types are `defensive-domain-modeling`; error body formats are `error-handling-problem-details`; contract governance is `arc42-api-contracts-architecture`; BFF response shaping is `bff-pattern`.
 
 ---
 
@@ -25,7 +25,7 @@ Boundary: this skill owns boundary data shapes and translation between models an
 2. **Never expose domain or ORM entities** across a boundary; schema refactors would become breaking API changes and lazy graphs leak.
 3. **Data only**: no behavior and no invariants. Shape checks happen at the edge (`validator-input-parser`); invariants live in the domain.
 4. **Whitelist inbound fields** to prevent mass assignment (`never-trust-the-client`).
-5. Flat and coarse-grained over the wire; derive or generate from the contract to keep a single source of truth (`pragmatic-solid-and-ssot`).
+5. Flat and coarse-grained over the wire; derive or generate from the contract to keep a single source of truth (`solid-principles`).
 6. **Do not add DTOs inside one process with no boundary.** Copying an entity into an identical DTO is ceremony. A boundary means HTTP, queue, RPC, or a deliberately hidden inner model.
 7. Do not confuse a DTO with a DDD Value Object (Fowler notes the historical naming clash).
 

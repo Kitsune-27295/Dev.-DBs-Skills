@@ -23,7 +23,7 @@ Ideal job is fire-and-forget. If the caller needs outcome: status endpoint + pol
 
 ## Idempotency sketch
 
-Rules (key, same-transaction marker, upserts) are in section 3 of `SKILL.md`; deep dive in `idempotency-fix`.
+Rules (key, same-transaction marker, upserts) are in section 3 of `SKILL.md`; deep dive in `write-integrity-fix`.
 
 ```python
 def handle(msg):

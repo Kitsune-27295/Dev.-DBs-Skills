@@ -1,13 +1,13 @@
 ---
 name: ops-safety
-description: "Two operational disciplines for agents. (1) A destructive-action gate: before rm, drop, truncate, purge, force-push, bulk delete or any production write, stop and show a recoverability card (what is lost, is there a verified backup and restore path, blast radius, rollback) and wait for an explicit human yes; a written convention is not enforcement. (2) Measure before you fix: for slow, stale, stuck or timed-out alerts, time-box one measurement before changing any timeout or code, and tell needs more time apart from is wedged. Not for installing hooks that block git commands (`git-guardrails-claude-code`) or proving backups restore (`backup-restore-drill`). Use when about to run a destructive or irreversible command, touch production data, or answer a freshness, timeout or stuck-job alert."
+description: "Two operational disciplines for agents. (1) A destructive-action gate: before rm, drop, truncate, purge, force-push, bulk delete or any production write, stop and show a recoverability card (what is lost, is there a verified backup and restore path, blast radius, rollback) and wait for an explicit human yes; a written convention is not enforcement. (2) Measure before you fix: for slow, stale, stuck or timed-out alerts, time-box one measurement before changing any timeout or code, and tell needs more time apart from is wedged. Not for installing hooks that block git commands (`git-guardrails-claude-code`) or proving backups restore (`database-audit`). Use when about to run a destructive or irreversible command, touch production data, or answer a freshness, timeout or stuck-job alert."
 ---
 
 # Ops Safety: Gate Destruction, Measure Before Fixing
 
 One idea: an operation you cannot undo needs a human decision made with the facts on the table, and an alert about time needs a stopwatch before it gets a fix. Both are cheap to do first and expensive to skip. The incidents behind them (a wiped production data directory with no usable quick restore; fleets of machines sent to disk erasure by an automation that read an empty filter as "everything") are in [references/sources.md](references/sources.md).
 
-Boundary: this skill is the decision gate and the first measurement. Setting up and testing backups belongs to `backup-restore-drill`; blocking git commands mechanically belongs to `git-guardrails-claude-code`; force-push mechanics belong to `git-atomic-commits`; who can reach which table belongs to `database-exposure`; schema changes and environment separation belong to `migrations-and-environments`; proving the fix worked belongs to `verification-loop`; root-causing a real defect belongs to `diagnosing-bugs`.
+Boundary: this skill is the decision gate and the first measurement. Setting up and testing backups belongs to `database-audit`; blocking git commands mechanically belongs to `git-guardrails-claude-code`; force-push mechanics belong to `git-commits-and-prs`; who can reach which table belongs to `database-audit`; schema changes and environment separation belong to `database-audit`; proving the fix worked belongs to `verification-loop`; root-causing a real defect belongs to `diagnosing-bugs`.
 
 ---
 
@@ -67,7 +67,7 @@ Proceed? Reply "yes" to run exactly the action above.
 
 Rules for the card:
 
-- "A backup exists" is a claim, not a fact, until a restore from it has been seen to work. A backup nobody has restored goes on the card as "never tested". See `backup-restore-drill`.
+- "A backup exists" is a claim, not a fact, until a restore from it has been seen to work. A backup nobody has restored goes on the card as "never tested". See `database-audit`.
 - A replica is not a backup: it replicates the deletion.
 - Name what you could not verify. "I could not confirm which host this shell is on" is a line on the card, and it blocks the yes.
 - Offer a safer option every time (dry run, narrower filter, move to a holding location, snapshot first).
@@ -93,7 +93,7 @@ Rules for the card:
 4. Write a short log entry: what, how many, where, when, recovery path. Do not paste secrets or row contents.
 5. Verify the outcome with a fresh read (`verification-loop`) and say what was deleted and what was not.
 
-For force-push use `--force-with-lease` with an explicit expected value, never plain `--force`; see `git-atomic-commits`. A lease protects against overwriting commits you have not seen. It does not make the push reversible.
+For force-push use `--force-with-lease` with an explicit expected value, never plain `--force`; see `git-commits-and-prs`. A lease protects against overwriting commits you have not seen. It does not make the push reversible.
 
 ---
 

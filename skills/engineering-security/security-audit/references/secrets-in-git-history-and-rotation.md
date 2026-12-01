@@ -37,7 +37,7 @@ Related ideas from the OWASP guidance: prefer short-lived credentials and OIDC-b
 
 ## Client-bundle variant
 
-Anything inlined into a front-end build is readable by every visitor. Audit the built output or the build config, not only `.env` files. Naming conventions that expose a variable to the client (framework prefixes) are a quick grep target.
+Anything inlined into a front-end build is readable by every visitor. Audit the built output or the build config, not only `.env` files. Framework prefixes that expose a variable to the client are a quick grep target (list owned by `never-trust-the-client`).
 
 ## Example search plan (read-only)
 

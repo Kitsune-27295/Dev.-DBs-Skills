@@ -65,7 +65,7 @@ Every URL below was re-fetched on 2026-11-27 (WebFetch; Firecrawl unavailable). 
 
 - Re-confirmed against the memory page: 200-line target, four-hop imports, AGENTS.md rules (v2.1.277+, `instructionFiles` values, `CLAUDE.local.md` counts), 4 MiB launch cap, on-demand per-file limits (40,000 / 200,000 / 150,000 characters), `/doctor prompt-audit` (v2.1.283+), 200 lines or 25KB for the auto memory index, external-import approval.
 - Re-confirmed against best-practices: only command, http and `mcp_tool` hooks are deterministic; emphasis makes Claude over-apply a rule; the Stop hook block cap.
-- Re-confirmed against the agentskills spec: name also forbids a leading, trailing or doubled hyphen (owned by `agent-skills-context-engineering`); 100-token metadata and 5000-token body are recommendations.
+- Re-confirmed against the agentskills spec: name also forbids a leading, trailing or doubled hyphen (owned by `skill-creation-workflow`); 100-token metadata and 5000-token body are recommendations.
 - Karpathy repository: README ends with an MIT notice and calls itself "derived from"; install commands name another owner. No LICENSE file was re-checked.
 - Several secondary pages returned pasted text only; they were not independently reachable.
 

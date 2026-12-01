@@ -1,6 +1,6 @@
 ---
 name: pipes-and-filters-pattern
-description: Split a multi-step processing job into single-purpose filters joined by pipes, and decide whether the pipes stay in-process or become queues: filter contracts, safe reordering, throughput limits, backpressure, ordering, payload size (claim check), per-filter permissions, and what to do with a failing item. Use when designing, reviewing or refactoring an ETL, document or RAG indexing, media, message-transformation or request-middleware flow into a pipeline, or when asked whether stages deserve their own queue. Not for the queue worker itself (use `background-worker-job-scheduler`), duplicate-safe handlers (`idempotency-fix`), or cross-service transactions (`saga-transactional-outbox-pattern`).
+description: Split a multi-step processing job into single-purpose filters joined by pipes, and decide whether the pipes stay in-process or become queues: filter contracts, safe reordering, throughput limits, backpressure, ordering, payload size (claim check), per-filter permissions, and what to do with a failing item. Not for the queue worker itself (use `background-worker-job-scheduler`), duplicate-safe handlers (`write-integrity-fix`), or cross-service transactions (`saga-transactional-outbox-pattern`). Use when designing, reviewing or refactoring an ETL, document or RAG indexing, media, message-transformation or request-middleware flow into a pipeline, or when asked whether stages deserve their own queue.
 ---
 
 # Pipes and Filters (Pipeline) Pattern
@@ -28,7 +28,7 @@ One idea: break a processing task into filters that each do one thing, connect t
 6. **Ordering is not free.** Parallel instances and retries reorder messages. Prefer order-insensitive filters; otherwise group by a business key and preserve order at every stage.
 7. **Large payloads: claim check.** Check pipe size limits; storing data separately adds storage, retrieval and cleanup duties.
 8. **Least privilege per filter.** Filters in one process or function app share a security boundary; use separate hosting and identities when permissions differ.
-9. **Failure handling is part of the design.** Retry transient faults with delay and a cap (`circuit-breaker-retry-telemetry`); park invalid or exhausted items visibly (`background-worker-job-scheduler`); a failed late step that must undo earlier business effects needs compensating transactions that record completed steps, not a pipeline rollback; give every item a tracking id logged by every filter. A filter may emit its result and crash before acknowledging, so each must be idempotent (`idempotency-fix`).
+9. **Failure handling is part of the design.** Retry transient faults with delay and a cap (`circuit-breaker-retry-telemetry`); park invalid or exhausted items visibly (`background-worker-job-scheduler`); a failed late step that must undo earlier business effects needs compensating transactions that record completed steps, not a pipeline rollback; give every item a tracking id logged by every filter. A filter may emit its result and crash before acknowledging, so each must be idempotent (`write-integrity-fix`).
 
 ## 3. Building order
 

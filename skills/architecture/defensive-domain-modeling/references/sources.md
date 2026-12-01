@@ -1,4 +1,8 @@
-# Sources — Defensive Domain Modeling & Type-Safe Flows
+# Sources: Defensive Domain Modeling (incl. Value Objects and type invariants)
+
+One section per origin skill.
+
+## Origin: defensive-domain-modeling
 
 Every URL below was re-checked on 2026-11-27 with WebFetch.
 
@@ -15,10 +19,32 @@ Every URL below was re-checked on 2026-11-27 with WebFetch.
 | [Scott Wlaschin — Railway Oriented Programming](https://fsharpforfunandprofit.com/rop/) | 200 OK | bind, Kleisli, map, tee, `&&&` parallel validation; "don't take it to extremes" warning. tryCatch, doubleMap and plus are not on this page. |
 | [Scott Wlaschin — A Recipe for a Functional App (Part 2)](https://fsharpforfunandprofit.com/posts/recipe-part2/) | 200 OK | `plus`/`&&&` validation, `doubleMap`, `tee` + `tryCatch` around a database step. |
 
-## Reading limits
+### Reading limits
 Pages were summarized by a fetch tool, not read verbatim. TypeScript snippets are the skill's own.
 
-## Claims not adopted as fact
+### Claims not adopted as fact
 - Nat Pryce's fluency/value-object exception to Demeter (C2 page unreadable): kept only as "common reading".
 - Wrapping primitives as `String50`-style single-case types and the legacy-record state: not on the pages read; marked as own advice.
 - The term "boolean blindness" and "primitive obsession" are not used on the cited King and Fowler pages.
+
+## Origin: value-objects-type-invariants
+
+Every URL below was checked during skill authoring (re-fetched 2026-11-27; first authored 2026-11-23).
+
+Note: Firecrawl had no credits on the verification date, so pages were read through WebFetch (markdown conversion plus extraction by a small model). Content is paraphrased from those extractions.
+
+| Source | Retrieved status | What it contributed |
+|---|---|---|
+| https://martinfowler.com/bliki/ValueObject.html | 200 OK (WebFetch, 2026-11-27) | Definition (equal by property values), equality in Clojure/Java/Ruby/JS, aliasing bug with dates, immutability via no setters / Object.freeze / copy-on-assign, contextual value vs reference (address), small-object guidance (phone number, money, range), DTO terminology clash, Range exercise |
+| https://martinfowler.com/eaaCatalog/money.html | 200 OK (WebFetch, 2026-11-27) | Only a brief overview: money not first-class, currency mixing problem, rounding to smallest unit losing pennies, Money class as solution, pointer to PoEAA ch. 18. Allocation/minor-unit details are NOT on this page; they appear in the skill marked as background knowledge / own synthesis |
+| https://fsharpforfunandprofit.com/posts/designing-with-types-making-illegal-states-unrepresentable/ | 200 OK (WebFetch, 2026-11-27) | Contact example (email or postal or both), over-strict vs over-loose modeling, union redesign, helper functions returning option, update across three cases, warning on unsafe `.Value`, benefits (rule documented, compile-time breaks on rule change). Re-checked 2026-11-27: the post has no verification-workflow example and no state machine (a later post in the series is named but unread), so the email-verified example is own illustration |
+
+### Reading limits
+
+Pages were read as small-model extractions, not line by line; wording is paraphrased. PoEAA chapter 18 was not read. No scripts in this skill.
+
+### Claims not adopted as fact
+
+- Allocation algorithm, minor-unit representation, currency scale table (JPY 0, EUR 2, KWD 3), rounding-mode advice: background knowledge or own synthesis, not from the Money catalog page.
+- Range operations list and "value objects anchor simplifying refactorings": not re-confirmed on the ValueObject page.
+- State-per-type as an operation-level extension: own extension beyond the F# post.

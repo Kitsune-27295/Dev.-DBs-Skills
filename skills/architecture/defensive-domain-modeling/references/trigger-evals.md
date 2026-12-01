@@ -1,13 +1,24 @@
-# Trigger Evals
+# Trigger Evals: defensive-domain-modeling
 
-Last verified 2026-11-27
+Last verified 2026-11-27 (near-misses between the two modes added at merge)
 
-Should trigger `defensive-domain-modeling`:
+## Should trigger: defensive modeling, parsing, Tell Don't Ask
 1. "Our Order class has isPaid, paidAt and receiptId all optional and bugs keep appearing. Redesign it so bad combinations cannot exist."
 2. "Callers do order.getCustomer().getWallet().withdraw(x). How should I restructure this?"
 3. "Refactor validateEmail(): void plus non-null assertions into something where the compiler carries the proof."
 
-Near misses (expected skill):
+## Should trigger: Value Objects, Money, state-shaped types
+1. "Our invoice split divides by 3 and rounds each share, and the total is off by a cent."
+2. "This `User` has `isVerified`, `verifiedAt?` and `token?`; can the type prevent bad combinations?"
+3. "Make `DateRange` immutable with proper equality so it works in a Set."
+
+## Near misses between the two modes (both stay here)
+1. "Wrap our ids and emails in types and make sure they are parsed at the edge, not just validated." -> `defensive-domain-modeling` (parse section, then value-object reference)
+2. "Is a phone number a value object, and where should its validation live?" -> `defensive-domain-modeling`
+
+## Near misses (other skills)
 1. "Add allowlist and size-limit validation to our webhook endpoint." -> `validator-input-parser`
-2. "Design a Money value object with rounding and allocation." -> `value-objects-type-invariants`
-3. "Return RFC 9457 problem details for domain errors." -> `error-handling-problem-details`
+2. "Return RFC 9457 problem details for domain errors." -> `error-handling-problem-details`
+3. "Make the DB reject negative amounts and null currencies." -> `database-audit`
+4. "Model the order lifecycle with guards and transitions." -> `state-machine-workflow-engine`
+5. "Chain fallible steps with bind/map and a Result type." -> `error-handling-problem-details`

@@ -7,7 +7,7 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
 
 ## Steps
 
-1. If a `writing-for-agents` skill is available, call the Skill tool with it for the writing style guide; otherwise follow `agent-skills-context-engineering`.
+1. If a `writing-for-agents` skill is available, call the Skill tool with it for the writing style guide; otherwise follow `skill-creation-workflow`.
 
 2. Read the primary sources for the session the user specifies. This may mean searching through session logs on this machine. If the user doesn't specify a session, default to the current one.
 
@@ -44,7 +44,7 @@ You have access to several files in the repo:
 
 ## Related skills in this pack
 
-- `agent-skills-context-engineering`: steering-file and context hygiene.
+- `context-and-harness-engineering`: steering-file and context hygiene.
 - `code-review`: the review stage the retrospective feeds.
 - `handoff`: carry a session's state into a fresh one.
 - `skill-orchestrator`: choosing the next skill.

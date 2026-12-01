@@ -8,6 +8,6 @@ Last verified 2026-11-27
 3. "Set up apps/ and packages/ with CODEOWNERS and CI that only runs affected tests." - this skill.
 
 ## Near-misses
-1. "Rename src/ folders so they show it is a billing system." - `screaming-architecture`.
+1. "Rename src/ folders so they show it is a billing system." - `package-by-feature-component`.
 2. "Reorganize controllers/services/repositories inside our API." - `package-by-feature-component`.
-3. "Enforce module boundaries and schema isolation inside one deployable." - `modular-monolith-architecture`.
+3. "Enforce module boundaries and schema isolation inside one deployable." - `monolith-architecture`.

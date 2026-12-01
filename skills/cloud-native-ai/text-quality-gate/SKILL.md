@@ -7,7 +7,7 @@ description: "Design a deterministic quality gate for generated text (docs, comm
 
 One idea: a style rule in an instruction file is **advisory** and fails exactly where the writer does not think it is writing; a **gate** is a small deterministic script on the output path that refuses the text and names the offending lines, so the rewrite is targeted and nothing depends on memory. Sources and claims: [references/sources.md](references/sources.md).
 
-Boundary: this skill designs the gate. Which instruction files exist and which rules are enforced versus advisory is the job of `skill-orchestrator`; how to write code comments and names is `clean-code-for-agents`; commit structure and Conventional Commits are `git-atomic-commits`; how documentation is organized is `diataxis-documentation-architecture`. The gate only checks surface patterns in text those skills already govern.
+Boundary: this skill designs the gate. Which instruction files exist and which rules are enforced versus advisory is the job of `skill-orchestrator`; how to write code comments and names is `clean-code-for-agents`; commit structure and Conventional Commits are `git-commits-and-prs`; how documentation is organized is `diataxis-documentation-architecture`. The gate only checks surface patterns in text those skills already govern.
 
 ---
 

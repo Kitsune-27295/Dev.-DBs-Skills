@@ -36,6 +36,6 @@ Keep the one that backs a constraint or is referenced by the application, then p
 
 - Require a long, representative reset window and a replica check before listing any index as droppable.
 - For an invalid index, offer the owner both options, rebuild concurrently or drop, and cite the failed-build cause if a log shows it.
-- Tie a missing-FK-index proposal to evidence (parent delete rate, child row count; the docs say the declaration creates no index on the referencing columns and one is often a good idea); design questions belong to `schema-and-constraints`.
-- Send statement-level cost questions to `query-performance`; cross-database exposure and backup questions to `database-audit`.
+- Tie a missing-FK-index proposal to evidence (parent delete rate, child row count; the docs say the declaration creates no index on the referencing columns and one is often a good idea); design questions belong to `database-audit`.
+- Send statement-level cost questions to `database-audit`; cross-database exposure and backup questions to `database-audit`.
 - State that the duplicate script does not report prefix-redundant indexes.

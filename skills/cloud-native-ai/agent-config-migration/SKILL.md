@@ -1,13 +1,13 @@
 ---
 name: agent-config-migration
-description: "Migrate settings, instructions, skills, commands and MCP servers from one coding agent's configuration format to another's safely: read-only discovery, classify each item as clean, lossy or not convertible, show the plan and get confirmation, write one new self-contained bundle that can be removed in one step, never modify the sources, never print secrets, verify the result. Covers the portable pieces (AGENTS.md, the Agent Skills format, MCP server definitions), the non-portable ones (permissions, hooks, per-tool settings), environment-variable syntax differences, name clashes, scope surprises and a manifest for undo. Use when moving from one coding agent to another, importing a teammate's or an old setup, syncing config across tools, or writing an import command. For deciding what belongs in instruction files use skill-orchestrator; for skill structure use agent-skills-context-engineering."
+description: "Migrate settings, instructions, skills, commands and MCP servers from one coding agent's configuration format to another's safely: read-only discovery, classify each item as clean, lossy or not convertible, show the plan and get confirmation, write one new self-contained bundle that can be removed in one step, never modify the sources, never print secrets, verify the result. Covers the portable pieces (AGENTS.md, the Agent Skills format, MCP server definitions), the non-portable ones (permissions, hooks, per-tool settings), environment-variable syntax differences, name clashes, scope surprises and a manifest for undo. Use when moving from one coding agent to another, importing a teammate's or an old setup, syncing config across tools, or writing an import command. For deciding what belongs in instruction files use skill-orchestrator; for skill structure use skill-creation-workflow."
 ---
 
 # Agent Config Migration
 
 One idea: a migration is a **read-only discovery, a reviewed plan and a new, removable bundle**; the source configuration is never edited, nothing is written before the user confirms, and whatever cannot be converted is reported instead of guessed. Sources and claims: [references/sources.md](references/sources.md).
 
-Boundary: which instruction files should exist, how long they should be, and which rules must be enforced by hooks or permissions belongs to `skill-orchestrator` (including the AGENTS.md standard and interoperability); do not restate that here. How a skill is structured, loaded and kept lean belongs to `agent-skills-context-engineering`. This skill owns the migration procedure and the mapping between formats.
+Boundary: which instruction files should exist, how long they should be, and which rules must be enforced by hooks or permissions belongs to `skill-orchestrator` (including the AGENTS.md standard and interoperability); do not restate that here. How a skill is structured, loaded and kept lean belongs to `skill-creation-workflow`. This skill owns the migration procedure and the mapping between formats.
 
 ---
 

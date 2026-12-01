@@ -1,13 +1,13 @@
 ---
 name: repository-unit-of-work
-description: "Decide how the domain loads and saves aggregates and where a transaction starts and ends: one Repository per aggregate root (not per table) with a domain-owned collection-like interface, one Unit of Work commit per use case issued by the application layer, ORM contexts as built-in UoW, reads served by query services, in-memory fakes proven by contract tests. Use when adding or reviewing repositories, DbContext or session scoping, transaction boundaries, generic-repository debates, or persistence details leaking into domain code; not for SQL tuning (query-performance), schema design (schema-and-constraints) or debugging a failing transaction (transaction-fix)."
+description: "Decide how the domain loads and saves aggregates and where a transaction starts and ends: one Repository per aggregate root (not per table) with a domain-owned collection-like interface, one Unit of Work commit per use case issued by the application layer, ORM contexts as built-in UoW, reads served by query services, in-memory fakes proven by contract tests. Use when adding or reviewing repositories, DbContext or session scoping, transaction boundaries, generic-repository debates, or persistence details leaking into domain code; not for SQL tuning (database-audit), schema design (database-audit) or debugging a failing transaction (write-integrity-fix)."
 ---
 
 # Repository & Unit of Work
 
 One idea: **the domain talks to a collection-like abstraction of aggregates, and one Unit of Work decides when that in-memory work becomes a single transaction.** Everything else (SQL dialect, ORM, caching) is an adapter detail. Sources, statuses and claims not adopted: [references/sources.md](references/sources.md).
 
-Boundary: this skill owns the persistence abstraction and transaction scope. SQL tuning is `query-performance`; schema and constraints are `schema-and-constraints`; diagnosing a broken transaction is `transaction-fix`; boundary data shapes and model translation are `dto-mapper-anti-corruption-layer`; command/query split itself is `cqrs-pattern`; port/adapter structure is `hexagonal-architecture` and `clean-architecture`.
+Boundary: this skill owns the persistence abstraction and transaction scope. SQL tuning is `database-audit`; schema and constraints are `database-audit`; diagnosing a broken transaction is `write-integrity-fix`; boundary data shapes and model translation are `dto-mapper-anti-corruption-layer`; command/query split itself is `cqrs-pattern`; port/adapter structure is `hexagonal-architecture` and `clean-architecture`.
 
 ---
 
@@ -39,7 +39,7 @@ Microsoft's guide states that EF's `DbContext` already implements both patterns 
 | Modify one aggregate per transaction by default | Aggregate = consistency boundary; cross-aggregate effects go through domain events (`saga-transactional-outbox-pattern`) |
 | Write outbox rows/events in the same unit | Atomic state + message |
 | Never hold a unit across user think time or remote calls | Locks and stale data |
-| Retry the whole unit on transient/optimistic conflicts, idempotently | `idempotency-fix` |
+| Retry the whole unit on transient/optimistic conflicts, idempotently | `write-integrity-fix` |
 | Use version/concurrency tokens for contested aggregates | Lost-update protection |
 
 ```
@@ -63,7 +63,7 @@ Queries change no state, so use query services or read models (plain SQL, projec
 
 ## 6. Placement in Microservices
 
-- Each service owns its database; repositories exist only for that service's aggregates (`microservices-architecture`, `soa-vs-microservices-architecture`).
+- Each service owns its database; repositories exist only for that service's aggregates (`microservices-architecture`).
 - Never a repository over another service's tables; call its API through an adapter that translates models (`dto-mapper-anti-corruption-layer`).
 - Domain entities are not API payloads; translate at the boundary.
 

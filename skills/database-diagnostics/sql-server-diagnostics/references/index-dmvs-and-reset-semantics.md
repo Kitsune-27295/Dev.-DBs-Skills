@@ -2,7 +2,7 @@
 
 Sources: https://learn.microsoft.com/en-us/sql/relational-databases/indexes/tune-nonclustered-missing-index-suggestions · https://learn.microsoft.com/en-us/sql/relational-databases/system-dynamic-management-views/sys-dm-db-missing-index-group-stats-transact-sql · https://learn.microsoft.com/en-us/sql/relational-databases/system-dynamic-management-views/sys-dm-db-index-usage-stats-transact-sql · Last verified 2026-11-27
 
-Scripts covered: `indexes/missing_indexes`, `indexes/unused_indexes`, `indexes/index_fragmentation` (only the pointer in section 4), `indexes/vector_indexes` (2025). This is analysis of what the numbers mean; the generic index-design side belongs to `query-performance`.
+Scripts covered: `indexes/missing_indexes`, `indexes/unused_indexes`, `indexes/index_fragmentation` (only the pointer in section 4), `indexes/vector_indexes` (2025). This is analysis of what the numbers mean; the generic index-design side belongs to `database-audit`.
 
 ## 1. Missing-index DMVs
 
@@ -60,4 +60,4 @@ A looks bigger by impact and frequency but each query is cheap; B is expensive a
 - Before suggesting `CREATE INDEX`, list existing indexes on that table and propose a merged definition; hand the statement to the owner.
 - For unused indexes require at least one full business cycle of uptime, check constraint use, and say "candidate", not "drop".
 - Treat an empty missing-index result as "nothing recorded" (restart, recent index changes, or the 600-group cap), not as proof the schema is well indexed.
-- Route generic design questions (covering index, selectivity) to `query-performance`; keep this skill to reading the SQL Server DMV output.
+- Route generic design questions (covering index, selectivity) to `database-audit`; keep this skill to reading the SQL Server DMV output.

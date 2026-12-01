@@ -1,13 +1,13 @@
 ---
 name: multi-agent-coordination
-description: "Run several agents on one parallelizable task without losing control: first decide whether multi-agent is worth its cost, then use a coordinator that delegates and judges but never does the work, a shared append-only board with sequence numbers, named roles, disjoint file ownership, a stall monitor, independent cross-review, merge rulings, stop conditions and cost caps. Vendor-neutral. Not for choosing model tier, effort or one delegation brief (use `model-effort-routing`), for picking an orchestration topology inside an LLM application (use `agentic-rag-architecture`) or for durable memory between sessions (use `agent-session-memory`). Use when splitting work across parallel subagents or teammates, designing a swarm or agent team, or when a multi-agent run stalls, collides on files or overspends."
+description: "Run several agents on one parallelizable task without losing control: first decide whether multi-agent is worth its cost, then use a coordinator that delegates and judges but never does the work, a shared append-only board with sequence numbers, named roles, disjoint file ownership, a stall monitor, independent cross-review, merge rulings, stop conditions and cost caps. Vendor-neutral. Not for choosing model tier, effort or one delegation brief (use `model-effort-routing`), for picking an orchestration topology inside an LLM application (use `agentic-rag-architecture`) or for durable memory between sessions (use `agent-memory`). Use when splitting work across parallel subagents or teammates, designing a swarm or agent team, or when a multi-agent run stalls, collides on files or overspends."
 ---
 
 # Multi-Agent Coordination
 
 One idea: several agents are worth their cost only when the work splits into pieces that can truly proceed independently; then one **coordinator delegates and judges but never does the work**, and the group runs on a shared append-only **board**, disjoint **file ownership**, a **stall monitor**, independent **cross-review**, explicit **merge rules** and hard **stop conditions**. Everything else (more agents, more chat) is overhead. Sources and claims: [references/sources.md](references/sources.md).
 
-Boundaries (one owner per rule): `model-effort-routing` owns model tier, effort, the minimum delegation brief, escalation and the cost-cap numbers; this skill only adds the group protocol on top and never restates them. `skill-orchestrator` decides which skills and instructions apply at task start. `agent-session-memory` owns durable memory and handoff between sessions. `verification-loop` owns acceptance criteria, the evidence ledger and the completion states.
+Boundaries (one owner per rule): `model-effort-routing` owns model tier, effort, the minimum delegation brief, escalation and the cost-cap numbers; this skill only adds the group protocol on top and never restates them. `skill-orchestrator` decides which skills and instructions apply at task start. `agent-memory` owns durable memory and handoff between sessions. `verification-loop` owns acceptance criteria, the evidence ledger and the completion states.
 
 ---
 

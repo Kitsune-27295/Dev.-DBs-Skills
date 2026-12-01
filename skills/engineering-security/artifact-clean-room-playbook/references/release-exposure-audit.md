@@ -2,7 +2,7 @@
 
 Read when auditing a build you ship, or one you are authorized to audit. Script: `scripts/exposure_checks.py`. Sources: [sources.md](sources.md) · Last verified 2026-11-30
 
-The question is narrow: **what does this packaged build give to anyone who downloads it?** It is not a vulnerability scan of your code (`security-audit`), nor of your dependencies (`software-supply-chain-security`), nor a threat model (`threat-modeling`). It is also not a grade: there is no pass verdict, because a clean run only says these checks did not see these exposures in this coverage.
+The question is narrow: **what does this packaged build give to anyone who downloads it?** It is not a vulnerability scan of your code (`security-audit`), nor of your dependencies (`dependency-supply-chain`), nor a threat model (`threat-modeling`). It is also not a grade: there is no pass verdict, because a clean run only says these checks did not see these exposures in this coverage.
 
 ## 1. Run it
 
@@ -47,7 +47,7 @@ Remediations are fixed text in the script output, so a report and a ticket carry
 ## 4. Reading results well
 
 - **Payload extractable** is informational by design: an Electron app's code is readable. The remediation is to keep secrets and licence logic server-side, not to hide the archive.
-- **Credential markers** are shapes, not proof of validity. A public client identifier or an example key is a false positive; a live key is an incident: rotate and revoke before removing it from the build, then look for the same key in history and logs (`database-exposure` for git history).
+- **Credential markers** are shapes, not proof of validity. A public client identifier or an example key is a false positive; a live key is an incident: rotate and revoke before removing it from the build, then look for the same key in history and logs (`database-audit` for git history).
 - **PE paths and Go paths** reveal the build machine layout and sometimes a user name; they are low risk alone and useful to an attacker mapping your environment.
 - **Fuses** are read from a sentinel in the main binary and written from public documentation: check the result against the framework version you ship. A `removed` fuse is `unknown`.
 - A `not_observed` for a binary larger than the cap is not a statement about the unread part.

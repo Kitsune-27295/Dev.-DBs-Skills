@@ -6,11 +6,11 @@ Sources: author's handout https://manodeyvin.com.br/p/banco-de-dados-fundamentos
 
 | Step | Area (skill) | Rationale |
 |---|---|---|
-| 1 | Open door (`database-exposure`) | Handout: a leak cannot be undone |
-| 2 | Backup (`backup-restore-drill`) | Safety net for the fixes that follow (the video's framing; unconfirmed this round) |
-| 3 | Monthly bill (`database-cost-guard`) | Handout: matters when the database charges per read |
-| 4-6 | Transaction, constraints, migrations (`transaction-fix`, `schema-and-constraints`, `migrations-and-environments`) | Handout lists them as one block (its prompts 2, 1 and 6); this skill orders them as the video does |
-| 7 | Performance (`query-performance`) | Handout: last, after the house is in order |
+| 1 | Open door ([area-exposure.md](area-exposure.md)) | Handout: a leak cannot be undone |
+| 2 | Backup ([area-backups.md](area-backups.md)) | Safety net for the fixes that follow (the video's framing; unconfirmed this round) |
+| 3 | Monthly bill ([area-cost.md](area-cost.md)) | Handout: matters when the database charges per read |
+| 4-6 | Transaction, constraints, migrations (`write-integrity-fix`, [area-schema.md](area-schema.md), [area-migrations.md](area-migrations.md)) | Handout lists them as one block (its prompts 2, 1 and 6); this skill orders them as the video does |
+| 7 | Performance ([area-query-performance.md](area-query-performance.md)) | Handout: last, after the house is in order |
 
 Underlying logic (restated): irreversible harms first (leak, data loss), then silent recurring harms (cost), then correctness, then speed. Backup precedes the fixes because every later fix touches the schema or data.
 
@@ -36,5 +36,5 @@ The evidence column and the "not applicable" label are this skill's additions to
 
 ## How an agent should apply this
 
-- Follow `SKILL.md` (steps, run order, rules); this file adds the rationale and the report shape.
+- Follow `SKILL.md` (router, run order, rules); this file adds the rationale and the report shape.
 - Quote the lesson's statistics only as the author's claims.

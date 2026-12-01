@@ -2,7 +2,7 @@
 
 Sources: https://top10.owasp.org/2025/A01_2025-Broken_Access_Control · https://top10.owasp.org/2021/A01_2021-Broken_Access_Control · https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization · https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html · https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html · Last verified 2026-11-27
 
-`SKILL.md` names the five classes and the audit rules. This file adds, per class, how the flaw shows up in generated code, a cheap way to confirm it, and what usually turns out to be a false positive. Boundary: fixing is `never-trust-the-client`; a database reachable over an API is `database-exposure`; ordering fixes against other concerns is `fundamentals-audit`; a full supply-chain or dependency deep dive is `oss-deep-audit`.
+`SKILL.md` names the five classes and the audit rules. This file adds, per class, how the flaw shows up in generated code, a cheap way to confirm it, and what usually turns out to be a false positive. Boundary: fixing is `never-trust-the-client`; a database reachable over an API is `database-audit`; ordering fixes against other concerns is `fundamentals-audit`; a full supply-chain or dependency deep dive is `oss-deep-audit`.
 
 ## Why the pattern repeats
 

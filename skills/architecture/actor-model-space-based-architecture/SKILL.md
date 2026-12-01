@@ -1,6 +1,6 @@
 ---
 name: actor-model-space-based-architecture
-description: Design or review stateful systems built on isolated actors (Akka, Orleans virtual actors and grains) or on Space-Based Architecture (processing units plus an in-memory data grid that keeps the database off the hot path). Covers message isolation, supervision versus domain errors, grain lifecycle, mailbox limits and when the model does not fit. Use when millions of independent entities, or write spikes that crush one database, need concurrency without locks. For list or search screens over actors use `cqrs-pattern`; for broker-based messaging use `event-driven-architecture`; for choosing among styles generally use `architecture-decision-trees-tradeoffs`.
+description: Design or review stateful systems built on isolated actors (Akka, Orleans virtual actors and grains) or on Space-Based Architecture (processing units plus an in-memory data grid that keeps the database off the hot path). Covers message isolation, supervision versus domain errors, grain lifecycle, mailbox limits and when the model does not fit. Not for list or search screens over actors (use `cqrs-pattern`), broker-based messaging (use `event-driven-architecture`) or choosing among styles generally (use `architecture-decision-trees-tradeoffs`). Use when millions of independent entities, or write spikes that crush one database, need concurrency without locks.
 ---
 
 # Actor Model & Space-Based Architecture

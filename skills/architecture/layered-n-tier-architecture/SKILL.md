@@ -45,7 +45,7 @@ One idea: separate responsibilities into horizontal **logical layers** where dep
 | Presentation layer | route / controller test | mocked or fake Business layer (verify status codes, auth, payload validation) |
 | Physical tiers (end-to-end) | smoke / system test | one happy path and one failure path across the real deployment boundary |
 
-Enforce rule 1 automatically with an import-graph check (for example `dependency-cruiser`, `ArchUnit`) so upward imports fail CI; tool setup is owned by `clean-architecture` and `modular-monolith-architecture`.
+Enforce rule 1 automatically with an import-graph check (for example `dependency-cruiser`, `ArchUnit`) so upward imports fail CI; tool setup is owned by `clean-architecture` and `monolith-architecture`.
 
 ## When it earns its keep
 

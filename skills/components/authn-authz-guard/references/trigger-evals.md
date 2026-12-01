@@ -10,4 +10,4 @@ Last verified 2026-11-27. Hand-written prompts; not run against a host.
 ## Near-miss (belongs to a neighbor)
 1. "Audit this vibe-coded app for the most common launch-blocking flaws." -> `security-audit`
 2. "The browser computes the discount and sends the final price; move that to the server." -> `never-trust-the-client`
-3. "Is our Postgres port exposed, and are the public tables readable?" -> `database-exposure`
+3. "Is our Postgres port exposed, and are the public tables readable?" -> `database-audit`

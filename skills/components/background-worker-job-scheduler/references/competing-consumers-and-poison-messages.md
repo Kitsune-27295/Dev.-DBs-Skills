@@ -58,7 +58,7 @@ More consumers only help while downstream capacity exists. Cap max concurrency p
 
 ## Relationship to neighbors
 
-Reliable publication of the message after a DB commit is the outbox problem: `saga-transactional-outbox-pattern`. Broker topology, events vs commands: `event-driven-architecture`. Race conditions between consumers touching the same row: `race-condition-fix`.
+Reliable publication of the message after a DB commit is the outbox problem: `saga-transactional-outbox-pattern`. Broker topology, events vs commands: `event-driven-architecture`. Race conditions between consumers touching the same row: `write-integrity-fix`.
 
 ## How an agent should apply this
 

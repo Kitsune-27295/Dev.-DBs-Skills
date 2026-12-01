@@ -18,7 +18,7 @@ The tickets of a spec are not a list of steps; they form a graph with blocking r
 6. If a merge changes the frontier, immediately launch implementers for the newly ready tickets.
 7. When all tickets are done, run `code-review` on the integration branch; fix everything in one implementer.
 8. Mark the draft PR ready, or close each ticket per tracker convention and report the branch.
-9. Remove all implementer worktrees (`git worktree remove`; submodule caveat in `git-atomic-commits`, reference on worktrees).
+9. Remove all implementer worktrees (`git worktree remove`; submodule caveat in `git-commits-and-prs`, reference on worktrees).
 
 ## Communication rules
 

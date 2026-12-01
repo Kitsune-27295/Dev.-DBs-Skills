@@ -3,7 +3,7 @@
 Sources: https://martinfowler.com/microservices/ · https://martinfowler.com/bliki/MicroservicePrerequisites.html · https://microservices.io/patterns/microservices.html · https://microservices.io/patterns/ · Last verified 2026-11-27
 
 ## Monolith first and the microservice premium
-Fowler's stance, the "Monolith First" observation and the Tilkov counterpoint are owned by `monolithic-architecture` (`references/monolith-first-evolution-paths.md`). Default to a modular monolith with enforced boundaries and extract when a force below justifies it (agent inference).
+Fowler's stance, the "Monolith First" observation and the Tilkov counterpoint are owned by `monolith-architecture` (`monolith-first-evolution-paths.md` there). Default to a modular monolith with enforced boundaries and extract when a force below justifies it (agent inference).
 
 ## Richardson's forces
 - Dark energy (favor splitting): simpler components, team autonomy, fast pipelines, multiple stacks, segregating by scalability, availability or security needs.

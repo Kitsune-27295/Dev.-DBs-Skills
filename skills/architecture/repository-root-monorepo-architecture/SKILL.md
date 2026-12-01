@@ -1,13 +1,13 @@
 ---
 name: repository-root-monorepo-architecture
-description: "Decide and review a repository's root layout and topology: start with the simplest flat layout, add cmd/ and internal/ only when a boundary exists (Go and similar), choose between monorepo and polyrepo, lay out apps/ and packages/ with one-way dependencies, and set up path-scoped CODEOWNERS and affected-only CI. Use when scaffolding a new repo, auditing a root folder that has grown scratch files or empty directories, deciding monorepo vs polyrepo, or governing a monorepo. Not for naming folders after the domain (use screaming-architecture), grouping code inside a service (use package-by-feature-component) or modular monolith module rules (use modular-monolith-architecture)."
+description: "Decide and review a repository's root layout and topology: start with the simplest flat layout, add cmd/ and internal/ only when a boundary exists (Go and similar), choose between monorepo and polyrepo, lay out apps/ and packages/ with one-way dependencies, and set up path-scoped CODEOWNERS and affected-only CI. Not for naming folders after the domain (use package-by-feature-component), grouping code inside a service (use package-by-feature-component) or modular monolith module rules (use monolith-architecture). Use when scaffolding a new repo, auditing a root folder that has grown scratch files or empty directories, deciding monorepo vs polyrepo, or governing a monorepo."
 ---
 
 # Repository Root Conventions & Monorepo Architecture
 
 One idea: use the simplest layout that fits today, and add structure only where a real boundary (ownership, dependency rule, release unit) exists. A monorepo is only worth it with a dependency graph, boundary rules and path-aware CI. Sources and what was read: [references/sources.md](references/sources.md).
 
-> **Scope boundary:** domain-revealing names are `screaming-architecture`; grouping inside a service (including catch-all `utils/`) is `package-by-feature-component`; module rules inside one deployable are `modular-monolith-architecture`; decision records are `adr-architecture`. This skill owns root layout and repository topology.
+> **Scope boundary:** domain-revealing names are `package-by-feature-component`; grouping inside a service (including catch-all `utils/`) is `package-by-feature-component`; module rules inside one deployable are `monolith-architecture`; decision records are `adr-architecture`. This skill owns root layout and repository topology.
 
 ## 1. Start flat (verified for Go)
 

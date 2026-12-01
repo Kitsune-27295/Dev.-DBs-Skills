@@ -7,7 +7,7 @@ description: "Read a repository, never change it, and recommend which Claude Cod
 
 One idea: **every automation spends tokens or attention on every session, so recommend one only when a repository signal proves a recurring need, and say what was rejected.** Output is a short report a human approves; this skill never installs, edits or runs anything beyond read-only inspection. Sources and claims: [references/sources.md](references/sources.md).
 
-Boundary: choosing model and effort for any delegated step belongs to `model-effort-routing`. What belongs in `CLAUDE.md` or `AGENTS.md`, its size and its routing belong to `skill-orchestrator`. Moving existing configuration between agents is `agent-config-migration`. Authoring a recommended skill is `skill-creation-workflow`; skill format facts are in `agent-skills-context-engineering`.
+Boundary: choosing model and effort for any delegated step belongs to `model-effort-routing`. What belongs in `CLAUDE.md` or `AGENTS.md`, its size and its routing belong to `skill-orchestrator`. Moving existing configuration between agents is `agent-config-migration`. Authoring a recommended skill is `skill-creation-workflow`; skill format facts are in `skill-creation-workflow`.
 
 ## 1. Collect signals (read-only, bounded)
 

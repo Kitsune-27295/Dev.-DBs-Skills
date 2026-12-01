@@ -21,9 +21,9 @@ The handout's analogy: a relational table is a credit notebook where every page 
 
 ## Trade-offs the lesson implies (marked as inference)
 
-- With a document store, constraints, joins and multi-record consistency move into application code, where AI-generated code tends to be weakest. This is why `schema-and-constraints` and `transaction-fix` assume a relational engine.
-- Usage-priced stores add a cost dimension (per read or write) that a flat-priced instance lacks; see `database-cost-guard`. Managed Postgres hosts may also bill by usage, so check the plan rather than assume.
-- A backend-as-a-service shifts the security boundary to access rules in the database itself (`database-exposure`).
+- With a document store, constraints, joins and multi-record consistency move into application code, where AI-generated code tends to be weakest. This is why the schema area ([area-schema.md](area-schema.md)) and `write-integrity-fix` assume a relational engine.
+- Usage-priced stores add a cost dimension (per read or write) that a flat-priced instance lacks; see [area-cost.md](area-cost.md). Managed Postgres hosts may also bill by usage, so check the plan rather than assume.
+- A backend-as-a-service shifts the security boundary to access rules in the database itself ([area-exposure.md](area-exposure.md)).
 - Redis content as "anything you can afford to lose" is the video author's rule; check durability settings before relying on it.
 
 ## Where the lesson is opinion, not evidence

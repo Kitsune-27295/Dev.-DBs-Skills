@@ -22,46 +22,37 @@ import re
 import sys
 
 PACK = (
-    # Engineering & Security Fundamentals (7)
-    "fundamentals-audit", "race-condition-fix", "idempotency-fix", "never-trust-the-client",
+    # Engineering & Security Fundamentals 
+    "fundamentals-audit", "never-trust-the-client",
     "security-audit", "layered-refactor", "integration-tests",
-    # Database Fundamentals & Governance (8)
-    "database-audit", "database-exposure", "backup-restore-drill", "database-cost-guard", "transaction-fix",
-    "schema-and-constraints", "migrations-and-environments", "query-performance",
-    # Database Engine Diagnostics (3)
+    # Database Fundamentals & Governance 
+    "database-audit",
+    # Database Engine Diagnostics 
     "sql-server-diagnostics", "postgres-diagnostics", "sqlite-diagnostics",
-    # Software Architecture Styles & Patterns (24)
+    # Software Architecture Styles & Patterns 
     "architecture-decision-trees-tradeoffs", "ddd-domain-heuristics-debiasing",
-    "hexagonal-architecture", "layered-n-tier-architecture", "mvc-architecture", "clean-architecture",
-    "monolithic-architecture", "modular-monolith-architecture", "microservices-architecture",
+    "hexagonal-architecture", "layered-n-tier-architecture", "mvc-architecture", "clean-architecture", "microservices-architecture",
     "serverless-architecture", "event-driven-architecture", "cqrs-pattern", "event-sourcing-pattern",
-    "bff-pattern", "micro-frontends-architecture", "vertical-slice-architecture", "screaming-architecture",
+    "bff-pattern", "micro-frontends-architecture", "vertical-slice-architecture",
     "package-by-feature-component", "repository-root-monorepo-architecture", "microkernel-plugin-architecture",
     "pipes-and-filters-pattern", "actor-model-space-based-architecture", "saga-transactional-outbox-pattern",
-    "soa-vs-microservices-architecture",
-    # Cloud-Native, Resilience, Evolution & AI (7)
-    "agent-skills-context-engineering", "twelve-factor-cloud-native", "circuit-breaker-retry-telemetry",
+    # Cloud-Native, Resilience, Evolution & AI  "twelve-factor-cloud-native", "circuit-breaker-retry-telemetry",
     "parallel-change-expand-contract", "yagni-evolutionary-architecture",
     "agentic-rag-architecture", "testing-pyramid-and-shapes",
-    # Architecture Documentation, Diagrams & Contracts (5)
+    # Architecture Documentation, Diagrams & Contracts 
     "c4-model-architecture", "adr-architecture", "arc42-api-contracts-architecture",
     "diataxis-documentation-architecture", "mermaid",
-    # Software Components & Foundational Principles (19)
-    "router-front-controller-routing", "api-gateway-reverse-proxy", "middleware-interceptor-chain", "caching-strategies", "background-worker-job-scheduler", "rate-limiter-throttler", "authn-authz-guard", "repository-unit-of-work", "dto-mapper-anti-corruption-layer", "validator-input-parser", "feature-flag-toggle-engine", "state-machine-workflow-engine", "ssot-and-dry", "open-closed-principle", "single-responsibility-cohesion", "dependency-inversion-composition-root", "kiss-yagni-aha", "value-objects-type-invariants", "error-handling-problem-details", "git-atomic-commits", "model-effort-routing", "oss-deep-audit", "deep-web-research", "playwright-qa-orchestrator", "clean-code-for-agents", "skill-orchestrator", "diagnosing-bugs",
-    # Code Design, SSOT & Type-Safe Domain Modeling (3)
-    "pragmatic-solid-and-ssot", "defensive-domain-modeling", "codebase-design",
-    # AI Engineering Workflow — Matt Pocock Pack (8)
+    # Software Components & Foundational Principles 
+    "router-front-controller-routing", "api-gateway-reverse-proxy", "middleware-interceptor-chain", "caching-strategies", "background-worker-job-scheduler", "rate-limiter-throttler", "authn-authz-guard", "repository-unit-of-work", "dto-mapper-anti-corruption-layer", "validator-input-parser", "feature-flag-toggle-engine", "state-machine-workflow-engine", "ssot-and-dry", "kiss-yagni-aha", "error-handling-problem-details", "model-effort-routing", "oss-deep-audit", "deep-web-research", "playwright-qa-orchestrator", "clean-code-for-agents", "skill-orchestrator", "diagnosing-bugs",
+    # Code Design, SSOT & Type-Safe Domain Modeling  "defensive-domain-modeling", "codebase-design",
+    # AI Engineering Workflow — Matt Pocock Pack 
     "setup-matt-pocock-skills", "grill-me", "grilling", "to-spec", "to-tickets",
     "implement", "tdd", "code-review",
     "verification-loop",
-    "a11y-audit",
     "ci-test-reliability",
     "cross-layer-value-trace",
     "threat-modeling",
     "vulnerability-triage",
-    "sql-server-audit",
-    "agent-session-memory",
-    "memory-hygiene",
     "triage",
     "wayfinder",
     "retro",
@@ -75,13 +66,9 @@ PACK = (
     "to-questionnaire",
     "wait-what",
     "receiving-code-review",
-    "pr-description",
     "application-performance",
     "simplification-audit",
     "ops-safety",
-    "incident-analyst-brief",
-    "blameless-postmortem",
-    "worst-case-data-ui-check",
     "multi-agent-coordination",
     "mcp-apps",
     "text-quality-gate",
@@ -89,11 +76,19 @@ PACK = (
     "agent-config-migration",
     "zabbix-diagnostics",
     "transactional-email-engineering",
-    "dependency-management-and-versioning",
-    "software-supply-chain-security",
     "skill-creation-workflow",
     "codebase-automation-recommender",
     "artifact-clean-room-playbook",
+    # Added by the consolidation merges
+    "agent-memory",
+    "context-and-harness-engineering",
+    "dependency-supply-chain",
+    "git-commits-and-prs",
+    "incident-handling",
+    "monolith-architecture",
+    "solid-principles",
+    "ui-audit",
+    "write-integrity-fix",
 )
 NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")

@@ -11,11 +11,11 @@ One idea: an email module is a small distributed system with a reputation attach
 
 This skill owns only email-specific rules. Link out for everything else:
 
-- Queue, retries, dead letters, graceful shutdown: `background-worker-job-scheduler`; backoff, jitter and breakers: `circuit-breaker-retry-telemetry`; duplicate-safe handlers: `idempotency-fix`; atomic "write state then send": `saga-transactional-outbox-pattern`.
+- Queue, retries, dead letters, graceful shutdown: `background-worker-job-scheduler`; backoff, jitter and breakers: `circuit-breaker-retry-telemetry`; duplicate-safe handlers: `write-integrity-fix`; atomic "write state then send": `saga-transactional-outbox-pattern`.
 - Provider quota and per-user send limits: `rate-limiter-throttler`.
 - Reset/verification flow, sessions, token theft: `authn-authz-guard`.
 - Untrusted input parsing: `validator-input-parser`; API error shape: `error-handling-problem-details`; persistence of suppression/outbox rows: `repository-unit-of-work`.
-- Audit of leaked keys and IDOR: `security-audit`; accessibility audit of the product UI: `a11y-audit`.
+- Audit of leaked keys and IDOR: `security-audit`; accessibility audit of the product UI: `ui-audit`.
 
 ## 2. Transport and message format
 
