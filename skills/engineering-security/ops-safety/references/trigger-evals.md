@@ -9,5 +9,5 @@ Should trigger (`ops-safety`):
 
 Near-miss (other skill):
 1. "Set up a PreToolUse hook that blocks git push --force." Expected: `git-guardrails-claude-code`.
-2. "Prove we can actually restore last night's Postgres backup." Expected: `backup-restore-drill`.
+2. "Prove we can actually restore last night's Postgres backup." Expected: `database-audit`.
 3. "This query is slow; find the root cause with a failing test." Expected: `diagnosing-bugs`.

@@ -59,7 +59,7 @@ The defaults are the five canonical roles, each label string equal to its name: 
 
 **Section C: Domain docs.** Default to **single-context** (one `GLOSSARY.md` + `docs/adr/` at the repo root). This fits almost every repo; write it without asking.
 
-Offer **multi-context** (a root `GLOSSARY-MAP.md` pointing to per-context `GLOSSARY.md` files, aligned with DDD Bounded Contexts in `ddd-domain-heuristics-debiasing` and `pragmatic-solid-and-ssot`) only when exploration found monorepo signals. Then confirm which layout they want.
+Offer **multi-context** (a root `GLOSSARY-MAP.md` pointing to per-context `GLOSSARY.md` files, aligned with DDD Bounded Contexts in `ddd-domain-heuristics-debiasing` and `solid-principles`) only when exploration found monorepo signals. Then confirm which layout they want.
 
 ### 3. Confirm and edit
 

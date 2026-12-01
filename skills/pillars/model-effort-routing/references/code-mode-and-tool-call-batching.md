@@ -61,7 +61,7 @@ Safety rules written for individual tool calls still apply, but the places they 
 
 ## 7. What this file does not own
 
-Tool-definition economy and context hygiene belong to `agent-skills-context-engineering`. Measuring a real session and pricing it belong to `agent-cost-report`. Hook design for blocking dangerous commands belongs to `git-guardrails-claude-code`. This file only places Code Mode among the spend levers.
+Tool-definition economy and context hygiene belong to `context-and-harness-engineering`. Measuring a real session and pricing it belong to `agent-cost-report`. Hook design for blocking dangerous commands belongs to `git-guardrails-claude-code`. This file only places Code Mode among the spend levers.
 
 ## How an agent should apply this
 

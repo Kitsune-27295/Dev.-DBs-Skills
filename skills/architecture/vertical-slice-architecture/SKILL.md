@@ -1,6 +1,6 @@
 ---
 name: vertical-slice-architecture
-description: Organize an application by feature or request (a vertical slice holding endpoint, request, validation, handler and data access together) instead of by technical layer, and decide per slice how much domain structure it needs. Use when a change touches Controllers, Services and Repositories at once, when pass-through service or repository interfaces add ceremony, when asking where shared logic and cross-cutting plumbing live, or when moving a layered .NET-style codebase to slices with CQRS handlers. Not for dependency-direction rules between circles (use `clean-architecture`), ports and adapters (`hexagonal-architecture`), or the read/write model split itself (`cqrs-pattern`).
+description: Organize an application by feature or request (a vertical slice holding endpoint, request, validation, handler and data access together) instead of by technical layer, and decide per slice how much domain structure it needs. Not for dependency-direction rules between circles (use `clean-architecture`), ports and adapters (`hexagonal-architecture`), or the read/write model split itself (`cqrs-pattern`). Use when a change touches Controllers, Services and Repositories at once, when pass-through service or repository interfaces add ceremony, when asking where shared logic and cross-cutting plumbing live, or when moving a layered .NET-style codebase to slices with CQRS handlers.
 ---
 
 # Vertical Slice Architecture

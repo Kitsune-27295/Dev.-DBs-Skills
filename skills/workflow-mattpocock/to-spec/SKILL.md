@@ -9,7 +9,7 @@ The issue tracker and domain docs layout should have been configured (`docs/agen
 
 ## Process
 
-1. **Explore & align domain language:** Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary (`GLOSSARY.md`) throughout the spec, and respect any ADRs in `docs/adr/` (see `adr-architecture`). Where significant architectural or API/schema choices were made in the conversation, reference `architecture-decision-trees-tradeoffs`, `arc42-api-contracts-architecture`, or `schema-and-constraints`.
+1. **Explore & align domain language:** Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary (`GLOSSARY.md`) throughout the spec, and respect any ADRs in `docs/adr/` (see `adr-architecture`). Where significant architectural or API/schema choices were made in the conversation, reference `architecture-decision-trees-tradeoffs`, `arc42-api-contracts-architecture`, or `database-audit`.
 
 2. **Sketch testing seams:** Sketch out the seams at which you're going to test the feature (using `codebase-design` vocabulary: **module**, **interface**, **seam**). Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better — the ideal number is one. Where deciding between unit, DB-backed route integration, or contract seams, align with `testing-pyramid-and-shapes` and `integration-tests`.
 
@@ -47,7 +47,7 @@ A list of implementation decisions that were made. This can include:
 - The interfaces of those modules that will be modified
 - Technical clarifications from the developer
 - Architectural decisions (cross-referencing new or existing ADRs in `docs/adr/`)
-- Schema changes and DB invariants (`schema-and-constraints`)
+- Schema changes and DB invariants (`database-audit`)
 - API contracts
 - Specific interactions
 

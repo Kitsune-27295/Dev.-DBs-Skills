@@ -13,7 +13,7 @@ Style opinion (adopt only if the project has no rule): one-assertion tests, fixe
 Reject or adjust:
 - "Avoid TODO/FIXME": conflicts with Stack Overflow's advice; resolved in [comments-why-not-what.md](comments-why-not-what.md) (CM-05). A ban must never be read as "hide gaps": an honest, tracked note beats silent omission.
 - "Proactively implement improvements you notice": scope creep; suggest instead (SC-02).
-- Generic "SRP, DRY, KISS" slogans: unrefined; use `pragmatic-solid-and-ssot`, `ssot-and-dry`, `kiss-yagni-aha`.
+- Generic "SRP, DRY, KISS" slogans: unrefined; use `solid-principles`, `ssot-and-dry`, `kiss-yagni-aha`.
 
 ## 2. M64GitHub/tiger-style (a Claude Code skill for Zig)
 

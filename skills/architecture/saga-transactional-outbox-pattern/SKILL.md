@@ -1,6 +1,6 @@
 ---
 name: saga-transactional-outbox-pattern
-description: "Keep data consistent across services without two-phase commit: Sagas (local transactions plus compensations, choreography versus orchestration, compensable, pivot and retryable steps, isolation anomalies and countermeasures) and the Transactional Outbox with idempotent consumers (polling publisher versus log tailing or change feed) that removes the database-plus-broker dual write. Gives step-ordering and compensation rules and the mistakes to catch. Not for method-level atomicity inside one database (`transaction-fix`) or broker topology (`event-driven-architecture`). Use when designing, reviewing or debugging cross-service workflows, lost or duplicated events, or saga rollbacks."
+description: "Keep data consistent across services without two-phase commit: Sagas (local transactions plus compensations, choreography versus orchestration, compensable, pivot and retryable steps, isolation anomalies and countermeasures) and the Transactional Outbox with idempotent consumers (polling publisher versus log tailing or change feed) that removes the database-plus-broker dual write. Gives step-ordering and compensation rules and the mistakes to catch. Not for method-level atomicity inside one database (`write-integrity-fix`) or broker topology (`event-driven-architecture`). Use when designing, reviewing or debugging cross-service workflows, lost or duplicated events, or saga rollbacks."
 ---
 
 # Saga & Transactional Outbox Patterns
@@ -22,7 +22,7 @@ One idea: when a business transaction spans multiple databases or a database plu
 ## Core architectural rules and invariants
 
 1. **Never dual-write directly to a Database and a Message Broker:** Writing `await db.save(order); await broker.publish(event);` is broken: if the process crashes after `db.save()`, the event is lost forever; if you publish before `db.save()` and the DB commit fails, consumers act on a phantom event. **Always** insert the outbound event into an `OUTBOX` table (or same-partition document batch) inside the same local ACID transaction.
-2. **Pair every Outbox with an Idempotent Consumer (Inbox):** Because the Message Relay can crash after publishing to the broker but before marking the Outbox row as published, the broker will receive duplicate messages (*at-least-once* delivery). Every downstream Saga participant and event consumer must track processed `messageId`s in an `INBOX` / `processed_events` table (`idempotency-fix`) or be naturally idempotent.
+2. **Pair every Outbox with an Idempotent Consumer (Inbox):** Because the Message Relay can crash after publishing to the broker but before marking the Outbox row as published, the broker will receive duplicate messages (*at-least-once* delivery). Every downstream Saga participant and event consumer must track processed `messageId`s in an `INBOX` / `processed_events` table (`write-integrity-fix`) or be naturally idempotent.
 3. **Classify every Saga step around the Pivot Transaction (Azure vocabulary):** Order your Saga steps intentionally:
    1. **Compensatable steps first** (e.g., `CreateOrder(PENDING)`, `ReserveCredit`), each with a tested compensating action (`RejectOrder`, `ReleaseCredit`).
    2. **Pivot step** (e.g., `AuthorizeCharge`).
@@ -47,15 +47,15 @@ One idea: when a business transaction spans multiple databases or a database plu
 
 | Component | Test | Uses |
 |---|---|---|
-| Transactional Outbox Atomicity | database integration test (`transaction-fix`) | forces an exception before commit and verifies neither the entity nor the Outbox row exists; on commit, verifies both exist atomically |
-| Message Relay & Idempotent Consumer | integration test (`idempotency-fix`) | simulates relay crash after publish (delivers same Outbox message twice) and verifies consumer executes the business side effect exactly once |
+| Transactional Outbox Atomicity | database integration test (`write-integrity-fix`) | forces an exception before commit and verifies neither the entity nor the Outbox row exists; on commit, verifies both exist atomically |
+| Message Relay & Idempotent Consumer | integration test (`write-integrity-fix`) | simulates relay crash after publish (delivers same Outbox message twice) and verifies consumer executes the business side effect exactly once |
 | Saga Happy Path & Every Rollback Branch | component / state-machine test | tests success ($T_1 \to T_2 \to T_3$) **plus** failure at $T_2$ ($T_1 \to T_2\text{ fails} \to C_1$) and failure at $T_3$ ($T_1 \to T_2 \to T_3\text{ fails} \to C_2 \to C_1$) |
 | Out-of-Order Command / Compensation Race | concurrency / ordering test | delivers `Compensate(T_2)` before `Execute(T_2)` and verifies final state remains compensated |
 
 ## When it earns its keep
 
-- **Worth it:** Any microservice (`microservices-architecture`), modular monolith (`modular-monolith-architecture`), or event-driven system (`event-driven-architecture`) that updates a database and publishes events/commands, or executes multi-service business workflows without 2PC.
-- **Not worth it:** Single-database operations inside a monolith where a standard local ACID database transaction (`BEGIN ... COMMIT`, see `transaction-fix`) can update all tables atomically without distributed Saga overhead.
+- **Worth it:** Any microservice (`microservices-architecture`), modular monolith (`monolith-architecture`), or event-driven system (`event-driven-architecture`) that updates a database and publishes events/commands, or executes multi-service business workflows without 2PC.
+- **Not worth it:** Single-database operations inside a monolith where a standard local ACID database transaction (`BEGIN ... COMMIT`, see `write-integrity-fix`) can update all tables atomically without distributed Saga overhead.
 
 ## Mistakes to catch
 

@@ -17,4 +17,4 @@ Every URL below was checked during skill rebuild (2026-11-27).
 
 - "Shared kernel" as a pattern: a DDD term from Evans's book, not on the Fowler page; kept only as a labeled exception.
 - Reading context boundaries off team ownership: an application, not a claim of the article.
-- Numeric thresholds for when to deduplicate: owned by `pragmatic-solid-and-ssot` and `kiss-yagni-aha`.
+- Numeric thresholds for when to deduplicate: owned by `solid-principles` and `kiss-yagni-aha`.

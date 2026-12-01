@@ -16,8 +16,8 @@ Sources: https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/i
 2. Order the work: blocking correctness and security items, then mechanical items (typos, imports, names), then larger refactors. Larger refactors last because they may change line numbers and make earlier threads outdated.
 3. Group by concern, not by comment number. Two comments about the same function become one commit; one comment touching three modules may become one commit if it is one idea.
 4. After each group, run the checks that cover that area and note the result. Run the full relevant suite before the push.
-5. Commit messages state the reason: `fix: guard empty export list (review feedback)`; keep them in the project's style (`git-atomic-commits`). Use fixup commits only when the project squashes on merge and the reviewers prefer them; otherwise add normal commits so reviewers can read only the delta.
-6. Do not rewrite history the reviewers have already seen unless the project's rules allow it; force-pushing mid-review hides what changed (`git-atomic-commits` covers safe rewriting).
+5. Commit messages state the reason: `fix: guard empty export list (review feedback)`; keep them in the project's style (`git-commits-and-prs`). Use fixup commits only when the project squashes on merge and the reviewers prefer them; otherwise add normal commits so reviewers can read only the delta.
+6. Do not rewrite history the reviewers have already seen unless the project's rules allow it; force-pushing mid-review hides what changed (`git-commits-and-prs` covers safe rewriting).
 7. Push once per batch.
 
 Pre-push self-check:

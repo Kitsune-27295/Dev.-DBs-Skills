@@ -58,7 +58,7 @@ A diff hides the most common failure: **a control that is absent**. For each new
 
 **Dependencies.** A new library should be one the project is meant to use (or already uses), and should be recorded in whatever tracking exists so an advisory can be acted on quickly. A lockfile change with no manifest change needs an explanation.
 
-**Concurrency and state.** Shared static state touched by requests, locks not released in a `finally` path, check-then-act sequences on balances or quotas (`race-condition-fix` has the fix patterns).
+**Concurrency and state.** Shared static state touched by requests, locks not released in a `finally` path, check-then-act sequences on balances or quotas (`write-integrity-fix` has the fix patterns).
 
 **Errors and logging.** Generic user-facing errors with detail kept in logs; security-relevant events (failed logins, denied access, role changes) are logged without personal or secret data.
 

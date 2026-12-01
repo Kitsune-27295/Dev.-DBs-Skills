@@ -20,4 +20,4 @@ Every URL below was re-checked on 2026-11-27 (WebFetch; Firecrawl unavailable).
 - Statistics and anecdotes from the video or handout (low-code row-level-security figures, a market for leaked keys, the mid-project productivity dip, the author's years of experience): unverified, not reproduced.
 - Video chapter timestamps and the video's separate ordering of race and idempotency: not re-verified; SKILL.md follows the handout grouping.
 - `AUDIT.md` is an English rename of the handout's Portuguese report file name; intentional.
-- The pointers to `security-audit`, `database-exposure` and `database-audit`, and the "database alone" check in step 3, are this pack's additions, not source claims.
+- The pointers to `security-audit`, `database-audit`, and the "database alone" check in step 3, are this pack's additions, not source claims.

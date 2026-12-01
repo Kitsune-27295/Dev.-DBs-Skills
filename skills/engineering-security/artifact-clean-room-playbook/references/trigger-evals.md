@@ -28,7 +28,7 @@ Last verified 2026-11-30. Check the description against these before editing it.
 
 1. "Audit this GitHub repository before we adopt it." -> `oss-deep-audit`
 2. "Review my own service for security flaws." -> `security-audit`
-3. "Check our dependencies and SBOM for supply-chain risk." -> `software-supply-chain-security`
+3. "Check our dependencies and SBOM for supply-chain risk." -> `dependency-supply-chain`
 4. "Run the REA tools to decompile this function." -> the REA tool and its skill, with this skill only for the gate
 5. "Which CVE rows in this scan matter first?" -> `vulnerability-triage`
 6. "Write a threat model for our new payment flow." -> `threat-modeling`
@@ -36,5 +36,5 @@ Last verified 2026-11-30. Check the description against these before editing it.
 8. "Audit the source repository of this Electron app before we adopt it." -> `oss-deep-audit` (source repo; if the shipped build is also in question, hand off per the boundary)
 9. "Is our own backend vulnerable to injection or broken auth?" -> `security-audit`
 10. "Review my PR for correctness and style, including the merge conflicts." -> `code-review`
-11. "Split my working tree into clean atomic commits and write the messages." -> `git-atomic-commits` (no rebuild or artifact involved)
-12. "Which licences do our npm dependencies use and are they compatible?" -> `software-supply-chain-security`
+11. "Split my working tree into clean atomic commits and write the messages." -> `git-commits-and-prs` (no rebuild or artifact involved)
+12. "Which licences do our npm dependencies use and are they compatible?" -> `dependency-supply-chain`

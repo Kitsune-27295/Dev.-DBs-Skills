@@ -9,7 +9,7 @@ Microsoft's guidance: in a DDD microservice the only channel that updates the da
 |---|---|
 | Command (state change) | handler -> repository -> aggregate -> unit of work |
 | Query (screen/report) | query service -> SQL/read model -> view DTO |
-Related: `cqrs-pattern`. Shape of the read result is `dto-mapper-anti-corruption-layer` territory; SQL tuning is `query-performance`.
+Related: `cqrs-pattern`. Shape of the read result is `dto-mapper-anti-corruption-layer` territory; SQL tuning is `database-audit`.
 
 ## Testing consequences
 - Repository interfaces in the domain/application layer plus dependency injection allow fake or in-memory repositories, so unit tests cover domain logic without a database. Database tests are integration tests: fewer, slower, less parallel-friendly.

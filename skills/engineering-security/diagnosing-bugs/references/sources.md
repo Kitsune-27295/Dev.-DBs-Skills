@@ -14,7 +14,7 @@ The skill text and the script template are taken from the upstream repository un
 ## Differences from upstream (`Dev.-DBs-Skills`)
 
 - Frontmatter reduced to the portable `name` and `description` (a local copy also carried `model` and `effort` keys; they are harness-specific and removed).
-- Appended the section "Related skills in this pack" (links to `race-condition-fix`, `transaction-fix`, `idempotency-fix`, `query-performance`, `tdd`, `playwright-qa-orchestrator`, `code-review`).
+- Appended the section "Related skills in this pack" (links to `write-integrity-fix`, `database-audit`, `tdd`, `playwright-qa-orchestrator`, `code-review`).
 - The script template is unchanged; it only prompts for observations and prints them, and writes no files or secrets.
 
 ## Possible future refinement (not done)

@@ -9,7 +9,7 @@ Sources cover validation, verification, bounce handling and quotas. The queue, o
 ## Architecture
 
 1. **Enqueue, do not send inline.** The request writes an outbox row in the same transaction as the business change, then a worker sends (`saga-transactional-outbox-pattern`, `background-worker-job-scheduler`).
-2. **Idempotency.** A stable key per logical email; the worker claims the row (status `queued` to `sending`), sends, stores the provider message id, marks `sent`. A crash between send and mark can cause a duplicate, so make content safe to receive twice (`idempotency-fix`).
+2. **Idempotency.** A stable key per logical email; the worker claims the row (status `queued` to `sending`), sends, stores the provider message id, marks `sent`. A crash between send and mark can cause a duplicate, so make content safe to receive twice (`write-integrity-fix`).
 3. **Streams.** Transactional and marketing mail use separate subdomains or provider streams (Postmark and SES both advise this), separate queues and separate limits.
 4. **Provider limits.** SES lists default quotas of 200 per 24 hours and 1 message per second per Region for a new account; Gmail documents a 4.7.28 quota response and a pause of at least 10 minutes. On throttling or temporary errors retry with exponential backoff and jitter, cap attempts, then dead-letter (`circuit-breaker-retry-telemetry`, `rate-limiter-throttler`).
 5. **Webhooks.** Endpoint verifies the provider's signature or shared secret, parses with a schema, stores the raw event id for replay protection, returns quickly and processes asynchronously, and updates suppression (`validator-input-parser`). Postmark suggests also noting the event on the user's account, showing an in-app notice and offering a reactivation path.

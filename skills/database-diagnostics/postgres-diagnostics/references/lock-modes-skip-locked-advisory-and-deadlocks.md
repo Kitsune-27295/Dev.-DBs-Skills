@@ -2,7 +2,7 @@
 
 Sources: https://www.postgresql.org/docs/current/explicit-locking.html · https://www.postgresql.org/docs/current/sql-select.html (locking clause) · Last verified 2026-11-27
 
-Reading blocked sessions is in `locks-and-activity-interpretation.md`; proving a race fix is in `race-condition-fix`. This file explains the mechanics those two rely on.
+Reading blocked sessions is in `locks-and-activity-interpretation.md`; proving a race fix is in `write-integrity-fix`. This file explains the mechanics those two rely on.
 
 ## Row-level locks
 

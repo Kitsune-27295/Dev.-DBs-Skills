@@ -45,5 +45,5 @@ PRAGMA integrity_check(orders);
 - Run `quick_check` first; stop and report if it returns anything but `ok`.
 - Run `integrity_check` only on a copy or off-peak, and say it was skipped when it was.
 - Always pair an `ok` integrity result with `foreign_key_violations.sql`, since the first never covers orphans.
-- Report orphans as data findings with the child table and fk id, and recommend `schema-and-constraints` for the fix.
+- Report orphans as data findings with the child table and fk id, and recommend `database-audit` for the fix.
 - Treat "no rows" from the foreign key script as "no orphans found on this connection's view", not proof the application enforces keys.

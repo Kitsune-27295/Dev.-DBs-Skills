@@ -8,7 +8,7 @@ Maps to: `config/database_settings.sql`, `identity/attached_databases.sql`, `con
 
 - `journal_mode` values: DELETE (default), TRUNCATE, PERSIST, MEMORY, WAL, OFF. WAL persists in the file (header bytes 18-19 both 2); the others are per connection.
 - Reading the pragma in `database_settings.sql` is read-only; setting it is not, so the pack never does.
-- WAL adds `-wal` and `-shm` files. The `-wal` is part of the database state: copying the main file alone can lose committed transactions. Use `.backup` or `VACUUM INTO`, as `backup-restore-drill` explains.
+- WAL adds `-wal` and `-shm` files. The `-wal` is part of the database state: copying the main file alone can lose committed transactions. Use `.backup` or `VACUUM INTO`, as `database-audit` explains.
 - Automatic checkpoint happens at about 1000 pages and on last close. A checkpoint cannot finish while an old reader needs the WAL: a long diagnostic read (such as `integrity_check`) can delay it, and with constant overlapping readers the WAL grows without bound (checkpoint starvation).
 - WAL needs all processes on the same host; network filesystems are unsupported. A leftover `-wal` after a crash is normal; the only safe cleanup is opening and closing the database.
 - Checkpoint pragmas write to the file (except `NOOP`, added in 3.51.0), so they stay out of the pack; propose them.
@@ -38,5 +38,5 @@ SELECT (SELECT journal_mode FROM pragma_journal_mode) AS mode,
 - State the journal mode and whether a `-wal` file sits beside the database before any copy.
 - Say that connection settings are the script's, then ask for the application's open-time pragmas.
 - Treat missing `sqlite_stat1` or `sqlite_sequence` as "feature unused", not as corruption.
-- When a user reports "locked" errors, ask about `locking_mode`, `busy_timeout`, long readers and checkpoint starvation; point query-level causes to `query-performance`.
+- When a user reports "locked" errors, ask about `locking_mode`, `busy_timeout`, long readers and checkpoint starvation; point query-level causes to `database-audit`.
 - Hand wider audits to `database-audit`.

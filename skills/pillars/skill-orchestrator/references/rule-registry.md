@@ -61,7 +61,7 @@ Files: SKILL = [../SKILL.md](../SKILL.md) · CMO = [claude-md-official-guidance-
 
 | Id | Canonical rule | Owner | Other sources | Agreement / conflict | Confidence | Enforceable by |
 |---|---|---|---|---|---|---|
-| SPEC-01 | `name` is 1 to 64 characters and equals the folder name; `description` is 1 to 1024 characters and says what and when. | SPEC section 1 | `agent-skills-context-engineering` (pointer) | agree | high | test (`skills-ref validate` or a script) |
+| SPEC-01 | `name` is 1 to 64 characters and equals the folder name; `description` is 1 to 1024 characters and says what and when. | SPEC section 1 | `skill-creation-workflow` (pointer) | agree | high | test (`skills-ref validate` or a script) |
 | SPEC-02 | Metadata is about 100 tokens per skill; body under about 5000 tokens and `SKILL.md` under 500 lines are recommendations, not validator rules. | SPEC section 2 | skill-creator, a PDF guide, a blog | conflict: words vs tokens, 30-50 vs 100 tokens; spec figures used, others labeled claims | medium | test (size script) |
 | SPEC-03 | The claim "26 or more platforms" is unverified and must not be hard-coded. | SPEC section 3 | a blog | the spec home page gives no count | low | none |
 | SPEC-04 | Reserved words, tag bans and `model`/`effort` header keys are vendor extensions, not portable. | SPEC section 5 | `model-effort-routing` | agree | medium-high | test (a portability lint) |
@@ -95,7 +95,8 @@ Files: SKILL = [../SKILL.md](../SKILL.md) · CMO = [claude-md-official-guidance-
 | Verification, tests, plans with checks | `tdd`, `implement` |
 | Diff review | `code-review` |
 | Model, effort, delegation, 4 KB budget | `model-effort-routing` |
-| Context theory and skill authoring | `agent-skills-context-engineering` |
+| Context theory | `context-and-harness-engineering` |
+| Skill authoring and the open spec | `skill-creation-workflow` |
 | One home per fact (method) | `ssot-and-dry` |
 
 ## Deduplication log
@@ -106,10 +107,10 @@ Rules that were stated in more than one reference were cut from the less authori
 - Recency is not priority (PREC-01), emphasis (EMP-01), compaction (CMP-01): removed from CTX; owners MEM and CMO.
 - Include and exclude list (INC-01), 200-line target (SIZE-01): removed from CTX; owner CMO.
 - Copy drift across editors (SSOT-01): removed from KEX; owner AGM.
-- Full spec field table, third-person rule, discovery-budget estimate (SPEC-01, RT-02, BUD-01): trimmed in SPEC; owners `agent-skills-context-engineering`, DESC, TLA.
+- Full spec field table, third-person rule, discovery-budget estimate (SPEC-01, RT-02, BUD-01): trimmed in SPEC; owners `skill-creation-workflow`, DESC, TLA.
 - The numbered protocol, load cap and instruction priority (PROTO-01 to PROTO-03, CONF-01): removed from TLA and META; owner SKILL.
 - Principle wording (KP-03) and advisory text: KPA now carries labels only; owner KAU for wording.
-- Context-engineering theory: removed from CTX; owner `agent-skills-context-engineering`.
+- Context-engineering theory: removed from CTX; owner `context-and-harness-engineering`.
 
 ## Moved on 2026-11-24
 

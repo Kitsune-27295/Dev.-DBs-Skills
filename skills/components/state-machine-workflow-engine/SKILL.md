@@ -7,7 +7,7 @@ description: "Replace a status field and scattered if/switch logic with one expl
 
 One idea: replace a bag of status flags and scattered conditionals with **one explicit model of which states exist and which events may move between them**; the machine can only occupy valid states, every transition is named, guarded and observable, and side effects hang off entry, exit and transition actions. Sources, statuses and claims not adopted: [references/sources.md](references/sources.md).
 
-Boundary with neighbors: cross-service orchestration, compensation and the outbox belong to `saga-transactional-outbox-pattern` (the state machine owns the **local** transition model of one entity or process); storing transitions as an immutable event log is `event-sourcing-pattern`; type-level "illegal states unrepresentable" and sum types are `defensive-domain-modeling`; adding states without editing old ones echoes `open-closed-principle`; background execution of delayed or retried transitions is `background-worker-job-scheduler`; message-driven reactions are `event-driven-architecture`; avoid building a framework before need (`yagni-evolutionary-architecture`); draw diagrams with `mermaid`; test shapes in `testing-pyramid-and-shapes`.
+Boundary with neighbors: cross-service orchestration, compensation and the outbox belong to `saga-transactional-outbox-pattern` (the state machine owns the **local** transition model of one entity or process); storing transitions as an immutable event log is `event-sourcing-pattern`; type-level "illegal states unrepresentable" and sum types are `defensive-domain-modeling`; adding states without editing old ones echoes `solid-principles`; background execution of delayed or retried transitions is `background-worker-job-scheduler`; message-driven reactions are `event-driven-architecture`; avoid building a framework before need (`yagni-evolutionary-architecture`); draw diagrams with `mermaid`; test shapes in `testing-pyramid-and-shapes`.
 
 ---
 
@@ -58,8 +58,8 @@ Details on the State pattern: [references/state-pattern-implementation.md](refer
 2. **Reject illegal events explicitly:** returning an error or ignoring (decided per event) beats silent state corruption.
 3. **Guards must be pure** (no side effects); put effects in actions.
 4. **Entry/exit actions for effects tied to being in a state;** transition actions for effects tied to one edge.
-5. **Persist the current state value** (plus context data), not derived booleans; persistence and the transition must be atomic (`transaction-fix` territory, outbox for emitting events).
-6. **Idempotent transitions:** the same event delivered twice must not double-apply (`idempotency-fix`).
+5. **Persist the current state value** (plus context data), not derived booleans; persistence and the transition must be atomic (`write-integrity-fix` territory, outbox for emitting events).
+6. **Idempotent transitions:** the same event delivered twice must not double-apply (`write-integrity-fix`).
 7. **One owner:** only the machine changes the state; no direct `entity.status = ...` writes elsewhere.
 8. **Use hierarchy to share handlers** (a parent handles `cancel` for all children) instead of copying transitions; use **parallel regions** instead of multiplying states (4 x 3 combos).
 

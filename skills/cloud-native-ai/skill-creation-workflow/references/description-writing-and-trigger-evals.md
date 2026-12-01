@@ -20,9 +20,9 @@ At startup a host loads only each skill's name and description; the agent activa
 
 | Where | Limit found |
 |---|---|
-| Spec and `skills-ref` validator | 1-1024 characters (format facts: `agent-skills-context-engineering`) |
+| Spec and `skills-ref` validator | 1-1024 characters (all spec facts: [skill-spec-and-authoring-rules.md](skill-spec-and-authoring-rules.md)) |
 | Claude Code listing | `description` plus `when_to_use` truncated at 1,536 characters |
-| This pack's rule | at most 1,000 characters, ends with "Use when ..." |
+| This pack's rule (convention, not spec) | at most 1,000 characters; "Not for X (use Y)" before a final "Use when ..." sentence |
 
 The pack's 1,000 is a deliberate margin inside the 1,024 spec cap, not a vendor number. Descriptions grow during tuning, so recount after every edit with a script.
 

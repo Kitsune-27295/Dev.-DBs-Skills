@@ -22,7 +22,7 @@ Owned by `clean-architecture` (`dotnet-layout-and-composition-root.md`): Applica
 | Cost | lowest ceremony | extra abstractions, composition root |
 
 ## Monolith notes from the same page
-Scaling and redeploy costs of a monolith, and when to split, are owned by `monolithic-architecture` (`monolith-structure-deployment-and-comparison.md`).
+Scaling and redeploy costs of a monolith, and when to split, are owned by `monolith-architecture` (`monolith-structure-deployment-and-comparison.md`).
 
 ## Example (own sketch)
 ```

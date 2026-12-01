@@ -50,9 +50,9 @@ The protocol itself (classify, instruction check, candidates, select, order, loa
 ```
 Task: "Design a retry layer for our payment worker."
 Classify: non-trivial, money, design.
-Candidates: circuit-breaker-retry-telemetry, idempotency-fix, model-effort-routing(no)
+Candidates: circuit-breaker-retry-telemetry, write-integrity-fix, model-effort-routing(no)
 Order: design skill -> idempotency check
-Announce: Using circuit-breaker-retry-telemetry, idempotency-fix.
+Announce: Using circuit-breaker-retry-telemetry, write-integrity-fix.
 Stop: checks in those skills pass.
 ```
 

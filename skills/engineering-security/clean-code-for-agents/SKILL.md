@@ -7,7 +7,7 @@ description: "Authoring and self-review rules that make an LLM coding agent writ
 
 One idea: **you write fast and fluently, so your risk is too much code, not too little; every line, layer, comment and option must earn its place against today's requirement.** The rules merge public engineering guides (Google review standard, Linux kernel style, Power of 10 and TigerStyle, Clean Code summaries, a grug-style simplicity essay, a smell catalog). Sources are paraphrased, no text is copied; attribution and licenses are in [references/sources.md](references/sources.md).
 
-Boundaries: this skill covers authoring time and self-review of your own diff. Design principles are `ssot-and-dry`, `pragmatic-solid-and-ssot`, `kiss-yagni-aha`; module and seam design is `codebase-design`; type-level invariants are `defensive-domain-modeling`; splitting an oversized file is `layered-refactor`; reviewing others' diffs is `code-review`; error contracts are `error-handling-problem-details`.
+Boundaries: this skill covers authoring time and self-review of your own diff. Design principles are `ssot-and-dry`, `solid-principles`, `kiss-yagni-aha`; module and seam design is `codebase-design`; type-level invariants are `defensive-domain-modeling`; splitting an oversized file is `layered-refactor`; reviewing others' diffs is `code-review`; error contracts are `error-handling-problem-details`.
 
 Rule ids are defined once in [references/rule-registry.md](references/rule-registry.md) with owner files. This file states each rule briefly; read the owner only for the reasoning.
 

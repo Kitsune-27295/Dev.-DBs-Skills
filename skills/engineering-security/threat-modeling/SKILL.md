@@ -1,13 +1,13 @@
 ---
 name: threat-modeling
-description: "Decide what could go wrong in a system, feature or change before and around the code: scope and assumptions, a data flow diagram with trust boundaries, STRIDE threats per element (LINDDUN when personal data flows), ratings, a response per threat (mitigate, eliminate, transfer, accept), requirements and tests, validation against the real code, and a model kept current. Design-time and read-only. Use when starting or reshaping a feature, adding an integration, boundary, data class or deployment path, asked 'what can go wrong', or before a security audit. Not for hunting flaws in existing code (use security-audit) or judging one scanner or bug report (use vulnerability-triage)."
+description: "Decide what could go wrong in a system, feature or change before and around the code: scope and assumptions, a data flow diagram with trust boundaries, STRIDE threats per element (LINDDUN when personal data flows), ratings, a response per threat (mitigate, eliminate, transfer, accept), requirements and tests, validation against the real code, and a model kept current. Design-time and read-only. Not for hunting flaws in existing code (use security-audit) or judging one scanner or bug report (use vulnerability-triage). Use when starting or reshaping a feature, adding an integration, boundary, data class or deployment path, asked 'what can go wrong', or before a security audit."
 ---
 
 # Threat Modeling (design-time security thinking)
 
 One idea: a threat model is a **structured conversation about a picture of the system**, answering four questions (what are we working on, what can go wrong, what are we going to do about it, did we do a good enough job) in a form small enough to finish and cheap enough to redo. Its output is decisions and tests, not a long document. Sources and claims: [references/sources.md](references/sources.md).
 
-Boundary: this skill works on a **design** (what could go wrong, before or around the code). Auditing existing code for the usual SaaS flaws is `security-audit`; deciding what to do with one concrete scanner or bug report is `vulnerability-triage`; fixing client-trust problems is `never-trust-the-client`; login, session and permission design is `authn-authz-guard`; database exposure is `database-exposure`; untrusted third-party repos are `oss-deep-audit`.
+Boundary: this skill works on a **design** (what could go wrong, before or around the code). Auditing existing code for the usual SaaS flaws is `security-audit`; deciding what to do with one concrete scanner or bug report is `vulnerability-triage`; fixing client-trust problems is `never-trust-the-client`; login, session and permission design is `authn-authz-guard`; database exposure is `database-audit`; untrusted third-party repos are `oss-deep-audit`.
 
 ## 1. Decide how much to do
 

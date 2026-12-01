@@ -1,0 +1,24 @@
+# Trigger Evals
+
+Last verified 2026-11-27 for the inherited prompts; the mode-boundary near misses were added in the 2026-12-01 re-cut and have not been run against a host. Expected skill in brackets.
+
+## Should trigger
+1. "Walk me through creating, testing and packaging a new skill, and tune its description." [skill-creation-workflow]
+2. "What is the maximum length of a SKILL.md name and does it allow double hyphens?" [skill-creation-workflow]
+3. "We host third-party skills in our agent framework. How should approval, caching and script execution work?" [skill-creation-workflow]
+4. "Should this team convention be a skill, a rule or a hook? Run the admission check." [skill-creation-workflow]
+5. "My new skill never fires on 'summarise the release diff'. How do I write trigger evals and fix the description?" [skill-creation-workflow]
+6. "Port our Claude Code skill to Codex and the OpenAI API; which frontmatter keys are safe?" [skill-creation-workflow]
+7. "Our skill pack repeats the same rules in six places. Review it for redundancy." [skill-creation-workflow]
+
+## Near misses (belong to neighbors)
+1. "Our agent's context fills up on multi-hour refactors. Should I use compaction, notes or sub-agents?" [context-and-harness-engineering]
+2. "Design guides and sensors so the coding agent stops repeating the same lint mistakes." [context-and-harness-engineering]
+3. "Which model and effort level should each subagent use for this task?" [model-effort-routing]
+4. "Design the hybrid RAG pipeline and tool contracts for our support agent." [agentic-rag-architecture]
+5. "Trim this tool definition so it costs fewer tokens on every turn." [context-and-harness-engineering]
+6. "Audit this npm package's postinstall script before we add it." [dependency-supply-chain]
+
+## Boundary pairs between modes (same words, different skill)
+1. "Create a skill that audits our always-loaded context." [skill-creation-workflow for the skill; the audit method is in context-and-harness-engineering]
+2. "Which of our always-loaded files should move into a skill?" [context-and-harness-engineering, context-stack audit]

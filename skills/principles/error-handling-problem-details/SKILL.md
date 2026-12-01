@@ -7,7 +7,7 @@ description: "Design errors as a contract: classify failures as expected (typed 
 
 One idea: separate **what the machine and caller need** (stable, typed, documented error contract) from **what the operator needs** (full detail in server logs) and from **what the attacker must not get** (stack traces, paths, versions); and inside the code, make expected failures **values** that flow through composition, and unexpected failures **exceptions** caught once at a global boundary. Sources and fetch status: [references/sources.md](references/sources.md).
 
-Boundaries (do not redo here): modeling domain types and parsing input live in `defensive-domain-modeling` and `value-objects-type-invariants`; the request validation step in `validator-input-parser`; retries, breakers and telemetry in `circuit-breaker-retry-telemetry`; authentication/authorization failures in `authn-authz-guard`; chain placement of the global handler in `middleware-interceptor-chain`; threat review in `security-audit` and `never-trust-the-client`.
+Boundaries (do not redo here): modeling domain types and parsing input live in `defensive-domain-modeling`; the request validation step in `validator-input-parser`; retries, breakers and telemetry in `circuit-breaker-retry-telemetry`; authentication/authorization failures in `authn-authz-guard`; chain placement of the global handler in `middleware-interceptor-chain`; threat review in `security-audit` and `never-trust-the-client`.
 
 ---
 

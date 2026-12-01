@@ -11,5 +11,5 @@ Last verified 2026-11-27 (mental check against the description; not a measured r
 ## Near-miss (belongs to a neighbor)
 
 1. "Review this diff for bugs and standards violations." -> `code-review`
-2. "Write the PR description for my change." -> `pr-description`
-3. "Split my fixes into clean commits and rewrite my branch history." -> `git-atomic-commits`
+2. "Write the PR description for my change." -> `git-commits-and-prs`
+3. "Split my fixes into clean commits and rewrite my branch history." -> `git-commits-and-prs`

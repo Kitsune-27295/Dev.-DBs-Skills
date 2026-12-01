@@ -112,5 +112,5 @@ echo '{"tool_input":{"command":"git status"}}' | <path-to-script>             # 
 
 ## Related skills in this pack
 
-- `git-atomic-commits` for the commit discipline these guardrails protect.
+- `git-commits-and-prs` for the commit discipline these guardrails protect.
 - `verification-loop` and `code-review` for checking work before the user pushes it.

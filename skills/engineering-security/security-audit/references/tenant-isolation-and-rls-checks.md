@@ -2,7 +2,7 @@
 
 Sources: https://www.postgresql.org/docs/current/ddl-rowsecurity.html · https://supabase.com/docs/guides/database/postgres/row-level-security · https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html · Last verified 2026-11-27 (PostgreSQL page showed version 19 documentation)
 
-This file covers class 1 of `security-audit` at the policy level: how row-level security (RLS) behaves, and what an auditor should confirm. Deployment exposure (ports, grants, roles, who can reach the API) belongs to `database-exposure`; the rule "enforce on the server" belongs to `never-trust-the-client`.
+This file covers class 1 of `security-audit` at the policy level: how row-level security (RLS) behaves, and what an auditor should confirm. Deployment exposure (ports, grants, roles, who can reach the API) belongs to `database-audit`; the rule "enforce on the server" belongs to `never-trust-the-client`.
 
 ## Mechanics worth knowing (PostgreSQL docs)
 
@@ -53,4 +53,4 @@ Correct shape: `FOR SELECT USING (owner_id = auth_user_id())` with matching writ
 - Flag any `true` expression, missing `WITH CHECK`, and views over protected tables.
 - Verify against the migrations that actually deploy, not a draft file.
 - Never run the SQL against a live database; read-only inspection or reading migration files only.
-- If the database is directly reachable from the browser, also load `database-exposure` for grants and key handling.
+- If the database is directly reachable from the browser, also load `database-audit` for grants and key handling.

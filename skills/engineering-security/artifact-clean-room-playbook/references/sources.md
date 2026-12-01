@@ -12,7 +12,7 @@ Last verified 2026-11-30.
 | craft-anything agent rules synced from the `storytold/craft-contrib` standards (clean-room, licences, testing, contribution, git and PR chain rules) | Licence not stated in the snapshot | Read locally 2026-11-30 as synced copies in the snapshot; no upstream read | Ideas only, as no licence is stated: rules restated in new words under `references/craft/` and `scripts/craft_*.py`; no wording reproduced |
 | SPDX licence expression syntax (SPDX specification) | Text not copied | Public documentation, from knowledge | Grammar used by `craft_licence_allowlist_check.py` (identifiers, `AND`, `OR`, `WITH`, `+`, parentheses); confirm against the current specification |
 | RFC 4647 (matching of language tags) | Text not copied | Public documentation, from knowledge | Lookup and filtering as distinct matching schemes, for rebuilds that must match a language by rule, not by name |
-| This pack's `oss-deep-audit`, `security-audit`, `software-supply-chain-security`, `ops-safety`, `skill-creation-workflow` | Same repository | Read locally | Ownership boundaries and the Observation, Inference, Gap vocabulary |
+| This pack's `oss-deep-audit`, `security-audit`, `dependency-supply-chain`, `ops-safety`, `skill-creation-workflow` | Same repository | Read locally | Ownership boundaries and the Observation, Inference, Gap vocabulary |
 
 No text, code, schema, prompt, icon or template from either source is copied. Wording, structure, scripts, rule ids and templates here are original. Because only ideas and methods are used, no notice text is reproduced; the credit above is courtesy and provenance. If text from either project is ever copied, the MIT notice (and for craft-anything the chosen MIT or Apache-2.0 terms) must travel with it.
 

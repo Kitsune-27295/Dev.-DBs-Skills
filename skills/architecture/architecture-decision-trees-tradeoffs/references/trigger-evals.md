@@ -9,5 +9,5 @@ Last verified 2026-11-27. Starting points for a description check, not a measure
 
 ## Near-misses (other skill)
 1. "Write the ADR for choosing Container Apps, with context and consequences." -> `adr-architecture`
-2. "How do I keep a modular monolith's schemas isolated per module?" -> `modular-monolith-architecture`
+2. "How do I keep a modular monolith's schemas isolated per module?" -> `monolith-architecture`
 3. "Design the sagas and outbox for our order microservices." -> `saga-transactional-outbox-pattern`

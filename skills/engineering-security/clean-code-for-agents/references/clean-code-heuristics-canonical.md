@@ -34,7 +34,7 @@ function rushOrderFee(u: User) { return u.blocked ? 0 : rushFee }
 
 ## Error handling and boundaries
 - G and V say little on errors beyond "find the root cause" (G) and encapsulating boundary conditions in one place (G). Detailed policy lives in `error-handling-problem-details` and `defensive-domain-modeling`; do not add rules here.
-- Keep configurable data at high levels and avoid over-configurability (G); dependency injection (G) belongs to `dependency-inversion-composition-root`.
+- Keep configurable data at high levels and avoid over-configurability (G); dependency injection (G) belongs to `solid-principles`.
 - Law of Demeter: talk to direct collaborators, avoid long chains (G).
 
 ## Dead code and deleting

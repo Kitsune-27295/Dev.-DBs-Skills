@@ -1,13 +1,13 @@
 ---
 name: sqlite-diagnostics
-description: Use when a SQLite file must be checked, audited, shrunk or debugged without changing it - corrupted, locked, bloated, orphan rows, PRAGMA integrity_check, or an app using SQLite in production. Runs 19 ready read-only SELECT scripts (version, journal mode, size and free space, integrity, foreign keys, schema risks, statistics), tested on SQLite 3.49 and 3.53. Not for slow-query tuning (query-performance), fixing constraints (schema-and-constraints), backups (backup-restore-drill) or other engines.
+description: Use when a SQLite file must be checked, audited, shrunk or debugged without changing it - corrupted, locked, bloated, orphan rows, PRAGMA integrity_check, or an app using SQLite in production. Runs 19 ready read-only SELECT scripts (version, journal mode, size and free space, integrity, foreign keys, schema risks, statistics), tested on SQLite 3.49 and 3.53. Not for slow-query tuning (database-audit), fixing constraints (database-audit), backups (database-audit) or other engines.
 ---
 
 # SQLite diagnostics
 
 Nineteen `SELECT`-only scripts in `references/sqlite3/`. They read `sqlite_schema` and table-valued `PRAGMA` functions, which SQLite
 documents as free of side effects, so a diagnosis never changes the file. Cross-database fundamentals live in `database-audit`;
-`schema-and-constraints` is the generic method behind the schema scripts, `backup-restore-drill` the backup one.
+`database-audit` is the generic method behind the schema scripts, `database-audit` the backup one.
 
 ## Steps
 

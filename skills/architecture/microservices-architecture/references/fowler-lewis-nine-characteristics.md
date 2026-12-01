@@ -18,7 +18,7 @@ The article stresses there is no formal definition; these are traits most, not a
 ## Sidebars worth remembering
 - Size: no fixed rule; the sidebar cites Amazon's two-pizza team (no more than about a dozen people) and examples of one team supporting several services.
 - Synchronous calls considered harmful: chained synchronous calls multiply downtime; The Guardian limits itself to one synchronous call per user request.
-- SOA relation: overlaps with SOA, but many SOA efforts failed through ESB-centric design and central governance; the comparison is owned by `soa-vs-microservices-architecture`.
+- SOA relation: overlaps with SOA, but many SOA efforts failed through ESB-centric design and central governance; the comparison is owned by `SKILL.md` (SOA block) and `soa-vs-microservices-comparison-dimensions.md`.
 - Standards should be proven by several implementations, not imposed top-down.
 
 ## Authors' caution ("Are microservices the future?")

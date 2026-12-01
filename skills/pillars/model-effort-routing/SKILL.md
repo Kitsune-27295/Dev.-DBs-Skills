@@ -119,7 +119,7 @@ This skill and `skill-orchestrator` are the pack's two pillars, one start-of-tas
 
 ## Boundaries
 
-`agent-skills-context-engineering`: context shaping, not model choice. `agentic-rag-architecture`: retrieval design. `circuit-breaker-retry-telemetry`: breaker and retry mechanics; here only retry ownership. `rate-limiter-throttler`: throttling; here quota-aware agent counts. `caching-strategies`: caching design; here only prompt-cache effects. `yagni-evolutionary-architecture`: no router before evidence. `architecture-decision-trees-tradeoffs`: general trade-offs. `code-review`: how to review; here the reviewer's tier. `implement`: ticket execution; here its workers' tier. `grilling`: clarify intent first when ambiguity is the worst dimension.
+`context-and-harness-engineering`: context shaping, not model choice. `agentic-rag-architecture`: retrieval design. `circuit-breaker-retry-telemetry`: breaker and retry mechanics; here only retry ownership. `rate-limiter-throttler`: throttling; here quota-aware agent counts. `caching-strategies`: caching design; here only prompt-cache effects. `yagni-evolutionary-architecture`: no router before evidence. `architecture-decision-trees-tradeoffs`: general trade-offs. `code-review`: how to review; here the reviewer's tier. `implement`: ticket execution; here its workers' tier. `grilling`: clarify intent first when ambiguity is the worst dimension.
 
 ## Deep references
 

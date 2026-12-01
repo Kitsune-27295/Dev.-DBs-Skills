@@ -8,7 +8,7 @@ An orchestrator that routes among skills must know exactly what a skill is, what
 
 A skill is a directory with a required `SKILL.md` (YAML frontmatter + Markdown body). Optional directories by convention: `scripts/`, `references/`, `assets/`, plus any other files.
 
-Two fields are required: `name` (1-64 chars, lowercase letters, digits, hyphens, equal to the parent directory name) and `description` (1-1024 chars, what plus when). The full field table, the optional fields (`license`, `compatibility`, `metadata`, experimental `allowed-tools`) and the body layout rules are owned by `agent-skills-context-engineering` (`references/skill-format-and-authoring-rules.md`) and not repeated here. The body has no format restriction; file references are relative paths from the skill root, one level deep.
+Two fields are required: `name` (1-64 chars, lowercase letters, digits, hyphens, equal to the parent directory name) and `description` (1-1024 chars, what plus when). The full field table, the optional fields (`license`, `compatibility`, `metadata`, experimental `allowed-tools`) and the body layout rules are owned by `skill-creation-workflow` (`references/skill-format-and-authoring-rules.md`) and not repeated here. The body has no format restriction; file references are relative paths from the skill root, one level deep.
 
 ## 2. Three loading stages: claimed versus specified
 
@@ -30,7 +30,7 @@ The `skills-ref` validator of `agentskills/agentskills` (commands, demonstration
 
 ## 5. Spec versus vendor extensions
 
-- Anthropic's extra rules (no XML tags in `name`/`description`, reserved words `anthropic` and `claude` in `name`, gerund names preferred) are listed once in `agent-skills-context-engineering`, `references/skill-format-and-authoring-rules.md`. Description writing style is owned by [skill-description-and-trigger-design.md](skill-description-and-trigger-design.md).
+- Anthropic's extra rules (no XML tags in `name`/`description`, reserved words `anthropic` and `claude` in `name`, gerund names preferred) are listed once in `skill-creation-workflow`, `references/skill-format-and-authoring-rules.md`. Description writing style is owned by [skill-description-and-trigger-design.md](skill-description-and-trigger-design.md).
 - Claude Code adds header keys such as `model`, `effort`, `context`, invocation controls; `model-effort-routing` covers them. A portable pack keeps routing rules in the body (the spec lets clients ignore unknown keys, but strict uploaders reject them: see `portable-skill-frontmatter` in `model-effort-routing`).
 - The Anthropic PDF guide requires kebab-case folder and `name`, forbids `<` `>` in frontmatter, and lists a zip step for upload; treat these as vendor packaging advice.
 

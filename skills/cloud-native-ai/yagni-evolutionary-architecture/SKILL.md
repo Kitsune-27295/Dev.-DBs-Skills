@@ -1,6 +1,6 @@
 ---
 name: yagni-evolutionary-architecture
-description: "Decide whether to build a speculative feature, abstraction, future-proofing layer or distributed scale now, using Martin Fowler's four YAGNI costs (build, delay, carry, repair), the \"imagine the refactoring\" test, the enabling practices of evolutionary design (tests, continuous integration, refactoring), the Design Stamina Hypothesis and Sacrificial Architecture. Not for per-edit parameter and helper decisions (`kiss-yagni-aha`) or for choosing monolith versus services (`monolithic-architecture`, `microservices-architecture`). Use when a design review asks \"should we build for this future need\", when YAGNI is cited to skip tests or cleanup, or when weighing deadline pressure against design quality or planned replacement."
+description: "Decide whether to build a speculative feature, abstraction, future-proofing layer or distributed scale now, using Martin Fowler's four YAGNI costs (build, delay, carry, repair), the \"imagine the refactoring\" test, the enabling practices of evolutionary design (tests, continuous integration, refactoring), the Design Stamina Hypothesis and Sacrificial Architecture. Not for per-edit parameter and helper decisions (`kiss-yagni-aha`) or for choosing monolith versus services (`monolith-architecture`, `microservices-architecture`). Use when a design review asks \"should we build for this future need\", when YAGNI is cited to skip tests or cleanup, or when weighing deadline pressure against design quality or planned replacement."
 ---
 
 # YAGNI & Evolutionary Architecture
@@ -31,14 +31,14 @@ Even when building speculative code feels "cheap right now", every presumptive f
 ## What YAGNI Is NOT (Boundary Conditions)
 
 - **YAGNI does NOT skip clean design, tests, CI, or refactoring:** Effort that makes code *easier to understand and modify* (renaming, eliminating duplication, modular boundaries, `integration-tests`) **enables** YAGNI and **is never a violation of it**.
-- **YAGNI ≠ Zero Starting Architecture:** Establish a clean initial skeleton (`monolithic-architecture`, basic data persistence when multi-user data needs are obvious, clear internal module boundaries), while keeping decisions **reversible** (*Enrico Zaninotto's Reversibility principle*) and deferring premature distribution (`microservices-architecture`).
+- **YAGNI ≠ Zero Starting Architecture:** Establish a clean initial skeleton (`monolith-architecture`, basic data persistence when multi-user data needs are obvious, clear internal module boundaries), while keeping decisions **reversible** (*Enrico Zaninotto's Reversibility principle*) and deferring premature distribution (`microservices-architecture`).
 - **Simple design:** Beck's four rules (tests pass, no duplication, reveals intention, fewest elements) and the Rule of Three are owned by `kiss-yagni-aha`; refactoring is how simplicity is kept, so it never violates YAGNI.
 - **Will to Design:** Design happens only when someone keeps deleting dead code and refactoring mess early. Healthy refactoring *deletes* code steadily.
 
 ## Design Stamina Hypothesis vs. Sacrificial Architecture
 
 - **Above the Design Payoff Line (Nearly all real products, > weeks):** Neglecting internal quality ("we must skip cleanup to hit next month's launch") creates an illusory short-term boost followed by crippling slowdowns. Keep internal modularity and tests strong from week one.
-- **Below the Design Payoff Line / High Uncertainty Prototypes:** A **Sacrificial Architecture** (`monolithic-architecture` over distributed microservices) optimizes for *fast product discovery* while keeping **internal module boundaries clean** so you can later replace an individual module rather than rewriting the whole codebase.
+- **Below the Design Payoff Line / High Uncertainty Prototypes:** A **Sacrificial Architecture** (`monolith-architecture` over distributed microservices) optimizes for *fast product discovery* while keeping **internal module boundaries clean** so you can later replace an individual module rather than rewriting the whole codebase.
 - **Jeff Dean's Order-of-Magnitude Rule (`*claim*`):** *"Design for ~10x current needs, plan to rewrite before ~100x"* — building 100x distributed machinery on day one slows 1x iteration to a crawl and solves the wrong scaling bottlenecks.
 - **Avoid Sunk-Cost / Accounting Lock-In:** Expect the team that built version 1 to decide calmly when to retire it (unlike a new team blindly hating legacy code it never understood), and challenge enterprise amortization accounting that punishes replacing obsolete software.
 
@@ -46,7 +46,7 @@ Even when building speculative code feels "cheap right now", every presumptive f
 
 - **Using "YAGNI" as an Excuse for Zero Tests or Tangled Code:** Skipping refactoring and tests flattens *nothing* — the exponential change curve will punish the next feature.
 - **Speculative Generalization ("Rule of One"):** Creating abstract base factories, plugin buses, multi-tenant routers, or message queues for a single concrete requirement. Wait for real variations before generalizing (procedure in `kiss-yagni-aha`).
-- **Building Unrequested Distributed Infrastructure ("100x on Day 1"):** Adopting Kubernetes, Kafka, Event Sourcing, and 12 microservices for an unproven domain instead of a modular `monolithic-architecture` ready to evolve.
+- **Building Unrequested Distributed Infrastructure ("100x on Day 1"):** Adopting Kubernetes, Kafka, Event Sourcing, and 12 microservices for an unproven domain instead of a modular `monolith-architecture` ready to evolve.
 - **Stagnant Codebases Where Nothing Is Ever Deleted:** Growing code monotonically with abandoned flags, unused interfaces, and backward-compatibility shims because nobody dares remove obsolete paths.
 
 ## Quick Decision Checklist

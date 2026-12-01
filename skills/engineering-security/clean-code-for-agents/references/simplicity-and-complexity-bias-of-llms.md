@@ -56,11 +56,11 @@ Write tests after the shape firms; prefer integration tests at stable seams (CF-
 
 ## 8. When abstraction is justified (link, do not duplicate)
 
-- Second real use and same fact: `ssot-and-dry`, `pragmatic-solid-and-ssot`.
-- Variation points that already exist: `open-closed-principle`.
+- Second real use and same fact: `ssot-and-dry`, `solid-principles`.
+- Variation points that already exist: `solid-principles`.
 - Timing/YAGNI/AHA arguments: `kiss-yagni-aha`, `yagni-evolutionary-architecture`.
 - Structure across modules: `codebase-design`, `layered-refactor`.
-- Invariants worth a type: `defensive-domain-modeling`, `value-objects-type-invariants`.
+- Invariants worth a type: `defensive-domain-modeling`.
 - Review stance: `code-review`.
 
 ## How an agent should apply this

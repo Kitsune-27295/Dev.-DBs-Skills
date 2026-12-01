@@ -8,6 +8,6 @@ Should trigger (expected: this skill)
 3. "Can I move the validation step after the publish step in this ETL chain?"
 
 Near-miss (expected: neighbor)
-1. "Webhook fired twice and the customer was charged twice" -> `idempotency-fix`
+1. "Webhook fired twice and the customer was charged twice" -> `write-integrity-fix`
 2. "Design the worker pool and poison-message handling for this job queue" -> `background-worker-job-scheduler`
 3. "Keep stock and payment consistent across two services with compensation" -> `saga-transactional-outbox-pattern`

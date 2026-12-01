@@ -8,6 +8,6 @@ Last verified 2026-11-27. Prompts a description should (or should not) fire on.
 3. "Review this plan: one deploy adds a NOT NULL column, backfills it and drops the old one." Expected: this skill.
 
 ## Near-miss (should not trigger)
-1. "Set up a migration tool with numbered files and separate dev and prod databases." Expected: `migrations-and-environments`.
+1. "Set up a migration tool with numbered files and separate dev and prod databases." Expected: `database-audit`.
 2. "Find dead flags and unused endpoints we can delete from this repo." Expected: `simplification-audit`.
-3. "Review whether our schema uses the right column types and constraints." Expected: `schema-and-constraints`.
+3. "Review whether our schema uses the right column types and constraints." Expected: `database-audit`.

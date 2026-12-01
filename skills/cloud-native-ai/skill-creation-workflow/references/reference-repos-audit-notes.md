@@ -14,7 +14,7 @@ Method: the read-only, evidence-first approach of `oss-deep-audit`. Labels: Obse
 
 ## agentskills/agentskills
 
-Observations: API licence field Apache-2.0; not archived; default branch main. Top-level directories `.claude`, `docs`, `skills-ref`; LICENSE files at root, in `docs/` and in `skills-ref/`. `skills-ref` holds a Python package (`src/skills_ref/` with parser, validator, prompt and CLI modules), tests and a lockfile. Its README calls it demonstration-only. Validator source lists the allowed frontmatter keys and limits (64, 1024, 500) and ignores the body.
+Observations: API licence field Apache-2.0; not archived; default branch main. Top-level directories `.claude`, `docs`, `skills-ref`; LICENSE files at root, in `docs/` and in `skills-ref/`. `skills-ref` holds a Python package (`src/skills_ref/` with parser, validator, prompt and CLI modules), tests and a lockfile. Its README calls it demonstration-only. Validator source lists the allowed frontmatter keys and limits (values: [skill-spec-and-authoring-rules.md](skill-spec-and-authoring-rules.md)) and ignores the body.
 Inference: the spec site and this repository are the authority for format; the validator is a reference, not a quality gate.
 Gap: tests were not run; the docs folder was not read beyond the website pages.
 

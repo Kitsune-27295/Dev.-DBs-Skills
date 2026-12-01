@@ -19,7 +19,7 @@ Each rule has one home: this file states it, the linked reference holds the mech
 | Sources must agree: comparison, state of the art, vendor or API claim, a decision rests on it | This skill. |
 | Audit of an external repository | `oss-deep-audit`. |
 | Designing a retrieval or RAG system | `agentic-rag-architecture`. |
-| Managing the context window and memory | `agent-skills-context-engineering`. |
+| Managing the context window and memory | `context-and-harness-engineering`. |
 | Model tier, effort, delegation, cost | `model-effort-routing` (its research caps are our default). |
 
 ## 2. Depth modes (state the mode and budget before the first search)
@@ -139,7 +139,7 @@ Gates before delivering (origin: [references/source-quality-gates-and-anti-seo.m
 - Cheapest sufficient route: quick before standard before deep; read a known URL before searching; a targeted read before a crawl.
 - Gather subagents use the lightest tier; the lead keeps synthesis and verification. Do not delegate what one call can do.
 - State lives in the memory file, not in chat (plan, counters, ledger, open questions). Subagents return ledger rows, never transcripts or page text; keep a quote, locator and date, then drop the page.
-- Context handling: `agent-skills-context-engineering`.
+- Context handling: `context-and-harness-engineering`.
 
 ## Quick Decision Checklist
 

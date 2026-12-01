@@ -1,13 +1,13 @@
 ---
 name: receiving-code-review
-description: "Handle review comments on your own pull request or patch, as author or agent: read every comment first, restate it, verify its claim against the code before editing, ask once when it is unclear, sort blocking from optional, fix the code instead of only explaining it, decline with evidence, batch fixes, re-run checks, answer every thread, file out-of-scope items and re-request review. Rejects performative agreement and blind implementation. Not for reviewing someone else's diff (use code-review) or writing the PR body (use pr-description). Use when a human or bot reviewer left comments, a comment seems wrong, unclear or out of scope, or you are drafting the reply."
+description: "Handle review comments on your own pull request or patch, as author or agent: read every comment first, restate it, verify its claim against the code before editing, ask once when it is unclear, sort blocking from optional, fix the code instead of only explaining it, decline with evidence, batch fixes, re-run checks, answer every thread, file out-of-scope items and re-request review. Rejects performative agreement and blind implementation. Not for reviewing someone else's diff (use code-review) or writing the PR body (use git-commits-and-prs). Use when a human or bot reviewer left comments, a comment seems wrong, unclear or out of scope, or you are drafting the reply."
 ---
 
 # Receiving Code Review
 
 One idea: review feedback is **evidence to evaluate, not an order to obey and not an attack to defend against**. Every comment gets the same loop: understand it, check it against the code, decide, act or answer with evidence, close the thread. Politeness comes from clear, specific replies, never from agreeing before checking. Sources and claims: [references/sources.md](references/sources.md).
 
-Boundary: how to *give* a review (standards and spec axes) belongs to `code-review`; commit shape belongs to `git-atomic-commits`; proof that a fix works belongs to `verification-loop`; the rules the code must follow belong to `clean-code-for-agents`. This skill owns only the author-side handling of comments.
+Boundary: how to *give* a review (standards and spec axes) belongs to `code-review`; commit shape belongs to `git-commits-and-prs`; proof that a fix works belongs to `verification-loop`; the rules the code must follow belong to `clean-code-for-agents`. This skill owns only the author-side handling of comments.
 
 ---
 
@@ -109,7 +109,7 @@ Never reply "no" without a reason, and never decline on taste alone when the rev
 
 ## 7. Fix in Batches, Then Prove It
 
-- Group related fixes into coherent commits (`git-atomic-commits`): one concern per commit, message states the review reason. Use fixup commits only if the project squashes; never rewrite history reviewers have already seen unless the project allows it.
+- Group related fixes into coherent commits (`git-commits-and-prs`): one concern per commit, message states the review reason. Use fixup commits only if the project squashes; never rewrite history reviewers have already seen unless the project allows it.
 - Apply reviewer-provided suggestion blocks as a batch when the platform supports it; a batch becomes a single commit.
 - Order: blocking first, then simple mechanical items, then the larger refactors. Run the relevant checks after each group, not once at the end.
 - Re-run the checks that cover the changed behavior and record the evidence (`verification-loop`). A fix you did not run is a guess. Re-check that your fix did not undo an earlier fix from the same review.
@@ -136,7 +136,7 @@ Only when the blocking items are fixed or answered and the checks ran:
 1. Push the batch, confirm CI or the local suite is green or state which part is not.
 2. Post the round summary (section 8).
 3. Re-request review from the same reviewers, using the platform's re-request control; on GitHub an approval is dismissed by a code-changing push only when required reviews and stale-review dismissal are both enabled.
-4. If your change altered the approach substantially, update the pull-request description too (`pr-description`).
+4. If your change altered the approach substantially, update the pull-request description too (`git-commits-and-prs`).
 
 Do not merge. Do not mark a PR ready, approve it, or change protections unless the user explicitly asked for that action.
 

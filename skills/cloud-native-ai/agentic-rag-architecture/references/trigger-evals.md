@@ -10,4 +10,4 @@ Last verified 2026-11-27. Starting points for a description check, not a measure
 ## Near-misses (other skill)
 1. "Which model tier and effort should each subagent use, and how do I write the delegation brief?" -> `model-effort-routing`
 2. "Split this refactor across four parallel agents with a coordinator and a stall monitor." -> `multi-agent-coordination`
-3. "Record the lesson we learned so the next session does not repeat it." -> `agent-session-memory`
+3. "Record the lesson we learned so the next session does not repeat it." -> `agent-memory`

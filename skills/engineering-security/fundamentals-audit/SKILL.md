@@ -1,6 +1,6 @@
 ---
 name: fundamentals-audit
-description: "Read-only audit of an application, especially an AI-built one, against five engineering fundamentals at once (integration tests, client trust, race conditions, idempotency, separation of responsibilities), ending in an AUDIT.md that ranks the top five risks and names which fix skill to run first. Also the single home of the fix run order and the pre-run safety rules (branch, plan first, human-reviewed migrations, one process at a time). Not for the fixes themselves (`integration-tests`, `race-condition-fix`, `idempotency-fix`, `layered-refactor`), a deep security review (`security-audit`) or a database audit (`database-audit`). Use when someone asks what is wrong with an AI-built app before changing it, which fix to run first, or what rules to follow before running fix prompts."
+description: "Read-only audit of an application, especially an AI-built one, against five engineering fundamentals at once (integration tests, client trust, race conditions, idempotency, separation of responsibilities), ending in an AUDIT.md that ranks the top five risks and names which fix skill to run first. Also the single home of the fix run order and the pre-run safety rules (branch, plan first, human-reviewed migrations, one process at a time). Not for the fixes themselves (`integration-tests`, `write-integrity-fix`, `layered-refactor`), a deep security review (`security-audit`) or a database audit (`database-audit`). Use when someone asks what is wrong with an AI-built app before changing it, which fix to run first, or what rules to follow before running fix prompts."
 ---
 
 # Fundamentals audit and run order
@@ -20,7 +20,7 @@ Read-only: change no project file, run no migration, install nothing. Read code,
 
 1. `integration-tests`: lock current behavior first, so nothing that follows breaks silently.
 2. `never-trust-the-client`: the open door (leaked keys, rules in the browser, loose policies); `security-audit` finds more of it.
-3. `race-condition-fix` and `idempotency-fix`: money and scarce resources.
+3. `write-integrity-fix`: money and scarce resources.
 4. `layered-refactor`: last, with tests already protecting the behavior.
 
 The database has its own audit and run order (exposure, backups, usage cost, transactions, schema, migrations, performance): `database-audit`. Run it beside this one when the application owns a database.
@@ -28,7 +28,7 @@ The database has its own audit and run order (exposure, backups, usage cost, tra
 ## The audit (steps in order; note findings before moving on)
 
 1. **Integration tests.** Is a test tool configured? Is the test database separate from production? What is the command to run everything? Run it only if it cannot touch production, then give passes and failures. List the critical flows (signup, login, checkout, subscription, webhooks): which have a route-level test, which only a unit test with mocks, which nothing.
-2. **Client trust.** Price, discount, permission, admin-role or plan-limit rules that live only in the front end. Keys and tokens in client code or client-exposed variables (prefixes such as `NEXT_PUBLIC_`, `VITE_`, `EXPO_PUBLIC_`), classed public by design or secret. For a database exposed by API, apply `database-exposure` (tables, policies, grants, open port). Depth: `security-audit`.
+2. **Client trust.** Price, discount, permission, admin-role or plan-limit rules that live only in the front end. Keys and tokens in client code or client-exposed variables, classed public by design or secret (prefix rules: `never-trust-the-client`). For a database exposed by API, apply `database-audit` (tables, policies, grants, open port). Depth: `security-audit`.
 3. **Race conditions.** Every read-decide-write over a limited resource (stock, coupon, balance, credit, seat, invite): what happens if two identical requests arrive together, and whether a unique constraint, atomic operation or row lock protects it. Flag protections that rely on an in-memory lock, an expiring cache lock or a cached read, and say whether the database alone would do.
 4. **Idempotency.** Inbound webhooks: signature verified on the raw body? A processed-events record with a unique id? What if the same event arrives twice? Calls to the payment gateway: do they send an idempotency key?
 5. **Separation of responsibilities.** The longest files; in each, whether screen, business rules and data or service access are mixed. Name candidate number 1 to refactor.

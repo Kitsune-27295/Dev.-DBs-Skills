@@ -10,6 +10,6 @@ Last verified 2026-11-27 (paper test against the description; not run on a host)
 
 ## Near misses
 
-1. "Add a new payment provider without editing checkout." -> `open-closed-principle`
-2. "This class is edited by finance and ops for unrelated tickets; split it." -> `single-responsibility-cohesion`
+1. "Add a new payment provider without editing checkout." -> `solid-principles`
+2. "This class is edited by finance and ops for unrelated tickets; split it." -> `solid-principles`
 3. "Is it worth abstracting after only two copies?" -> `kiss-yagni-aha`

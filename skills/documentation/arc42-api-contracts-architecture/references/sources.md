@@ -34,7 +34,7 @@ Every URL below was checked during skill authoring (2026-11-22; re-fetched and r
 - Removed "Server-Sent Events" from the AsyncAPI protocol list (the spec page lists other protocols; SSE was not found).
 - Removed the ISO 25010 claim as a fixed rule (arc42 names it as an example) and the stimulus-response-metric phrasing (two documented forms).
 - Dropped "Dr." titles, the unverified "alt text" diagram habit and the ADR and C4 notation text now owned by `adr-architecture` and `c4-model-architecture`.
-- Idempotency-Key and partition-key advice moved to pointers (`idempotency-fix`); partition-key advice was an unsourced addition and is not adopted.
+- Idempotency-Key and partition-key advice moved to pointers (`write-integrity-fix`); partition-key advice was an unsourced addition and is not adopted.
 
 ## Claims not adopted as fact
 

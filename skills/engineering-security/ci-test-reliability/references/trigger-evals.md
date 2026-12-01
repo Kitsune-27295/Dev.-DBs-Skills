@@ -10,4 +10,4 @@ Should trigger:
 Near-misses:
 1. "Which tests should I write for this new service: unit, integration or end to end?" -> `testing-pyramid-and-shapes`
 2. "Playwright test needs traces and a retry policy for a flaky locator." -> `playwright-qa-orchestrator`
-3. "Two requests update the same order row at once and one write is lost." -> `race-condition-fix`
+3. "Two requests update the same order row at once and one write is lost." -> `write-integrity-fix`

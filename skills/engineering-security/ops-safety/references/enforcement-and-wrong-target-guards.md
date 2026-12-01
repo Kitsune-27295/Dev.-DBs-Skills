@@ -16,7 +16,7 @@ What actually enforces:
 | Platform safety nets: delete protection, versioning, snapshots, retention locks | Makes the loss small | Easy to assume they are on; verify |
 | Environment separation (clearly different prompts, hostnames, colors, credentials for production) | Makes wrong-target mistakes visible | Humans and agents still can skip the look |
 
-For git, `git-guardrails-claude-code` installs the hook layer. For database privileges and environment separation use `migrations-and-environments` and `database-exposure`. This skill's job is the decision around them, and the honesty about which layer is carrying the risk.
+For git, `git-guardrails-claude-code` installs the hook layer. For database privileges and environment separation use `database-audit`. This skill's job is the decision around them, and the honesty about which layer is carrying the risk.
 
 ## What the 2017 postmortem teaches about wrong-target damage
 
@@ -24,7 +24,7 @@ The postmortem describes a destructive command run on the primary instead of the
 
 - The first defense it argues for is not blocking one command (an alias for the remove command guards one kind of slip and not the others) but making the target unmistakable, for example by showing the environment and host in the shell prompt, and making mistakes recoverable.
 - The damage was multiplied by the recovery story, not the command: the daily dump was empty, disk snapshots were not enabled for the database servers, replication had just been wiped, and the one usable snapshot lived on slow staging storage that took many hours to copy back. The lost window was the time since that snapshot was taken.
-- Nobody owned "backups restore". The follow-ups included automated restore tests and a named owner for data durability. This is `backup-restore-drill` territory; the gate card makes the same gap visible earlier by forcing "last verified restore" onto the page.
+- Nobody owned "backups restore". The follow-ups included automated restore tests and a named owner for data durability. This is `database-audit` territory; the gate card makes the same gap visible earlier by forcing "last verified restore" onto the page.
 - A silent tool (a rebuild command that waited without output) and an unreviewed setting (a very high connection limit) set the scene. Treat silence as "unknown", not "fine", and write down what you saw.
 - Stress and time are part of the system. A rule that must be remembered under stress is weaker than a check built into the path.
 
@@ -36,7 +36,7 @@ The Google SRE chapter on emergency response gives three cases where well-intend
 2. **Canary every change, however low the risk.** A change judged low risk got a lighter canary and a rare input combination crashed a fleet. The gate asks "what is the smallest first step?" for this reason.
 3. **Sanity checks in automation.** A decommission automation took an empty lookup result as "no filter" and queued machines across many sites for disk erasure. Guards that would have caught it: refuse an empty or unexpectedly large target set; require the count to match an expectation; cap how many items one run can touch; make a retry of a partly failed operation idempotent. If an agent writes or runs a loop over query results, add these checks before the destructive step.
 
-The chapter also stresses calm and escalation: bring more people in, resolve the immediate issue first, and afterwards write it up. That is the hand-off from this skill to `blameless-postmortem`.
+The chapter also stresses calm and escalation: bring more people in, resolve the immediate issue first, and afterwards write it up. That is the hand-off from this skill to `incident-handling`.
 
 ## A note on rollback planning guidance from cloud providers
 

@@ -30,7 +30,7 @@ Minimal `commit-msg` hook that calls your gate (the file must be executable):
 grep -v '^#' "$1" | python3 tools/text_gate.py -
 ```
 
-A local hook is a convenience, not enforcement, because `--no-verify` skips it. Run the same script in CI for the real block. See `setup-pre-commit` for wiring pre-commit tooling and `git-atomic-commits` for what a good message contains.
+A local hook is a convenience, not enforcement, because `--no-verify` skips it. Run the same script in CI for the real block. See `setup-pre-commit` for wiring pre-commit tooling and `git-commits-and-prs` for what a good message contains.
 
 ## 3. Claude Code hooks (read from the hooks reference on 2026-11-27, about 300,000 characters in three passes; the last ~1,700 were not read)
 

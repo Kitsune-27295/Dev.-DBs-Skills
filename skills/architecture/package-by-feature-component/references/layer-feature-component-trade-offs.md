@@ -9,7 +9,7 @@ Only the Jovanovic article was read. The Medium comparison post returned 403 and
 - Clean Architecture's circles describe the direction of dependencies, not folder shape.
 - **Layer** (Web, Business, Data): familiar, but one feature spans several projects, `public` types let a controller reach a repository directly, the tree hides business intent, and a ball of mud still results.
 - **Feature:** one namespace per feature holding command, handler, validator, repository and view model; good navigation, best when features are many, small and independent.
-- **Component:** a cohesive capability behind a well-defined interface, coarser than a feature; only the interface is public, so nothing can bypass it. Close to a modular-monolith module.
+- **Component:** a cohesive capability behind a well-defined interface, coarser than a feature; only the interface is public, so nothing can bypass it. Close to a modular-monolith module (`monolith-architecture`).
 - Recommendation: start with one project and components, with feature folders inside each; add architecture tests when more control is needed.
 
 ## Decision rules (judgment built on the article)

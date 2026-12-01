@@ -1,13 +1,13 @@
 ---
 name: ssot-and-dry
-description: "Decide where one piece of knowledge should live and stop it drifting: DRY as a single authoritative representation (SSOT), the five kinds of duplication (code, documentation, data, representational, interdeveloper), the test that separates real duplication from coincidental lookalikes, derived-data and generate-from-one-spec recipes, and where DRY must stop at Bounded Context boundaries. Deep dive; the overview is `pragmatic-solid-and-ssot`; variants without edits are `open-closed-principle`, grouping by actor is `single-responsibility-cohesion`. Use when one rule or enum lives in code, docs, schema and UI, when stored fields duplicate derivable ones, or when deciding if two similar blocks or two contexts should share a definition."
+description: "Decide where one piece of knowledge should live and stop it drifting: DRY as a single authoritative representation (SSOT), the five kinds of duplication (code, documentation, data, representational, interdeveloper), the test that separates real duplication from coincidental lookalikes, derived-data and generate-from-one-spec recipes, and where DRY must stop at Bounded Context boundaries. Deep dive; the overview is `solid-principles`; variants without edits are `solid-principles`, grouping by actor is `solid-principles`. Use when one rule or enum lives in code, docs, schema and UI, when stored fields duplicate derivable ones, or when deciding if two similar blocks or two contexts should share a definition."
 ---
 
 # SSOT & DRY — Knowledge Has One Home
 
-One idea: **every piece of knowledge has a single, unambiguous, authoritative representation** — and *knowledge* means a rule, a fact or an intent, not a run of identical characters. Duplicated syntax that encodes two different facts is fine; one fact written in two formats (code + comment, schema + class, API + client) is the real bug. Sources, fetch outcomes and unadopted claims: [references/sources.md](references/sources.md). This is a deep dive; for the compact overview tables (and Rule of Three, KISS) see `pragmatic-solid-and-ssot`.
+One idea: **every piece of knowledge has a single, unambiguous, authoritative representation** — and *knowledge* means a rule, a fact or an intent, not a run of identical characters. Duplicated syntax that encodes two different facts is fine; one fact written in two formats (code + comment, schema + class, API + client) is the real bug. Sources, fetch outcomes and unadopted claims: [references/sources.md](references/sources.md). This is a deep dive; for the compact overview tables (and Rule of Three, KISS) see `solid-principles`.
 
-Boundaries with neighbors: extension via strategies/plugins is `open-closed-principle`; grouping code by who asks for changes is `single-responsibility-cohesion`; dependency direction and wiring is `dependency-inversion-composition-root`; "do not build it yet" is `kiss-yagni-aha`; type-level single definition of a rule is `value-objects-type-invariants`; DB-level enforcement is `schema-and-constraints`; contract-first APIs are `arc42-api-contracts-architecture`.
+Boundaries with neighbors: extension via strategies/plugins is `solid-principles`; grouping code by who asks for changes is `solid-principles`; dependency direction and wiring is `solid-principles`; "do not build it yet" is `kiss-yagni-aha`; type-level single definition of a rule is `defensive-domain-modeling`; DB-level enforcement is `database-audit`; contract-first APIs are `arc42-api-contracts-architecture`.
 
 ---
 
@@ -39,7 +39,7 @@ Two functions with identical bodies are duplicate **only if a change to the rule
 
 ## 4. Where DRY stops: Bounded Context
 
-The same word (Customer, Product, Meter) has different attributes and invariants in different contexts; total unification of a large domain model is usually infeasible or not worth its cost. So: **apply SSOT inside one context; across contexts keep separate models and translate at the boundary** (DTO, mapper, anti-corruption layer). Never merge two contexts' classes to save lines. A shared kernel (a DDD term from Evans, not on Fowler's page) is a deliberate, small, jointly-owned exception, not a default. Mapper and anti-corruption mechanics: `dto-mapper-anti-corruption-layer`. Mechanics, boundary signals and a worked example: [references/bounded-context-limits.md](references/bounded-context-limits.md). Module-level consequences: `modular-monolith-architecture`, `ddd-domain-heuristics-debiasing`.
+The same word (Customer, Product, Meter) has different attributes and invariants in different contexts; total unification of a large domain model is usually infeasible or not worth its cost. So: **apply SSOT inside one context; across contexts keep separate models and translate at the boundary** (DTO, mapper, anti-corruption layer). Never merge two contexts' classes to save lines. A shared kernel (a DDD term from Evans, not on Fowler's page) is a deliberate, small, jointly-owned exception, not a default. Mapper and anti-corruption mechanics: `dto-mapper-anti-corruption-layer`. Mechanics, boundary signals and a worked example: [references/bounded-context-limits.md](references/bounded-context-limits.md). Module-level consequences: `monolith-architecture`, `ddd-domain-heuristics-debiasing`.
 
 ## 5. Refactoring recipes
 
@@ -59,7 +59,7 @@ One step per commit, tests green after each (`tdd`): extract-and-recheck, derive
 
 | Anti-pattern | Why it fails |
 |---|---|
-| Merging lookalikes into one helper with `mode`/`isX` flags | Couples unrelated reasons to change; this is the wrong abstraction (see `pragmatic-solid-and-ssot`, `kiss-yagni-aha`). |
+| Merging lookalikes into one helper with `mode`/`isX` flags | Couples unrelated reasons to change; this is the wrong abstraction (see `solid-principles`, `kiss-yagni-aha`). |
 | One enterprise-wide `Customer`/`User` class | Violates context boundaries; every team's change breaks others. |
 | "Single source" that is a God `constants` or `utils` module | Dumping ground with no owner; SSOT needs a *meaningful owner*. |
 | Generated code hand-edited | Re-creates duplication invisibly. |

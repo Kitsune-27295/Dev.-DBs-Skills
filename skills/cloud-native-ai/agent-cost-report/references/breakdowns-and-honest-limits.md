@@ -76,4 +76,4 @@ Limits: see list (format V, 30-day retention, this machine only, subscription: w
 - State the attribution rule for every per-task number and never present it as exact.
 - Report cache read share, write tokens and uncached input separately; diagnose rebuilds from the causes the product docs list.
 - Paste the relevant limits into every report and name the version of the log format you validated against.
-- Offer a follow-up (routing change, context trimming) by pointing to `model-effort-routing` and `agent-skills-context-engineering`, without restating their rules.
+- Offer a follow-up (routing change, context trimming) by pointing to `model-effort-routing` and `context-and-harness-engineering`, without restating their rules.

@@ -1,6 +1,6 @@
 ---
 name: never-trust-the-client
-description: "Move decisions that must be trusted from the browser or app to the server, and keep secrets out of what ships to the client: prices, discounts, permissions, admin roles and plan limits recomputed server-side, client-exposed variables classified public or secret, published secrets listed for rotation. Report first, then one fix at a time with the owner's OK. Use when a price, role, limit or other rule is computed or enforced only in the front end, or a secret may sit in a client bundle. Not for a read-only sweep of a whole codebase (use security-audit), table and policy exposure (use database-exposure), or login, session and per-object permission design (use authn-authz-guard)."
+description: "Move decisions that must be trusted from the browser or app to the server, and keep secrets out of what ships to the client: prices, discounts, permissions, admin roles and plan limits recomputed server-side, client-exposed variables classified public or secret, published secrets listed for rotation. Report first, then one fix at a time with the owner's OK. Not for a read-only sweep of a whole codebase (use security-audit), table and policy exposure (use database-audit), or login, session and per-object permission design (use authn-authz-guard). Use when a price, role, limit or other rule is computed or enforced only in the front end, or a secret may sit in a client bundle."
 ---
 
 # Never trust the client
@@ -14,7 +14,7 @@ description: "Move decisions that must be trusted from the browser or app to the
    - **public by design:** a database publishable (legacy `anon`) key or a payment publishable key, safe only because server-side rules limit what they can do;
    - **secret:** `service_role` or secret keys (these bypass row-level security), payment gateway tokens, LLM provider keys.
    Every secret leaves the client and moves to the server. List which ones must be **rotated** because they already shipped. Classification procedure for a new variable: `twelve-factor-cloud-native`.
-3. **Access policies** (a database exposed through an API): find the loose ones with `database-exposure`. The fix is minimal policies where each user reaches only their own rows, and sensitive fields (payment status, role, balance) change only through the server.
+3. **Access policies** (a database exposed through an API): find the loose ones with `database-audit`. The fix is minimal policies where each user reaches only their own rows, and sensitive fields (payment status, role, balance) change only through the server.
 4. **Ownership.** A listing such as "my orders" filters by the authenticated user in the query itself, so a missing authentication check fails with an error and never leaks other people's rows. Per-object checks, IDOR and deny-by-default: `authn-authz-guard`.
 5. **Input is hostile.** Validate and limit what the client sends at the server edge (`validator-input-parser`); escape output where it becomes HTML; never render raw user HTML.
 6. **Report:** finding, risk (high, medium, low), file and line, proposed fix.

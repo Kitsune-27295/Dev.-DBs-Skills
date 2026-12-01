@@ -7,7 +7,7 @@ change a file or the connection (`wal_checkpoint`, `optimize`, `vacuum`, `increm
 
 SQLite has no server, no wait or usage statistics and no query history: a diagnosis is about the file, its schema, its integrity
 and the settings of the connection that asks. Slow queries are found with `EXPLAIN QUERY PLAN` on the statement from the
-application (see the `query-performance` skill), not with a script from this pack.
+application (see the `database-audit` skill), not with a script from this pack.
 
 ## How this was proven
 

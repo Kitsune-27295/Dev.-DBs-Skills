@@ -1,5 +1,17 @@
 # Sources — Skill Creation Workflow
 
+One file, one section per origin. Retrieved dates are the dates the pages were really fetched.
+
+## Re-verification, 2026-12-01 (specification page: matched; best-practices page: not fetched)
+
+`ci_scrape` (three calls) and Firecrawl (out of credits) failed, so the specification page was re-read once with WebFetch on 2026-12-01 (HTTP 200, no visible page date). It matches this skill's spec file: `name` 1-64, lowercase letters, digits and hyphens, no leading, trailing or doubled hyphen, equal to the directory; `description` 1-1024; `compatibility` 1-500; optional `license`, `metadata`, experimental `allowed-tools`; SKILL.md under 500 lines; about 100 tokens of metadata and under 5,000 tokens of instructions recommended; file references one level deep; "Use when" is a wording example, not a rule. The best-practices page and every claim taken from it remain **not re-verified** since 2026-11-27.
+
+### Earlier attempt (all fetches failed)
+
+The re-cut of this skill tried to re-check https://agentskills.io/specification and https://agentskills.io/skill-creation/best-practices with the local `capture-ingest` scrape (`ci_scrape`). All three calls returned "Connection closed", so **no page was fetched on 2026-12-01 and no `retrieved` date below was changed**. Every spec number (name 1-64, description 1-1024, compatibility 1-500, under 500 lines, about 5,000 tokens, about 100 tokens of metadata) and every best-practices claim is **not re-verified** since 2026-11-27. Corrections made in this re-cut that do not depend on a fetch: the "Use when" ending, the 1,000-character cap and the 500-line cap are labelled pack conventions (not spec), and the "13 KB" body budget was dropped in favour of the spec's 500 lines and about 5,000 tokens as recommendations.
+
+## Origin A: skill-creation-workflow (checked 2026-11-27)
+
 Every URL below was checked during skill authoring (2026-11-27).
 
 | Source | Retrieved status | What it contributed |
@@ -30,14 +42,14 @@ Every URL below was checked during skill authoring (2026-11-27).
 
 Not fetched (low weight, not needed): the conorbronsdon builder repository, the gist, building-effective-agents post, the ADK multi-agent patterns post, bkircher/skills, nexu-io/open-design, forums and blogs.
 
-## Reading limits
+### Reading limits (origin A)
 
 - Pages were read through a summarizing fetch tool (a small model answers a prompt over the page); wording and numbers may be compressed. Verbatim claims were requested but not byte-checked.
 - No repository was cloned and no script from any repository was run.
 - The anthropics/skills tree listing was truncated, so no skill count is claimed.
 - The Anthropic PDF guide was not read.
 
-## Claims not adopted as fact
+### Claims not adopted as fact (origin A)
 
 - "19 official skills" in the Anthropic repository (third-party guide): not confirmed; README states no count.
 - "Hundreds of skills" in google/skills: not confirmed; the `skills` folder showed 6 group directories and the README states no count. The repository size field is not used.
@@ -46,3 +58,38 @@ Not fetched (low weight, not needed): the conorbronsdon builder repository, the 
 - "Four-stage loading" is documented for Microsoft Agent Framework only; other hosts document three levels.
 - Blog and third-party claims (Medium, Reddit, HN, verdent, claude-world, pinggy) were not used as rules.
 - The numeric defaults (20 prompts, 60/40, 3 runs, 0.5, 5 iterations) are the specification guide's starting points, not measured optima.
+
+## Origin B: agent-skills-context-engineering, spec / admission / runtime half (re-fetched with WebFetch 2026-11-27; Firecrawl had no credits)
+
+Rows that repeat a URL already in origin A are listed once above in A; their B-specific contribution is noted here. The context-engineering and harness rows moved to `context-and-harness-engineering/references/sources.md`.
+
+| # | Source | Retrieved status | What it contributed |
+|---|---|---|---|
+| 1 | Agent Skills specification, https://agentskills.io/specification | 200 OK, full page (2026-11-27); not re-fetched 2026-12-01 | Frontmatter table and limits, `name` rules, directory layout, progressive-disclosure numbers, 500-line advice, one-level file references, `skills-ref validate` |
+| 2 | `agentskills/agentskills` repository, https://github.com/agentskills/agentskills | 200 OK | Licences (Apache-2.0 code, CC-BY-4.0 docs), "originally developed by Anthropic", layout; the page does not describe `skills-ref` or validation |
+| 3 | `skills-ref` README, https://raw.githubusercontent.com/agentskills/agentskills/main/skills-ref/README.md | 200 OK | Commands `validate`, `read-properties`, `to-prompt`; "demonstration purposes only" caveat |
+| 4 | Claude docs, "Skill authoring best practices", https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices | 200 OK, full page | Conciseness, degrees of freedom, per-model testing, naming, third-person descriptions, ToC over 100 lines, one-level references, eval-first process, script advice, checklist |
+| 5 | Claude docs, "Agent Skills" overview, https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview | 200 OK, full page | Vendor `name`/`description` rules (XML tags, reserved words), three levels and token table, surface limits (API no network or installs), no sync across surfaces, security guidance |
+| 6 | Claude Code docs, "Skills", https://code.claude.com/docs/en/skills | 200 OK, first 100,000 of 121,124 characters read | 20 accepted frontmatter keys, 1,536-character listing truncation, upload-time six-key restriction, reserved names |
+| 7 | Microsoft Agent Framework, "Agent Skills", https://learn.microsoft.com/en-us/agent-framework/agents/skills | 200 OK, first 100,000 of 100,228 characters read | Runtime stages and tools, source types, MCP index and digest, decorators, cache isolation, approval defaults, runner and error-detail warnings, skills vs workflows |
+| 8 | Anthropic Engineering, "Equipping agents for the real world with Agent Skills", https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills (also served at /research/) | 200 OK | Published 2025-10-16, update 2025-12-18 (open standard); three levels; code-versus-generation rationale; audit guidance |
+| 14 | `anthropics/skills`, https://github.com/anthropics/skills and `skills/skill-creator/SKILL.md` (raw) | 200 OK both | README: many skills Apache-2.0, `spec/` and `template/` folders, no mention of evals; `SKILL.md`: baseline runs, snapshot baseline, description optimization |
+| 15 | `obra/superpowers`, https://github.com/obra/superpowers and `skills/writing-skills/SKILL.md` (raw) | 200 OK both | MIT repository (Jesse Vincent); RED/GREEN/REFACTOR method and when not to create a skill, restated in new words |
+| 17 | Host pages: https://antigravity.google/docs/skills/ , https://developers.openai.com/api/docs/guides/tools-skills , https://learn.chatgpt.com/docs/build-skills | 200 OK each | Install paths and API limits matched the host table in `validation-packaging-and-host-paths.md` (no discrepancy except the Claude Code sync note below) |
+| 18 | Anthropic Engineering (Thariq Shihipar), "The new rules of context engineering for Claude 5 generation models", https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models | read 2026-11-30 | Published 2026-07-24: over 80% of the Claude Code system prompt removed with no measurable loss on its coding evaluations; over-constraint also in CLAUDE.md files and skills; `/doctor` rightsizing (basis of the off-switch test) |
+
+### Reading limits (origin B)
+
+- The Claude Code skills page and the Microsoft page were read only up to the 100,000-character window; the Claude Code tail (about 21,000 characters) and the last 228 characters of the Microsoft page were not read.
+- Source 6 shows `claude.ai account` skills synced to `~/.claude/skills/synced/` in terminal sessions, while source 5 says Claude Code skills are separate from claude.ai; the host table states both and does not rule between them.
+- The sample `skills-ref` code and the `skill-creator` scripts were not read or run.
+- Fetches went through a summarizing model, so quoted phrases are as reported by that tool.
+
+### Claims not adopted as fact (origin B)
+
+- The `~100 tokens`, `5,000 tokens` and `500 lines` figures are recommendations from the sources, not hard parser limits.
+- The five admission questions, the "delete obvious constraints / say every fact once" framing and the typosquatting caution are this skill's own synthesis, not quotations.
+- Open-source repo contents beyond the pages read (for example the full `anthropics/skills` license terms for `skill-creator`) were not confirmed.
+- The advice to "delete your skills and hooks and see what the model does" and a model guide line that "never" is taken literally come from a video summary of a talk and were not re-read in a primary source; the off-switch test is this skill's own synthesis of the blog post above.
+- The earlier draft's "unique lowercase filenames because MCP archives collide on `Guide.md` vs `guide.md`" has no support in the sources (only OpenAI's `SKILL.md` match is case-insensitive); removed.
+- "Description must end with Use when ..." and "body at most 13 KB" are pack conventions or old pack budgets, not in the specification; the first is kept as a pack convention, the second is dropped.

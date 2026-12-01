@@ -31,8 +31,8 @@ One idea: extend Bertrand Meyer's method-level **Command Query Separation (CQS)*
 ## Building order
 
 1. **Enforce method-level CQS first:** Separate mutating methods from read-only methods across services and repositories.
-2. **Design task-based Commands and rich Write Aggregates:** Model writes around business intent (`PlaceOrder`, `CancelBooking`) that enforce invariants inside a transaction (`transaction-fix`, `race-condition-fix`).
-3. **Build thin Query projections over the same DB (Single-Store CQRS):** Write fast, read-only SQL queries or database views returning screen-shaped DTOs with proper indexes (`query-performance`).
+2. **Design task-based Commands and rich Write Aggregates:** Model writes around business intent (`PlaceOrder`, `CancelBooking`) that enforce invariants inside a transaction (`write-integrity-fix`).
+3. **Build thin Query projections over the same DB (Single-Store CQRS):** Write fast, read-only SQL queries or database views returning screen-shaped DTOs with proper indexes (`database-audit`).
 4. **Promote to Materialized Read Views (Dual-Store) only if required:** If read load or multi-table joins still bottleneck the write store, emit domain events via a Transactional Outbox to update a dedicated read store idempotently (mechanics owned by `saga-transactional-outbox-pattern`).
 
 ## Testing strategy

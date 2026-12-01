@@ -1,13 +1,13 @@
 ---
 name: application-performance
-description: "Make a slow screen, endpoint, job, build or interaction faster with evidence: define the user-visible journey and a target, measure first at every layer (backend timings, browser Core Web Vitals, profiler, realistic benchmarks), keep network and model or third-party latency out of code blame, find the single dominant cost (USE method, Amdahl's law, flame graphs), triage in order (query, N+1, index, payload, cache, rendering, bundle), apply one small fix, re-measure with a negative control, and keep the gain as a benchmark or budget gate in CI. Not for a sudden regression with an unknown cause or anything broken (`diagnosing-bugs`), SQL plans and indexes alone (`query-performance`) or cache design (`caching-strategies`). Use when something is slow by design or growth, when someone says make it faster, or when adding performance gates to CI."
+description: "Make a slow screen, endpoint, job, build or interaction faster with evidence: define the user-visible journey and a target, measure first at every layer (backend timings, browser Core Web Vitals, profiler, realistic benchmarks), keep network and model or third-party latency out of code blame, find the single dominant cost (USE method, Amdahl's law, flame graphs), triage in order (query, N+1, index, payload, cache, rendering, bundle), apply one small fix, re-measure with a negative control, and keep the gain as a benchmark or budget gate in CI. Not for a sudden regression with an unknown cause or anything broken (`diagnosing-bugs`), SQL plans and indexes alone (`database-audit`) or cache design (`caching-strategies`). Use when something is slow by design or growth, when someone says make it faster, or when adding performance gates to CI."
 ---
 
 # Application Performance — Measure, Find the Dominant Cost, Fix Small, Re-measure
 
 One idea: **speed is a property of a user-visible journey, and every change must be justified by a measurement of that journey, not by a suspicion about the code.** Optimize only the part that dominates the time, prove the effect with the same measurement that exposed it, and keep the proof as a gate so the gain does not erode. Sources and claims not adopted: [references/sources.md](references/sources.md).
 
-Boundaries (one owner per rule): SQL plans, indexes and query rewrites belong to `query-performance`; cache design, invalidation and HTTP caching belong to `caching-strategies`; a wrong or stale value (not a slow one) is `cross-layer-value-trace`; the general debugging loop is `diagnosing-bugs`; completion evidence is `verification-loop`; accessibility regressions from speed work are `a11y-audit`. This skill owns the **method and the end-to-end triage order** that decides which of those to open.
+Boundaries (one owner per rule): SQL plans, indexes and query rewrites belong to `database-audit`; cache design, invalidation and HTTP caching belong to `caching-strategies`; a wrong or stale value (not a slow one) is `cross-layer-value-trace`; the general debugging loop is `diagnosing-bugs`; completion evidence is `verification-loop`; accessibility regressions from speed work are `ui-audit`. This skill owns the **method and the end-to-end triage order** that decides which of those to open.
 
 ---
 
@@ -71,9 +71,9 @@ Check in this order; it follows frequency and cost to fix. Stop at the first lay
 
 | # | Suspect | Evidence that confirms it | Hand off to |
 |---|---|---|---|
-| 1 | One slow query | A single span dominates; plan shows scan, sort or huge row counts | `query-performance` |
-| 2 | N+1 (queries or API calls) | Query/call count grows with row count; many near-identical spans | batch or join (see `query-performance`), then re-count |
-| 3 | Missing or unusable index | Plan scans where a seek is expected, filter wrapped in a function, FK without index | `query-performance` |
+| 1 | One slow query | A single span dominates; plan shows scan, sort or huge row counts | `database-audit` |
+| 2 | N+1 (queries or API calls) | Query/call count grows with row count; many near-identical spans | batch or join (see `database-audit`), then re-count |
+| 3 | Missing or unusable index | Plan scans where a seek is expected, filter wrapped in a function, FK without index | `database-audit` |
 | 4 | Payload size and serialization | Large response bytes, slow JSON/ORM hydration, fields nobody reads | field selection, pagination, compression |
 | 5 | Cache missing or misconfigured | Same work recomputed, hit rate near zero, or stale reads after a "fix" | `caching-strategies` |
 | 6 | Rendering and main-thread work | Long tasks, layout thrash, huge DOM, INP phases dominated by processing or presentation | [references/frontend-and-browser-cost.md](references/frontend-and-browser-cost.md) |

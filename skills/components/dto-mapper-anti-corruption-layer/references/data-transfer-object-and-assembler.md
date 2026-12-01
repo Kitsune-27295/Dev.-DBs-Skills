@@ -18,10 +18,10 @@ def to_dto(order: Order) -> OrderSummaryDto: ...
 ```
 
 ## Design rules
-- **No behavior, no domain invariants**: DTOs are data. Validation of shape happens at the boundary (`validator-input-parser`); invariants live in domain types (`value-objects-type-invariants`).
+- **No behavior, no domain invariants**: DTOs are data. Validation of shape happens at the boundary (`validator-input-parser`); invariants live in domain types (`defensive-domain-modeling`).
 - **One DTO per use case/direction** (request vs response vs event), versioned deliberately; do not reuse one DTO for create, update and read.
 - **Never expose domain entities or ORM entities** as the contract: schema changes then break clients and lazily loaded graphs leak.
-- Public contract shape is governed by `arc42-api-contracts-architecture`; keep DTOs derived from, or generated from, the contract (SSOT, `pragmatic-solid-and-ssot`).
+- Public contract shape is governed by `arc42-api-contracts-architecture`; keep DTOs derived from, or generated from, the contract (SSOT, `solid-principles`).
 - Keep them flat and coarse-grained across process boundaries; avoid chatty fine-grained fetching.
 
 ## When to use / avoid

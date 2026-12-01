@@ -16,7 +16,7 @@ The skill text and supporting files are taken from the upstream repository under
 - Frontmatter reduced to the portable `name` and `description` (upstream also carries harness keys such as `disable-model-invocation` and `argument-hint`; removed because they are harness-specific).
 - Removed the upstream `agents/openai.yaml` (client-specific metadata).
 - Appended "Related skills in this pack" and "Deep references".
-- Step 1 made conditional: the upstream `writing-for-agents` skill is not part of this pack, so the text falls back to `agent-skills-context-engineering`.
+- Step 1 made conditional: the upstream `writing-for-agents` skill is not part of this pack, so the text falls back to `skill-creation-workflow`.
 
 ## Reading limits
 

@@ -10,6 +10,6 @@ Should trigger `fundamentals-audit`:
 
 Near misses (expected owner in parentheses):
 
-1. "Two requests buy the last item at once and stock goes negative. Fix it." (`race-condition-fix`)
+1. "Two requests buy the last item at once and stock goes negative. Fix it." (`write-integrity-fix`)
 2. "Check my Postgres for public tables, missing backups and slow queries." (`database-audit`)
 3. "Do a full security review of this API against the OWASP list." (`security-audit`)

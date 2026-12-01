@@ -12,9 +12,9 @@ Most slow screens are explained by a small number of causes, and the cheapest to
 
 | # | Suspect | How to confirm | Smallest fix | Owner of detail |
 |---|---|---|---|---|
-| 1 | One slow query | One span dominates; plan shows scan, sort or spill | Rewrite or index that query only | `query-performance` |
-| 2 | N+1 | Query or call count scales with rows; per-request count at size N vs 10N | One set-based query or one batched call keyed by id | `query-performance` |
-| 3 | Missing/unusable index | Seek expected, scan observed; function wrapped around the column; foreign key unindexed | Targeted index, one at a time, measured | `query-performance` |
+| 1 | One slow query | One span dominates; plan shows scan, sort or spill | Rewrite or index that query only | `database-audit` |
+| 2 | N+1 | Query or call count scales with rows; per-request count at size N vs 10N | One set-based query or one batched call keyed by id | `database-audit` |
+| 3 | Missing/unusable index | Seek expected, scan observed; function wrapped around the column; foreign key unindexed | Targeted index, one at a time, measured | `database-audit` |
 | 4 | Payload and serialization | Response bytes, hydration time, unused fields | Select only needed fields, paginate, compress, stream | this file |
 | 5 | Cache misuse | Repeated identical work, near-zero hit rate, stale reads | Cache the expensive pure result with bounded size and invalidation | `caching-strategies` |
 | 6 | Rendering | Long tasks, layout thrash, large DOM | Do less per frame, virtualize, defer | [frontend-and-browser-cost.md](frontend-and-browser-cost.md) |
@@ -27,7 +27,7 @@ Fan-out calls to external services follow the same pattern as N+1: one call per 
 Prefer, in this order: do not do it; do it once; do it in a batch; do it later; do it in parallel; make it faster.
 
 - **Batch instead of loop.** Replace per-item queries or calls with one request carrying the set of ids; join in memory by key. Verify the count dropped, not just the time.
-- **Select less.** Fields nobody reads, rows beyond the first page, or whole documents when an aggregate was needed. Cursor pagination replaces deep offset pagination (details in `query-performance`).
+- **Select less.** Fields nobody reads, rows beyond the first page, or whole documents when an aggregate was needed. Cursor pagination replaces deep offset pagination (details in `database-audit`).
 - **Stream instead of buffering.** Transform and send in chunks to bound memory and cut time to first byte; keep validation and ownership rules intact.
 - **Move blocking work off the hot path.** The Node profiling guide's example is a synchronous hashing call that blocked the event loop; switching to the asynchronous form raised throughput about 3.7x in that one test (5.33 to 19.46 requests per second). General rule: never run long synchronous CPU work on the thread that serves interactive requests.
 - **Parallelize independent awaits.** Calls that do not depend on each other should start together; bound the concurrency and check the downstream capacity (Little's law in [finding-the-dominant-cost.md](finding-the-dominant-cost.md)).

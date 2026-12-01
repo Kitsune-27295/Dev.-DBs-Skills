@@ -8,7 +8,7 @@ Sources: https://reflectoring.io/spring-hexagonal/ · https://docs.aws.amazon.co
 - **Use cases** are first-class classes, one per user action (`SendMoneyService`): load domain objects, call behavior, save, and depend on nothing outside the hexagon. The example also locks accounts and releases the locks around the transfer.
 - **Input port**: the interface a use case implements and outside callers invoke (`SendMoneyUseCase`).
 - **Command object**: bundles the input parameters and validates itself in its constructor, keeping validation noise out of the use case.
-- **Output ports**: interfaces the use case needs (load or save accounts), shaped by the use case, not by the database. This is Dependency Inversion: the use case owns the abstraction, the adapter implements it. Mechanics: `dependency-inversion-composition-root`.
+- **Output ports**: interfaces the use case needs (load or save accounts), shaped by the use case, not by the database. This is Dependency Inversion: the use case owns the abstraction, the adapter implements it. Mechanics: `solid-principles`.
 
 ## Variants of where logic lives
 

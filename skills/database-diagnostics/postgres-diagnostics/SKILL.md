@@ -1,13 +1,13 @@
 ---
 name: postgres-diagnostics
-description: Use when a PostgreSQL server (16, 17 or 18) needs a read-only health check from ready SELECT scripts, 31 per version: uptime and settings, connections and long queries, blocking locks, top statements, table and index bloat and dead rows, transaction-ID age, unused, duplicate, invalid and missing-foreign-key indexes, cache hit, checkpoints, WAL, replication slots, archiver, roles, pg_hba, TLS, prepared transactions and sequences. Not for tuning one slow query (query-performance), a cross-database audit (database-audit) or SQL Server and SQLite (their own diagnostics skills). Use when someone asks to check, audit or upgrade-review a Postgres server, or mentions pg_stat views, bloat, wraparound, idle in transaction, replication lag or slot growth.
+description: Use when a PostgreSQL server (16, 17 or 18) needs a read-only health check from ready SELECT scripts, 31 per version: uptime and settings, connections and long queries, blocking locks, top statements, table and index bloat and dead rows, transaction-ID age, unused, duplicate, invalid and missing-foreign-key indexes, cache hit, checkpoints, WAL, replication slots, archiver, roles, pg_hba, TLS, prepared transactions and sequences. Not for tuning one slow query (database-audit), a cross-database audit (database-audit) or SQL Server and SQLite (their own diagnostics skills). Use when someone asks to check, audit or upgrade-review a Postgres server, or mentions pg_stat views, bloat, wraparound, idle in transaction, replication lag or slot growth.
 ---
 
 # PostgreSQL diagnostics (16, 17, 18)
 
 Thirty-one `SELECT`-only scripts per version in `references/pg16/`, `pg17/`, `pg18/`. They change nothing, so the risk is load and
 what they print. Cross-database fundamentals (exposure, backups, schema, performance) live in `database-audit`; this is the
-Postgres tool box under it, and `query-performance` is the generic method behind its index and statement scripts.
+Postgres tool box under it, and `database-audit` is the generic method behind its index and statement scripts.
 
 ## Steps
 

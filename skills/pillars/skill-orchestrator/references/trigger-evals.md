@@ -9,5 +9,5 @@ Should trigger:
 
 Near-misses (neighbor owns it):
 1. "Which model and effort should this subagent use?" -> `model-effort-routing`
-2. "Split this SKILL.md into references and fix its frontmatter limits." -> `agent-skills-context-engineering`
+2. "Split this SKILL.md into references and fix its frontmatter limits." -> `skill-creation-workflow`
 3. "Make sure every fact lives in one place across these docs." -> `ssot-and-dry`

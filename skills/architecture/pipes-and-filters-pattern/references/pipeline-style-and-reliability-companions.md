@@ -13,7 +13,7 @@ Sources: https://software-architecture-guild.com/guide/architecture/fundamentals
 | Claim Check | Message buses lack the durability and DR of data stores; keep data in a store, send a reference; queue recovery after disaster gets easier. |
 | Competing Consumers | Treat consumers as replicas; one instance dying does not stop the queue draining. |
 | Queue-Based Load Leveling | Buffer spikes between stages; isolates processing malfunctions from intake. |
-| Idempotent Consumer | Same effect whether a message is processed once or several times; at-least-once delivery can duplicate messages, so retries need it (`idempotency-fix`). |
+| Idempotent Consumer | Same effect whether a message is processed once or several times; at-least-once delivery can duplicate messages, so retries need it (`write-integrity-fix`). |
 | Retry | Controlled retries for transient faults. |
 | Circuit Breaker | Stop hammering a failing dependency; enables graceful degradation. |
 | Compensating Transaction / Saga | Reverse earlier effects when a later stage fails; no cross-stage atomic transaction. |
