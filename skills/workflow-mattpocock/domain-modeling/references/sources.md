@@ -25,3 +25,7 @@ Only the upstream files named above were read; no upstream history or issues wer
 ## Claims not adopted as fact
 
 None beyond the upstream text itself; other local copies were compared only to decide which generic additions to keep (none kept unless listed above).
+
+## Merge 52 (added 2026-12-01)
+
+Ideas only, no text copied, from the ECC v2.2.3 (MIT) observation fiche for `module-governance` (ECC-skills-S03.md, "Deltas dos MERGE"): module-local rules only add to global ones, discover the boundary before creating docs, no redundant local file (new "Module-local files" subsection under File structure). Local addition, not upstream text.

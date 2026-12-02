@@ -60,7 +60,7 @@ Exit: tests match the plan; each new test seen to fail for the right reason or p
 Run only the relevant file, title, tag or project (SCOPE), headless (HEADLESS); to expose flakiness repeat with `--repeat-each=N` (documented on the CLI page; confirm with `npx playwright test --help` on older versions). On failure collect console, network, stack and trace (TRACE, [retries and traces](references/retries-flakiness-traces-and-debugging.md)); classify BEFORE editing (section 5). Exit: every failure has a class, a one-sentence root cause and cited evidence.
 
 ### Phase 6 Controlled recovery and report
-Repair only what the class allows, within REPAIRCAP; re-run the same scope, then the full suite once; write the report (section 7). Exit: Passed, Failed and Flaky counts from commands you ran, root causes, evidence, files changed.
+Repair only what the class allows, within REPAIRCAP; re-run the same scope, then the full suite once; write the report (section 7). Exit: Passed, Failed and Flaky counts from commands you ran, root causes, evidence, files changed. When a release decision is asked, add a SHIP or NO-SHIP verdict, and after a deploy a read-only watch: [release gate](references/release-gate-and-post-deploy-watch.md).
 
 ## 4. Tool ladder and delegation
 
@@ -143,6 +143,7 @@ Writing tests
 - [Isolation, fixtures, auth and environments](references/isolation-fixtures-auth-and-environments.md) — projects, fixtures, storage state.
 
 Failures, CI and output
+- [Release gate and post-deploy watch](references/release-gate-and-post-deploy-watch.md) — a release decision (SHIP or NO-SHIP, three-width visual check, accessibility scan) or a post-deploy alert report.
 - [Failure analysis and root-cause discipline](references/failure-analysis-and-root-cause-discipline.md) — whenever a test fails.
 - [Retries, flakiness, traces and debugging](references/retries-flakiness-traces-and-debugging.md) — retry semantics, trace modes, debug tools.
 - [CI, reporters and test-level choice](references/ci-reporters-and-test-level-choice.md) — CI, sharding, API vs UI.

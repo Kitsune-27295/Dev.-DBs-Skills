@@ -20,7 +20,7 @@ Prices and model names change within months: keep them dated.
 ## 1. Prime rule
 
 1. Start at the lowest rung (tier, effort, orchestration) whose result a **deterministic check** can verify: tests, schema, linter, executed command, exact lookup.
-2. Escalate one step at a time, failed attempt attached, only after a classified substantive failure (section 6).
+2. Escalate one step at a time, failed attempt attached, only after a classified substantive failure (section 6). Fix the check before the work starts and split big jobs into units that each carry their own check.
 3. **Never over-spend** (no strong tier, high effort or fleet for a rename or lookup); **never silently downgrade** (say which model and effort ran and why).
 4. Levers in order: context and caching, effort, tier, orchestration shape.
 5. **Cost never overrides correctness, safety or the safety floor** (section 2).
@@ -68,14 +68,18 @@ Climb on evidence only: **single call** -> **chaining** -> **routing** -> **para
 
 - 1st substantive failure: one tier up, failed attempt attached. 2nd: **fresh top-tier pass**, high effort, root cause before more edits. 3rd: stop and **ask the user**. Same error twice with no new signal: no identical third attempt. Loop bound 2-3 per role; one layer owns retries (`circuit-breaker-retry-telemetry`).
 - **Checker floor:** challenger and auditor on different tiers; the implementer never approves its own work.
-- **No silent fallback:** state model, effort, reason, changed verification; a fallback that breaches the floor pauses. Disclose non-default choices once.
+- **Retry only transient errors** (timeout, rate limit, 5xx), on the same route; a wrong answer is never retried unchanged.
+- **Routing decision record:** applies to routers and cascades only: each routed call logs model, effort, reason and fallback model. Do not log a self-assessed "confidence"; escalation rests on checks and failures, not on the model's own score.
+- **No silent fallback** (when a fallback does happen): state model, effort, reason, changed verification; a fallback that breaches the floor pauses. Disclose non-default choices once.
 - Never gate irreversible actions on cheap-tier confidence ([signals](references/confidence-based-escalation.md), [floors](references/escalation-fallback-and-safety-floors.md)).
 
 ## 7. Budget and cost guards
 
-- **Ceilings** on spend, turns, wall-clock, `max_tokens`, enforced outside the model. "Available" premium is not "authorized": ask once, naming the surcharge; never headless unasked ([quota guards](references/quota-and-cost-guards.md)).
+- **Ceilings** on spend, turns, wall-clock, `max_tokens`, enforced outside the model; keep the running cost as immutable state (each call returns a new total, never a shared counter). "Available" premium is not "authorized": ask once, naming the surcharge; never headless unasked ([quota guards](references/quota-and-cost-guards.md)).
 - **Research caps** (every research skill and copy): lightest tier, at most 3 researcher subagents (default 2), one search first and a second only if thin or contradictory, at most 3 sources per question, no extra round.
 - **Instruction-size budget:** always-loaded files (rule files without `paths:` included) under about 4 KB; move rationale to linked pages, never delete a rule.
+- **Static routers:** prefer objective thresholds (input size, item count) over guessing, with a forced override for the caller.
+- Do not start a multi-file refactor with the context window nearly full: compact or split the job first.
 - Caching and context size often beat tiering. A router is an extra call: add it only when the measured saving (traffic moved x price gap, minus retries, escalations, router cost, quality loss) beats a named baseline.
 
 ## 8. Harness portability

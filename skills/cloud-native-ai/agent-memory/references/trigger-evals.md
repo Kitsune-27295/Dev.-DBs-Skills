@@ -22,3 +22,8 @@ Last verified 2026-12-01. Starting points for a description check, not a measure
 1. "Summarize this conversation for another agent to pick up right now." -> `handoff` (workflow-mattpocock, one-off)
 2. "Write the ADR for choosing Postgres, with context and consequences." -> `adr-architecture`
 3. "Which rules belong in CLAUDE.md versus a hook?" -> `skill-orchestrator`
+
+## Cases added with the 2026-12-01 merge
+1. "The agent keeps relearning that our migrations need a schema diff; store that as a reusable rule with how sure we are." -> this skill (instinct with trigger, action, evidence; confidence step).
+2. "This pattern worked in repo A and B; should it become a global preference?" -> this skill (promotion needs two projects, a person confirms).
+3. "Notes live in issues, a local file and an archive and they disagree; which wins and which way do we sync?" -> this skill (truth order, downward sync).

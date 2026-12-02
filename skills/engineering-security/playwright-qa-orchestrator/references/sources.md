@@ -63,3 +63,13 @@ Behavior restated in our own words; no repository text is copied. MIT: lackeyjb/
 - Per-stack start, seed, auth and flaky-cause advice (Next.js, Express, Django, Laravel, Rails, .NET, static sites): general practice, never source-checked; removed from `stack-adapters.md`.
 - The third-party install command `npx skills add ...`: shown in the currents README, never required here and not run.
 - `.claude/prompts` output of `init-agents`: needs a prompts option whose CLI exposure was not seen.
+
+## ECC synthesis merge (2026-12-01)
+
+Ideas only, own words, no source text copied. Licence: marked "ok" in the observation notes. Notes: idea-level observation notes (not published).
+
+| Origin id | Ficha | Adopted | Not adopted |
+|---|---|---|---|
+| `browser-qa` (skill) | ECC-skills-S00.md, "MERGE / REJECT (deltas e razoes)" | SHIP / NO-SHIP verdict, three-width visual check, automated accessibility scan ([release gate](release-gate-and-post-deploy-watch.md)) | Accessibility judgment stays with `ui-audit` |
+| `canary-watch` (skill) | ECC-skills-S00.md, same section | Post-deploy alert signals and status report (same file; thresholds are tunable examples, read-only per ENV) | none |
+| `e2e-testing` (skill) | ECC-skills-S01.md, "MERGE / REJECT (resumo)" | Page objects ([isolation](isolation-fixtures-auth-and-environments.md)); trace and video in CI ([CI](ci-reporters-and-test-level-choice.md)); quarantine plus root cause ([retries](retries-flakiness-traces-and-debugging.md)) | The e2e-runner agent adds nothing beyond this |

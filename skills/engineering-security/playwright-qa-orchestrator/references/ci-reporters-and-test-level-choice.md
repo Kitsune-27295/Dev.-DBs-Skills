@@ -39,6 +39,9 @@ The API-testing page says `request` (APIRequestContext) suits three jobs: testin
 | Pure logic with no browser | unit test outside Playwright |
 | Third-party dependency | stub with `page.route()`; do not test it |
 
+## Trace and video artefacts in CI
+Upload the trace (and a video only if the team reads them) of failed or retried tests as a CI artefact next to the report, with a short retention, using `trace: 'on-first-retry'` and `video: 'retain-on-failure'` (modes listed on the test-options page). A failure nobody can open locally is the case these artefacts exist for; keep them out of Git (ARTIFACT).
+
 ## How an agent should apply this
 
 - This file owns LEVEL: cover rules at the API level, keep UI tests to critical journeys, use API for setup and teardown.

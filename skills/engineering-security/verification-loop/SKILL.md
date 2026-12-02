@@ -59,6 +59,7 @@ Examples, ledger schema, hygiene: [references/acceptance-criteria-and-evidence-l
 | E5 Proportionate | A proxy is not the property: build or typecheck does not prove behavior; a unit test does not prove the UI. Use the check that exercises the AC. |
 | E6 Runtime | A user-visible change gets observed running: run the real flow and read the result. For UI use `playwright-qa-orchestrator`. |
 | E7 Wording | No "done", "fixed", "passing" before the ledger row exists. Wording follows the verdict. |
+| E8 Self-score | An agent's own score is not acceptance proof. A score below the maximum cites concrete evidence and one improvement per weak axis; a score without evidence is dropped ([self-scores](references/loop-design-gate-and-dual-review.md)). |
 
 No evidence means the sentence is "not verified: <reason>", a legitimate report line.
 
@@ -73,6 +74,7 @@ The agent that produced the work must not be the one that certifies it. Independ
 - The maker never edits the verifier's table. If the verifier changed any file, its verdict is void.
 - Ask for evidence per AC and gaps that affect correctness, not style opinions.
 - Tier, effort and the brief skeleton come from `model-effort-routing`; do not pick them here.
+- **Dual review** for the riskiest work: two reviewers with the same verifiable rubric, isolated contexts and a structured verdict; pass only if both approve; fix-and-review rounds stay under the cap with human escalation ([dual review](references/loop-design-gate-and-dual-review.md)). Numbered criteria format: `to-spec`.
 
 ## 6. Lanes (ceremony by risk)
 
@@ -95,6 +97,7 @@ A loop needs a verifier **and** a safety exit. Defaults (starting values): at mo
 - Editing only checks, fixtures or timeouts while a code AC fails means no progress.
 - Escalate with passing and failing ACs, attempts, evidence and one decision needed.
 - Tier escalation: `model-effort-routing`; test failure classes: `playwright-qa-orchestrator`.
+- **Before building a loop at all**, pass the four-condition gate (it repeats, verification is automatic, a budget exists, the tools can see the result). The objective must be machine-decidable, judgement and final sign-off stay with a human, and changes are damped against oscillation. Review the five failure modes, then adopt in three phases (observe, assist, automate), never automatically on day one: [loop design gate](references/loop-design-gate-and-dual-review.md).
 
 Signatures, the loop pseudocode, escalation template and the mapping of exits to states: [references/loop-limits-and-no-progress.md](references/loop-limits-and-no-progress.md).
 
@@ -152,6 +155,7 @@ List the checks that ran, those that did not, and any exit that fired. Never wri
 - [Acceptance criteria and evidence ledger](references/acceptance-criteria-and-evidence-ledger.md) — read when writing ACs, filling the ledger, or deciding what counts as evidence.
 - [Verifier independence and lanes](references/verifier-independence-and-lanes.md) — read when choosing the lane, briefing a verifier, or certifying delegated work.
 - [Loop limits and no-progress](references/loop-limits-and-no-progress.md) — read when a loop repeats, a cap or budget is near, or you must escalate.
+- [Loop design gate and dual review](references/loop-design-gate-and-dual-review.md) — read before building or approving an automatic loop, when two independent reviewers are needed, or when an agent offers a self-score.
 - [Anti-cheating and weak checks](references/anti-cheating-and-weak-checks.md) — read when a check passes too easily, before trusting a new test, or when tempted to edit a failing check.
 - [Trigger evals](references/trigger-evals.md) — read when tuning the description or checking that this skill, not a neighbor, should fire.
 - [Sources](references/sources.md) — read for the origin and retrieval status of a claim.

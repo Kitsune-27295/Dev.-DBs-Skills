@@ -87,3 +87,7 @@ Pages were read through a summarizing fetch tool, so wording is paraphrase, not 
 - SLSA 1.2 changes: only the retired v1.0 text was read.
 - OSV limits: a reading from the API page on this date, may change.
 - Blog sources in the candidate list (not fetched): pointers only.
+
+## Merge 49 (added 2026-12-01)
+
+Ideas only, no text copied, from ECC v2.2.3 (MIT) observation fichas: `search-first` (ECC-skills-S04.md, "MERGE (deltas)"): prior-art search and adopt/extend/build decision, fitness criteria (section 1, items 1 and 3). Fixation of MCP / npx references (ECC-hooks-mcp.md, "5. Fichas, MERGE"): unpinned runner and typosquat risk, forbidden environment variables for subprocesses (Block B paragraph); install scripts disabled: already covered by the Block B threat table and section 1 item 6 (registered, not duplicated). `common/development-workflow` (ECC-rules.md, "Common - detalhe"): research-and-reuse step, primary sources first (section 1 item 1). The "typosquat via `tsc`" scenario is a hypothesis in the ficha, not confirmed here; the variable list is our own and illustrative, verify against the host's docs.

@@ -7,6 +7,8 @@ Should trigger `fundamentals-audit`:
 1. "I built my SaaS with an AI tool. Before I change anything, tell me what is wrong with it."
 2. "I have five fix prompts from a course. Which should I run first on this repo?"
 3. "What safety rules should I follow before letting an agent run these fix prompts?"
+4. "Our CI is green, but what would actually break in production? Local review only, no external services." (production lens)
+5. "I inherited this app with no docs; reconstruct why it is built this way and log the gaps." (inherited-codebase lens)
 
 Near misses (expected owner in parentheses):
 

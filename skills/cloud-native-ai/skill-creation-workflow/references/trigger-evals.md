@@ -12,6 +12,9 @@ Last verified 2026-11-27 for the inherited prompts; the mode-boundary near misse
 5. "My new skill never fires on 'summarise the release diff'. How do I write trigger evals and fix the description?" [skill-creation-workflow]
 6. "Port our Claude Code skill to Codex and the OpenAI API; which frontmatter keys are safe?" [skill-creation-workflow]
 7. "Our skill pack repeats the same rules in six places. Review it for redundancy." [skill-creation-workflow]
+8. "Review all 60 skills in our pack and give each a keep, improve, merge or retire verdict, only re-checking what changed since last time." [skill-creation-workflow]
+9. "Before I save this skill learned from today's session, what should I check about its name, scope and secrets?" [skill-creation-workflow]
+10. "Lint this skill so it works on other hosts, and suggest which skills our git history says we should write." [skill-creation-workflow]
 
 ## Near misses (belong to neighbors)
 1. "Our agent's context fills up on multi-hour refactors. Should I use compaction, notes or sub-agents?" [context-and-harness-engineering]

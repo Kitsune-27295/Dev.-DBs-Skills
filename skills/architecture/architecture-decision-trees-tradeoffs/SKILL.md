@@ -1,6 +1,6 @@
 ---
 name: architecture-decision-trees-tradeoffs
-description: Choose an architecture style, hosting model or technology by ranking the few non-functional characteristics that really drive the design, counting architecture quanta, and naming what each option costs. Covers Richards and Ford worksheets, fitness functions, katas, Azure architecture styles as constraints and the Azure compute decision guide (IaaS, PaaS, FaaS, containers). Not for recording the outcome (use `adr-architecture`) or one style in depth (use its own skill such as `microservices-architecture`). Use when someone asks "monolith or microservices", "AKS or Container Apps", or "which style fits these requirements".
+description: Choose an architecture style, hosting model or technology by ranking the few non-functional characteristics that really drive the design, counting architecture quanta, and naming what each option costs. Covers Richards and Ford worksheets, fitness functions, katas, Azure architecture styles as constraints and the Azure compute decision guide (IaaS, PaaS, FaaS, containers). Not for recording the outcome (use `adr-architecture`) or one style in depth (use its own skill such as `microservices-architecture`) or independent second opinions on a choice (use `council`). Use when someone asks "monolith or microservices", "AKS or Container Apps", or "which style fits these requirements".
 ---
 
 # Architecture Decision Trees & Trade-Off Analysis

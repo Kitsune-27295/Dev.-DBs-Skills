@@ -28,3 +28,22 @@ Every URL below was re-fetched during the 2026-11-27 rebuild (WebFetch; Firecraw
 - Cognition's statement about subagent tooling describes mid-2025 and is contradicted by current Claude Code docs.
 - Agent-team behavior is a snapshot of an experimental feature and may change.
 - Anthropic's remark that most coding tasks have fewer parallelizable parts is a qualitative claim, not measured here.
+
+## ECC merge deltas (2026-12-01, ticket 75)
+
+Origin: the ECC observation fichas (ECC repo v2.2.3, MIT; ideas only, no source text copied, source not read by this builder). The gan-style-harness idea carries a restricted (community) origin: written from the ficha in own words only, nothing taken from the source or from the similar MIT gan-* agents and commands.
+
+| Origin id | Ficha pointer | Delta taken | Where it lives |
+|---|---|---|---|
+| `parallel-execution-optimizer` (skill) | ECC-skills-S04.md, "MERGE (deltas)" | Lane matrix, isolated writes, bounded homogeneous work, verification table | `references/lanes-pipelines-and-loops.md` section 1 |
+| `ralphinho-rfc-pipeline` (skill) | ECC-skills-S04.md, "MERGE (deltas)" | RFC units with acceptance tests, merge queue, whole-system check | same file, section 2 |
+| `team-agent-orchestration` (skill) | ECC-skills-S05.md, "MERGE / REJECT (max 2 linhas)" | Work card, single integrator | same file, section 3; `SKILL.md` section 5 |
+| `common/agents` (rule) | ECC-rules.md, "Common - detalhe" | Completion contract, no re-delegation of a sized task | `SKILL.md` section 2; reference section 6 |
+| `loop-operator / loop-start / loop-status` (agent + commands) | ECC-agents.md, "MERGE (deltas)" | Mandatory stop condition, safe vs fast mode and runbook, intervene on stall | reference section 4; `SKILL.md` section 10 |
+| `multi-execute` (command) | ECC-commands.md, "Duplicados do fluxo mattpocock (resumo)" | Single filesystem writer, others propose | `SKILL.md` section 5 |
+| `epic-claim / epic-unblock` (commands) | ECC-commands.md, same section | Claim stamp with audit comment; blocked-unit sweep | reference section 3 |
+| `gan-style-harness` (skill, origin community) | ECC-skills-S02.md, "Deltas MERGE" | Strict evaluator with rubric, sprint contract, 5-15 iterations, large tasks only | reference section 5 |
+
+Already covered, not added: multi-perspective review roles (existing verifier and reviewer role, competing hypotheses in section 8, lenses in section 1); the stall monitor and caps (sections 7 and 10).
+
+Not adopted: the common/agents roster and proactive auto-invocation (conflicts with the local cost policy, see `model-effort-routing`); multi-voice decision support (`council`). The 5-15 iteration range is the ficha's figure, a starting heuristic, not a measured result.

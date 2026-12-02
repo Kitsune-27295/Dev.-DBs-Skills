@@ -17,6 +17,7 @@ Boundaries: judging a diff is `code-review`; acting on reviewer comments is `rec
 | Word a commit, pick a type, mark a break | Commit blocks 2-3, [message-craft.md](references/message-craft.md), [conventional-commits-and-semver.md](references/conventional-commits-and-semver.md) |
 | Stage hunks, amend, rebase, fixup | Commit blocks 4-5, [staging-and-history-rewriting.md](references/staging-and-history-rewriting.md) |
 | Push rewritten history | Commit block 6, [force-push-safety.md](references/force-push-safety.md) |
+| Choose a branching strategy, rebase or merge a branch | Block 14 |
 | Secret was committed | Commit block 8, [secrets-hygiene.md](references/secrets-hygiene.md) |
 | Dependent PRs, second checkout, pre-push checks | [stacked-prs-landing.md](references/stacked-prs-landing.md), [worktrees-for-isolation.md](references/worktrees-for-isolation.md), [proportional-pre-push-checks.md](references/proportional-pre-push-checks.md) |
 | Write or fix a PR body | PR blocks 10-13, [description-anatomy-and-title.md](references/description-anatomy-and-title.md) |
@@ -142,6 +143,21 @@ One self-contained change per PR with its tests, leaving the system working. Siz
 
 Keep it true: re-read before requesting review and after each round; add new evidence rather than silently overwriting; mark draft until ready; use closing keywords (`Fixes #123`) only when the PR really resolves the issue and targets the default branch, else `Refs`. Remove secrets, local paths and internal hostnames. Avoid: `Fix bug`/`WIP` titles, file-by-file lists, marketing prose, "tests pass" without detail, claims the diff does not support, links without context.
 
+## Branching and integration (any mode)
+
+### 14. Branching strategy and integrating a branch
+
+Pick the lightest strategy the release cadence allows; follow the repo's existing one if it has one.
+
+| Team and cadence | Strategy |
+|---|---|
+| Solo or 2-3 people, deploys on every merge | Trunk-based: short-lived branches (about a day or two) off the main branch, merged often; unfinished work behind a flag |
+| Small to mid team, continuous delivery, review required | GitHub-flow style: one topic branch per change, PR to main, deploy from main |
+| Scheduled or versioned releases, several supported versions | Release branches cut from main; fixes land on main first, then are cherry-picked back |
+| Long-lived parallel lines, slow certification | Heavier flows with a develop branch only when a real need justifies the overhead |
+
+Integrating: **rebase** your own unshared topic branch onto the updated main for a linear, readable history; **merge** (or squash-merge) when the branch is shared, long-lived, or the merge commit itself is worth keeping. Rule for both: never rewrite published history; rebase only commits not yet pushed; a branch already pushed follows block 6, and only when the user asks (block 5, block 6). Tidying a private branch before merge (fixup, squash, reword) is block 5. Do not add or drop the `Co-authored-by` or generated-with attribution lines to match a style note: the session or project sets those (block 13).
+
 ## Merged checklist
 
 1. User asked me to commit or push? If not, stop at proposing.
@@ -150,7 +166,8 @@ Keep it true: re-read before requesting review and after each round; add new evi
 4. Message imperative, subject <=50, why in the body, break marked, SemVer effect right?
 5. Unpushed only for rewrites, else revert; pushing rewritten work uses lease plus `--force-if-includes`, one branch.
 6. PR title `type(scope): summary`; motivation, interface and behavior split, evidence, door and rollback, reviewer guide present?
-7. PR is one self-contained change; AI disclosure only as the project requires; no secrets; nothing published without the user's request.
+7. Strategy matches team size and cadence; rebase only unshared work, merge shared work, never rewrite published history?
+8. PR is one self-contained change; AI disclosure only as the project requires; no secrets; nothing published without the user's request.
 
 ## Deep references
 

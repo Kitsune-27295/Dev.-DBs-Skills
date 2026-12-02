@@ -20,3 +20,7 @@ The skill text and the script template are taken from the upstream repository un
 ## Possible future refinement (not done)
 
 Cross-check the phases against public sources on debugging method (for example Agans, *Debugging*; SRE incident practice) and record any differences here.
+
+## Merge 50 (added 2026-12-01)
+
+Ideas only, no text copied, from ECC v2.2.3 (MIT) observation fichas: `agent-introspection-debugging` (ECC-skills-S00.md, "MERGE / REJECT (deltas e razoes)"): failure record, symptom and cause table, ban on unexecuted "self-healing" claims, now in `references/agent-run-failures.md`. `orch-fix-defect` command (ECC-commands.md, "Duplicados do fluxo mattpocock (resumo)"): failing regression test before the fix: already covered by Phase 5 and `tdd` (already covered, no text added). The table of causes is a heuristic, not measured.

@@ -33,6 +33,13 @@ Defaults of the form `${VAR:-default}` are findings when the default works as a 
 3. Remove it from all places it lives: code, logs, CI variables, caches.
 4. Record who had access, when it was used, when last rotated.
 
+## When a leak is confirmed
+
+1. Act now, before the write-up: revoke and rotate (steps above) and check the provider's usage log for misuse.
+2. Sweep for the same pattern elsewhere: search the tree, history, CI variables, images and docs for the same key prefix, the same variable name and sibling keys from the same provider.
+3. Add the preventive control: a startup check that refuses to run without the required secrets (or with a default value), and a pre-commit or CI scan.
+4. Report the sweep's coverage as well as the hit.
+
 Related ideas from the OWASP guidance: prefer short-lived credentials and OIDC-based CI access over long-lived static keys; run more than one detector and correlate results; detect at developer level (IDE, pre-commit) so the leak never lands; restarting an app does not revoke a stolen credential. Keeping production and development secrets apart is this skill's own practice.
 
 ## Client-bundle variant

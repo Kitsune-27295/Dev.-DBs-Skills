@@ -73,3 +73,16 @@ Pages were read with a fetch tool that returns an extracted, summarized view of 
 - The paper's benchmark proposals and its reference harness are not adopted or evaluated here.
 - Any statement in the idea source about specific tools, paths or folders is not reproduced.
 - The claim that `/doctor prompt-audit` does not cover auto-memory entries is an inference from the page's description (it names instruction files only), not a stated limitation.
+
+## Merge from ECC observation (2026-12-01)
+
+Ideas only, own wording, no text copied. Licence per ficha: "ok"; the ECC slices ship no licence file.
+
+| Origin (ECC) | Ficha | Taken as | Status |
+|---|---|---|---|
+| `continuous-learning-v2` | ECC-skills-S01.md, 'MERGE / REJECT (resumo)' | instinct unit, coarse confidence steps, per-project isolation and promotion rule, hook-based observation (section 11) | adopted |
+| `growth-log` | ECC-skills-S02.md, 'Deltas MERGE' | failures first, "on seeing X, do Y", trivial changes not logged, merge same root cause as an example | adopted; the 4-8 sentence cap is already covered by the stricter 500-character lessons cap (kept only as outer limit for larger stores) |
+| `knowledge-ops` | ECC-skills-S02.md, 'Deltas MERGE' | truth-ordered layers, classify-deduplicate-store-index flow, downward sync rule | adopted |
+| `unified-memory` | ECC-skills-S05.md, 'MERGE / REJECT (max 2 linhas)' | project/team/user scopes, fail-closed ignore guard, recalled memory as untrusted evidence, search before write | adopted; "stored text is data" already covered by P4 (cross-referenced) |
+
+Not adopted: the learn and instinct-export/import/status commands (nothing beyond the deltas). Promote/prune lifecycle of learned memories belongs to the Novo repo (memory-lifecycle), not to this skill; mentioned in words only, it is not a catalog skill.

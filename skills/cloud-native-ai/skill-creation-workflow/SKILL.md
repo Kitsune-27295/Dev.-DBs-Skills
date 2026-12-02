@@ -22,6 +22,7 @@ One idea: **a skill is shipped like code: define the behavior it must change, me
 | "Host skills in our agent framework" / "is this third-party skill safe?" | Runtime and supply chain (step 10) |
 | "Our skill pack has overlapping rules" | Redundancy review (step 11) |
 | "What do the public skills repos contain, can I borrow?" | Reference-repos notes (step 9) |
+| "Review the quality of every skill we have" / "save what we learned as a skill" / "lint this skill for portability" / "which skills should our history suggest" | Stocktake reference (steps 1, 9 and 11) |
 
 ## Shared rules (stated once)
 
@@ -35,6 +36,8 @@ One idea: **a skill is shipped like code: define the behavior it must change, me
 2. Write what is **in scope** and **out of scope** in one line each; the out-of-scope line becomes the "Not for" boundary.
 3. Run the task once **without** the skill and record what the agent got wrong or lacked. That list of gaps is the whole content budget. Prefer a real hands-on task, real runbooks or real failures over a generic "best practices" summary.
 4. Name the expected output (format, files) in plain words; assertions come after the first run.
+
+Candidates can also come from recurring patterns in the local git history, each still passing step 2 ([references/stocktake-and-learned-skills.md](references/stocktake-and-learned-skills.md), read for that and for saving a learned skill).
 
 Detail and worked example: [references/creation-workflow-and-degrees-of-freedom.md](references/creation-workflow-and-degrees-of-freedom.md) (read in steps 1 to 6).
 
@@ -86,6 +89,7 @@ Is the result better? 2 or 3 realistic prompts first; run each **with the skill*
 ## 9. Package, install, record provenance
 
 - Ship the folder (or a zip with the folder as the single top-level entry). Install location is host-specific and surfaces mostly do not sync skills: host table in [references/validation-packaging-and-host-paths.md](references/validation-packaging-and-host-paths.md).
+- A portability lint of one skill (keys, host-only assumptions, substitutions) is described in the stocktake reference; the key facts stay in the spec reference.
 - Keep a portable skill to the standard keys; host-specific keys go in a host-specific copy (field details: spec reference).
 - Write `references/sources.md` while researching: URL, real retrieved status, what it contributed, reading limits, claims **not** adopted, licence of anything reused. Reuse third-party text only with a confirmed licence; otherwise take ideas and rewrite in your own words. Before borrowing from the public repositories read [references/reference-repos-audit-notes.md](references/reference-repos-audit-notes.md).
 
@@ -102,7 +106,7 @@ A skill is instructions plus code, so a malicious one can inject prompts, exfilt
 
 ## 11. Redundancy review of a pack
 
-Each rule has one owner. Run the deterministic pass first (`--redundancy`), then a reading pass by cluster; decide per finding `trim-section`, `replace-with-link`, `delete-reference`, `merge-skill-into` or `delete-skill`, preferring the lightest; move unique content into the owner before cutting; fix every inbound link; never edit upstream or licensed text. Protocol, decision record shape and guard: [references/redundancy-review.md](references/redundancy-review.md) (read in steps 2 and 6, or when asked to audit overlap).
+Each rule has one owner. Run the deterministic pass first (`--redundancy`), then a reading pass by cluster; decide per finding `trim-section`, `replace-with-link`, `delete-reference`, `merge-skill-into` or `delete-skill`, preferring the lightest; move unique content into the owner before cutting; fix every inbound link; never edit upstream or licensed text. Protocol, decision record shape and guard: [references/redundancy-review.md](references/redundancy-review.md) (read in steps 2 and 6, or when asked to audit overlap). A quality stocktake of the whole pack (quick vs full mode with a resumable cache, one keep/improve/merge/retire verdict per skill from batched subagents, junk folders excluded) is in [references/stocktake-and-learned-skills.md](references/stocktake-and-learned-skills.md) (read when asked to review every skill, not only overlap).
 
 ## 12. Boundary: skills, MCP and A2A are different things
 
@@ -180,5 +184,6 @@ One idea: <single sentence>.
 - [references/scripts-for-agents.md](references/scripts-for-agents.md): one-off command vs bundled script, inline dependencies, agent-friendly script interface. Read in step 3 when adding a script.
 - [references/redundancy-review.md](references/redundancy-review.md): script pass, reviewer protocol, applying cuts, guard. Read in step 11.
 - [references/reference-repos-audit-notes.md](references/reference-repos-audit-notes.md): what the public skills repositories contain (licence, structure, validators). Read before borrowing from them.
+- [references/stocktake-and-learned-skills.md](references/stocktake-and-learned-skills.md): pack stocktake modes and verdicts, the gate for saving a learned skill, portability lint, candidates from git history. Read in steps 1, 9 and 11.
 - [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss prompts for this skill's description. Read when editing the description.
 - [references/sources.md](references/sources.md): every URL with retrieved status, reading limits and claims not adopted.

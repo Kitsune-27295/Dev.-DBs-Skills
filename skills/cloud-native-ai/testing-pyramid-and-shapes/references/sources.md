@@ -25,3 +25,15 @@ Every URL below was re-checked on 2026-11-27 (first authored 2026-11-22).
 - Fowler's 2021 text does not attribute the two shape pictures to Dodds or Spotify; the Spotify attribution rests on the Spotify post.
 - The mapping of shape to architecture (domain engine, web app, service fleet) is this skill's synthesis; Dodds ties his trophy to front-end tooling.
 - Adoption figures and "risk-based testing" claims from the unread Medium article.
+
+## ECC merge deltas (2026-12-01, ticket 77)
+
+Origin: the ECC observation fichas (ECC repo v2.2.3, MIT; ideas only, no source text copied, source not read by this builder).
+
+| Origin id | Ficha pointer | Delta taken | Where it lives |
+|---|---|---|---|
+| `ai-regression-testing` (skill) | ECC-skills-S00.md, "MERGE / REJECT (deltas e razoes)" | Shared blind spot (tests before AI review); sandbox mode and parity test; three typical failure patterns | `SKILL.md` section 4; `references/ai-written-code-and-regression-tests.md` sections 1 to 3 |
+
+Already covered, not added: "every fixed bug produces a regression test" (Quick Decision Checklist item on escaped bugs; section 4 of the new reference only links it to the placement rule). Test registries are `test-collaboration` and per-module regression ledgers are `module-regression` (linked, not restated). The test-coverage command and the pr-test-analyzer agent add nothing.
+
+Claims not adopted: the three failure patterns are examples from the ficha, not a complete taxonomy or a measured frequency.

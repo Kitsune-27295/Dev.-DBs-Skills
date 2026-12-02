@@ -45,6 +45,7 @@ WCAG 2.2 removed 4.1.1 Parsing (marked obsolete). Report on it only when the use
 | 2.4.6 Headings and labels (AA) | Headings and labels describe topic or purpose. | none |
 | 2.4.7 Focus visible (AA) | A visible indicator on every focusable element in every state. | none reliable |
 | 2.4.11 Focus not obscured, minimum (AA, new) | Fails only if author content fully covers the focused component. Tab through with sticky header, cookie banner, chat widget at several viewport sizes and zoom levels; scroll-padding is the usual fix. | none |
+| 2.4.13 Focus appearance (AAA, new; only when AAA is requested or the owner wants a stronger focus ring) | The focus indicator encloses the component (or an equivalent area), has at least 3:1 contrast between its focused and unfocused pixels, and is not fully hidden. Compare focused versus unfocused screenshots; a 1 px thin ring on a dark theme is the usual miss. | none |
 | 2.5.1 Pointer gestures (A) | Multi-point or path gestures have a single-pointer alternative. | none |
 | 2.5.2 Pointer cancellation (A) | Action fires on release (up-event) or can be aborted. | none |
 | 2.5.3 Label in name (A) | The accessible name contains the visible label text, for speech users. | label-content-name-mismatch: partial |

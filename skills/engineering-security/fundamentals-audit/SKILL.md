@@ -37,6 +37,11 @@ The database has its own audit and run order (exposure, backups, usage cost, tra
 
 `AUDIT.md` at the project root: one table per step (finding, risk high/medium/low, file and line, suggested fix) and, at the top, the **five highest risks** in order. Anything not verifiable says "not verified" and why, never a guess. End with which of the five fix skills to run first and why.
 
+## Optional lenses (add to the same AUDIT.md)
+
+- **What breaks in production.** Re-read the findings asking what fails under real load, bad deploys, a dead dependency or a leaked secret. Use local evidence only (code, config, tests, local logs); send nothing to an external service. A green CI is not production safety: say which risks the pipeline never exercises. State in the report that this is an engineering review, not a formal certification.
+- **Inherited codebase.** When the app has no record of why it is built this way, first reconstruct the past decisions from history, docs and code shape, marking each as evidence or guess. Then keep a gap log on four axes: reasoning, code practice, missing features, technology choice. Fix forward one item at a time with the run order above, and finish with a re-audit that shows which gaps closed.
+
 ## Quick Decision Checklist
 
 - [ ] Am I keeping this audit read-only: no project file changed, no migration run, nothing installed?

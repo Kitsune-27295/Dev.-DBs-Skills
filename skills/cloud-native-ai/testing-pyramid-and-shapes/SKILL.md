@@ -60,6 +60,7 @@ State the reason in the repo's test docs. If the architecture is mixed, pick per
 - Put each test at the lowest level that proves the behavior; if a high-level test fails and no lower one does, add the lower one; delete high-level tests a lower one already covers (sunk cost is not a reason to keep them). Layer detail: [layer by layer](references/practical-pyramid-layer-by-layer.md).
 - Mock only what you cannot run (payments, email, third-party APIs); each mock removes confidence in the real connection. Write route tests on critical flows with `integration-tests`.
 - Do not mandate a coverage number; Dodds calls a 100% mandate a bad idea and admits his 70% figure is invented. Use incident history to choose the next test.
+- When one model writes the code and also reviews it, it shares its own blind spots: run the tests before the AI review, never in place of them. A sandbox mode that exercises an API without a real database, plus a parity test against the production path, and the usual AI-code failure patterns are in [AI-written code and regression tests](references/ai-written-code-and-regression-tests.md) (read when AI-generated code needs tests). Requirement-to-test registries are `test-collaboration`; per-module regression ledgers are `module-regression`.
 - Stage the pipeline by speed and scope, not by test label. Detail: [duplication, pipeline and hygiene](references/duplication-pipeline-and-test-code-hygiene.md).
 
 ## Quick Decision Checklist
@@ -78,4 +79,5 @@ State the reason in the repo's test docs. If the architecture is mixed, pick per
 - [Trigger evals](references/trigger-evals.md) — should-trigger and near-miss prompts.
 - [The Practical Test Pyramid, layer by layer](references/practical-pyramid-layer-by-layer.md) — read when deciding what belongs in unit, integration, contract, UI or end-to-end tests.
 - [Test shapes debate and the integration-first view](references/shapes-debate-and-integration-first.md) — read when choosing pyramid vs trophy vs honeycomb or arguing about mocking and coverage.
+- [AI-written code and regression tests](references/ai-written-code-and-regression-tests.md) — read when AI-generated code needs tests: shared blind spot, sandbox mode and parity test, typical failure patterns.
 - [Duplication, pipeline placement and test code hygiene](references/duplication-pipeline-and-test-code-hygiene.md) — read when pruning a suite, staging CI, or reviewing test code quality.

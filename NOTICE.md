@@ -1,6 +1,6 @@
 # Notice: where these skills come from
 
-This repository combines five families of self-contained engineering skills (112 skills total):
+This repository combines five families of self-contained engineering skills, plus the 2026-12 synthesis in section 4 (120 skills total):
 
 ## 1. Software Architecture, Design Principles & Documentation Skills (65 skills)
 
@@ -42,3 +42,17 @@ Adapted and integrated from [mattpocock/skills](https://github.com/mattpocock/sk
 - **`tdd`**: seam-oriented red → green loop (`tests.md`, `mocking.md`), cross-linked with `codebase-design` and `integration-tests`.
 - **`code-review`**: clean/fresh-context parallel **Standards** (repo standards + Fowler's 12 smells + pack security/DB cross-checks) and **Spec** subagents.
 - **`codebase-design`**: Ousterhout deep-module / seam / Deletion Test vocabulary (`DEEPENING.md`, `DESIGN-IT-TWICE.md`).
+
+## 4. 2026-12 synthesis (8 new skills, ideas rebuilt clean-room)
+
+Twelve skills were designed (eight kept here) in December 2026 from ideas observed in the project "ECC" (`ecc-universal` 2.2.3, MIT License, Copyright (c) Affaan Mustafa) and in audits of other open-source repositories. The ideas were rebuilt in this pack's own words and structure (clean-room): no text or code was copied, which was checked by comparing 8-grams against the reviewed material. Existing skills were also revised during the same synthesis.
+
+New skills:
+
+- **cloud-native-ai:** `council`, `prompt-caching-strategy`, `regex-vs-llm-structured-text`.
+- **engineering-security:** `change-impact`, `module-regression`, `test-collaboration`, `benchmark-optimization-loop`.
+- **components:** `api-design`.
+
+Four further module skills from the same synthesis (agent-eval-harness, rule-compliance-measurement, safe-hook-authoring, fact-forcing-pretool-gate) live in the capability-ecosystem repo, inside its packages, and are not part of this catalog.
+
+Each of these skills carries a `references/sources.md` with the origin and license of what informed it.

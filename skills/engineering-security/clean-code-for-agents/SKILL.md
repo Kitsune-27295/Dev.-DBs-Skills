@@ -9,6 +9,8 @@ One idea: **you write fast and fluently, so your risk is too much code, not too 
 
 Boundaries: this skill covers authoring time and self-review of your own diff. Design principles are `ssot-and-dry`, `solid-principles`, `kiss-yagni-aha`; module and seam design is `codebase-design`; type-level invariants are `defensive-domain-modeling`; splitting an oversized file is `layered-refactor`; reviewing others' diffs is `code-review`; error contracts are `error-handling-problem-details`.
 
+Framework- or language-specific rules (idioms, lifecycle, folder layout of one framework) are not restated here: follow the project's own conventions and the matching per-framework skill or documentation when one exists, and apply this skill only where they are silent.
+
 Rule ids are defined once in [references/rule-registry.md](references/rule-registry.md) with owner files. This file states each rule briefly; read the owner only for the reasoning.
 
 ## 1. Precedence
@@ -86,6 +88,8 @@ Cheapest first; run on changed files only; a few minutes in total.
 10. **CN-01 / CN-02 / SC-02** Formatter ran; diff has no unrelated edits.
 11. **SC-03** A test that fails without the change exists; docs naming changed things are updated.
 12. **SC-04** Read the diff once as a reviewer; leave optional polish as a one-line note.
+
+Two review lenses to apply across the list (as criteria, not new rule ids): **naming**: could a stranger state what each new name holds or does without reading its body (NAM-01 to NAM-05)? **Immutability**: does new code mutate arguments, shared or module-level state when returning a new value would do; if it must mutate, is that visible in the name and confined to the smallest scope (FN-07, FN-08; immutable value types: `defensive-domain-modeling`)? A project convention or a measured performance need overrides the lens.
 
 Deeper scan for item 3: the 12-smell table in [SMELL](references/code-smells-for-agent-generated-code.md).
 

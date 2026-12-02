@@ -24,3 +24,19 @@ Every URL below was re-fetched with WebFetch during the 2026-11-27 rebuild (Fire
 - The "2.6 to 3.5 bytes per token" range is not in the cited audit skill (it states 2.8); only 2.8 is attributed, as that skill's calibration.
 - "Bigger windows soften context rot" and "hybrid fits legal and finance" as firm rules: the first is not in the article; the second is a tentative "might" there.
 - The `1,000-2,000 token` summary figure is a typical value from the article, not a limit.
+
+## ECC merge deltas (2026-12-01, ticket 74)
+
+Origin: the ECC observation fichas (ECC repo v2.2.3, MIT; ideas only, no source text copied, source not read by this builder).
+
+| Origin id | Ficha pointer | Delta taken | Where it lives |
+|---|---|---|---|
+| `agent-harness-construction` (skill) | ECC-skills-S00.md, "MERGE / REJECT (deltas e razoes)" | Few right-grained tools; observations carry state and next step; errors as recovery guidance | `SKILL.md` section 2, "Action space and observations" |
+| `context-budget` (skill) | ECC-skills-S01.md, "MERGE / REJECT (resumo)" | Native command only for "how much context is left"; static audit on explicit request | `SKILL.md` section 4 |
+| `dynamic-workflow-mode` (skill) | ECC-skills-S01.md, "MERGE / REJECT (resumo)" | Task-local harness with eval gate; extract a skill only on repetition; preserve input boundaries | `SKILL.md` section 3, rule 5 |
+| `harness-audit` (command) | ECC-commands.md, "Duplicados do fluxo mattpocock (resumo)" | Deterministic 0-10 scorecard | `SKILL.md` section 3, rule 6 |
+| `harness-optimizer` (agent) | ECC-agents.md, "MERGE (deltas)" | pass@k for harness changes, as a pointer to the eval material in the capability-ecosystem repo (packages/eval-bench) | `SKILL.md` section 3, rule 6 |
+
+Already covered, not added: tool-definition economy and bounded outputs (`references/tool-definition-context-economy.md`), report-only context-stack audit (section 4), pairing guides with sensors (section 3 rule 1). The update-codemaps command has no stated delta.
+
+Claims not adopted: the 0-10 normalisation and the "few tools" rule are conventions from the ficha, not published standards.

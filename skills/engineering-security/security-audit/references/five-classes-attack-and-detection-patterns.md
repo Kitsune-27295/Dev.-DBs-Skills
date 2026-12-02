@@ -46,6 +46,17 @@ if not order: return 404                                    # same answer for mi
 - **Verify:** trace each sink back to its source; a sink fed only by constants is not a finding.
 - Depth: [xss-and-output-encoding-checks.md](xss-and-output-encoding-checks.md).
 
+## Cross-class false positives to discard before reporting
+
+- Documented sample or placeholder keys, test fixtures and example env files with obviously fake values.
+- Public client keys that are meant to ship in the bundle (publishable or analytics keys); check the provider's own classification before calling it a leak.
+- Hashes and checksums mistaken for secrets; ids in test data.
+- Output that is escaped by the framework by default, or content rendered from a trusted constant, flagged as XSS.
+- Admin-only or internal routes that already enforce a role, flagged as missing authorisation.
+- Findings located only in vendored, generated or dependency folders that the project does not ship.
+
+Discard only after checking the code path; record each discard with its reason.
+
 ## Coverage rule
 
 OWASP's guidance repeats that one missed path is enough for an attacker. So the audit unit is "every handler", "every table", "every sink", not a sample. Record the denominator (for example 41 handlers, 41 inspected) in the report.

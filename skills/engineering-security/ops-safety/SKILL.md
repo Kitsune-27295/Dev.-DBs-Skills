@@ -22,6 +22,8 @@ This skill is a convention: text an agent reads and chooses to follow. It does n
 | Hooks | Inspect a command and refuse it, with a reason | Harness hooks (see `git-guardrails-claude-code`) |
 | Platform controls | Make the damage small or reversible: separate credentials, read-only roles, backups, snapshots, object versioning, delete protection | Database, cloud account, repository settings |
 
+A guard-style instruction has three modes: **careful** (confirm each destructive command), **freeze** (write only inside one named directory) and **guard** (both). All three are advice enforced by the agent, with no hook behind them; say so. Running an agent as a service (lifecycle, kill switch, scopes, rollout) is in the enforcement reference below.
+
 Say this in the first sentence of any gate message when the stakes are high. If a destructive action matters enough to gate, ask whether the next layer down should enforce it. Detail: [references/enforcement-and-wrong-target-guards.md](references/enforcement-and-wrong-target-guards.md).
 
 ---
@@ -41,6 +43,8 @@ Stop before running any of these, and do not run them in the same turn as the ca
 
 There is no category of data that is disposable by default. Caches, logs and build output have each been someone's only copy. Disposability is a property of the specific target, shown by inspecting it (what reads it, whether it is regenerable and at what cost), never of its category.
 
+Gate only what is destructive. Intent: a routine command is asked about at most once per session, and the operator can extend the destructive patterns with extra regexes. This skill ships no enforcing hook, so both are properties of a hook you or the project provide (hook-authoring guidance lives in the capability-ecosystem repo, packages/agent-harness), not behaviour the text alone delivers; without such a hook, apply the card by judgement every time (the first-edit fact gate and hook mechanics live in the capability-ecosystem repo, packages/agent-harness).
+
 ---
 
 ## 3. The recoverability card
@@ -53,6 +57,8 @@ Action:      <exact command or operation>
 Target:      <host / environment / database / path / ids>   (verified how: <command run>)
 Scope:       <count of items, size, oldest and newest item>
 Reason:      <why it is needed now>
+Request:     <quote of the user's own words that asked for this>
+Target list: <the exact items, not a pattern>
 
 Recoverability
   Backup:    <none | exists> - last verified restore: <date and method, or "never tested">
@@ -70,6 +76,7 @@ Rules for the card:
 - "A backup exists" is a claim, not a fact, until a restore from it has been seen to work. A backup nobody has restored goes on the card as "never tested". See `database-audit`.
 - A replica is not a backup: it replicates the deletion.
 - Name what you could not verify. "I could not confirm which host this shell is on" is a line on the card, and it blocks the yes.
+- No quote, no card: if the user's words do not ask for this action, it is not authorised, whatever the plan says.
 - Offer a safer option every time (dry run, narrower filter, move to a holding location, snapshot first).
 
 ---
@@ -147,7 +154,7 @@ Red flags that you are theorizing: a root cause but no measured duration; a rewr
 ## Deep references
 
 - [Destructive-action gate in practice](references/destructive-action-gate.md) — the card field by field, what a yes covers, soft deletes and purges, logging.
-- [Enforcement and wrong-target guards](references/enforcement-and-wrong-target-guards.md) — convention versus enforcement, hooks and permissions, automation sanity checks, lessons from a production data-loss postmortem.
+- [Enforcement and wrong-target guards](references/enforcement-and-wrong-target-guards.md) — convention versus enforcement, hooks and permissions, automation sanity checks, lessons from a production data-loss postmortem, and running an agent as a service (lifecycle, kill switch, scopes, rollout and rollback).
 - [Measure before you fix](references/measure-before-you-fix.md) — the time-boxed measurement, progress versus elapsed time, threshold mismatch, verdict template.
 - [Trigger evals](references/trigger-evals.md) — three should-trigger and three near-miss prompts.
 - [Sources](references/sources.md) — URLs read, status, claims not adopted.

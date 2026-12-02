@@ -33,6 +33,14 @@ Five triggers: multistep reasoning (SKUs from catalog, then recall lookup per SK
 - Put stop rules in the instructions, e.g. synthesise after two relevant sources; do not search more than three times for the same sub-question.
 - Provide fallback behavior and timeouts when the agent cannot resolve.
 
+## Subagents that start with no context: dispatch, evaluate, refine, repeat
+A retrieval subagent does not know what the caller knows, so its first query is a guess. Run a short loop instead of one shot:
+1. **Dispatch** the subagent with the goal and a few starting terms, and ask it to return findings with a source and a one-line reason per item.
+2. **Evaluate** each finding for relevance (a coarse score such as high, partial, none is enough) against the stated goal.
+3. **Refine:** read what the high and partial items call things and which parts of the goal stayed uncovered; derive new search terms from those gaps (not from the first guess), then dispatch again.
+4. **Stop** when there are enough high-relevance findings to act on, or after about three cycles. Past that, report what is missing instead of looping (the caps above still apply).
+The evaluator is the orchestrating agent or a separate check, never the same pass that retrieved. Do not widen to extra sources unless a gap names one.
+
 ## Evaluation dimensions (beyond standard RAG metrics)
 1. **Tool-selection accuracy:** labeled queries with expected tools; low score means rewrite descriptions.
 2. **Retrieval efficiency:** calls per request; many calls on easy questions point to poor descriptions, too few results per call, or an over-cautious prompt.

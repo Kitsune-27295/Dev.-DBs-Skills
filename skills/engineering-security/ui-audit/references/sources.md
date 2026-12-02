@@ -86,3 +86,12 @@ Dropped: https://www.w3.org/International/ (it is the Internationalization news 
 - Fixes such as `flex-shrink: 0`, tabular figures and virtualization thresholds are common practice marked "(own)" in the references, not statements from the cited pages.
 - No claim is made that passing these checks means WCAG conformance (see the A11y mode).
 - Default fraction digits and rounding behavior of `Intl.NumberFormat` came from the fetch tool's recall of the specification, not the MDN page, and are not used.
+
+## Merge deltas (2026-12-01, ticket 71)
+
+| Origin | Licence | Ficha | Adopted idea (own words) |
+|---|---|---|---|
+| `accessibility` (ECC skill) | Third-party `origin:` per the ficha (restricted); generic idea only, no text copied (lead to confirm) | `ECC-skills-S00.md`, "MERGE / REJECT (deltas e razoes)" | 2.4.13 focus appearance row; per-platform attribute mapping reference. |
+| `design-system` (ECC skill) | MIT (ECC v2.2.3); idea only | `ECC-skills-S01.md`, "MERGE / REJECT (resumo)" | Token extraction with rationale; ten-dimension score; generic-pattern flags. |
+
+Already covered (no change): 2.5.8 target size and 2.4.11 focus not obscured were already in the criteria map. The platform table and the ten dimensions are the author's own wording and common practice, not claims from the ficha, and were not verified on devices. The `a11y-architect` agent is not adopted.

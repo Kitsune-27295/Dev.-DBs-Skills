@@ -32,3 +32,9 @@ Near-miss (other skill):
 2. "Lighthouse is green, but the page scrolls sideways at 200% zoom with long German labels." Start in worst-case data mode (long values at 200%); switch to A11y mode only if the user wants a conformance finding for 1.4.4 or 1.4.10.
 3. "Audit this page for WCAG 2.2 conformance: contrast, focus order, target size." A11y mode only; no hostile data needed.
 4. "Which fields on this screen overflow when the name is huge or the list is empty?" Worst-case data mode only; no conformance claim.
+
+## Added with the 2026-12-01 merge (ticket 71)
+
+1. "Pull our colors and spacing out of this app into tokens and score the UI; it looks like a template." Expected: `ui-audit`, design-system pass.
+2. "Audit the iOS and Android screens for names and roles, and tell me the matching web attributes." Expected: `ui-audit`, platform attribute mapping.
+3. "Do we meet the 2.2 target-size and focus-appearance criteria?" Expected: `ui-audit`, A11y mode (2.5.8 AA; 2.4.13 only as AAA).

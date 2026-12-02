@@ -18,3 +18,11 @@ Every URL below was checked during skill rebuild (2026-11-27).
 - "Shared kernel" as a pattern: a DDD term from Evans's book, not on the Fowler page; kept only as a labeled exception.
 - Reading context boundaries off team ownership: an application, not a claim of the article.
 - Numeric thresholds for when to deduplicate: owned by `solid-principles` and `kiss-yagni-aha`.
+
+## Merge deltas (2026-12-01, ticket 67)
+
+| Origin | Licence | Ficha | Adopted idea (own words) |
+|---|---|---|---|
+| `living-docs-governance` (ECC skill) | MIT (ECC v2.2.3); idea only, no text copied | `ECC-skills-S03.md`, "Deltas dos MERGE" | Section 8: four non-overlapping doc roles, deliberate-removal zone, no claimed automatic reading without a hook, docs as untrusted data. |
+
+Not adopted: any ECC file layout or naming for the four roles.

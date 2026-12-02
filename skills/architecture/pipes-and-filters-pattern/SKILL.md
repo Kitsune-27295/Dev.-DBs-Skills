@@ -49,6 +49,7 @@ One idea: break a processing task into filters that each do one thing, connect t
 ## 5. When it earns its keep
 
 - Worth it: steps with separate responsibilities and clear contracts, stages that scale or need different hardware, a need to add, replace or reorder steps, containing one step's failure. Typical fits: ETL, document or RAG indexing (parse, chunk, embed, index), media processing, message transformation, request middleware (our examples; the Azure page uses image processing).
+- Variant for "best K items for this (user, context)": six filters in order: source (candidates), hydration (fetch the data each needs), filter (drop the ineligible before paying for scoring), scoring, selection (top K, ties, diversity), side effects (log, cache, notify) last and idempotent. It also fits a RAG reranker (retrieve, hydrate chunks, filter, rerank, pick) and task prioritisation.
 - Not worth it: synchronous request-response, one atomic transaction across filters, or per-step hand-off or state reload costing more than the benefit.
 
 ## 6. Mistakes to catch
@@ -68,7 +69,7 @@ One idea: break a processing task into filters that each do one thing, connect t
 - [ ] Backpressure and concurrency limits set; ordering rule stated?
 - [ ] Claim check for large payloads; least privilege per filter?
 - [ ] Idempotent filters, capped retries, a visible failure destination, a tracking id?
-- [ ] Does the work really fit a progressive transformation?
+- [ ] Does the work really fit a progressive transformation (for a ranked top-K, the six-filter variant in section 5)?
 
 ## Deep references
 

@@ -10,6 +10,15 @@ Every URL below was re-checked on 2026-11-27 (WebFetch; Firecrawl unavailable).
 | Vitest guide, https://vitest.dev/guide/ | 200, read (2026-11-27) | Background for the test-tool check: `vitest run` runs once, plain `vitest` watches |
 | Playwright, https://playwright.dev/ | 200, read (2026-11-27) | Background only: cross-browser end-to-end tool |
 
+## Merge 2026-12-01 (ticket 54, ECC observation fichas; no source text copied)
+
+| Origin id | Licence | Ficha pointer | What was taken |
+|---|---|---|---|
+| brownfield-retrospective (ECC skill) | not re-checked; idea only, no text reused | ECC-skills-S00.md, section "MERGE / REJECT (deltas e razoes)" | Reconstruct past decisions; four-axis gap log; forward execution then final re-audit |
+| production-audit (ECC skill) | not re-checked; idea only, no text reused | ECC-skills-S04.md, section "MERGE (deltas)" | Production-breakage lens on local evidence only; green CI is not production safety; not a certification |
+
+Both are SKILL.md "Optional lenses". Nothing already covered was found, so no "ja coberto" entries.
+
 ## Reading limits
 
 - The video transcript could not be re-fetched in this pass, so video-only content (timestamps, numbers, anecdotes) was removed or demoted. The handout was read through a summarizing fetch, not raw HTML.

@@ -106,6 +106,27 @@ Two contradicting lines inside instruction files are a defect to edit away, not 
 - Verify what loaded (`/context all`, `/memory`, an `InstructionsLoaded` hook, a behavioral test); a rule never observed is unverified.
 - Token economy: skip on tiny tasks, at most three bodies, pointers over pasted text, prune before adding a competing skill. Model and effort: `model-effort-routing`.
 
+## 9. Size class and human gates (a delta to section 2; PROTO ids unchanged)
+
+After step 3 of the protocol, grade the task once; the grade decides which phases run, not the model (tier and effort stay with `model-effort-routing`, section 3).
+
+| Signal | Reads as |
+|---|---|
+| Files touched | one file, a few, many |
+| Dependency or contract impact | none, internal, shared module or public interface |
+| Ambiguity | none, some, open decisions |
+
+Take the **highest** signal. Security-relevant work or a public API change is at least **standard**.
+
+| Class | Phases that run |
+|---|---|
+| trivial | act, run the check (step 1 of section 2 still applies) |
+| small | short plan in one line, act, verify |
+| standard | clarify if needed, plan, implement, review |
+| large | clarify, written plan, split into units each with a check, review per unit |
+
+Two human gates. **Confirm the commit** before anything is committed or pushed, for standard and large work. **Approve the plan** before implementation: in standard work an approved spec or ticket, or an explicit user request for that change, already satisfies it; ask for a separate plan approval only when the work is consequential (large, irreversible, security-relevant or public API), consistent with `model-effort-routing` section 3. Skipping a gate otherwise needs an explicit user instruction; neither gate widens what the task may touch (section 7).
+
 ## Quick Decision Checklist
 
 1. Tiny task or subagent? Skip. Otherwise: files read once, at most 3 plainly matching skills, process first?
@@ -113,6 +134,7 @@ Two contradicting lines inside instruction files are a defect to edit away, not 
 3. Instruction file: about 200 lines, non-derivable facts only, one owner per rule, tool copies replaced by one source plus an import?
 4. Each rule marked advisory or enforced; zero-exception rules moved to a hook, permission or test?
 5. Version-sensitive claims carry their version; loaded files verified?
+6. Size class set from the highest signal (security or public API: at least standard); plan and commit gates kept for standard and large?
 
 ## Deep references
 

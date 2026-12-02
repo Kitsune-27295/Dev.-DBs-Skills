@@ -10,6 +10,10 @@ Last verified 2026-11-27 for the inherited prompt; the others were added in the 
 3. "The agent keeps repeating the same lint mistakes. What guides and sensors should the harness have?" [context-and-harness-engineering]
 4. "Audit what our agent loads on every turn and rank it by token cost." [context-and-harness-engineering]
 5. "Our MCP tool definitions cost 30k tokens on the first turn. How do we trim them?" [context-and-harness-engineering]
+6. "My agent has 40 tiny tools and keeps looping on errors like 'failed'. How should the tool set, results and errors be shaped?" [context-and-harness-engineering]
+7. "How much context do I have left in this session?" [context-and-harness-engineering: native command only, no file reads]
+8. "Score our harness 0-10 so the same commit always gets the same result, and say how to judge a harness change." [context-and-harness-engineering, pointing to eval-bench in the capability-ecosystem repo]
+9. "For this one-off migration, build a throwaway harness with a pass/fail gate; when is it worth turning into a skill?" [context-and-harness-engineering]
 
 ## Near misses (belong to neighbors)
 1. "What is the maximum length of a SKILL.md name and does it allow double hyphens?" [skill-creation-workflow]

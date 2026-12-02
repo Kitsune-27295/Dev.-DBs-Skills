@@ -20,6 +20,15 @@ Note: Firecrawl had no credits left on the authoring date, so pages were read th
 
 Note (added 2026-11-24): gotw.ca over https failed to connect; the http variant worked. Sutter's and Meyer's books were not read.
 
+## Merge 2026-12-01 (ticket 53, ECC observation fichas; no source text copied)
+
+| Origin id | Licence | Ficha pointer | What was taken |
+|---|---|---|---|
+| error-handling (ECC skill) | not re-checked; idea only, no text reused | ECC-skills-S01.md, section "MERGE / REJECT (resumo)" | UI error boundaries; user-facing message kept apart from the technical error (SKILL.md section 7) |
+| silent-failure-hunter (ECC agent) | not re-checked; idea only, no text reused | ECC-agents.md, section "MERGE (deltas)" | Four-target quiet-failure checklist (section 7) |
+
+Not adopted: circuit breaker (already owned by `circuit-breaker-retry-telemetry`); per-language coverage (TS/Python/Go).
+
 ## Reading limits
 Fetch-tool summaries, not verbatim reads; this skill has no scripts. The RFC's reason phrase "Unprocessable Content" comes from its examples; the RFC defers status definitions to RFC 9110, which was not read.
 

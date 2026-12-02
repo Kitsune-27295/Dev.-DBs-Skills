@@ -27,3 +27,11 @@ Every URL below was checked during skill authoring (2026-11-23) and re-checked i
 - The exact wording of RFC 9111 section 3 storage conditions: summarized, not quoted.
 - The one-year `max-age` for fingerprinted assets: convention, not from a source read.
 - The Redis whitepaper wording on write-behind: never obtained.
+
+## Merge from ECC observation (2026-12-01)
+
+| Origin (ECC) | Ficha | Licence | Taken as |
+|---|---|---|---|
+| `content-hash-cache-pattern` (skill) | ECC-skills-S00.md, 'MERGE / REJECT (deltas e razoes)' | ok per ficha; the ECC slice ships no licence file; no text copied | Section 9: content-hash keys (rename is a hit, edit invalidates), corrupt entry is a miss, cache as a service layer apart from the pure function. The function-version-in-key and hashing-cost remarks are this skill's own additions. |
+
+Not adopted: provider prompt caching, a different topic owned by the new skill `prompt-caching-strategy` (linked only).

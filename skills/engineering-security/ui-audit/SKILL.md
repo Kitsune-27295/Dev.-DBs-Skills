@@ -70,6 +70,12 @@ Severity: **Broken** (unreadable, unreachable, wrong data, two-dimensional scrol
 - [ ] Worst-case: surface mapped; plausible values through mocked routes; empty, one, many, loading, slow, error, partial all ran; 320 px, 200%, text-only, text spacing, right-to-left, dark mode ran.
 - [ ] Every finding has evidence, severity, found-by label and a fix direction; decisions for the owner listed.
 - [ ] "Not checked" and no-conformance-claim statement present.
+- [ ] If a design-system pass ran: tokens labelled observed, proposed or unknown; ten scores with evidence; nothing restyled.
+
+## 6. Optional extras (same read-only rules)
+
+- **Native or hybrid app**: the criteria still apply; map attributes per platform with [platform attribute mapping](references/platform-attribute-mapping.md). The focus-appearance criterion (2.4.13, AAA) is in the criteria map for owners who want a stronger focus ring.
+- **Design-system pass**: extract tokens (token file plus CSS variables, with rationale), score the UI on ten dimensions and flag generic "AI-slop" patterns, per [design-system pass](references/design-system-pass.md). Findings and the token appendix go in the report; nothing is restyled.
 
 ## Deep references
 
@@ -83,5 +89,7 @@ Severity: **Broken** (unreadable, unreachable, wrong data, two-dimensional scrol
 - [Layout failure signatures](references/layout-failure-signatures.md): read to turn a visible break into a cause and fix.
 - [Zoom, reflow and text-only checks](references/zoom-reflow-and-text-only-checks.md): read to run the zoom, text-only, spacing and keyboard passes against hostile data.
 - [Playwright mocked routes recipes](references/playwright-mocked-routes-recipes.md): read to build fixtures, slow, failed and partial responses and overflow assertions.
+- [Platform attribute mapping](references/platform-attribute-mapping.md): read when auditing an iOS, Android or hybrid screen, or porting a fix across platforms.
+- [Design-system pass](references/design-system-pass.md): read when asked for design tokens, a visual-consistency score or generic-pattern flags.
 - [Trigger evals](references/trigger-evals.md): read when tuning the description or choosing between modes.
 - [Sources](references/sources.md): URLs checked, statuses and claims not adopted.
