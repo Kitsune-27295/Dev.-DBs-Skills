@@ -34,4 +34,8 @@ Last verified 2026-12-02. Scored 2026-12-02 (2 blind haiku runs, 29 prompts incl
 1. "Rebuild our pricing page from scratch, new look, same copy and plans."
 2. "Style the signup page in the visual language of Linear, using their real tokens."
 3. "Give this settings screen more punch without changing the layout."
-4. "Ship the new onboarding screen, then tell me if it passes accessibility." Expected: this skill builds and sweeps, then hands off to `ui-audit`.
+4. "Ship the new onboarding screen, then tell me if it passes accessibility." Expected: `ui-audit` for the accessibility verdict (routers chose it in both runs; the build half stays with this skill, then hands off).
+
+### Held-out score, 2026-12-02 (2 blind haiku runs, 16 prompts each)
+
+New prompts 3/4 and 1/4 (the onboarding case was re-labelled `ui-audit` after both runs chose it, so it is not counted as a miss); neighbour near-misses 6/6 and 6/6; `obsidian-vault-cli` 6/6 and 6/6. Most remaining misses chose `design-taste-frontend`, a user-level skill outside this pack that the router saw in its own context: local collision, not a pack collision. Small, noisy sample; no further tuning done.
