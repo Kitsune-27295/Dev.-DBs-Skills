@@ -1,6 +1,6 @@
 ---
 name: benchmark-optimization-loop
-description: "Run a bounded, reproducible optimisation loop against a measured target (speed, hit rate, cost per task) without letting the agent grade itself: preconditions fixed first (objective, primary metric and direction, hard constraints, samples with independently known answers, re-runnable baseline, budget), frozen metric, samples and evaluator, one hypothesis per variant, a run ledger, promotion of the best admissible variant and a final re-run of baseline and winner. Not for diagnosing why one thing is slow (`application-performance`) or finding the cause of a bug (`diagnosing-bugs`). Use when asked to make something several times faster without losing correctness, to improve the hit rate of a prompt or pipeline, or to reduce cost per task."
+description: "Run a bounded, reproducible optimisation loop against a measured target (speed, hit rate, cost per task) without letting the agent grade itself: preconditions fixed first (objective, primary metric and direction, hard constraints, samples with independently known answers, re-runnable baseline, budget), frozen metric, samples and evaluator, one hypothesis per variant, a run ledger, promotion of the best admissible variant and a final re-run of baseline and winner. Not for diagnosing why one thing is slow (`application-performance`) or finding the cause of a bug (`diagnosing-bugs`). Use when asked to make something several times faster without losing correctness, to improve the hit rate of a prompt or pipeline, to reduce cost per task, or to build an A/B harness that measures whether a rule, skill or prompt really changes agent behaviour."
 ---
 
 # Benchmark Optimisation Loop
@@ -95,5 +95,6 @@ Spending money (paid APIs, large model runs, cloud capacity) or touching product
 ## Deep references
 
 - [references/ledger-and-noise.md](references/ledger-and-noise.md) - read when setting up the ledger, judging noise or choosing the number of repeats.
+- [references/ab-harness-build-rules.md](references/ab-harness-build-rules.md) - read when the target is an agent configuration measured by real agent sessions: scorer selftests, offline rescore, isolation proof, judge validation, reply judge, statistics, vendor gate defects.
 - [references/trigger-evals.md](references/trigger-evals.md) - read when editing this skill's description.
 - [references/sources.md](references/sources.md) - read for origin, baseline gaps, licence and claims not adopted.

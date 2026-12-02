@@ -29,3 +29,11 @@ None beyond the upstream text itself; other local copies were compared only to d
 ## Merge 52 (added 2026-12-01)
 
 Ideas only, no text copied, from the ECC v2.2.3 (MIT) observation fiche for `module-governance` (ECC-skills-S03.md, "Deltas dos MERGE"): module-local rules only add to global ones, discover the boundary before creating docs, no redundant local file (new "Module-local files" subsection under File structure). Local addition, not upstream text.
+
+## Wave 2 (added 2026-12-02): ADR lifecycle and glossary cross-references
+
+Source: mattpocock/skills `skills/engineering/domain-modeling/{ADR-FORMAT,GLOSSARY-FORMAT}.md`, MIT, Copyright (c) 2026 Matt Pocock; retrieved 2026-12-02, diffed against the pack files.
+
+- Restored: the "When a decision changes" rule (new ADR with the old approach under Considered Options, delete the old ADR, git keeps it; delete any ADR that fails the bar), and the glossary rule "bold other glossary terms inside a definition" with the Order, Invoice and Customer examples that show it.
+- Conflict resolved: the pack's optional Status frontmatter (proposed, accepted, deprecated, superseded) contradicts delete-and-rewrite. Decision: delete-and-rewrite is the default; keep-superseded with a Status field applies only to repos that already keep superseded ADRs or have an audit rule; one policy per repo, never mixed. This policy text is the pack's own, not upstream.
+- Added to SKILL.md: a "term missing from the glossary is a signal" section (from upstream `setup-matt-pocock-skills/domain.md`).

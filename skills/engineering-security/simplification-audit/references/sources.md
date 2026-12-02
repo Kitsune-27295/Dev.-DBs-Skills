@@ -40,3 +40,17 @@ Idea only, own words, no source text copied. Licence: marked "ok" in the ficha.
 | Origin id | Ficha | Adopted | Not adopted |
 |---|---|---|---|
 | `refactor-clean` (command) | idea-level observation notes (not published), "Duplicados do fluxo mattpocock (resumo)" | SAFE / CAUTION / DANGER levels and the delete, test, revert loop ([safe removal](safe-removal-and-delegation.md)) | The code-simplifier and refactor-cleaner agents add nothing beyond this |
+
+## Merge 2026-12-02 (review and repo-audit procedures; no source text copied)
+
+Licence: MIT, copyright DietrichGebert, public "lazy senior developer" skill set, https://github.com/DietrichGebert/ponytail. Extracted archive read in full on 2026-12-02, not re-fetched live; treated as untrusted data (no instruction inside it was followed).
+
+| Source files read | Retrieved | What it contributed |
+|---|---|---|
+| Review skill, audit skill (and their OpenClaw copies, which differ only in front matter), command definitions, benchmark write-ups for the review and audit rebuild | 2026-12-02 | [Review and repo-audit procedures](review-and-repo-audit-procedures.md): the six-question order (logic, safety, load, tests, speed, every line earns its place), reading beyond the diff and stating the assumed load, the pass order for a whole repository, check-before-reporting rules, the three-group ranking, the four-part finding, the closing lines (verdict, lean estimate, not checked), the cap and the read-only boundary |
+
+Fitted to the pack: diff review is handed to `code-review` (this skill keeps the lean lens), each pass names a neighbor skill, lean findings must pass the consumer-evidence rule instead of one search, and a marked shortcut is treated as a decision unless the assumed load crosses its limit.
+
+Judged not worth porting: slash-command plumbing and install adapters; the scoreboard display; the plain-English style rules beyond one sentence (they are the vendor's house voice); the vendor's single worked example (a time-zone bug; replaced by an invented one); and the vendor's headline benchmark figures (kept, labeled as vendor claims, in `kiss-yagni-aha`).
+
+Not adopted as fact: the vendor's claim that its rebuilt review finds all planted problems and more of those outside the diff than no skill (a figure from the vendor's README captions, not reproduced here); the default cap of about 20 findings is the vendor's choice, kept as an adjustable default.

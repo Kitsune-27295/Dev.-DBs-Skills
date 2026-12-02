@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Install the skills of this pack into a Claude Code skills folder, on Windows, macOS or Linux. Standard library only.
+"""Install the skills of this pack into an agent's skills folder, on Windows, macOS or Linux. Standard library only.
 
     python install_skills.py --project [DIR]    # DIR/.claude/skills (DIR defaults to the current folder)
     python install_skills.py --user             # ~/.claude/skills, for every project of this user
     python install_skills.py --target PATH      # any skills folder
-    add --dry-run to see what would happen, --force to overwrite a skill that already exists and differs
+    add --agent NAME to install for another host (codex, cursor, copilot, gemini, kiro, ...; see AGENTS below),
+    --dry-run to see what would happen, --force to overwrite a skill that already exists and differs
 
 Skills are copied flat (`<skills folder>/<name>/`) whatever their category folder in the pack, because hosts discover
 skills one level deep. Existing skills with other names are never touched. A skill that exists and differs is skipped unless you pass --force.
@@ -16,14 +17,48 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import os
 import pathlib
 import shutil
 import sys
+from collections.abc import Callable
 
 from check_skills import skill_folders
 
 PACK_DIR = pathlib.Path(__file__).resolve().parent
 SOURCE = PACK_DIR / "skills"
+
+
+def _devin_user(home: pathlib.Path) -> pathlib.Path:
+    if sys.platform == "win32":
+        return pathlib.Path(os.environ.get("APPDATA") or home / "AppData" / "Roaming") / "devin" / "skills"
+    return home / ".config" / "devin" / "skills"
+
+
+def _dsh_user(home: pathlib.Path) -> pathlib.Path:
+    return pathlib.Path(os.environ.get("DSH_HOME") or home / ".dsh") / "skills"
+
+
+# Same table as INSTALL_HOSTS in src/mcp-core.mjs (test/install-targets.test.mjs checks they agree):
+# agent -> (project folder relative to DIR, user folder from the home directory).
+AGENTS: dict[str, tuple[str, Callable[[pathlib.Path], pathlib.Path]]] = {
+    "claude": (".claude/skills", lambda h: h / ".claude" / "skills"),
+    "antigravity": (".agents/skills", lambda h: h / ".gemini" / "config" / "skills"),
+    "agents": (".agents/skills", lambda h: h / ".agents" / "skills"),
+    "codex": (".agents/skills", lambda h: h / ".agents" / "skills"),
+    "cursor": (".cursor/skills", lambda h: h / ".cursor" / "skills"),
+    "copilot": (".github/skills", lambda h: h / ".copilot" / "skills"),
+    "devin": (".devin/skills", _devin_user),
+    "dsh": (".dsh/skills", _dsh_user),
+    "gemini": (".gemini/skills", lambda h: h / ".gemini" / "skills"),
+    "grok": (".grok/skills", lambda h: h / ".grok" / "skills"),
+    "hermes": (".hermes/skills", lambda h: h / ".hermes" / "skills"),
+    "kiro": (".kiro/skills", lambda h: h / ".kiro" / "skills"),
+    "opencode": (".opencode/skills", lambda h: h / ".config" / "opencode" / "skills"),
+    "qoder": (".qoder/skills", lambda h: h / ".qoder" / "skills"),
+    "rovodev": (".rovodev/skills", lambda h: h / ".rovodev" / "skills"),
+    "vibe": (".vibe/skills", lambda h: h / ".vibe" / "skills"),
+}
 
 
 def sha(path: pathlib.Path) -> str:
@@ -37,20 +72,22 @@ def tree_hashes(folder: pathlib.Path) -> dict[str, str]:
 def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Install the skills of this pack.")
     where = parser.add_mutually_exclusive_group(required=True)
-    where.add_argument("--project", nargs="?", const=".", metavar="DIR", help="install into DIR/.claude/skills")
-    where.add_argument("--user", action="store_true", help="install into ~/.claude/skills")
-    where.add_argument("--target", metavar="PATH", help="install into this skills folder")
+    where.add_argument("--project", nargs="?", const=".", metavar="DIR", help="install into DIR/.claude/skills (or the --agent folder)")
+    where.add_argument("--user", action="store_true", help="install into ~/.claude/skills (or the --agent folder)")
+    where.add_argument("--target", metavar="PATH", help="install into this skills folder (--agent is ignored)")
+    parser.add_argument("--agent", choices=sorted(AGENTS), default="claude", help="host whose skills folder --project/--user use")
     parser.add_argument("--dry-run", action="store_true", help="show what would happen, change nothing")
     parser.add_argument("--force", action="store_true", help="overwrite a skill that exists and differs")
     return parser.parse_args(argv)
 
 
 def destination(args: argparse.Namespace) -> pathlib.Path:
+    project_dir, user_dir = AGENTS[args.agent]
     if args.user:
-        return pathlib.Path.home() / ".claude" / "skills"
+        return user_dir(pathlib.Path.home())
     if args.target:
         return pathlib.Path(args.target).expanduser()
-    return pathlib.Path(args.project).expanduser() / ".claude" / "skills"
+    return pathlib.Path(args.project).expanduser() / project_dir
 
 
 def main(argv: list[str]) -> int:
@@ -94,7 +131,7 @@ def main(argv: list[str]) -> int:
         print(f"  [FAIL] {line}")
     print(f"{'DRY RUN' if args.dry_run else 'OK' if not problems else 'FAILED'}: {installed} skill(s) installed into {target}")
     if not args.dry_run:
-        print("Restart Claude Code so the skills load.")
+        print("Restart the agent so the skills load.")
     return 1 if problems else 0
 
 

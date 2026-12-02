@@ -25,3 +25,9 @@ Only the upstream files named above were read; no upstream history or issues wer
 ## Claims not adopted as fact
 
 None beyond the upstream text itself; other local copies were compared only to decide which generic additions to keep (none kept unless listed above).
+
+## Wave 2 (added 2026-12-02): failure modes and tracker recipes
+
+- `references/failure-modes.md` restates, in our own words, the "Common questions" and "It's working if" sections of the upstream docs page `docs/engineering/wayfinder.md` (mattpocock/skills, MIT, Copyright (c) 2026 Matt Pocock; retrieved 2026-12-02 from the extracted repository archive, read in full).
+- The "Wayfinding operations" sections the SKILL points at were restored in the three tracker docs of `setup-matt-pocock-skills` (see its sources.md); the pack had kept an older snapshot that called the section "Blocking & frontier operations".
+- Not taken: the `decision-mapping` rename history, install prose.

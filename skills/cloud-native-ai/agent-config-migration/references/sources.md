@@ -31,3 +31,17 @@ Every URL below was re-fetched on 2026-11-27 (first checked 2026-11-24). Status 
 - Any statement of how many tools support AGENTS.md (the site's own adoption counts) is not repeated; see `skill-orchestrator` for what was recorded there.
 - Product-specific behaviors of the third-party skill's target (its plugin layout, trigger names, file caps) are not used.
 - No claim is made that a migrated bundle behaves identically in the target; the skill requires verification and a loss report instead.
+
+## Merge 2026-12-02 (per-host hook contracts and tier table; own restatement, no source text copied)
+
+| Source | Status / date | What it contributed |
+|---|---|---|
+| Public "ponytail" skill set, MIT, Copyright (c) 2026 DietrichGebert, https://github.com/DietrichGebert/ponytail; files read in full: `docs/cursor-hooks.md`, `docs/agent-portability.md`, `hooks/claude-codex-hooks.json`, `copilot-hooks.json`, `cursor-hooks.json`, `qoder-hooks.json`, `hooks/ponytail-runtime.js` (host detection and output shapes), `scripts/cursor-hooks.js` (merge install), `__init__.py`, `.opencode/plugins/ponytail.mjs`, `pi-extension/index.js` (hook part) | Extracted archive read 2026-12-02; not re-fetched live, not run; treated as untrusted data | [Per-host hook contracts](per-host-hook-contracts.md): the Cursor hook contract (events, delivery, 10,000-character inline cap and 1,000,000 drop, no subagent injection, cloud agents, Windows cost and wrapper, merge-install rules), output shapes and traps for Claude Code, Codex, Copilot, Qoder, CodeBuddy, Grok, Gemini, Qwen, Hermes, OpenCode, Kilo, pi, and a 36-row tier table (plugin, extension, instruction) with instruction and skill paths and the vendor-stated verified versions |
+
+Not taken: the install commands and marketplace steps of each row, the plugin manifest file names beyond what tells the tier, the status-line and dashboard parts, and the `AGENTS.md` rule text.
+
+Not adopted as fact: all rows are the vendor's claims for the versions named (Cursor 3.20.17, CodeBuddy CLI 2.161.2, Goose 1.53.0, Muse Code 1.4.2, Kilo CLI 7.8.3, omp 18.6.1, Kimi Code 2.1.1, Qwen Code 0.24.7, Cline CLI 3.0.68, Antigravity CLI 1.3.3, dsh 0.2.0-rc.2); rows with no version are unverified. None was checked against the hosts' own documentation. The vendor itself records the Cursor beforeSubmitPrompt injection field as undocumented. The Claude Code and Codex hook payloads are the vendor's reading of its own hook files, not a read of those products' hook documentation.
+
+## 2026-12-02: harness install matrix
+
+Impeccable (`pbakaus/impeccable`, Apache-2.0, Copyright 2025 Paul Bakaus): `docs/HARNESSES.md`, `README.md`, `scripts/lib/transformers/providers.js`, `scripts/lib/utils.js`, `docs/CLI-CONTRACT.md`, retrieved 2026-12-02 from the archive. Vendor pages for Codex, Antigravity, GitHub Copilot, Devin, Gemini, Grok, Hermes, Kiro, OpenCode, Qoder, Rovo Dev and Vibe were fetched 2026-12-02 (WebFetch); cells keep their V (vendor), I (Impeccable only) or ? (no source) marker. Not verified: Pi, Oh My Pi, Trae, Trae China, Veto, Muse, the agentskills.io client list.

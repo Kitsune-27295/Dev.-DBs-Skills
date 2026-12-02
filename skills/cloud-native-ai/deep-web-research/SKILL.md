@@ -1,6 +1,6 @@
 ---
 name: deep-web-research
-description: "Run a cited, audit-trailed web research pass: decompose the question, collect in capped waves with cheap gather subagents, tier sources against anti-SEO traps, verify decisive claims in a claim ledger with confidence labels and dead-link checks, and write a report that discloses failed angles. Tool-agnostic operations (search, read-page, map-site, crawl-section, extract-structured, interact, parse-document, monitor) with a Firecrawl, then WebSearch/WebFetch, then curl fallback ladder. Use when the user asks for deep or in-depth web research, a state-of-the-art survey, a sourced comparison, fact-checking, or vendor/API claims checked across several sources; not for auditing one repository (oss-deep-audit) or designing retrieval systems (agentic-rag-architecture)."
+description: "Run a cited, audit-trailed web research pass: decompose the question, collect in capped waves with cheap gather subagents, tier sources against anti-SEO traps, verify decisive claims in a claim ledger with confidence labels and dead-link checks, and write a report that discloses failed angles. Tool-agnostic operations (search, read-page, map-site, crawl-section, extract-structured, interact, parse-document, monitor) with a Firecrawl, then WebSearch/WebFetch, then curl fallback ladder. Not for auditing one repository (use oss-deep-audit) or designing retrieval systems (use agentic-rag-architecture). Use when the user asks for deep or in-depth web research, a state-of-the-art survey, a sourced comparison, fact-checking, vendor/API claims checked across several sources, docs or API facts gathered into a note, or reading legwork delegated to a background agent."
 ---
 
 # Deep Web Research
@@ -174,6 +174,9 @@ Tools
 - [Research tool contract](references/research-tool-contract.md) — read when implementing an operation on any backend.
 - [Tool selection and fallback ladder](references/tool-selection-and-fallback-ladder.md) — read when a page is blocked, credits run out, or you pick a tool.
 - [Firecrawl tool surface analysis](references/firecrawl-tool-surface-analysis.md) — read for what each Firecrawl tool does, its limits, credits and plan tiers (dated snapshot).
+
+Delegation
+- [Delegated research note](references/delegated-research-note.md) — read when the user wants a topic or docs or API facts researched by a background agent into one Markdown note.
 
 Checks
 - [Trigger evals](references/trigger-evals.md) — read when changing the description.

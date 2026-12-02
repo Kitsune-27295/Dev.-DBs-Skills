@@ -1,6 +1,6 @@
 ---
 name: event-driven-architecture
-description: Name which "event-driven" pattern you mean and design the channel around it: Event Notification, Event-Carried State Transfer, pub/sub vs event streaming vs queue, broker vs mediator topology, payload (thin vs fat), ordering, schema evolution, and the passive-aggressive command trap (a command disguised as an event). Not for the persistence and replay model (use `event-sourcing-pattern`), read/write split (`cqrs-pattern`), distributed transactions and outbox (`saga-transactional-outbox-pattern`), or one-queue job workers (`background-worker-job-scheduler`). Use when designing, reviewing or debugging a system where producers announce facts to consumers through a broker, or when someone says "make it event-driven".
+description: 'Name which "event-driven" pattern you mean and design the channel around it: Event Notification, Event-Carried State Transfer, pub/sub vs event streaming vs queue, broker vs mediator topology, payload (thin vs fat), ordering, schema evolution, and the passive-aggressive command trap (a command disguised as an event). Not for the persistence and replay model (use `event-sourcing-pattern`), read/write split (`cqrs-pattern`), distributed transactions and outbox (`saga-transactional-outbox-pattern`), or one-queue job workers (`background-worker-job-scheduler`). Use when designing, reviewing or debugging a system where producers announce facts to consumers through a broker, or when someone says "make it event-driven".'
 ---
 
 # Event-Driven Architecture (EDA)

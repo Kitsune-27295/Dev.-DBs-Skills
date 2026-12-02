@@ -1,6 +1,6 @@
 ---
 name: c4-model-architecture
-description: Draw, review or fix software architecture diagrams with Simon Brown's C4 model: pick the zoom level (system context, container, component, code), decide what counts as a container, apply the notation rules (title, element type and technology, labeled one-way relationships, legend) and catch mixed-level "boxes and lines" diagrams. Not for Mermaid or PlantUML syntax (see `mermaid`), arc42 chapter structure (see `arc42-api-contracts-architecture`) or recording decisions (see `adr-architecture`). Use when asked for a C4, context, container or component diagram, to review or clean up an architecture diagram, or to decide which levels a system needs.
+description: "Draw, review or fix software architecture diagrams with Simon Brown's C4 model: pick the zoom level (system context, container, component, code), decide what counts as a container, apply the notation rules (title, element type and technology, labeled one-way relationships, legend) and catch mixed-level \"boxes and lines\" diagrams. Not for Mermaid or PlantUML syntax (see `mermaid`), arc42 chapter structure (see `arc42-api-contracts-architecture`) or recording decisions (see `adr-architecture`). Use when asked for a C4, context, container or component diagram, to review or clean up an architecture diagram, or to decide which levels a system needs."
 ---
 
 # C4 Model (Hierarchical Architecture Diagramming)

@@ -1,6 +1,6 @@
 ---
 name: git-commits-and-prs
-description: "Turn a working-tree diff into atomic, reviewable commits, keep shared history safe, and write the pull request that carries them: when to split, Conventional Commits 1.0.0 types, scopes and breaking-change footers with their SemVer effect, message craft, git add -p staging, rewriting only unpushed history, --force-with-lease, stacked PRs, pre-push checks, secrets in a commit; then PR title, motivation, interface versus behavior changes, testing evidence, risk and rollback, reviewer guide, templates, an AI-involvement line only if required. Drafts text only. Not for judging a diff (use code-review) or answering review comments (use receiving-code-review). Use when about to commit, split or squash a diff, word a commit message, clean up a branch before review, decide whether history may be rewritten, recover from a committed secret, open or draft a pull request or merge request, writing or repairing a PR body, filling a PR template, or a PR is too large to describe."
+description: "Turn a working-tree diff into atomic, reviewable commits, keep shared history safe, and write the pull request that carries them: when to split, Conventional Commits 1.0.0 types, scopes and breaking-change footers with SemVer effect, message craft, git add -p staging, rewriting only unpushed history, --force-with-lease, stacked PRs, pre-push checks, secrets in a commit; then PR title, motivation, interface versus behavior changes, testing evidence, risk and rollback, reviewer guide, templates, a diagram or diff-sketch summary, an AI-involvement line only if required. Drafts text only. Not for judging a diff (use code-review) or answering review comments (use receiving-code-review). Use when about to commit, split or squash a diff, word a commit message, clean up a branch, decide whether history may be rewritten, recover from a committed secret, open a pull request, write a PR body or pull request description, repair a PR body, fill a PR template, or a PR is too large to describe."
 ---
 
 # Git Commits and Pull Requests
@@ -20,7 +20,7 @@ Boundaries: judging a diff is `code-review`; acting on reviewer comments is `rec
 | Choose a branching strategy, rebase or merge a branch | Block 14 |
 | Secret was committed | Commit block 8, [secrets-hygiene.md](references/secrets-hygiene.md) |
 | Dependent PRs, second checkout, pre-push checks | [stacked-prs-landing.md](references/stacked-prs-landing.md), [worktrees-for-isolation.md](references/worktrees-for-isolation.md), [proportional-pre-push-checks.md](references/proportional-pre-push-checks.md) |
-| Write or fix a PR body | PR blocks 10-13, [description-anatomy-and-title.md](references/description-anatomy-and-title.md) |
+| Write or fix a PR body | PR blocks 10-13, [description-anatomy-and-title.md](references/description-anatomy-and-title.md); picture-first short body: [pr-body-visual-summary-template.md](references/pr-body-visual-summary-template.md) |
 | PR too big to describe | PR block 12, [size-splitting-and-ai-disclosure.md](references/size-splitting-and-ai-disclosure.md) |
 
 ## Commit mode
@@ -139,7 +139,7 @@ One self-contained change per PR with its tests, leaving the system working. Siz
 
 - Project AI-disclosure: check `CONTRIBUTING`, the PR template and `AGENTS.md`/`CLAUDE.md`. If required, follow that exact format honestly and specifically; if not requested, add nothing. The human author stays responsible.
 - Harness-mandated attribution lines (the `Co-Authored-By` trailer on commits and the generated-with line on PR bodies, set by the session) are separate from project AI-disclosure: neither replaces the other; apply each where its source requires it.
-- A separately installed external `pr` skill ("Use when writing a PR body") may overlap with this block. Which wins: the project's own template and rules first, then this skill's PR block for structure and evidence, with the external skill only supplying wording it does not contradict.
+- A separately installed external `pr` skill ("Use when writing a PR body") is folded in here as [pr-body-visual-summary-template.md](references/pr-body-visual-summary-template.md) (summary visual, before/after evidence, door and blast radius). Which wins: the project's own template and rules first, then this skill's PR block for structure and evidence, with that reference only supplying a compact picture-first layout it does not contradict.
 
 Keep it true: re-read before requesting review and after each round; add new evidence rather than silently overwriting; mark draft until ready; use closing keywords (`Fixes #123`) only when the PR really resolves the issue and targets the default branch, else `Refs`. Remove secrets, local paths and internal hostnames. Avoid: `Fix bug`/`WIP` titles, file-by-file lists, marketing prose, "tests pass" without detail, claims the diff does not support, links without context.
 
@@ -183,6 +183,7 @@ Integrating: **rebase** your own unshared topic branch onto the updated main for
 - [description-anatomy-and-title.md](references/description-anatomy-and-title.md): read when writing the title, opening paragraph, Motivation or Changes.
 - [evidence-risk-and-interface-vs-behavior.md](references/evidence-risk-and-interface-vs-behavior.md): read for Testing, Risk and Rollback, interface versus behavior.
 - [size-splitting-and-ai-disclosure.md](references/size-splitting-and-ai-disclosure.md): read for large PRs, templates, draft status, AI disclosure.
+- [pr-body-visual-summary-template.md](references/pr-body-visual-summary-template.md): read to write a short PR body led by a diagram, diff sketch or tree, with before/after evidence and merge danger (door, blast radius).
 - [atomic-commits-and-safe-history-guide.md](references/atomic-commits-and-safe-history-guide.md): read for the full original commit guide.
 - [pr-description-guide.md](references/pr-description-guide.md): read for the full original PR guide.
 - [sources.md](references/sources.md): read for statuses, reading limits, claims not adopted.

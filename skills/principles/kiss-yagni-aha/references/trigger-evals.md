@@ -25,3 +25,22 @@ Should trigger:
 Near miss:
 
 4. "Find unused flags, dead endpoints and config keys across the repo, with proof nobody consumes them." -> `simplification-audit`
+
+## Added 2026-12-02 (reuse ladder, benchmark method, command map)
+
+Should trigger:
+
+7. "Before I write this CSV export from scratch, how do I check whether the repo, the platform or an installed library already does it, and what do I tell a subagent so it does the same?"
+8. "A post claims a write-less prompt cuts code by half. How do I tell whether that measurement is fair, and how should I test a change to our own minimalism rule?"
+
+Near miss:
+
+5. "Which package should I add for date parsing, and is it safe to put in the lockfile?" -> `dependency-supply-chain`
+
+## Added 2026-12-02 (native-over-dependency catalogue; not run against a host)
+
+Should trigger:
+9. "Should I install lodash for cloneDeep and groupBy, or does the platform already do both? Anything that bites?" [kiss-yagni-aha]
+
+Near miss:
+6. "Restyle our confirmation modal: spacing, motion and focus order." [frontend-design-craft]

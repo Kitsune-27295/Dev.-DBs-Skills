@@ -8,3 +8,8 @@
   - Clarified fresh-context invocation of `tdd` and `code-review` across harnesses.
 - **Added 2026-11-24:** `references/orchestrating-a-spec-by-task-graph.md` paraphrases [mattpocock/skills — `skills/engineering/implement-spec/SKILL.md`](https://github.com/mattpocock/skills/blob/main/skills/engineering/implement-spec/SKILL.md) (MIT License, Copyright (c) 2026 Matt Pocock; existence and license verified in the upstream tree and raw LICENSE file, 2026-11-24). The per-subagent weights are local policy, not upstream; tiers are owned by `model-effort-routing`.
 - **Merged 2026-12-01 (ticket 58, no source text copied):** from the ECC commands `prp-implement` and `orch-add-feature` / `orch-change-feature` / `orch-build-mvp` (ficha: ECC-commands.md, section "Duplicados do fluxo mattpocock (resumo)"): per-task layered validation loop (lint, types, tests, build; stop and fix), commit only after a human confirmation gate. The size-classification and failing-regression-test deltas are owned by `skill-orchestrator` and `diagnosing-bugs`; SKILL.md only links to them. ECC licence not re-checked, idea only.
+
+## Wave 2 (added 2026-12-02): failure modes
+
+- `references/failure-modes.md` restates, in our own words, the "Common questions" and "It's working if" sections of the upstream docs pages `docs/engineering/implement.md` and `docs/engineering/implement-spec.md` (mattpocock/skills, MIT, Copyright (c) 2026 Matt Pocock; retrieved 2026-12-02 from the extracted repository archive, read in full). The implement-spec rows live here because `implement-spec` is outside this wave's folder list.
+- Not taken: the Sandcastle comparison beyond one row, install and marketing prose. Where the pack differs from upstream (confirm before committing) the file says so.

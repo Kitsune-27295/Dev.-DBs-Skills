@@ -1,6 +1,6 @@
 ---
 name: diataxis-documentation-architecture
-description: Classify, write, split or audit technical documentation with the Diátaxis framework: place each page or paragraph in one of four forms (tutorial, how-to guide, reference, explanation) with the two-question compass (action or cognition, study or work), fix pages that blur forms, and decide whether new content deserves its own page. Not for architecture chapters (see `arc42-api-contracts-architecture`), decision records (see `adr-architecture`) or prose style (see `text-quality-gate`). Use when asked to structure, restructure, review or write product or developer docs, to decide where content belongs, or whether to add or split a documentation page.
+description: "Classify, write, split or audit technical documentation with the Diátaxis framework: place each page or paragraph in one of four forms (tutorial, how-to guide, reference, explanation) with the two-question compass (action or cognition, study or work), fix pages that blur forms, and decide whether new content deserves its own page. Not for architecture chapters (see `arc42-api-contracts-architecture`), decision records (see `adr-architecture`) or prose style (see `text-quality-gate`). Use when asked to structure, restructure, review or write product or developer docs, including a library's docs site (quick starts, Learn, Guides, Reference), to decide where content belongs, or whether to add or split a documentation page."
 ---
 
 # Diátaxis (Technical Documentation Information Architecture)
@@ -67,5 +67,6 @@ Route before building: pick the smallest existing skill that fits the need (`adr
 
 - [Four forms, map and compass](references/four-forms-map-and-compass.md): read when classifying or splitting documentation pages.
 - [Should this be a new page? Join versus split](references/new-page-or-not-join-vs-split.md): read before creating a page, folder or section, or when asked to split or merge pages.
+- [Library docs site target state](references/library-docs-site-target-state.md): read when writing or auditing a library's docs site (quick starts, Learn in learning-graph order, Guides, hand-written Reference), or adding checks that keep examples, coverage, links and redirects true to the code.
 - [Trigger evals](references/trigger-evals.md): read when tuning the description.
 - [Sources](references/sources.md): retrieval statuses, reading limits, claims not adopted.

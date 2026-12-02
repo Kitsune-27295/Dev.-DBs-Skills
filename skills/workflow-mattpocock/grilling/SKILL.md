@@ -1,6 +1,6 @@
 ---
 name: grilling
-description: Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, resolve design decisions before building, or uses any 'grill' trigger phrases.
+description: Grill the user relentlessly about a plan, decision, idea, or the workflows they want to build and the loops worth delegating. Use when the user wants to stress-test their thinking, resolve design decisions before building, or uses any 'grill' trigger phrases.
 ---
 
 Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
@@ -36,6 +36,7 @@ Variants: with docs (keep a glossary and ADRs while grilling; see `domain-modeli
 ## Deep references
 
 - [Docs variant](references/docs-variant.md) — read when the user wants decisions and terms written down as they settle.
+- [Workflow-loops variant](references/workflow-loops-variant.md) — read when the user wants workflows specified or loops worth delegating found.
 - [Resolve before asking](references/resolve-before-asking.md) — read before asking the user who or what something is.
 
 > Sources & MIT attribution: [references/sources.md](references/sources.md).

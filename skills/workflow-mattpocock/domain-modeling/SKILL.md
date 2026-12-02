@@ -80,6 +80,12 @@ Only offer to create an ADR when all three are true:
 
 If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
 
+When a decision changes, the new ADR replaces the old one (default: delete the old, git keeps it; keep-superseded only for repos that already do so). The rule and its exception are in [ADR-FORMAT.md](./ADR-FORMAT.md#when-a-decision-changes).
+
+### A term missing from the glossary is a signal
+
+When a concept you need has no entry, either you are inventing language the project does not use (reconsider the word) or there is a real gap. In an interview, ask which; when it is a real gap, resolve the term and add it inline.
+
 ## Related skills in this pack
 
 - `adr-architecture`: deeper guidance on architecture decision records.

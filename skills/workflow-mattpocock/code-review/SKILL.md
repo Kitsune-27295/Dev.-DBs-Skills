@@ -107,4 +107,5 @@ Reporting them separately stops one axis from masking the other.
 ## Deep references
 
 - [Second opinion: a reviewer on a different model](references/second-opinion-review.md) — read when a diff is security-sensitive, wide or churning and one more independent read is worth the cost.
+- [Failure modes and workarounds](references/failure-modes.md) — read when a review is empty, runaway, endless or self-agreeing, or before running it unattended
 - [Smell baseline: detection patterns and review mechanics](references/smell-baseline-detection-examples.md) — when spotting baseline smells in a diff or briefing the Standards sub-agent

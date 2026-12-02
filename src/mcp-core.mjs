@@ -229,7 +229,39 @@ export function readSkillFile(packRoot, name, relPath) {
 }
 
 /**
+ * Skills folder of each supported host: `project` is relative to the project directory, `user(home)` gives the
+ * user-level folder. Only paths confirmed in the vendor's own docs are listed; the evidence per host is in
+ * skills/cloud-native-ai/agent-config-migration/references/harness-install-matrix.md. install_skills.py keeps the
+ * same table (AGENTS in that file); the parity test in test/install-targets.test.mjs fails when they drift.
+ */
+export const INSTALL_HOSTS = Object.freeze({
+  claude: { project: [".claude", "skills"], user: (home) => path.join(home, ".claude", "skills") },
+  antigravity: { project: [".agents", "skills"], user: (home) => path.join(home, ".gemini", "config", "skills") },
+  agents: { project: [".agents", "skills"], user: (home) => path.join(home, ".agents", "skills") },
+  codex: { project: [".agents", "skills"], user: (home) => path.join(home, ".agents", "skills") },
+  cursor: { project: [".cursor", "skills"], user: (home) => path.join(home, ".cursor", "skills") },
+  copilot: { project: [".github", "skills"], user: (home) => path.join(home, ".copilot", "skills") },
+  devin: {
+    project: [".devin", "skills"],
+    user: (home) =>
+      process.platform === "win32"
+        ? path.join(process.env.APPDATA || path.join(home, "AppData", "Roaming"), "devin", "skills")
+        : path.join(home, ".config", "devin", "skills"),
+  },
+  dsh: { project: [".dsh", "skills"], user: (home) => path.join(process.env.DSH_HOME || path.join(home, ".dsh"), "skills") },
+  gemini: { project: [".gemini", "skills"], user: (home) => path.join(home, ".gemini", "skills") },
+  grok: { project: [".grok", "skills"], user: (home) => path.join(home, ".grok", "skills") },
+  hermes: { project: [".hermes", "skills"], user: (home) => path.join(home, ".hermes", "skills") },
+  kiro: { project: [".kiro", "skills"], user: (home) => path.join(home, ".kiro", "skills") },
+  opencode: { project: [".opencode", "skills"], user: (home) => path.join(home, ".config", "opencode", "skills") },
+  qoder: { project: [".qoder", "skills"], user: (home) => path.join(home, ".qoder", "skills") },
+  rovodev: { project: [".rovodev", "skills"], user: (home) => path.join(home, ".rovodev", "skills") },
+  vibe: { project: [".vibe", "skills"], user: (home) => path.join(home, ".vibe", "skills") },
+});
+
+/**
  * Expand leading `~` and resolve the destination skills folder from scope/agent/targetDir.
+ * An agent not in INSTALL_HOSTS is an error (unless targetDir is given, which ignores agent).
  */
 export function resolveInstallTarget({ targetDir, scope = "project", agent = "claude", projectDir } = {}) {
   const expandHome = (p) => (p === "~" || p.startsWith("~/") || p.startsWith("~\\") ? path.join(os.homedir(), p.slice(1)) : p);
@@ -238,35 +270,15 @@ export function resolveInstallTarget({ targetDir, scope = "project", agent = "cl
     return path.resolve(expandHome(targetDir));
   }
 
-  const baseProject = path.resolve(expandHome(projectDir || process.cwd()));
+  const host = Object.hasOwn(INSTALL_HOSTS, agent) ? INSTALL_HOSTS[agent] : null;
+  if (!host) {
+    throw new Error(`Unknown agent: ${agent} (supported: ${Object.keys(INSTALL_HOSTS).join(", ")})`);
+  }
   if (scope === "user") {
-    switch (agent) {
-      case "antigravity":
-        return path.join(os.homedir(), ".gemini", "config", "skills");
-      case "agents":
-        return path.join(os.homedir(), ".agents", "skills");
-      case "codex":
-        return path.join(os.homedir(), ".codex", "skills");
-      case "cursor":
-        return path.join(os.homedir(), ".cursor", "skills");
-      case "claude":
-      default:
-        return path.join(os.homedir(), ".claude", "skills");
-    }
+    return host.user(os.homedir());
   }
-
-  switch (agent) {
-    case "antigravity":
-    case "agents":
-      return path.join(baseProject, ".agents", "skills");
-    case "codex":
-      return path.join(baseProject, ".codex", "skills");
-    case "cursor":
-      return path.join(baseProject, ".cursor", "skills");
-    case "claude":
-    default:
-      return path.join(baseProject, ".claude", "skills");
-  }
+  const baseProject = path.resolve(expandHome(projectDir || process.cwd()));
+  return path.join(baseProject, ...host.project);
 }
 
 function loadManifest(packRoot) {
@@ -458,12 +470,12 @@ const TOOL_DEFINITIONS = [
   },
   {
     name: "search_skills",
-    description: "Search across all 122 Dev.-DBs-Skills by topic, architecture pattern, database engine, security issue, or workflow keyword.",
+    description: "Search across all 131 Dev.-DBs-Skills by topic, architecture pattern, database engine, security issue, or workflow keyword.",
     inputSchema: {
       type: "object",
       properties: {
         query: { type: "string", description: "Search keywords (e.g. 'hexagonal', 'cqrs', 'webhook idempotency', 'postgres locks', 'tdd')." },
-        limit: { type: "integer", minimum: 1, maximum: 122, default: 10, description: "Maximum number of matching skills to return." },
+        limit: { type: "integer", minimum: 1, maximum: 131, default: 10, description: "Maximum number of matching skills to return." },
       },
       required: ["query"],
       additionalProperties: false,
@@ -497,14 +509,14 @@ const TOOL_DEFINITIONS = [
   },
   {
     name: "install_skills",
-    description: "Install one, several, or all Dev.-DBs-Skills into a project or user skills directory (Claude Code, Antigravity IDE, Codex, Cursor, .agents/skills, or a custom target path) with SHA-256 verification against MANIFEST.sha256.",
+    description: "Install one, several, or all Dev.-DBs-Skills into a project or user skills directory (Claude Code, Antigravity, Codex, Cursor, GitHub Copilot, Devin, DeepSeek Harness, Gemini CLI, Grok Build, Hermes, Kiro, OpenCode, Qoder, Rovo Dev, Mistral Vibe, .agents/skills, or a custom target path) with SHA-256 verification against MANIFEST.sha256.",
     inputSchema: {
       type: "object",
       properties: {
         skills: {
           type: "array",
           items: { type: "string" },
-          description: "Skill names to install. Omit or pass ['*'] to install all 122 skills.",
+          description: "Skill names to install. Omit or pass ['*'] to install all 131 skills.",
         },
         scope: {
           type: "string",
@@ -514,9 +526,9 @@ const TOOL_DEFINITIONS = [
         },
         agent: {
           type: "string",
-          enum: ["claude", "antigravity", "agents", "codex", "cursor"],
+          enum: Object.keys(INSTALL_HOSTS),
           default: "claude",
-          description: "Target agent convention: project (.claude/skills, .agents/skills, .codex/skills, .cursor/skills) or user (~/.claude/skills, ~/.gemini/config/skills, ~/.agents/skills, ~/.codex/skills, ~/.cursor/skills).",
+          description: "Target agent convention. Project scope: <project>/.<dir>/skills (claude .claude, antigravity/agents/codex .agents, cursor .cursor, copilot .github, devin .devin, dsh .dsh, gemini .gemini, grok .grok, hermes .hermes, kiro .kiro, opencode .opencode, qoder .qoder, rovodev .rovodev, vibe .vibe). User scope: ~/.<dir>/skills, except antigravity ~/.gemini/config/skills, agents/codex ~/.agents/skills, copilot ~/.copilot/skills, devin ~/.config/devin/skills (%APPDATA%\\devin\\skills on Windows), dsh $DSH_HOME/skills (default ~/.dsh/skills), opencode ~/.config/opencode/skills.",
         },
         project_dir: {
           type: "string",
@@ -650,7 +662,7 @@ export function createMcpHandler(packRoot) {
               version,
             },
             instructions:
-              "Expose and install the 122 Dev.-DBs-Skills agent skills. Call list_skills or search_skills to discover relevant skills, get_skill / skill:// resources to load instructions on demand, and install_skills to copy skills locally into a project or user skills directory.",
+              "Expose and install the 131 Dev.-DBs-Skills agent skills. Call list_skills or search_skills to discover relevant skills, get_skill / skill:// resources to load instructions on demand, and install_skills to copy skills locally into a project or user skills directory.",
           });
         }
 
@@ -719,7 +731,7 @@ export function createMcpHandler(packRoot) {
             {
               uri: "skill://index.json",
               name: "skills-index",
-              title: "Dev.-DBs-Skills Index (122 skills)",
+              title: "Dev.-DBs-Skills Index (131 skills)",
               description: "Machine-readable JSON index of all skills and their bundled files.",
               mimeType: "application/json",
             },

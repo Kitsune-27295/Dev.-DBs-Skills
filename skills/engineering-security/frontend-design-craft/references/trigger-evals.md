@@ -28,6 +28,10 @@ Last verified 2026-12-02. Scored 2026-12-02 (2 blind haiku runs, 29 prompts incl
 4. "Polish the checkout and also move it to a new navigation model." Split: polish is refinement and preserves; a new navigation model is a redesign, so confirm scope first.
 5. "Make it pop" on an existing screen with no brief. Refinement of one axis (bolder), preserve identity and copy; state which axis.
 6. "Build it and then check accessibility." Build and sweep here, then hand the built screen to `ui-audit` and keep the two reports separate.
+7. "Redesign the whole marketing site with a new look, but every link, form and test hook must keep working." Redesign keeps content and wiring; read `redesign-and-audit-verbs.md`; list kept, changed and dropped items in the hand-off.
+8. "Give me three versions of the pricing cards to choose from, same brand." Variants within identity: lock the identity sentence, three different primary axes, at most four knobs each; read `foundations-and-variants.md`.
+9. "Port our web app's look to native iOS and Android screens." Reconform, do not reflow: platform navigation, controls and type scaling; read `native-platforms.md`.
+10. "Write a DESIGN.md from our existing styles and lock the tokens for the other pages." Scan the code, ask only for the qualitative language, never invent tokens; read `product-and-design-context-files.md`.
 
 ## Held-out (written after the tuning, not yet scored)
 
@@ -39,3 +43,9 @@ Last verified 2026-12-02. Scored 2026-12-02 (2 blind haiku runs, 29 prompts incl
 ### Held-out score, 2026-12-02 (2 blind haiku runs, 16 prompts each)
 
 New prompts 3/4 and 1/4 (the onboarding case was re-labelled `ui-audit` after both runs chose it, so it is not counted as a miss); neighbour near-misses 6/6 and 6/6; `obsidian-vault-cli` 6/6 and 6/6. Most remaining misses chose `design-taste-frontend`, a user-level skill outside this pack that the router saw in its own context: local collision, not a pack collision. Small, noisy sample; no further tuning done.
+
+## Third-pass additions (written 2026-12-02, not yet scored)
+
+Should trigger (`frontend-design-craft`): (1) "The page passes our lint but still looks templated: measure the focus ring and the fold at 1440, and list every gate we are not checking." Reads `gates-extended.md` and `render-measurements.md`. (2) "Redesign the marketing site, prove every link, form field and test id survived, and record what we dropped." Reads `redesign-record.md`; committed tests for the kept behaviour go to `playwright-qa-orchestrator`.
+
+Near-miss (other skill): (1) "Give me a WCAG 2.2 AA conformance report for the focus order and contrast on this checkout." Expected: `ui-audit`. (2) "Tune this skill's description so it fires on vague requests and benchmark it against no skill." Expected: `skill-creation-workflow` (the output-eval notes in `waivers-and-skill-self-lint.md` are design-skill specifics only).

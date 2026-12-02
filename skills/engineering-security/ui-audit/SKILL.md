@@ -91,5 +91,6 @@ Severity: **Broken** (unreadable, unreachable, wrong data, two-dimensional scrol
 - [Playwright mocked routes recipes](references/playwright-mocked-routes-recipes.md): read to build fixtures, slow, failed and partial responses and overflow assertions.
 - [Platform attribute mapping](references/platform-attribute-mapping.md): read when auditing an iOS, Android or hybrid screen, or porting a fix across platforms.
 - [Design-system pass](references/design-system-pass.md): read when asked for design tokens, a visual-consistency score or generic-pattern flags.
+- [Review lenses and planted-defect eval](references/review-lenses-and-planted-defect-eval.md): read when a screenshot review needs squint, gray, notan, mirror, weight or layout-wireframe views as evidence, or when you must show that a reviewer or lens can see planted defects.
 - [Trigger evals](references/trigger-evals.md): read when tuning the description or choosing between modes.
 - [Sources](references/sources.md): URLs checked, statuses and claims not adopted.

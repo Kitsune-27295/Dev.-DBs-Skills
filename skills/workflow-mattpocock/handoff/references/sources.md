@@ -26,3 +26,9 @@ Only the upstream files named above were read; no upstream history or issues wer
 ## Claims not adopted as fact
 
 None beyond the upstream text itself; other local copies were compared only to decide which generic additions to keep (none kept unless listed above).
+
+## Re-sync 2026-12-02
+
+- Source: [mattpocock/skills](https://github.com/mattpocock/skills), path `skills/in-progress/claude-handoff/SKILL.md`; MIT License, Copyright (c) 2026 Matt Pocock; retrieved 2026-12-02 from an extracted copy of the repository.
+- The optional CLI launch variant moved from `SKILL.md` to `references/background-agent-launch.md` (one owner for the command; `SKILL.md` keeps a pointer). Upstream text unchanged in substance (name flag, file seeding, redaction).
+- Not adopted: upstream `argument-hint` and `disable-model-invocation` keys (this pack keeps `name` and `description` only) and `agents/openai.yaml`. Upstream still marks the skill in progress.

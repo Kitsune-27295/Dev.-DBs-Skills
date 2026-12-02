@@ -89,3 +89,7 @@ Any further notes about the feature.
 </spec-template>
 
 > Sources & MIT attribution: [references/sources.md](references/sources.md).
+
+## Deep references
+
+- [Failure modes and workarounds](references/failure-modes.md) — read when a published spec misbehaves downstream (AFK pollers building the whole spec, truncation in `to-tickets`, template misfit) or before publishing on a busy tracker

@@ -1,6 +1,6 @@
 ---
 name: multi-agent-coordination
-description: "Run several agents on one parallelizable task without losing control: first decide whether multi-agent is worth its cost, then use a coordinator that delegates and judges but never does the work, a shared append-only board with sequence numbers, named roles, disjoint file ownership, a stall monitor, independent cross-review, merge rulings, stop conditions and cost caps. Vendor-neutral. Not for choosing model tier, effort or one delegation brief (use `model-effort-routing`), for picking an orchestration topology inside an LLM application (use `agentic-rag-architecture`) or for durable memory between sessions (use `agent-memory`). Use when splitting work across parallel subagents or teammates, designing a swarm or agent team, or when a multi-agent run stalls, collides on files or overspends."
+description: "Run several agents on one parallelizable task without losing control: first decide whether multi-agent is worth its cost, then use a coordinator that delegates and judges but never does the work, a shared append-only board with sequence numbers, named roles, disjoint file ownership, a stall monitor, independent cross-review, merge rulings, stop conditions and cost caps. Vendor-neutral. Not for choosing model tier, effort or one delegation brief (use `model-effort-routing`), for picking an orchestration topology inside an LLM application (use `agentic-rag-architecture`) or for durable memory between sessions (use `agent-memory`). Use when splitting work across parallel subagents or teammates, designing a swarm or agent team, acting as a chief of staff that delegates everything to subagents and keeps a dated wiki, or when a multi-agent run stalls, collides on files or overspends."
 ---
 
 # Multi-Agent Coordination
@@ -144,6 +144,7 @@ See [stop conditions and cost control](references/stop-conditions-and-cost-contr
 - [When multi-agent pays off](references/when-multi-agent-pays-off.md) — read before launching: evidence for and against, pattern choice, sizing.
 - [Board protocol and roles](references/board-protocol-and-roles.md) — read when designing the board, entries, roles and ownership table.
 - [Lanes, pipelines and loops](references/lanes-pipelines-and-loops.md) — read when planning lanes, a merge queue, an unattended loop or a generator-evaluator pair.
+- [Chief of staff: delegate and remember](references/chief-of-staff-delegate-and-remember.md) — read when one session delegates every task to fresh-context subagents and keeps a dated wiki of what they taught it.
 - [Stall detection and monitor](references/stall-detection-and-monitor.md) — read when a run is silent or when adding a monitor.
 - [Cross-review, merge and conflicts](references/cross-review-merge-and-conflicts.md) — read when integrating results or arbitrating a clash.
 - [Stop conditions and cost control](references/stop-conditions-and-cost-control.md) — read when setting caps, resuming after failure or shutting down.

@@ -27,3 +27,13 @@ Last verified 2026-11-27 for the inherited prompts; the mode-boundary near misse
 ## Boundary pairs between modes (same words, different skill)
 1. "Create a skill that audits our always-loaded context." [skill-creation-workflow for the skill; the audit method is in context-and-harness-engineering]
 2. "Which of our always-loaded files should move into a skill?" [context-and-harness-engineering (context-stack audit); skill-orchestrator also fits; not this skill]
+
+Added 2026-12-02 (folded `writing-for-agents`; not run against a host):
+- Should trigger: "My skill's step 3 keeps getting skipped and the SKILL.md is huge. What goes inline versus behind a pointer, and which sentences are no-ops?" [skill-creation-workflow]
+- Near miss: "Trim our CLAUDE.md and decide which rules belong in AGENTS.md versus a path-scoped rule." [skill-orchestrator]
+
+Added 2026-12-02 (wave 2; not run against a host):
+- Should trigger: "Half our descriptions have a colon in them and the installer says some skills are missing. How do I check the frontmatter?" [skill-creation-workflow]
+- Should trigger: "We ship one skill to Claude Code, Codex and Cursor and the copies keep drifting. How do we keep them in sync and keep one version number?" [skill-creation-workflow]
+- Should trigger: "With 100 skills installed some of them show up as just a name to the model. How do I test whether my description still fires?" [skill-creation-workflow]
+- Near miss: "How do I write the YAML for a GitHub Actions workflow that publishes to npm?" [dependency-supply-chain or ci-test-reliability; not this skill]

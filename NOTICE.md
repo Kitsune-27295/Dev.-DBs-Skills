@@ -1,6 +1,6 @@
 # Notice: where these skills come from
 
-This repository combines five families of self-contained engineering skills, plus the 2026-12 synthesis in section 4 (122 skills total):
+This repository combines five families of self-contained engineering skills, plus the 2026-12 synthesis in section 4 (131 skills total):
 
 ## 1. Software Architecture, Design Principles & Documentation Skills (65 skills)
 
@@ -65,3 +65,11 @@ Ideas restated in this pack's own words (no source text or code redistributed); 
 - **`obsidian-vault-cli`** (new): Obsidian Help pages *CLI* and *Connectors* as clipped 2026-12-02, and the public video walkthrough; file-format rules stay with `obsidianmd/obsidian-skills`.
 - **`security-audit`** (extended, `references/full-audit-protocol.md`): cloudflare/security-audit-skill (MIT, Cloudflare, Inc.).
 - **`kiss-yagni-aha`** (extended, `references/shortcut-debt-ledger-and-levels.md`): DietrichGebert/ponytail (MIT).
+
+## 6. 2026-12-02 second pass: user-level copies folded into the catalog, and the five source repos read in full by ledger
+
+Ledger: every one of the 6,409 file paths of the five repos was accounted for (read in full, read by diff, sampled, binary or generated). Ideas restated in this pack's own words; upstream text kept near-verbatim only for mattpocock/skills (MIT, Copyright (c) 2026 Matt Pocock). Attribution per skill in `references/sources.md`.
+
+- **New, from mattpocock/skills:** `ask-matt`, `grill-with-docs`, `implement-spec`, `improve-codebase-architecture`, `migrate-to-shoehorn`, `scaffold-exercises`, `software-factory`, `teach`; `writing-workflow` merges writing-fragments, writing-shape and writing-beats.
+- **Folded into neighbours:** `pr` into `git-commits-and-prs`, `claude-handoff` into `handoff`, `research` into `deep-web-research`, `writing-for-agents` into `skill-creation-workflow`, `chief-of-staff` into `multi-agent-coordination`, `loop-me` into `grilling`, `perfect-docs` into `diataxis-documentation-architecture`.
+- **Deepened:** `security-audit` (Cloudflare, MIT: references, ten domain companions, validators and schema as scripts), `frontend-design-craft` (Hallmark MIT, Impeccable Apache-2.0, Copyright 2025 Paul Bakaus), `simplification-audit` and `kiss-yagni-aha` (ponytail, MIT), `fundamentals-audit`, `ui-audit`, `context-and-harness-engineering`, `agent-config-migration`, `benchmark-optimization-loop`, `skill-creation-workflow`.
