@@ -37,6 +37,6 @@ Origin: the ECC observation fichas (ECC repo v2.2.3, MIT; ideas only, no source 
 | `safety-guard` (skill) | ECC-skills-S04.md, "MERGE (deltas)" | careful / freeze / guard modes; plainly advice with no hook | `SKILL.md` section 1 |
 | `pre:bash:gateguard-fact-force` (hook audit, destructive path) | ECC-hooks-mcp.md, "5. Fichas, MERGE (2 linhas cada)" | Target list, rollback and request quote before a destructive command; routine commands once per session; operator regex for extra patterns | `SKILL.md` sections 2 and 3 |
 
-Already covered, not added: rollback stated before action and recoverability (card, section 3); convention versus enforcement (section 1); least-privilege credentials as a control (enforcement reference table). The first-edit fact gate is `fact-forcing-pretool-gate` (linked, not restated).
+Already covered, not added: rollback stated before action and recoverability (card, section 3); convention versus enforcement (section 1); least-privilege credentials as a control (enforcement reference table). The first-edit fact gate lives in the capability-ecosystem repo (packages/agent-harness), not restated.
 
 Licence note: the ficha marks the first-edit gate hook as restricted upstream; only the destructive-path idea is used, in own words.

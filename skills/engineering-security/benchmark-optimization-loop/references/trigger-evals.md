@@ -12,6 +12,6 @@ Authored 2026-12-01, **not run against a host**. (train) items tune the descript
 ## Near misses
 1. (train) "Why is the orders page slow? Find where the time goes." [application-performance]
 2. (train) "The export suddenly started failing after the last deploy. Find the cause." [diagnosing-bugs]
-3. (train) "Design a regression suite and pick pass@k or pass^k for our agent." [agent-eval-harness]
+3. (train) "Design a regression suite and pick pass@k or pass^k for our agent." [none: lives in capability-ecosystem eval-bench]
 4. (held-out) "Add a latency budget gate to CI." [application-performance]
 5. (held-out) "Prove this fix works with evidence per criterion." [verification-loop]

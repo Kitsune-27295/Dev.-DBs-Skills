@@ -43,7 +43,7 @@ Stop before running any of these, and do not run them in the same turn as the ca
 
 There is no category of data that is disposable by default. Caches, logs and build output have each been someone's only copy. Disposability is a property of the specific target, shown by inspecting it (what reads it, whether it is regenerable and at what cost), never of its category.
 
-Gate only what is destructive. Intent: a routine command is asked about at most once per session, and the operator can extend the destructive patterns with extra regexes. This skill ships no enforcing hook, so both are properties of a hook you or the project provide (see `safe-hook-authoring`), not behaviour the text alone delivers; without such a hook, apply the card by judgement every time (the first-edit fact gate is a different tool: `fact-forcing-pretool-gate`; hook mechanics: `safe-hook-authoring`).
+Gate only what is destructive. Intent: a routine command is asked about at most once per session, and the operator can extend the destructive patterns with extra regexes. This skill ships no enforcing hook, so both are properties of a hook you or the project provide (hook-authoring guidance lives in the capability-ecosystem repo, packages/agent-harness), not behaviour the text alone delivers; without such a hook, apply the card by judgement every time (the first-edit fact gate and hook mechanics live in the capability-ecosystem repo, packages/agent-harness).
 
 ---
 

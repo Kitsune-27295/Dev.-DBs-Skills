@@ -35,7 +35,7 @@ Origin: the ECC observation fichas (ECC repo v2.2.3, MIT; ideas only, no source 
 | `context-budget` (skill) | ECC-skills-S01.md, "MERGE / REJECT (resumo)" | Native command only for "how much context is left"; static audit on explicit request | `SKILL.md` section 4 |
 | `dynamic-workflow-mode` (skill) | ECC-skills-S01.md, "MERGE / REJECT (resumo)" | Task-local harness with eval gate; extract a skill only on repetition; preserve input boundaries | `SKILL.md` section 3, rule 5 |
 | `harness-audit` (command) | ECC-commands.md, "Duplicados do fluxo mattpocock (resumo)" | Deterministic 0-10 scorecard | `SKILL.md` section 3, rule 6 |
-| `harness-optimizer` (agent) | ECC-agents.md, "MERGE (deltas)" | pass@k for harness changes, as a link to `agent-eval-harness` | `SKILL.md` section 3, rule 6 |
+| `harness-optimizer` (agent) | ECC-agents.md, "MERGE (deltas)" | pass@k for harness changes, as a pointer to the eval material in the capability-ecosystem repo (packages/eval-bench) | `SKILL.md` section 3, rule 6 |
 
 Already covered, not added: tool-definition economy and bounded outputs (`references/tool-definition-context-economy.md`), report-only context-stack audit (section 4), pairing guides with sensors (section 3 rule 1). The update-codemaps command has no stated delta.
 

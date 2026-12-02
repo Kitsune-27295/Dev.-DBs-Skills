@@ -3,7 +3,7 @@
 ## Origin
 
 - Idea: ticket 32 and the maintainer's clean-room spec sheet entry for `benchmark-optimization-loop` (summarized in own words; the ECC source itself was not read). Ideas used: preconditions before any change, frozen metric/samples/evaluator, one hypothesis per variant, hard-constraint rejection, failures stay in the denominator, per-run record, promote the best admissible variant and re-run baseline and winner, agent self-score is not acceptance, authorise cost and production load. Wording, tables, the noise guidance and the held-out-sample rule are original.
-- Neighbors read for boundaries: `application-performance`, `diagnosing-bugs`, `verification-loop`, `agent-eval-harness` (created in the same batch; grader and attempt material is linked, not restated).
+- Neighbors read for boundaries: `application-performance`, `diagnosing-bugs`, `verification-loop`; grader and attempt material lives in the capability-ecosystem repo (packages/eval-bench), not restated.
 - No web page was fetched.
 
 ## Licence

@@ -16,7 +16,7 @@ An instinct without evidence is an opinion; it goes to the lessons channel only 
 
 **Confidence in coarse steps** (do not invent decimals you cannot defend): tentative, moderate, strong, near-certain. One confirming observation moves it up a step; a contradicting one moves it down a step, and a contradiction at tentative takes the instinct out of use (propose archive, never silent delete: H4). This confidence is about how often a behaviour paid off; it is separate from `confidence` in the sweep stamp, which is about whether a stored claim still matches the environment.
 
-**Observe where the work happens.** Pre- and post-tool hooks (or an equivalent step in your harness) can record "signal, action, outcome" as it happens, instead of reconstructing it at session end from memory. Hooks only append observations; turning observations into an instinct or a rule is a separate, reviewed step. A hook you write must obey the safe-hook rules (`safe-hook-authoring`, when present in the catalog).
+**Observe where the work happens.** Pre- and post-tool hooks (or an equivalent step in your harness) can record "signal, action, outcome" as it happens, instead of reconstructing it at session end from memory. Hooks only append observations; turning observations into an instinct or a rule is a separate, reviewed step. A hook you write must be bounded and predictable, with a written failure mode (hook-authoring guidance lives in the capability-ecosystem repo, packages/agent-harness).
 
 ## 2. Scopes and promotion
 

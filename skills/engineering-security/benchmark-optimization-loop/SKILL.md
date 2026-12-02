@@ -1,6 +1,6 @@
 ---
 name: benchmark-optimization-loop
-description: "Run a bounded, reproducible optimisation loop against a measured target (speed, hit rate, cost per task) without letting the agent grade itself: preconditions fixed first (objective, primary metric and direction, hard constraints, samples with independently known answers, re-runnable baseline, budget), frozen metric, samples and evaluator, one hypothesis per variant, a run ledger, promotion of the best admissible variant and a final re-run of baseline and winner. Not for diagnosing why one thing is slow (`application-performance`), finding the cause of a bug (`diagnosing-bugs`) or designing eval suites and graders (`agent-eval-harness`). Use when asked to make something several times faster without losing correctness, to improve the hit rate of a prompt or pipeline, or to reduce cost per task."
+description: "Run a bounded, reproducible optimisation loop against a measured target (speed, hit rate, cost per task) without letting the agent grade itself: preconditions fixed first (objective, primary metric and direction, hard constraints, samples with independently known answers, re-runnable baseline, budget), frozen metric, samples and evaluator, one hypothesis per variant, a run ledger, promotion of the best admissible variant and a final re-run of baseline and winner. Not for diagnosing why one thing is slow (`application-performance`) or finding the cause of a bug (`diagnosing-bugs`). Use when asked to make something several times faster without losing correctness, to improve the hit rate of a prompt or pipeline, or to reduce cost per task."
 ---
 
 # Benchmark Optimisation Loop
@@ -13,7 +13,7 @@ One idea: **an optimisation is accepted by a frozen, independent measurement, ne
 |---|---|
 | Why is this one screen, endpoint or job slow; measurement layers, dominant cost, triage order, CI budgets | `application-performance` (this skill is the iteration loop on top of its method) |
 | Something is broken or regressed with an unknown cause | `diagnosing-bugs` |
-| Design of eval suites, graders, pass@k versus pass^k, isolation, release gates | `agent-eval-harness` (use it for the evaluator when the target is an agent, prompt or model; do not restate its material here) |
+| Design of eval suites, graders, pass@k versus pass^k, isolation, release gates | the capability-ecosystem repo, packages/eval-bench (use it for the evaluator when the target is an agent, prompt or model; do not restate its material here) |
 | Is the finished change proven | `verification-loop` |
 | **Repeat measure, vary, accept or reject until the budget is spent or the target is met** | this skill |
 
@@ -64,7 +64,7 @@ Keep it append-only, in the repo or the task folder, never edited after the fact
 
 ## 7. Who accepts
 
-The agent's own score, its confidence, or a rerun it configured itself is never acceptance. Acceptance is the frozen evaluator's output, produced by a command the owner can rerun, against samples whose expected results were not produced by the variant. When the evaluator is itself a model judge, use `agent-eval-harness` for pinning, rubric and calibration, and have a human spot-check.
+The agent's own score, its confidence, or a rerun it configured itself is never acceptance. Acceptance is the frozen evaluator's output, produced by a command the owner can rerun, against samples whose expected results were not produced by the variant. When the evaluator is itself a model judge, use the eval-bench material in the capability-ecosystem repo for pinning, rubric and calibration, and have a human spot-check.
 
 ## 8. Money, load and production
 

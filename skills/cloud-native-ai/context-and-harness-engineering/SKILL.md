@@ -54,7 +54,7 @@ Operating rules (full text: [references/harness-guides-sensors-and-steering.md](
 3. **Three regulation categories:** maintainability (easiest today, mature tooling), architecture fitness (fitness functions: performance, import direction, observability), behavior (the "elephant in the room": a green AI-written test suite is weak evidence; anchor with a spec, approved fixtures, contract tests and human review).
 4. **Harnessability:** strong typing, explicit module boundaries and opinionated frameworks make sensors easier to build. The human job is steering: turn a recurring failure into a tighter guide or a new sensor.
 5. **Task-local harness with an eval gate:** for one-off work, assemble the smallest set of guides and sensors for that task, with a pass/fail gate before the result is accepted; extract a reusable skill only when the same work repeats (`skill-creation-workflow` owns how); keep the user's input boundaries (what was given, what is off limits) intact through every step.
-6. **Deterministic harness scorecard:** a harness audit runs fixed checks grouped in fixed categories, each normalised to 0-10, with no ad hoc points; the same checks on the same commit must give the same score. Judge a harness change by repeated attempts (pass@k), designed in `agent-eval-harness`, not restated here.
+6. **Deterministic harness scorecard:** a harness audit runs fixed checks grouped in fixed categories, each normalised to 0-10, with no ad hoc points; the same checks on the same commit must give the same score. Judge a harness change by repeated attempts (pass@k), designed in the capability-ecosystem repo (packages/eval-bench), not restated here.
 
 ## 4. Context-stack audit (report-only)
 
