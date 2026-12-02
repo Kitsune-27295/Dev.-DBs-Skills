@@ -28,3 +28,9 @@ Pages were read through a summarizing fetch, not verbatim. Pages on complex hier
 ## Merge 51 (added 2026-12-01)
 
 Ideas only, no text copied, from the ECC v2.2.3 (MIT) observation fiche for `docs-governance` (ECC-skills-S01.md, "MERGE / REJECT (resumo)"): opt-in read-only audit over a map of document roles, and a router that picks the smallest existing skill (new section 5). The `update-docs` command had no stated delta (not adopted). Neither idea is part of Diátaxis; both are pack conventions.
+
+## Origin: mattpocock/skills `in-progress/perfect-docs` (merged 2026-12-02)
+
+- Source: [mattpocock/skills](https://github.com/mattpocock/skills), path `skills/in-progress/perfect-docs/` (`SKILL.md`, `learn.md`, `guides.md`, `reference.md`, `examples.md`, `links.md`, `style.md`); MIT License, Copyright (c) 2026 Matt Pocock; retrieved 2026-12-02 from an extracted copy of the repository. Upstream marks the skill in progress.
+- Taken: the vocabulary, the three-section site (Learn, Guides, Reference) with quick starts, the learning-graph reading order and problem-first arc, the entry shape, and the five automated checks (examples, coverage, cross-links, links, redirects) plus the style review, merged into one file, `references/library-docs-site-target-state.md`, near-verbatim and trimmed (the seven upstream files become its sections).
+- Not adopted: `agents/openai.yaml`. The rough mapping from Learn, Guides and Reference to the four Diátaxis forms is this pack's own reading, not a Diátaxis or upstream statement. Upstream's target (hand-written Reference, never generated) is a design choice for library sites, not a general rule; `SKILL.md` keeps "auto-generated output alone is not enough" as the pack's Diátaxis position.

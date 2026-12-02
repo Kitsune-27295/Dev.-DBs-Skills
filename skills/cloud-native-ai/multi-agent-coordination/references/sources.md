@@ -47,3 +47,10 @@ Origin: the ECC observation fichas (ECC repo v2.2.3, MIT; ideas only, no source 
 Already covered, not added: multi-perspective review roles (existing verifier and reviewer role, competing hypotheses in section 8, lenses in section 1); the stall monitor and caps (sections 7 and 10).
 
 Not adopted: the common/agents roster and proactive auto-invocation (conflicts with the local cost policy, see `model-effort-routing`); multi-voice decision support (`council`). The 5-15 iteration range is the ficha's figure, a starting heuristic, not a measured result.
+
+## Origin: mattpocock/skills `in-progress/chief-of-staff` (merged 2026-12-02)
+
+- Source: [mattpocock/skills](https://github.com/mattpocock/skills), path `skills/in-progress/chief-of-staff/SKILL.md`; MIT License, Copyright (c) 2026 Matt Pocock; retrieved 2026-12-02 from an extracted copy of the repository. Upstream marks the skill in progress.
+- Taken: the delegate stance (fresh-context background subagents, context-pointer briefs, relay outcome first, offer recurring jobs), the procedures to delegate, the dated-history wiki (index, ingest, query, lint, write history not the present) and the after-friction offers, in `references/chief-of-staff-delegate-and-remember.md`, near-verbatim and trimmed.
+- Adapted: upstream's relative skill paths (`../retro/SKILL.md` and similar) became pack skill names; a pointer to `agent-memory` for session memory and to `SKILL.md` for the multi-member team case was added.
+- Not adopted: upstream `disable-model-invocation` key (this pack keeps `name` and `description` only), `agents/openai.yaml`. The wiki is upstream's design; no cost or effectiveness claim is made for it.

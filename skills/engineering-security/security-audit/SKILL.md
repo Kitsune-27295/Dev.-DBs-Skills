@@ -1,6 +1,6 @@
 ---
 name: security-audit
-description: "Find out whether an app, especially an AI-generated or vibe-coded one, is safe to launch: a read-only review of the five most common SaaS flaws (missing tenant or owner isolation, permissions enforced only in the browser, IDOR, leaked keys including git history, unsanitized input or XSS) plus a diff mode for pull requests. Detects the stack first, reports only findings verified in code with file:line and severity, records what is correct, and drafts ready-to-paste issues. Not for fixing client-side business rules (use never-trust-the-client), database exposure (use database-audit), login or OAuth design (use authn-authz-guard), design-time threats (use threat-modeling) or one scanner alert (use vulnerability-triage). Use when asked for a security review, pre-launch check, or security pass over a pull request."
+description: "Find out whether an app, especially an AI-generated or vibe-coded one, is safe to launch: a read-only review of the five most common SaaS flaws (missing tenant or owner isolation, permissions enforced only in the browser, IDOR, leaked keys including git history, unsanitized input or XSS) plus a diff mode for pull requests. Detects the stack first, reports only findings verified in code with file:line and severity, records what is correct, and drafts ready-to-paste issues. Not for fixing client-side business rules (use never-trust-the-client), database exposure (use database-audit), login or OAuth design (use authn-authz-guard), design-time threats (use threat-modeling) or one scanner alert (use vulnerability-triage). Use when asked for a security review, pre-launch check, security pass over a pull request, or an explicit full, end-to-end or pen-test style audit."
 ---
 
 # Security audit (five flaws, any stack)
@@ -41,6 +41,34 @@ A report and ready-to-paste issue drafts (each with checkable acceptance criteri
 - **Passive perimeter** (headers, edge cache, exposed files, disclosure), with the explicit list of what it does not prove: [references/passive-perimeter-audit.md](references/passive-perimeter-audit.md).
 - **Cloud infrastructure files:** [references/cloud-infrastructure-checklist.md](references/cloud-infrastructure-checklist.md).
 - **Full audit** (only on an explicit full, end-to-end or pen-test request; loading this skill does not authorize it, and an ambiguous request gets one question first): sandbox rules for running target code, coverage ledger and profiles, independent verification, budget reserves, terminal states: [references/full-audit-protocol.md](references/full-audit-protocol.md). Heavyweight and optional; the default stays this cheap read-only review.
+
+## Full-audit map (only after an explicit full-audit request, never by default)
+
+Start with the protocol, then load only the row that matches the phase or target. Everything here stays inside the read-only and sandbox rules of the protocol.
+
+| Situation | Reference | Read when |
+|---|---|---|
+| Any full audit | [full-audit-protocol.md](references/full-audit-protocol.md) | first: mode choice, sandbox rules, candidate gate, verdicts, severity, profiles, budget, terminal states and the literal `incomplete_reason` strings |
+| Mapping the target, seeding the coverage ledger, reading prior runs | [recon-and-coverage-units.md](references/recon-and-coverage-units.md) | before any hunter runs: recon briefs, prior-run rules, ledger unit shape and canonical ids |
+| Assigning hunters, briefing them, running critic waves | [hunting-waves-and-critics.md](references/hunting-waves-and-critics.md) | when delegating units: agent roles (`research` vs `general`), prompt order, hunting method, result JSON, critic loop |
+| Choosing what to hunt | [attack-classes-catalog.md](references/attack-classes-catalog.md) | when selecting classes; its routing table picks the domain companion |
+| Verifying candidates, writing `findings.json`, writing the report | [validation-and-reporting-contract.md](references/validation-and-reporting-contract.md) | after hunting: verifier brief, record fields per verdict, validators, three report files |
+| Checking the two JSON files | `scripts/validate-findings.cjs`, `scripts/validate-coverage-ledger.cjs`, `scripts/report-schema.json` | before the report; format only, proves no vulnerability; Cloudflare MIT notice in `scripts/LICENSE-cloudflare.txt` |
+
+Domain companions, chosen at recon by what the target is (add each one whose boundary is visible; several may apply):
+
+| Target has | Reference |
+|---|---|
+| Model, RAG, agent loop, MCP, prompt assembly | [domain-ai-and-llm.md](references/domain-ai-and-llm.md) |
+| Browser code, extension, webview, service worker, storage, CORS, WebSocket | [domain-client-side.md](references/domain-client-side.md) |
+| IAM, IaC, containers, Kubernetes, mesh, serverless, edge, ingress | [domain-cloud-and-deployment.md](references/domain-cloud-and-deployment.md) |
+| Multi-tenant data, caches, search, export, backup, migration, deletion | [domain-data-isolation-and-lifecycle.md](references/domain-data-isolation-and-lifecycle.md) |
+| Desktop or mobile app, deep links, local IPC, privileged helper | [domain-desktop-mobile-and-local-ipc.md](references/domain-desktop-mobile-and-local-ipc.md) |
+| C, C++, `unsafe` Rust, FFI, parsers, kernel, loaders, JIT | [domain-memory-safety-and-binary.md](references/domain-memory-safety-and-binary.md) |
+| gRPC, GraphQL transport, brokers, queues, webhooks, custom protocols | [domain-protocols-rpc-and-messaging.md](references/domain-protocols-rpc-and-messaging.md) |
+| Shared CPU, memory, workers, queues, quotas or paid-API spend reachable by untrusted work | [domain-resource-exhaustion-and-availability.md](references/domain-resource-exhaustion-and-availability.md) |
+| Dependencies, CI, signing, release, updates, plugins | [domain-supply-chain-and-release.md](references/domain-supply-chain-and-release.md) |
+| HTTP parsing or caching, sessions, CSRF, JWT, OAuth, SAML, MFA, passkeys, API keys, mTLS | [domain-web-protocol-and-auth.md](references/domain-web-protocol-and-auth.md) |
 
 Done means: no critical or high finding without an issue or advisory, no live secret left unrotated, and the report states what was not covered. Common false positives to discard first: [cross-class false positives](references/five-classes-attack-and-detection-patterns.md). A confirmed leaked secret triggers the response and sweep in the [secrets reference](references/secrets-in-git-history-and-rotation.md).
 
@@ -84,4 +112,5 @@ When the target is a change, not the whole repository, ask whether the diff intr
 - [Passive perimeter audit](references/passive-perimeter-audit.md) — read when asked what the site exposes from outside.
 - [Cloud infrastructure checklist](references/cloud-infrastructure-checklist.md) — read when the repo has Terraform, Helm, compose or CI files.
 - [Full-audit protocol](references/full-audit-protocol.md) — read only on an explicit full-audit request: execution safety, candidate gate, severity anchors, ledger and profiles, verification, budget, terminal states.
+- Full-audit companions (read only inside a full audit, per the map above): [recon and coverage units](references/recon-and-coverage-units.md), [hunting waves and critics](references/hunting-waves-and-critics.md), [attack-class catalog](references/attack-classes-catalog.md), [validation and reporting contract](references/validation-and-reporting-contract.md), and the ten `references/domain-*.md` files.
 - [Diff review mode](references/diff-review-mode.md) — read when reviewing a pull request or diff: risk classification, absent-control hunting, OWASP-derived checks, introduced vs pre-existing findings.

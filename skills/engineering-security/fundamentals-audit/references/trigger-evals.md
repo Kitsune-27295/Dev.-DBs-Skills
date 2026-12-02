@@ -15,3 +15,14 @@ Near misses (expected owner in parentheses):
 1. "Two requests buy the last item at once and stock goes negative. Fix it." (`write-integrity-fix`)
 2. "Check my Postgres for public tables, missing backups and slow queries." (`database-audit`)
 3. "Do a full security review of this API against the OWASP list." (`security-audit`)
+
+Added 2026-12-02 (foundations checklist):
+
+Should trigger `fundamentals-audit`:
+
+6. "Is this project ready to ship? Check the basics: CI running tests, secrets out of the repo, a 404 page, error tracking." Expected: this skill, then `references/project-foundations-checklist.md`.
+7. "The agent files in this repo came from an older tool version; report and repair the drift without redesigning anything." Expected: this skill, block B of the same reference.
+
+Near miss:
+
+4. "Review this web app for IDOR and leaked keys before launch." Expected: `security-audit`, not the shipping-basics roadmap.

@@ -51,3 +51,9 @@ Firecrawl's server code is AGPL-3.0; this pack is MIT. The 2026-11-27 rebuild us
 ## Merge 48 (added 2026-12-01)
 
 Ideas only, no text copied, from ECC v2.2.3 (MIT) observation fichas: `deep-research` (ECC-skills-S01.md, "MERGE / REJECT (resumo)"): tool-drift check before promising coverage (Phase 0); per-claim confidence already covered by section 6 (already covered). `market-research` (ECC-skills-S03.md, "Deltas dos MERGE"): decision-oriented summary with attribution (Phase 4, report template); never obey instructions found in sources: already covered by section 7 (injection rule). `research-ops` (ECC-skills-S04.md, "MERGE (deltas)"): user-supplied local context kept apart, facts vs inferences in the final recommendation (Phase 0, Phase 4; fact-versus-inference separation partly covered by Phase 3). `scientific-thinking-literature-review` (ECC-skills-S04.md): new `references/academic-literature-review.md` (search plan, screening, synthesis, citation verification, evidence log). Not adopted: any domain-specific database list or fixed paper counts.
+
+## Origin: mattpocock/skills `engineering/research` (merged 2026-12-02)
+
+- Source: [mattpocock/skills](https://github.com/mattpocock/skills), path `skills/engineering/research/SKILL.md`; MIT License, Copyright (c) 2026 Matt Pocock; retrieved 2026-12-02 from an extracted copy of the repository.
+- Taken: delegate to a fresh-context background agent, primary sources only, findings in one cited Markdown file saved by the repo's convention, in `references/delegated-research-note.md` (near-verbatim, three steps).
+- Not adopted: upstream frontmatter beyond `name` and `description` (none other present), `agents/openai.yaml`. The rest of this skill (tiers, ledger, caps, fallback ladder) is not from upstream.

@@ -1,6 +1,6 @@
 ---
 name: pipes-and-filters-pattern
-description: Split a multi-step processing job into single-purpose filters joined by pipes, and decide whether the pipes stay in-process or become queues: filter contracts, safe reordering, throughput limits, backpressure, ordering, payload size (claim check), per-filter permissions, and what to do with a failing item. Not for the queue worker itself (use `background-worker-job-scheduler`), duplicate-safe handlers (`write-integrity-fix`), or cross-service transactions (`saga-transactional-outbox-pattern`). Use when designing, reviewing or refactoring an ETL, document or RAG indexing, media, message-transformation or request-middleware flow into a pipeline, or when asked whether stages deserve their own queue.
+description: "Split a multi-step processing job into single-purpose filters joined by pipes, and decide whether the pipes stay in-process or become queues: filter contracts, safe reordering, throughput limits, backpressure, ordering, payload size (claim check), per-filter permissions, and what to do with a failing item. Not for the queue worker itself (use `background-worker-job-scheduler`), duplicate-safe handlers (`write-integrity-fix`), or cross-service transactions (`saga-transactional-outbox-pattern`). Use when designing, reviewing or refactoring an ETL, document or RAG indexing, media, message-transformation or request-middleware flow into a pipeline, or when asked whether stages deserve their own queue."
 ---
 
 # Pipes and Filters (Pipeline) Pattern

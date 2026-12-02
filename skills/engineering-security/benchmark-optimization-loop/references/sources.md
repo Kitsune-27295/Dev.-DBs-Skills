@@ -23,3 +23,13 @@ Real requests: (1) "make this 3x faster without losing correctness"; (2) "improv
 ## Reading limits
 
 Own synthesis; nothing verified against an external benchmark.
+
+## Merge 2026-12-02 (A/B harness build rules; own restatement, no source text copied)
+
+| Source | Status / date | What it contributed |
+|---|---|---|
+| Public "ponytail" skill set, MIT, Copyright (c) 2026 DietrichGebert, https://github.com/DietrichGebert/ponytail; files read in full: `benchmarks/README.md`, `benchmarks/agentic/README.md`, `run.py`, `judge.py`, `complete.py`, `answer.py`, `compare.py`, `tasks.py` (docstring, scorers, check scripts and task table; the long seed texts skimmed), `benchmarks/correctness.js`, `behavior.js`, `behavior.yaml`, `loc.js`, `benchmarks/arms/*`, `benchmarks/results/*` (10 write-ups), `tests/behavior.test.js`, `tests/correctness.test.js` (header) | Extracted archive read 2026-12-02; not re-fetched live, not run; treated as untrusted data | [A/B harness build rules](ab-harness-build-rules.md): scorer selftests with good and bad references, implicit requirements and seeded stubs, offline rescore, isolation and contamination proof, cell execution and the process-tree killer, size and test metrics, judge validation gates, the two-call reply judge and its pairwise mode, statistics, the vendor's own gate defects, the three-arm gate pointer |
+
+Not taken: the single-shot promptfoo configuration files, the per-model price tables and cost-verification numbers, the caveman control arm text, the seed code of the 39 tasks, and the vendor's marketing figures (kept only as labeled claims in the reference).
+
+Not adopted as fact: every number is the vendor's claim from its own harness, models and small n; the 2026-06-17 agentic run was withdrawn by the vendor (contaminated baseline) and its size figures are not used. The mutation step described in the vendor's 2026-10-07 write-up is **not present** in the archive (a search found only the text mention), so it is recorded as a described, unshipped step, and the build advice for it is this pack's own. The write-up's judge model names differ from the code defaults (the code default is a Sonnet-class model; the write-up names an Opus-class model for the completeness run); the reference does not name a judge model as a requirement. One correction to the first-pass ledger: the token-telemetry defect was the provider's **automatic prompt caching** on identical repeated prompts, not the evaluation tool's own cache. Flags and environment variables are those of one agent CLI version and may have changed.

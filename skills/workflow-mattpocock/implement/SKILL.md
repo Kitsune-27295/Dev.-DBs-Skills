@@ -25,4 +25,5 @@ Commit to the current branch only after the user has confirmed the result (or ha
 
 ## Deep references
 
+- [Failure modes and workarounds](references/failure-modes.md) — read when a run ended oddly (ticket still open, wrong ticket, token bill, corrupted git state) or before `implement-spec` on a real tracker
 - [Orchestrating a whole spec by task graph](references/orchestrating-a-spec-by-task-graph.md) — read only when asked to implement an entire spec and all its tickets with subagents (frontier, integration branch, per-subagent weights).

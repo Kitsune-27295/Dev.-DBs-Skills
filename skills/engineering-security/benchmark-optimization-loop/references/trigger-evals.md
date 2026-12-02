@@ -15,3 +15,11 @@ Authored 2026-12-01, **not run against a host**. (train) items tune the descript
 3. (train) "Design a regression suite and pick pass@k or pass^k for our agent." [none: lives in capability-ecosystem eval-bench]
 4. (held-out) "Add a latency budget gate to CI." [application-performance]
 5. (held-out) "Prove this fix works with evidence per criterion." [verification-loop]
+
+## Added 2026-12-02 (A/B harness build rules; not run against a host)
+
+Should trigger:
+6. "Build a harness that runs our coding agent with and without the new rule file on 30 tasks and tells us whether it cuts code without dropping safety." [benchmark-optimization-loop]
+
+Near miss:
+6. "A blog post says this skill saves 50% of the code. Is that measurement fair?" [kiss-yagni-aha: benchmark method reference]

@@ -38,3 +38,9 @@ Near-miss (other skill):
 1. "Pull our colors and spacing out of this app into tokens and score the UI; it looks like a template." Expected: `ui-audit`, design-system pass.
 2. "Audit the iOS and Android screens for names and roles, and tell me the matching web attributes." Expected: `ui-audit`, platform attribute mapping.
 3. "Do we meet the 2.2 target-size and focus-appearance criteria?" Expected: `ui-audit`, A11y mode (2.5.8 AA; 2.4.13 only as AAA).
+
+## Added with wave 2 (2026-12-02): lenses and planted-defect eval
+
+1. "Squint at this screenshot and the gray and notan versions: is the hierarchy still clear, and where is the visual weight?" Expected: `ui-audit`, review lenses (report only, no fixes).
+2. "Plant a few known defects (a 4 px shift, one off-scale gap, a different radius) in our clean pages and see whether our reviewer catches them, with clean controls for false positives." Expected: `ui-audit`, planted-defect eval.
+3. Near-miss: "Make this page bolder and fix the spacing." Expected: `frontend-design-craft` (a build or refine ask, not a read-only audit).

@@ -95,3 +95,17 @@ Dropped: https://www.w3.org/International/ (it is the Internationalization news 
 | `design-system` (ECC skill) | MIT (ECC v2.2.3); idea only | `ECC-skills-S01.md`, "MERGE / REJECT (resumo)" | Token extraction with rationale; ten-dimension score; generic-pattern flags. |
 
 Already covered (no change): 2.5.8 target size and 2.4.11 focus not obscured were already in the criteria map. The platform table and the ten dimensions are the author's own wording and common practice, not claims from the ficha, and were not verified on devices. The `a11y-architect` agent is not adopted.
+
+## Merge deltas, wave 2 (2026-12-02): review lenses and planted-defect eval
+
+| Origin | Licence | Retrieved | Adopted idea (restated) |
+|---|---|---|---|
+| `pbakaus/impeccable` (Apache License 2.0, Copyright 2025 Paul Bakaus), `crates/comp/src/views.rs`, `crates/cli/src/shot_views.rs`, `crates/comp-verbs/src/comp_diff.rs` and `build_phase.rs` (threshold constants only), `tests/views-eval/build-suite.mjs` and `run-experiment.mjs` | Apache-2.0 (the repository's NOTICE and LICENSE apply; attribution carried here) | 2026-12-02, local archive, not re-verified online | the eight review lenses (gray, squint, notan, mirror, weight, boxes, guides, gaps) with their parameters; the planted-defect suite design (defect types, magnitudes, clean controls), the blind protocol and the scoring with bootstrap intervals; the gate numbers of a comp-led reproduction |
+
+Original restatement: every sentence in [review-lenses-and-planted-defect-eval.md](review-lenses-and-planted-defect-eval.md) is written fresh; no code and no verbatim text of the repository is reproduced. Parameters (blur radius share, Otsu separation, weight coefficients, gap colour buckets, case counts) were read from the source files and are quoted as the tool's defaults, not as standards.
+
+Not taken: the Rust image code, the contact-sheet drawing routines, the CLI flags of the screenshot verb, the model price tables, API keys handling and the usage ledger of the experiment runner, and the experiment's results (none are recorded in the repository).
+
+Source versus ledger: the ledger summary called 0.75 the comp-diff gate default. In the source `--threshold` has no default (0.75 appears only in the usage line as an example); the build-state gates are 0.72 for the hero, 0.65 for responsive widths and 0.4 for a plate. The reference states the source values.
+
+Not verified: the CSS-blur approximation of the squint view is the author's own derivation from the tool's box-blur radius, not a measured equivalence; no lens was run in this pack.

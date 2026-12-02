@@ -135,4 +135,5 @@ The user may run unblocked tickets in parallel, so expect other sessions to be e
 
 ## Deep references
 
+- [references/failure-modes.md](references/failure-modes.md): read before charting a map, when a session starts building, when a map grows large, or when a closed decision turns out wrong.
 - [references/sources.md](references/sources.md): upstream provenance, MIT license and local differences.

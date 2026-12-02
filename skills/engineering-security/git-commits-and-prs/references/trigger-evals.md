@@ -32,3 +32,11 @@ Merged from two origins. Hand-written prompts, last verified 2026-11-27 (not run
 2. "The reviewer left six comments on my PR; help me answer them." [`receiving-code-review`]
 3. "Add the standard Co-Authored-By line the harness requires and open the PR with gh." [follow the harness and the user's explicit request; this skill only drafts text]
 4. "Is this CVE in my dependency reachable?" [`vulnerability-triage`]
+
+## Added 2026-12-02 (folded `pr` skill; not run against a host)
+
+Should trigger:
+1. "Write a PR body for this branch with a diagram of the new call flow, before and after evidence, and a merge-danger note." (visual summary reference)
+
+Near-miss:
+1. "Review this PR for bugs before I merge it." [`code-review`]

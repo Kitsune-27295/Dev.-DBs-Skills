@@ -18,3 +18,8 @@
 
 Not adopted: ECC document layouts and command names. Already covered: seams and prior art (steps 2 and Testing Decisions).
 
+
+## Wave 2 (added 2026-12-02): failure modes
+
+- `references/failure-modes.md` restates, in our own words, the "Common questions" and "It's working if" sections of the upstream docs page `docs/engineering/to-spec.md` (mattpocock/skills, MIT, Copyright (c) 2026 Matt Pocock; retrieved 2026-12-02 from the extracted repository archive, read in full).
+- Not taken: the `/to-prd` rename history and install prose.

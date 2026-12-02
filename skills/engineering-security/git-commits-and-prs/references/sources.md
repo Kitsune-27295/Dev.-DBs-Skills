@@ -82,3 +82,10 @@ Every URL below was re-fetched on 2026-11-27 (earlier check: 2026-11-24). Status
 - Taken: branching-strategy table by team size and cadence; merge versus rebase with the never-rewrite-published-history rule (SKILL.md block 14).
 - "Ja coberto": tidying local commits before merge (interactive squash/fixup on an unshared branch) is already blocks 5-6 and `staging-and-history-rewriting.md`; block 14 only links to it.
 - Not adopted: the source note that turns off the co-author trailer (attribution lines come from the session; block 14 covers them). common/git-workflow, pr, prp-commit and the commit-reviewer agent add nothing beyond this.
+
+## Origin: mattpocock/skills `engineering/pr` (merged 2026-12-02)
+
+- Source: [mattpocock/skills](https://github.com/mattpocock/skills), path `skills/engineering/pr/` (`SKILL.md`, `CREDITS.md`); MIT License, Copyright (c) 2026 Matt Pocock; retrieved 2026-12-02 from an extracted copy of the repository (not through the live site).
+- Credit carried over from upstream: the Summary section's menu of visuals and its placement guidance come from Dex Horthy (Humanlayer), skill `show-me` (https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md), reproduced by upstream almost word for word. That `show-me` page was not read here; only upstream's own credit note was.
+- Taken: the three-section body (Summary, Evidence, Merge Danger), the visual menu and its examples, door and blast-radius wording, in `references/pr-body-visual-summary-template.md`. Near-verbatim by design; prose trimmed.
+- Not adopted: upstream frontmatter `metadata.credits` (this pack keeps `name` and `description` only), its `agents/openai.yaml`, and the instruction to read `GLOSSARY.md` as a requirement (kept as "when one exists"). The "S-tier / A-tier" evidence ranking is kept as plain wording (strongest, next).

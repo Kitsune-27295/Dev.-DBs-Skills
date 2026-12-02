@@ -1,6 +1,6 @@
 # Full-audit protocol (optional, heavyweight)
 
-Last verified 2026-12-02. Synthesis of a public MIT-licensed security-audit skill (Cloudflare), restated in this pack's own words; attribution in [sources.md](sources.md). Its JSON validators and JSON schema are not ported.
+Last verified 2026-12-02. Synthesis of a public MIT-licensed security-audit skill (Cloudflare), restated in this pack's own words; attribution in [sources.md](sources.md). Detail files: [recon](recon-and-coverage-units.md), [hunting](hunting-waves-and-critics.md), [catalog](attack-classes-catalog.md) (its routing table picks among the ten `domain-*.md` companions, for example [web protocol and auth](domain-web-protocol-and-auth.md), [supply chain and release](domain-supply-chain-and-release.md), [resource exhaustion](domain-resource-exhaustion-and-availability.md)), [validation and reporting](validation-and-reporting-contract.md); the validators and schema live in `scripts/` (`validate-findings.cjs`, `validate-coverage-ledger.cjs`, `report-schema.json`).
 
 Read this only when the user explicitly asks for a **full audit**, a pen-test style review, an end-to-end or comprehensive security review, or report artifacts. The default of `security-audit` stays the cheap, read-only five-class review in `SKILL.md`. Everything below that is marked **[heavy]** is optional machinery: use it when stakes or target size justify the agent calls, and say in the report which parts were skipped.
 
@@ -97,7 +97,7 @@ An architecture summary, agent count or "auth reviewed" sentence is not coverage
 
 A **scoped run** (named paths, one subsystem, one attack class, or the diff between two refs) seeds units only for what is in scope; the rest is `out_of_scope`. A `quick` or scoped run is presented as **partial coverage** in the report, never as "the rest is fine".
 
-Prior runs: read earlier ledgers and findings first, but compare current source, not just the earlier commit id. Carry a confirmed finding forward only if its source and conditions are unchanged and it is re-verified now; changed-source units, prior blocked/deferred/out-of-scope units and unresolved `needs_validation` records are current work. A prior rejection suppresses only the unchanged claim, not coverage of its unit. If no prior ledger exists, say so.
+Prior runs: read earlier ledgers and findings first, but compare current source, not just the earlier commit id. Carry a confirmed finding forward only if its source and conditions are unchanged and it is re-verified now; changed-source units, prior blocked/deferred/out-of-scope units and unresolved `needs_validation` records are current work. A prior rejection suppresses only the unchanged claim, not coverage of its unit. If no prior ledger exists, say so. Runs are additive, so plan repeat runs for high-stakes targets rather than reading one clean run as exhaustive. The upstream README says its own test runs found that a single run reached roughly half of what repeated runs found in total; that is a vendor claim from its authors' tests, not independently verified here, so cite it as such and never as a measured rate.
 
 Hunting order when capacity is limited: (1) unauthenticated or lowest-trust entry points; (2) boundaries guarding the most valuable resources (credentials, cross-tenant data, code execution, release authority); (3) prior gaps and changed source; (4) classes that historically yield confirmed findings for this kind of target. Break ties deterministically. Never drop a unit silently for lack of capacity: mark it `deferred`.
 
@@ -118,10 +118,10 @@ A **coverage critic** (a fresh agent that reads the ledger and source but runs n
 The ledger makes spend countable: roughly one unit is one hunter assignment, one surviving candidate is one or two verifier assignments.
 
 1. If the user sets a budget (maximum agent calls) or the target is large, record it before launching anything.
-2. Gate first: reserve the baseline reconnaissance, the critic calls (one final critic for quick; a post-wave critic plus a distinct final-clean critic for standard and deep) and at least one verifier. If that minimum is unaffordable, launch nothing and ask for a larger budget, a narrower scope or a lighter profile.
+2. Gate first: reserve the baseline reconnaissance (four calls), the critic calls (one final critic for quick; a post-wave critic plus a distinct final-clean critic for standard and deep) and at least one verifier. If that minimum is unaffordable, launch nothing and ask for a larger budget, a narrower scope or a lighter profile; an unchanged request ends the run as `incomplete` (section 9).
 3. **Reserve critics and verifiers before spending on hunters**: about 1 to 2 verifier calls per expected candidate; when unsure, hold roughly 30 percent of what remains after the critic reservation. Never assign hunters into a reserve.
 4. Spend hunters in priority order until the allowance is used; spend the post-wave critic immediately; keep the final-clean and validation reserves untouched.
-5. If a later wave cannot reserve its critic and validation, launch no hunters from it; mark its units `deferred` with that reason.
+5. If a later wave cannot reserve its critic and validation, launch no hunters from it; mark its units `deferred` with reason `budget_cannot_reserve_critics_and_validation` and let the retained final-clean critic record the gap. If later facts consume the final-critic reserve itself, see `critic_budget_exhausted` in section 9.
 6. If surviving candidates exceed the validation reserve, stop hunting and validate in fingerprint order. Unvalidated candidates stay in the ledger as unresolved; they are **not** findings and not relabeled `needs_validation`. Never silently exceed a strict budget.
 
 Delegation weights and model choice for the agents: `model-effort-routing`; coordination patterns: `multi-agent-coordination`.
@@ -131,14 +131,22 @@ Delegation weights and model choice for the agents: `model-effort-routing`; coor
 - Output goes to a new folder outside the target (for example `~/security-audit/<repo>/run-<N>`). Inside the target only if the user chooses it and version control ignores the whole folder.
 - Record at start: repo, absolute target, reviewed commit and whether the worktree is dirty, profile, scope paths, budget (or none), execution policy, and run status.
 - One coordinating agent owns the shared files (metadata, architecture notes, ledger, findings, report). Each hunter or verifier gets its own scratch folder and writes nowhere else: not target source, not shared files, not another agent's folder. Agent ids are lowercase, safe as file names, and not reserved device names.
-- Findings and ledger have no tool here: validate them by hand or with the stack's own JSON tooling. Passing a format check proves format only, never a vulnerability.
+- Validate the two JSON files with `scripts/validate-findings.cjs` and `scripts/validate-coverage-ledger.cjs` (contract in [validation-and-reporting-contract.md](validation-and-reporting-contract.md)). Passing a format check proves format only, never a vulnerability.
 
 ## 9. Terminal states
 
-A full run ends in exactly one of:
+`run-metadata.json` carries `run_status`: `"in_progress"` from the start, then exactly one of two terminal values. A full run ends in exactly one of:
 
-- **complete**: every ledger unit has a final disposition, every candidate has an independent verdict, every retained record passed final checking, and the report is written from those records; or
-- **incomplete**: status recorded with an exact reason (budget cannot fund minimum, critic reserve exhausted, validation budget exhausted, independence unavailable) and the gap disclosed at the top of the report with each unresolved fingerprint and unit.
+- **`"complete"`**: set only when every ledger candidate has an independent final disposition and every retained record passed the final record check (phase 5); every ledger unit has a final disposition, the report is written from those records and both validators pass; or
+- **`"incomplete"`**: recorded with an exact reason and the gap disclosed at the top of the report with each unresolved fingerprint and unit. Write the reason as the field `incomplete_reason` using these literal strings:
+
+| `incomplete_reason` | When | Required handling |
+|---|---|---|
+| `budget_cannot_fund_reconnaissance_and_reserves` | the gate of section 7 fails (four baseline recon calls, the profile's critic calls, at least one verifier) and the user keeps the same budget, scope and profile after being asked | launch no agent; report that no audit pass ran |
+| `critic_budget_exhausted` | later facts consume the reserve held for the final critic | launch no hunters, mark every planned unit `deferred`, make no complete-coverage claim |
+| `validation_budget_exhausted` | surplus candidates or a material phase 5 replacement cannot be independently verified within a strict budget | stop hunting, validate in fingerprint order while budget lasts; keep each unvalidated fingerprint on a `candidate` unit with that unresolved reason; never in `findings.json`, never relabelled `needs_validation`; a partial report states this first and lists the fingerprints and units |
+
+Ledger-unit deferral reasons (not run-level values): `budget_cannot_reserve_critics_and_validation` (section 7 item 5) and `quick_profile_final_critic` ([hunting waves](hunting-waves-and-critics.md) section 8). Independence unavailable at phase 5 has no fixed string: withdraw the record, leave the unit an unresolved candidate and write the reason in prose in the same field.
 
 Never stop mid-phase, and never write prose that disagrees with the records.
 

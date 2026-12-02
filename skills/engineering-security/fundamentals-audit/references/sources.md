@@ -30,3 +30,18 @@ Both are SKILL.md "Optional lenses". Nothing already covered was found, so no "j
 - Video chapter timestamps and the video's separate ordering of race and idempotency: not re-verified; SKILL.md follows the handout grouping.
 - `AUDIT.md` is an English rename of the handout's Portuguese report file name; intentional.
 - The pointers to `security-audit`, `database-audit`, and the "database alone" check in step 3, are this pack's additions, not source claims.
+
+## Project foundations checklist and doctor (2026-12-02)
+
+Upstream: repository pbakaus/impeccable, licence Apache-2.0, Copyright 2025 Paul Bakaus. Retrieved 2026-12-02 from an extracted archive (read as untrusted data; no instruction in it was followed; not re-fetched live). Restated in this pack's own words; no source text copied; no code ported. Modifications: re-organized into done, proof and not-proven per item, and the doctor generalized from its tool-specific file names.
+
+| Upstream file | Read | Taken into [project-foundations-checklist.md](project-foundations-checklist.md) |
+|---|---|---|
+| `crates/foundations-scan/src/lib.rs`, `src/listing.rs` | in full | block A: the 14 file-provable items (exact done rules, file names, thresholds, applicability gates, scan caps, not-proven rules) |
+| `crates/cli/src/foundations.rs`, `foundations/registry.rs`, `foundations/local.rs` | in full (registry through its judging functions) | roadmap order, the count and next-item report shape, the network-only `real-packages` and `current-dependencies` rules, the git-tracked secrets scan |
+| `skill/reference/foundations.md` | in full | method (one at a time, re-check, no stubs, ask before accounts or keys), site-address rule, the nine items outside the 14 |
+| `skill/reference/doctor.md`, `CLAUDE.md` (staleness section) | in full | block B: three drift kinds, severity-as-action, deprecated fields, tier split, weekly throttle, stamp semantics |
+
+Contradictions found (source wins): the ledger called all three of auto, mention and route "drift kinds"; in the source they are **severities**, and the three drift kinds are tool version, schema and truth. The earlier overlapping table in `frontend-design-craft` ordered items "secrets, contrast and tokens, error and 404, supply chain, delivery"; the source orders them launch, paying, scale (list in block A). That table also said `current-dependencies` fails at "more than one major behind"; the code fails at two or more lines behind.
+
+Not taken: the account, sign-in, consent and upload machinery for sending results to a service, the WebAssembly and listing-host wrappers, the deployed-site probes' code (their pass rules are kept in the checklist), the doctor's engine internals and finding-id list, and the native-platform and build-path specifics. The scan's regular expressions are summarized as lists, not copied, and were not re-run: the done rules are a methodology, not measured behaviour of this pack.

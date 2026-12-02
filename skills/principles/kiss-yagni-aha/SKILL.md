@@ -1,6 +1,6 @@
 ---
 name: kiss-yagni-aha
-description: "Decide, per edit, whether to build or abstract now: KISS ordering of constructs, small-scale YAGNI for parameters, fields, hooks and interfaces added for later, duplication triage with the Rule of Three as a default and not a law, Wrong Abstraction (Sandi Metz) recovery by inlining, and AHA (Kent C. Dodds) differences-become-arguments, plus smells such as flag parameters and speculative generality. Overview lives in `solid-principles`, the YAGNI cost model in `yagni-evolutionary-architecture`, one-fact-one-home in `ssot-and-dry`. Use when about to extract a helper or base class, add a parameter or extension point for later, extend a shared function with another boolean flag, or choose between duplicating and unifying code."
+description: "Decide, per edit, whether to build or abstract now: KISS ordering of constructs, small-scale YAGNI for parameters, fields, hooks and interfaces added for later, duplication triage with the Rule of Three as a default and not a law, Wrong Abstraction (Sandi Metz) recovery by inlining, and AHA (Kent C. Dodds) differences-become-arguments, plus smells such as flag parameters and speculative generality. Overview lives in `solid-principles`, the YAGNI cost model in `yagni-evolutionary-architecture`, one-fact-one-home in `ssot-and-dry`. Use when about to extract a helper or base class, add a parameter or extension point for later, extend a shared function with another boolean flag, choose between duplicating and unifying code, or decide whether to write something new or reuse what the repository, platform or an installed dependency already provides."
 ---
 
 # KISS, YAGNI & AHA — Code-Level Decision Procedure
@@ -97,7 +97,7 @@ Practical AHA loop: copy -> note how the copies differ -> wait for another real 
 
 - **Deliberate boundary.** The second-caller rule does not forbid a seam you place on purpose, for example a repository that isolates storage or a thin wrapper around an external service. Name the boundary and the reason in one line; this is not licence for speculative extension points inside it.
 - **File-length ceiling.** A size limit on source files is a smell detector for hand-written code; test files and generated files are exempt.
-- **Before writing new code,** check whether an existing library or in-repo helper already does it: the research-and-reuse step is owned by `dependency-supply-chain`.
+- **Before writing new code,** check whether an existing library or in-repo helper already does it: the research-and-reuse step is owned by `dependency-supply-chain`; the order of sources to try first and a cheap codebase map are in [the reuse ladder](references/reuse-ladder-and-codebase-map.md).
 
 ## Quick Decision Checklist
 
@@ -115,5 +115,8 @@ Practical AHA loop: copy -> note how the copies differ -> wait for another real 
 - [Wrong abstraction recovery](references/wrong-abstraction-recovery.md) — when a shared helper has grown flags/conditionals; Metz's sequence, sunk cost, and an executable inline-and-reduce recipe.
 - [AHA: differences become arguments](references/aha-differences-become-arguments.md) — when deciding whether and how to extract from copies; Dodds' guidance plus Rule of Three status.
 - [Shortcut debt ledger, pushback levels and never-cut list](references/shortcut-debt-ledger-and-levels.md) — when marking a deliberate shortcut (`shortcut: <limit>, <upgrade trigger>`), listing deferred shortcuts, choosing how hard to push back on scope, or checking that a minimal change still updates callers and tests and keeps trust-boundary validation.
+- [Reuse ladder and codebase map](references/reuse-ladder-and-codebase-map.md) — when about to write something that the repository, the platform or an installed dependency may already provide; the order of sources, how to see what exists, a pre-finish self-check, and what to put in a subagent brief.
+- [Benchmark method and command map](references/benchmark-method-and-command-map.md) — when a "saves X% code" claim is cited, when testing a change to a write-less rule without losing safety, or when asked where a vendor command's idea lives in this pack (all figures are labeled vendor claim).
+- [Native over dependency catalogue](references/native-over-dependency-catalogue.md) — when you are about to add a package or a custom widget for deep copy, group by, infinite scroll, modal, number formatting, query strings, pickers, CSV, debounce or email checks: the built-in, its runtime condition and the traps (parser versus validator, always-truthy return, start-anchored regex).
 - [Trigger evals](references/trigger-evals.md) — read when tuning this skill's description or checking that a request belongs here.
 - [Sources](references/sources.md) — fetch status per URL (including the 404 for the Rule of Three page).

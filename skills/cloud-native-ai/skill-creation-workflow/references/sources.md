@@ -112,3 +112,34 @@ Origin: the ECC observation fichas (ECC repo v2.2.3, MIT; ideas only, no source 
 Already covered, not added: admission questions and baseline-first (step 2), overlap review and the cut decisions (step 11, `references/redundancy-review.md`), portable frontmatter and host paths (`references/validation-packaging-and-host-paths.md`). Spec rules keep their single owner, `references/skill-spec-and-authoring-rules.md`; the new file links to it and states no spec number. The evolve and skill-health commands have no stated delta.
 
 Claims not adopted: that git-history repetition shows a skill is worthwhile (only the admission check and a baseline show that).
+
+## Origin: mattpocock/skills `productivity/writing-for-agents` (merged 2026-12-02)
+
+- Source: [mattpocock/skills](https://github.com/mattpocock/skills), path `skills/productivity/writing-for-agents/` (`SKILL.md`, `SKILL-MECHANICS.md`); MIT License, Copyright (c) 2026 Matt Pocock; retrieved 2026-12-02 from an extracted copy of the repository.
+- Taken: context pointers, the two loads, information hierarchy and progressive disclosure, co-location, sprawl, completion criteria, when to split, leading words, negation, pruning (single source of truth, environment as cache, relevance, no-ops) and the skill mechanics (invocation choice, split by invocation, router skills), in `writing-for-agents-pointers-and-pruning.md`, near-verbatim and trimmed.
+- Not adopted: upstream's `disable-model-invocation` key as a recommendation for this pack's skills (named as a host-specific switch only); the instruction-file rules are not restated, they point to `skill-orchestrator` (placement, routing, layering). Upstream's `agents/openai.yaml` not taken.
+- Claims not adopted as fact: the variance and attention claims (premature completion, negation, leading words) are the upstream author's design reasoning, not measured here.
+
+## Wave 2: frontmatter, library upkeep, distribution, activation (added 2026-12-02)
+
+All files below were read in full from extracted archives of the repositories (retrieved 2026-12-02). The text of every new reference is an original restatement; no source text is copied. The Python script `scripts/check_frontmatter_strict.py` is original code that reproduces the behaviour of the upstream Node check (parse with a strict YAML parser, unique keys, `name` and `description` non-empty strings); it was cross-checked against PyYAML.
+
+| Source | Licence and holder | Taken | Not taken |
+|---|---|---|---|
+| mattpocock/skills: `scripts/check-frontmatter.mjs`, `CHANGELOG.md` (1.3.0, #911 and #905), `CLAUDE.md`, `SCOPE.md`, `CONTRIBUTING.md`, `.agents/invocation.md`, `.agents/adr/0001-*.md`, `.out-of-scope/*.md` (9 files) | MIT, Copyright (c) 2026 Matt Pocock | The incident and the strict-parse rule (`strict-frontmatter-check.md`); the change bar, hard versus soft dependency, invocation and dependency rules, fresh-context line, router re-check and the rejected-decision log (`library-maintenance-invariants.md`) | The maintainer's em-dash ban as a recommendation (kept only as an example of a sweep that broke frontmatter); issue and discussion hosting; PR and contributor-access policy; the individual issue numbers of prior requests |
+| mattpocock/skills: `.agents/writing-docs.md` | MIT, as above | The section template, bars, conventions and done-when list (`docs-page-per-skill-template.md`) | Site-specific wiring beyond three marked **(site)** rules; local paths to the maintainer's notes; the dictionary link rules in detail |
+| mattpocock/skills: `.agents/adr/0002-ship-as-a-claude-code-plugin.md`, `.agents/install-block.md`, `scripts/sync-plugin-version.mjs`, `.claude-plugin/*.json` | MIT, as above | Plugin and marketplace facts with their dates (`multi-host-distribution.md`, part 2) | Install commands per agent, newsletter links, the roster of promoted skills |
+| ponytail (DietrichGebert/ponytail): `scripts/check-rule-copies.js`, `check-versions.js`, `build-openclaw-skills.js`, `cursor-hooks.js`, `uninstall.js`; `tests/openclaw-skills.test.js`, `commands.test.js`, `package-scripts.test.js`, `uninstall.test.js`, `gemini-extension.test.js`; `.github/CONTRIBUTING.md`, `.github/workflows/*.yml`; `docs/agent-portability.md` (first 60 lines) | MIT, Copyright (c) 2026 DietrichGebert | The drift mechanisms, version check, generated copies with a stale-copy test, command parity, pinned CI, idempotent install and uninstall (`multi-host-distribution.md`, part 1) | The ruleset itself, the 30-row host table (owned by the agent-config references), band and statusline code, vendor benchmark numbers |
+| impeccable (pbakaus/impeccable): `tests/skill-behavior/README.md` (all 856 lines), `tests/token-budget.test.mjs`, `scripts/lib/token-budget.js`, `scripts/token-budget.json` (head) | Apache-2.0; repo pbakaus/impeccable, Copyright 2025 Paul Bakaus | The activation-eval design, its measured findings, the Claude Code listing-budget measurement, the token-budget test design and the behaviour-test hygiene (`activation-eval-and-listing-budget.md`) | Impeccable-specific scenarios, per-scenario baselines, API-key and engine setup, model lineups; the numeric caps in the JSON (specific to that skill) |
+
+Retrieved status: all from local archives of the public repositories, no URL fetched. Dates of host facts (Claude Code 2.1.281 listing budget, 2026-11-05; Codex manifest change, 2026-10-07; Claude Code official marketplace, 2026-08-05) are the sources' own and are **not re-verified** here.
+
+Reading limits: the 856-line behaviour README was read in full but the long per-model baseline tables (lines 700-856, earlier cheap-tier runs) only skimmed for method; `agent-portability.md` was read only to its first 60 lines; ponytail `hooks/` and `benchmarks/` were out of scope for this section.
+
+Claims not adopted as fact: every vendor benchmark number (recall percentages, token savings, "x of y" counts) is that vendor's measurement on one roster and few samples; the 1% listing budget and the 220-character survival point are measured on one Claude Code build and not confirmed against Claude Code documentation; the vendor's "Shorter is not free" conclusion is a finding for its own description. Observed defect cited in `multi-host-distribution.md` (stale command copies) was verified by reading the two files, not taken from a summary.
+
+Contradictions with the ledger: the ledger listed "multi-host distribution" as item 4 of the ponytail ports and the activation eval as item 4 of the impeccable ports; in the ponytail file the multi-host item is number 3 (item 4 is the benchmark harness, not taken here). The ledger said only the OpenCode command copy was stale; the source shows the toml command copy too.
+
+## Later sources (2026-12-02)
+
+Folded user-level skills (harness-skill-creator, skill-review): [sources-userlevel-fold.md](sources-userlevel-fold.md).

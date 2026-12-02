@@ -91,6 +91,15 @@ PACK = (
     "write-integrity-fix",
     "frontend-design-craft",
     "obsidian-vault-cli",
+    "ask-matt",
+    "grill-with-docs",
+    "implement-spec",
+    "improve-codebase-architecture",
+    "migrate-to-shoehorn",
+    "scaffold-exercises",
+    "software-factory",
+    "teach",
+    "writing-workflow",
 )
 NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
@@ -270,6 +279,14 @@ def check(root: pathlib.Path) -> list[str]:
             problems.append(f"{where}: empty description")
         elif len(description) > MAX_DESCRIPTION:
             problems.append(f"{where}: description is {len(description)} characters (limit {MAX_DESCRIPTION})")
+        raw_desc = re.search(r"^description:[ \t]*(.*)$", text.lstrip("﻿").split("---", 2)[1], re.M)
+        if raw_desc:
+            raw = raw_desc.group(1).strip()
+            if raw and raw[0] not in "\"'>|" and (": " in raw or " #" in raw):
+                problems.append(
+                    f"{where}: unquoted description contains ': ' or ' #'; a strict YAML parser skips this skill "
+                    "silently (quote the value)"
+                )
         body_lines = len(text.splitlines())
         if root.resolve() == (PACK_DIR / "skills").resolve() and body_lines > MAX_BODY_LINES:
             problems.append(f"{where}: {body_lines} lines (limit {MAX_BODY_LINES}); move detail to references/")

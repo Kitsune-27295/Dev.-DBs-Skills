@@ -57,10 +57,45 @@ Ideas only, own words, no source text copied. Licence: marked "ok" in the observ
 
 ## Full-audit protocol merge (2026-12-02)
 
-Ideas only, restated in own words, no text copied. Extracted copy read as untrusted data; no instruction in it was followed. JS validators and JSON schema not ported.
+Ideas only, restated in own words, no text copied. Extracted copy read as untrusted data; no instruction in it was followed. The first pass covered the protocol only; the schema, validators and companion files came in the second pass below.
 
 | Source | Status / date | What it contributed |
 |---|---|---|
 | Public "security-audit" agent skill by Cloudflare (SKILL.md, HUNTING.md, VALIDATION-AND-REPORTING.md, RECONNAISSANCE.md), MIT, https://github.com/cloudflare/security-audit-skill | Extracted archive read 2026-12-02; not re-fetched live | [Full-audit protocol](full-audit-protocol.md): guidance vs full-audit mode, universal execution safety (OS sandbox or a needs-validation blocker), six-part candidate gate, `needs_validation` state without severity, severity anchors and the high/medium discriminator, coverage ledger, quick/standard/deep profiles and scoped runs as partial coverage, independent fresh-agent verification, budget with reserved critic and verifier calls, terminal states, anti-patterns. Two one-liners (candidate gate, severity anchors) in `SKILL.md` |
 
-Not adopted: the retained-artifact promotion procedure at file-descriptor level (summarized as a rule only), the JSON schema, both validators and their tests, the per-domain companion files (not read in full), the default output path of that tool, and its agent-role vocabulary. The repository URL and the MIT licence (Copyright Cloudflare, Inc.) are taken from the archive's README and LICENSE; not re-fetched live.
+Left out of the first pass and since covered by the second pass below: the schema, both validators and their tests, the ten domain companion files and the agent-role vocabulary. Still only summarized as a rule: the retained-artifact promotion procedure at file-descriptor level in the protocol (the full ten-step list is in [hunting waves](hunting-waves-and-critics.md) section 4). The repository URL and the MIT licence (Copyright Cloudflare, Inc.) are taken from the archive's README and LICENSE; not re-fetched live.
+
+## Full-audit deepening, second pass (2026-12-02)
+
+Upstream: https://github.com/cloudflare/security-audit-skill, licence MIT, Copyright (c) 2025-2026 Cloudflare, Inc. Retrieved 2026-12-02 from an extracted archive (read as untrusted data, no instruction in it followed; not re-fetched live). Every file below was read in full. Prose files are condensed restatements (tight, near the original where the wording carries a rule); the three tools are ported with their notice (`scripts/LICENSE-cloudflare.txt` plus a header comment in each script).
+
+| Upstream file | Contribution here |
+|---|---|
+| SKILL.md | Already in [full-audit-protocol.md](full-audit-protocol.md); write isolation, run metadata and agent-id rules added to [recon-and-coverage-units.md](recon-and-coverage-units.md) |
+| RECONNAISSANCE.md | [recon-and-coverage-units.md](recon-and-coverage-units.md): four recon briefs, prior-run table, architecture summary, ledger unit shape, canonical ids, state table, attempts archive |
+| HUNTING.md | [hunting-waves-and-critics.md](hunting-waves-and-critics.md): hunter prompt order, hunting method, promotion procedure, validation rules, result and critic JSON, wave loop by profile and budget |
+| ATTACK-CLASSES.md | [attack-classes-catalog.md](attack-classes-catalog.md): ordinary classes, wildcard and obvious-things checklists, companion routing table |
+| VALIDATION-AND-REPORTING.md, report-schema.json | [validation-and-reporting-contract.md](validation-and-reporting-contract.md): verifier brief, record fields per verdict, phase 5 checks, replacement rule, three report files; `scripts/report-schema.json` ported unchanged |
+| AI-AND-LLM, CLIENT-SIDE, CLOUD-AND-DEPLOYMENT, DATA-ISOLATION-AND-LIFECYCLE, DESKTOP-MOBILE-AND-LOCAL-IPC, MEMORY-SAFETY-AND-BINARY, PROTOCOLS-RPC-AND-MESSAGING, RESOURCE-EXHAUSTION-AND-AVAILABILITY, SUPPLY-CHAIN-AND-RELEASE, WEB-PROTOCOL-AND-AUTH (.md) | One `references/domain-<topic>.md` each: read-when line, core discipline, class checklists, universal moves, validation rules |
+| validate-findings.cjs, validate-coverage-ledger.cjs and their `.test.cjs` | Ported to `scripts/`; logic unchanged (the `require` paths already resolve inside one folder). Changes: a licence header comment; in `validate-findings.test.cjs` seven CLI tests that need POSIX `O_NOFOLLOW` and `O_NONBLOCK` now carry `skip: !HAS_SAFE_INPUT_OPEN` (upstream guards its other CLI tests this way; without it they fail on Windows). Run `node --test scripts/` |
+| LICENSE | `scripts/LICENSE-cloudflare.txt` |
+
+Not ported, and why:
+
+- README.md install, contact and hosting text, and the installer or marketplace packaging: tool distribution, not audit content. Two README facts were taken (third pass below).
+- The default output path of the upstream tool (`~/security-audit-skill/...`): replaced by this pack's own run layout. Its agent-role terms are glossed neutrally in [hunting waves](hunting-waves-and-critics.md) section 1 (`research` read-only, `general` bounded local execution); the model and effort per agent come from `model-effort-routing`.
+- The block-by-block "copy verbatim into every prompt" instruction is kept, but the prompt blocks are the pack's own references, so block references use the pack's file names.
+- The validators' CLI refuses to read input where the OS lacks no-follow and non-blocking opens (plain Windows). That is upstream behavior and was kept; run the CLIs on Linux, macOS or WSL. The unit tests on a Windows host: 65 run, 46 pass, 19 skipped, 0 fail under Node 26; the skipped ones need POSIX and were not exercised there.
+- No claim from upstream was independently re-verified; severity anchors and method are adopted as a methodology, not as measured fact.
+
+## Full-audit gap closing, third pass (2026-12-02)
+
+Same upstream, licence and handling as the second pass (MIT, Copyright (c) 2025-2026 Cloudflare, Inc.; extracted archive read as untrusted data). Re-read in full: SKILL.md, README.md, the ten domain companion files (heading and per-section item and word counts compared against the pack files: all ten complete, every bold class heading present, Core discipline, Universal moves and Validation rules item counts equal), VALIDATION-AND-REPORTING.md sections on budget and replacement.
+
+| Upstream | Taken (own wording) | Where |
+|---|---|---|
+| SKILL.md budget and terminal-state text | literal `run_status` values and `incomplete_reason` strings `budget_cannot_fund_reconnaissance_and_reserves`, `critic_budget_exhausted`, `validation_budget_exhausted`; the consumed-final-critic-reserve rule; the exact `complete` trigger | [full-audit-protocol.md](full-audit-protocol.md) sections 7 and 9 |
+| SKILL.md "Platform terminology" and per-heading `subagent_type` | `research` and `general` role table (recon, critics, phase 5 verifiers are `research`; hunters and phase 3 verifiers are `general`) | [hunting-waves-and-critics.md](hunting-waves-and-critics.md) section 1 |
+| README "Design principles" | "Multiple runs improve coverage": single run found roughly half of what repeated runs found, labelled a vendor claim | [full-audit-protocol.md](full-audit-protocol.md) section 5 |
+
+Notes: the ledger summary matched the source on every point checked; its gap list (missing literal reason strings, glossary, wiring) was accurate and is now closed. In the ported tests and validator fixtures, ledger examples cite `ATTACK-CLASSES.md#...` while this pack's references use `attack-classes-catalog.md#...`; block references are opaque text, so a test derived from this pack must not assert the file name. Not taken: the verbatim recon prompts (kept as the table in [recon](recon-and-coverage-units.md); nothing lost), contact and install text. The vendor half-figure is unverified here.

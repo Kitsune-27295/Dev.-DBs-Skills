@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Compact the current conversation into a handoff document for another agent to pick up.
+description: Compact the current conversation into a handoff document for another agent to pick up, or hand it off to a fresh background agent that continues the work immediately.
 ---
 
 Write a handoff document summarizing the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows) - not the current workspace.
@@ -13,9 +13,9 @@ Redact any sensitive information, such as API keys, passwords, or personally ide
 
 If the user passed arguments, treat them as a description of what the next session will focus on and tailor the doc accordingly.
 
-## Optional: Claude Code CLI variant (`claude-handoff`)
+## Optional: launch the next session now
 
-Only when the user is on the Claude Code CLI and asks to launch the next session immediately. Everything above still applies (redaction, no duplication, suggested skills). After writing the summary file, start a background agent seeded with it: `claude --bg --name "<descriptive name>" -- "$(cat <summary file>)"`. Passing the file keeps the shell from running backticks or expanding `$` in the summary. It starts in the current working directory and returns immediately; the user manages it with `claude agents`. Always pass `--name` with a descriptive name (for example `--name "Fix login bug"`). The summary becomes the agent's prompt, so redact secrets first. This variant comes from the upstream `in-progress` folder and may change.
+Only when the user is on the Claude Code CLI and asks to start the next session immediately: after writing the document, seed a background agent with it. Command, naming rule and redaction reminder: [references/background-agent-launch.md](references/background-agent-launch.md).
 
 ## Related skills in this pack
 
@@ -25,4 +25,5 @@ Only when the user is on the Claude Code CLI and asks to launch the next session
 
 ## Deep references
 
+- [references/background-agent-launch.md](references/background-agent-launch.md): read when the user wants the next session launched as a background agent (`claude --bg`).
 - [references/sources.md](references/sources.md): upstream provenance, MIT license and local differences.

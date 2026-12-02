@@ -42,8 +42,10 @@ Multi-context repo (presence of `GLOSSARY-MAP.md` at the root):
 
 When your output names a domain concept (in an issue title, a refactor proposal, a hypothesis, a test name), use the term as defined in `GLOSSARY.md`. Don't drift to synonyms the glossary explicitly avoids. Never share internal models across Bounded Contexts (`solid-principles`) when terms are polysemic.
 
+If the concept you need isn't in the glossary yet, that's a signal: either you're inventing language the project doesn't use (reconsider) or there's a real gap (note it for `domain-modeling`).
+
 ## Flag ADR conflicts
 
-If your output contradicts an existing ADR, surface it explicitly rather than silently overriding (and supersede properly per `adr-architecture` rather than mutating accepted decisions):
+If your output contradicts an existing ADR, surface it explicitly rather than silently overriding (and when the decision itself changes, replace or supersede the record as `domain-modeling` ADR-FORMAT says, never mutate an accepted ADR in place):
 
 > _Contradicts ADR-0007 (event-sourced orders), but worth reopening because…_

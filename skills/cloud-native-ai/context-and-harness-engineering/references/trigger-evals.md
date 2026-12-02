@@ -22,3 +22,11 @@ Last verified 2026-11-27 for the inherited prompt; the others were added in the 
 4. "Create a skill that audits our always-loaded context." [either skill is acceptable: skill-creation-workflow to build the skill, this skill for the audit method]
 5. "Which model and effort level should each subagent use for this task?" [model-effort-routing]
 6. "Design the hybrid RAG pipeline and tool contracts for our support agent." [agentic-rag-architecture]
+
+## Added 2026-12-02 (always-on rule injection hooks; not run against a host)
+
+Should trigger:
+10. "Write SessionStart and UserPromptSubmit hooks that keep my coding rules on at a level I can switch by typing, keep that level after compaction, and reach subagents." [context-and-harness-engineering]
+
+Near miss:
+7. "Add a hook that blocks the commit when the message contains filler phrases." [text-quality-gate]

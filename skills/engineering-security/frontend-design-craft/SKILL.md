@@ -7,7 +7,7 @@ description: "Method to build or refine a UI so it does not look generated: pick
 
 One idea: **a UI looks made, not generated, when its decisions came from this client's real material and a stated direction, and a short set of defaults every model falls into was checked and removed.** The method is tool-agnostic: any editor, any browser, any linter. Where a rule can be checked mechanically it is marked, so the check can be a `grep`, the project's linter, or a measured look at the render. Origins and what is not adopted: [references/sources.md](references/sources.md).
 
-Order of work: **0 pre-flight, 1 mode, 2 brief, 3 refine or redesign, 4 direction block, 5 build, 6 floor, 7 sweep.** Critique and polish and harden are separate passes (section 8). Details live in the four references named in each section.
+Order of work: **0 pre-flight, 1 mode, 2 brief, 3 refine or redesign, 4 direction block, 5 build, 6 floor, 7 sweep.** Critique and polish and harden are separate passes (section 8). Details live in the references named in each section and mapped under Deep references.
 
 ## 0. Pre-flight: read before asking or designing
 
@@ -127,8 +127,46 @@ This skill builds and refines; `ui-audit` reports and stops. When both are asked
 
 ## Deep references
 
-- [floor-and-gates.md](references/floor-and-gates.md): every floor item with grep or lint hint, fix, mode scope, reason; reflexes; browser-default surfaces.
-- [modes-and-direction.md](references/modes-and-direction.md): mode details, authority order, brand-truth protocol, refine vs redesign, direction block template.
-- [critique-and-polish.md](references/critique-and-polish.md): critique scoring and report, polish list, harden list, refine passes.
-- [sweep-and-evidence.md](references/sweep-and-evidence.md): sweep procedure, sizes, evidence table, honest not-verified list.
-- [sources.md](references/sources.md) and [trigger-evals.md](references/trigger-evals.md).
+Core (read per the sections above):
+
+- [floor-and-gates.md](references/floor-and-gates.md): read when walking the floor or when an item is disputed: grep or lint hints, fixes, mode scope, reflexes, browser-default surfaces.
+- [modes-and-direction.md](references/modes-and-direction.md): read at the start of any build or redesign: authority order, brand-truth protocol, refine vs redesign, direction block.
+- [critique-and-polish.md](references/critique-and-polish.md): read when asked to review, polish, harden or make a one-axis change: scoring, report shape, lists.
+- [sweep-and-evidence.md](references/sweep-and-evidence.md): read before handing anything back: sweep procedure, sizes, evidence table, not-verified list.
+
+Deeper, read only when the condition holds:
+
+- [layout-anatomy-and-macrostructures.md](references/layout-anatomy-and-macrostructures.md): read when choosing a page shape or hero, composing sections, or when a page feels thin or templated (job anatomy, 17 compositions, 21 shapes, nav and footer).
+- [imagery-and-material.md](references/imagery-and-material.md): read when deciding what pictures, product screens, stand-ins, icons, logos, video or texture a page shows, or how photographs are credited.
+- [interaction-states-and-motion.md](references/interaction-states-and-motion.md): read when building forms, stateful controls, overlays, reveals or scroll effects, or when asked to animate, delight or push a feature.
+- [responsive-dark-and-dataviz.md](references/responsive-dark-and-dataviz.md): read when a layout must hold 320-1920, a second colour scheme ships, colour is added, or charts and dashboards appear.
+- [genres-and-themes.md](references/genres-and-themes.md): read when a brief needs a register, when theming or defining a design system's material, or when deriving a custom direction or choosing faces.
+- [redesign-and-audit-verbs.md](references/redesign-and-audit-verbs.md): read when asked to redesign a site, to audit its quality in a report, or to run a deeper critique with personas.
+- [product-and-design-context-files.md](references/product-and-design-context-files.md): read when writing or refreshing PRODUCT.md or DESIGN.md, extracting components or tokens, locking a system across pages, or exporting tokens.
+- [refinement-passes.md](references/refinement-passes.md): read when the ask is bolder, quieter, simpler, colour, type, layout, delight, clearer copy, onboarding, adapt, optimize or animate.
+- [native-platforms.md](references/native-platforms.md): read when the surface is an iOS or Android app, or a design is ported or adapted between platforms and device classes.
+- [foundations-and-variants.md](references/foundations-and-variants.md): the shipping-basics checklist now lives in `fundamentals-audit`; read here "give me N versions to choose from", for a picture-first (comp-led) build, or for a fresh-context review round.
+- [gates-extended.md](references/gates-extended.md): read when the floor passes but the page still reads generated, or when a linter or reviewer cites a gate or finish check beyond the 24 items: colour, type, structure, pictures, copy, motion, F1-F26, each with check, fix and reason.
+- [render-measurements.md](references/render-measurements.md): read when the sweep must measure instead of eyeball: eight widths, contrast from pixels behind text, focus-ring sampling, folds at 1280, 1440 and 1920, density, mass, spacing and photo-share thresholds.
+- [token-exports.md](references/token-exports.md): read when tokens must ship into Tailwind v4 or v3, a token pipeline or shadcn variables, or must not collide with a project's own names.
+- [redesign-record.md](references/redesign-record.md): read when a redesign or polish must prove it kept every link, field, handler, hook and script: the before record, the diff grades, putting a loss on the record, which gates become notes.
+- [waivers-and-skill-self-lint.md](references/waivers-and-skill-self-lint.md): read when a reflex needs a recorded exception, when this skill or a derived design skill is edited, or when its output quality must be evaluated.
+- [theme-material-contract.md](references/theme-material-contract.md): read when writing, extending or auditing a reusable theme, preset or material spec (skeleton, validation checklist, failure patterns).
+- [photo-treatment-and-material-archetypes.md](references/photo-treatment-and-material-archetypes.md): read when choosing one treatment for every photograph, or picking a starting material from a prompt (treatment grammar, 12 archetypes).
+- [material-donts-and-accent-budget.md](references/material-donts-and-accent-budget.md): read when writing a material's do-nots, budgeting an accent, or choosing a colourway or dial.
+- [ui-antipattern-catalogue.md](references/ui-antipattern-catalogue.md): read when running or interpreting a design detector or slop review: 62 rules with thresholds, severity and the edit-time tier.
+- [detector-calibration-and-triage.md](references/detector-calibration-and-triage.md): read when tuning a rule's severity, wiring an after-edit check, or deciding how to treat a finding (fix, narrowest waiver, leave).
+- [fresh-eyes-review-contract.md](references/fresh-eyes-review-contract.md): read when briefing, running or acting on a read-only finish or motion reviewer.
+- [taste-dials-and-presets.md](references/taste-dials-and-presets.md): read when vibe words must become numeric variance, motion and density settings.
+- [taste-design-system-map.md](references/taste-design-system-map.md): read when a brief names or implies Fluent, Material, Carbon, Polaris, Atlaskit, Primer, GOV.UK, USWDS, Radix or shadcn, or asks for an aesthetic with no owner.
+- [taste-liquid-glass-and-honest-aesthetics.md](references/taste-liquid-glass-and-honest-aesthetics.md): read when a brief asks for glass or Liquid Glass.
+- [taste-stack-and-conventions.md](references/taste-stack-and-conventions.md): read when generating a new React or Next landing page with no fixed stack.
+- [taste-motion-patterns.md](references/taste-motion-patterns.md): read when building a pinned stack, horizontal pan or in-view reveal in GSAP or Motion, or reviewing animation code.
+- [taste-type-color-shape-locks.md](references/taste-type-color-shape-locks.md): read when choosing type or palette for a marketing page, or when a page drifts (serif by reflex, beige and brass, stray accent, flipped theme).
+- [taste-layout-and-cta-rules.md](references/taste-layout-and-cta-rules.md): read when composing or reviewing a hero, bento, CTA labels or section rhythm with counted pass or fail checks.
+- [taste-imagery-and-social-proof.md](references/taste-imagery-and-social-proof.md): read when advice on images or logo walls conflicts with the pack (invented proof is never adopted).
+- [taste-content-and-copy-tells.md](references/taste-content-and-copy-tells.md): read when writing or reviewing page copy, long lists, spec sheets, quotes or small furniture.
+- [taste-pattern-vocabulary.md](references/taste-pattern-vocabulary.md): read when a brief names a showy effect, or when writing a reusable block.
+- [taste-redesign-levers.md](references/taste-redesign-levers.md): read when modernising an existing site (lever order, SEO and URL cautions).
+- [taste-coverage-map.md](references/taste-coverage-map.md): read to find where a rule of the former user-level design-taste-frontend skill now lives, and where the pack overrides it.
+- [sources.md](references/sources.md) and [trigger-evals.md](references/trigger-evals.md); provenance of the later sources: [sources-wave2-themes-antipatterns.md](references/sources-wave2-themes-antipatterns.md) and the Provenance section of [taste-coverage-map.md](references/taste-coverage-map.md).
