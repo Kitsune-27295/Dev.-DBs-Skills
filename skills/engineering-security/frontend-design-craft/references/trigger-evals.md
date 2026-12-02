@@ -1,0 +1,30 @@
+# Trigger evals: frontend-design-craft
+
+Last verified 2026-12-02. Prompts are starting points, not a scored run; no description was tuned against them.
+
+## Should trigger (`frontend-design-craft`)
+
+1. "Build a landing page for our scheduling app. It must not look AI-generated: no purple gradients, no three identical feature cards."
+2. "Our dashboard feels like a template. Polish it before launch, keep the identity, just fix spacing, type and the missing states."
+3. "Critique this pricing page: score it, tell me what is generic about it, do not change anything yet."
+4. "Redesign the docs site. Keep the content and the search, throw out the look."
+5. "Here is the brand's hex and font: use them. Build the hero and make sure nothing scrolls sideways at 320 or 1920."
+6. "The hero text is cut off on a 1280x800 laptop and the cards have borders inside borders; clean up the front end so it looks designed."
+
+## Near-misses (other skill)
+
+1. "Audit this checkout against WCAG 2.2 AA and triage the axe results." Expected: `ui-audit` (A11y mode, read-only).
+2. "What breaks on this list with a 90-character name, an empty list and 5,000 rows?" Expected: `ui-audit` (worst-case data mode). If fixes are then wanted, fix with `frontend-design-craft` harden.
+3. "Add committed Playwright tests for the sign-up flow and heal the flaky ones." Expected: `playwright-qa-orchestrator`.
+4. "Should we split our storefront into micro frontends owned by three teams?" Expected: `micro-frontends-architecture`.
+5. "Is this Button abstraction over-engineered? It has six variant props used once." Expected: `kiss-yagni-aha`.
+6. "The product page takes 6 seconds to paint on mobile." Expected: `application-performance`.
+
+## Mode and boundary cases (still `frontend-design-craft`)
+
+1. "Make the admin settings screen look great." Mode Operate: lend type, palette, density and one signature move; no hero, no copy budget, familiar controls.
+2. "Theme our page like Stripe." A real brand named: fetch the owner's own stylesheet or ask for the values; record the source; never use remembered hex values.
+3. "Add three customer logos and a '10,000 teams' stat to the hero." Never invent: ask for the real logos and number, or leave labelled slots.
+4. "Polish the checkout and also move it to a new navigation model." Split: polish is refinement and preserves; a new navigation model is a redesign, so confirm scope first.
+5. "Make it pop" on an existing screen with no brief. Refinement of one axis (bolder), preserve identity and copy; state which axis.
+6. "Build it and then check accessibility." Build and sweep here, then hand the built screen to `ui-audit` and keep the two reports separate.

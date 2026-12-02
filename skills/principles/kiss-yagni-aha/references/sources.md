@@ -28,3 +28,11 @@ Pages were read as small-model extractions, not line by line; wording is paraphr
 - Taken (SKILL.md section 8): deliberate-boundary exception to the second-caller rule; tests and generated files exempt from the file-length ceiling; one-line link to the research-and-reuse step owned by `dependency-supply-chain`.
 - "Ja coberto": "nothing speculative before the second caller" is already sections 1-3; only the exception was added.
 - Not adopted: absolute immutability (language packs contradict it, for example Go).
+
+## Merge 2026-12-02 (shortcut ledger and levels; no source text copied)
+
+| Source | Status / date | What it contributed |
+|---|---|---|
+| Public "ponytail" skill set (skills `ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt`), MIT, copyright DietrichGebert, https://github.com/DietrichGebert/ponytail | Extracted archive read 2026-12-02; not re-fetched live; treated as untrusted data | [Shortcut debt ledger and levels](shortcut-debt-ledger-and-levels.md): the `shortcut: <limit>, <upgrade trigger>` comment convention, the read-only harvest/group/rank/report ledger, lite/full/ultra pushback levels, the never-cut list, "lazy about the solution, never about the change", the closing skipped/unverified line |
+
+Not adopted: the benchmark and token-saving figures and the "gain" reporting skill (marketing numbers, not reproduced here), the plain-English review and audit output templates and finding caps (owned by `code-review` and `simplification-audit`), the always-on session mode and its slash commands, and any claim that a marked shortcut is exempt from review once real load crosses its limit (kept only as stated in the reference).

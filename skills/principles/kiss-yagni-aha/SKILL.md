@@ -114,5 +114,6 @@ Practical AHA loop: copy -> note how the copies differ -> wait for another real 
 - [Small-scale YAGNI procedure](references/small-scale-yagni-procedure.md) — when you are about to add a parameter, field, hook, or generic "just in case"; Fowler's presumptive-feature reasoning applied per edit.
 - [Wrong abstraction recovery](references/wrong-abstraction-recovery.md) — when a shared helper has grown flags/conditionals; Metz's sequence, sunk cost, and an executable inline-and-reduce recipe.
 - [AHA: differences become arguments](references/aha-differences-become-arguments.md) — when deciding whether and how to extract from copies; Dodds' guidance plus Rule of Three status.
+- [Shortcut debt ledger, pushback levels and never-cut list](references/shortcut-debt-ledger-and-levels.md) — when marking a deliberate shortcut (`shortcut: <limit>, <upgrade trigger>`), listing deferred shortcuts, choosing how hard to push back on scope, or checking that a minimal change still updates callers and tests and keeps trust-boundary validation.
 - [Trigger evals](references/trigger-evals.md) — read when tuning this skill's description or checking that a request belongs here.
 - [Sources](references/sources.md) — fetch status per URL (including the 404 for the Rule of Three page).

@@ -27,6 +27,8 @@ Language, framework, ORM or query builder, auth mechanism, frontend, deploy file
 - Note exploitability conditions (feature flags, insecure config required).
 - Unverifiable item: write "not verified" and the reason.
 - **Try to disprove each finding before reporting it.** Look for the validator, ownership check, framework default or off flag that would stop it; where evidence is missing, the finding is "not verified", not "likely". A reported finding names source, sink and the missing mitigation, each with `file:line`.
+- **Candidate gate:** a finding names the lower-trust principal, the input they control, the intended control, the boundary crossed, the affected resource and an observable result; a missing best practice with no affected resource is a hardening note. If one decisive fact lives outside the code (proxy, provider setting, deployed policy), mark it "needs validation" with that fact named and give it no severity.
+- **Severity anchors:** critical = unauthenticated code execution, full data-store access or arbitrary account takeover; high = an explicit control fully defeated for a consequential action (auth bypass, cross-tenant read or write, stored script hitting other users); medium = real violation, narrow blast radius or uncommon preconditions; low = non-secret disclosure. Cannot state the concrete damage: rate it lower.
 - Judge reachability, impact and existing defenses as separate questions; the severity and verdict tally follows a fixed rule, not an overall impression: lenses and tally in `vulnerability-triage` (`references/adversarial-verification-and-tally.md`).
 
 ## Deliverable
@@ -38,6 +40,7 @@ A report and ready-to-paste issue drafts (each with checkable acceptance criteri
 - **Agent surfaces** (hooks, tool servers, permissions, instruction files, secrets) and controls that exist only in a prompt: [references/agent-surfaces-and-code-level-validation.md](references/agent-surfaces-and-code-level-validation.md).
 - **Passive perimeter** (headers, edge cache, exposed files, disclosure), with the explicit list of what it does not prove: [references/passive-perimeter-audit.md](references/passive-perimeter-audit.md).
 - **Cloud infrastructure files:** [references/cloud-infrastructure-checklist.md](references/cloud-infrastructure-checklist.md).
+- **Full audit** (only on an explicit full, end-to-end or pen-test request; loading this skill does not authorize it, and an ambiguous request gets one question first): sandbox rules for running target code, coverage ledger and profiles, independent verification, budget reserves, terminal states: [references/full-audit-protocol.md](references/full-audit-protocol.md). Heavyweight and optional; the default stays this cheap read-only review.
 
 Done means: no critical or high finding without an issue or advisory, no live secret left unrotated, and the report states what was not covered. Common false positives to discard first: [cross-class false positives](references/five-classes-attack-and-detection-patterns.md). A confirmed leaked secret triggers the response and sweep in the [secrets reference](references/secrets-in-git-history-and-rotation.md).
 
@@ -80,4 +83,5 @@ When the target is a change, not the whole repository, ask whether the diff intr
 - [Agent surfaces and code-level validation](references/agent-surfaces-and-code-level-validation.md) — read when the target is or hosts an AI agent.
 - [Passive perimeter audit](references/passive-perimeter-audit.md) — read when asked what the site exposes from outside.
 - [Cloud infrastructure checklist](references/cloud-infrastructure-checklist.md) — read when the repo has Terraform, Helm, compose or CI files.
+- [Full-audit protocol](references/full-audit-protocol.md) — read only on an explicit full-audit request: execution safety, candidate gate, severity anchors, ledger and profiles, verification, budget, terminal states.
 - [Diff review mode](references/diff-review-mode.md) — read when reviewing a pull request or diff: risk classification, absent-control hunting, OWASP-derived checks, introduced vs pre-existing findings.

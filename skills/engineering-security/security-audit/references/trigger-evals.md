@@ -16,3 +16,14 @@ Last verified 2026-11-27. Mental test set for the description; rerun it after an
 1. "Move the price calculation out of the React component to the server." Expected: `never-trust-the-client`.
 2. "Our Supabase API port and grants are open to the internet; harden them." Expected: `database-audit`.
 3. "Triage this Dependabot alert and decide severity." Expected: `vulnerability-triage`.
+
+## Added 2026-12-02 (full-audit protocol)
+
+Should trigger:
+
+6. "Run a full, end-to-end security audit of this repo and give me a report with verified findings only." Expected: this skill, then `references/full-audit-protocol.md` (full-audit mode, coverage ledger, independent verification).
+7. "I can only spend about 30 agent calls on a security pass of this monorepo; how do you scope and budget it, and what do you say about coverage?" Expected: this skill (full-audit protocol: profiles, reserved critic and verifier calls, partial-coverage statement).
+
+Near miss:
+
+4. "Rate this one confirmed XSS finding and decide how fast we must patch it." Expected: `vulnerability-triage` (severity versus priority), not a full audit.
