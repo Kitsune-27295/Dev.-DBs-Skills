@@ -13,7 +13,7 @@ Every URL below was re-fetched on 2026-11-27 (summarizing WebFetch tool; Firecra
 | Source | Retrieved status | What it contributed |
 |---|---|---|
 | Author's handout, https://manodeyvin.com.br/p/banco-de-dados-fundamentos-para-vibe | 200, read 2026-11-27 | Relational vs document framing, "when in doubt, Postgres" (Supabase runs on Postgres), the run order (open port, backup, bill, then transactions/modeling/migrations, performance last), preconditions (branch, read the plan, AI never touches production), the read-only audit prompt (seven areas, risk rating, which prompt fixes each finding, where to start) |
-| Video "Banco de Dados \| Fundamentos para Vibe Coders #EP2", channel mano deyvin, https://www.youtube.com/watch?v=TL4T9ZESamI | 200, but the fetched text held only the title; no channel, date or chapters | Nothing re-verified; the earlier chapter timestamps and the transcript-based claims (key-value, BaaS, 30:37 order) are unconfirmed this round |
+| Video "Banco de Dados \| Fundamentos para Vibe Coders #EP2", channel mano deyvin, https://www.youtube.com/watch?v=TL4T9ZESamI, plus the handout clipping and the full transcript supplied by the curator (2026-12-02) | Full transcript read locally; the earlier fetch had returned only the title | Chapter order confirmed (which database, modeling and constraints, transaction, the missing index line, end-of-month scare, open door, migrations and environments, backup), as were key-value and BaaS framing and the run order: open door, backup, bill, transaction, constraints, migrations, performance last. No behavioral change needed; benchmark figures (58 ms to 0.37 ms on 5 million rows, 20-user load test) and incident figures remain the author's claims |
 
 ### Reading limits
 
