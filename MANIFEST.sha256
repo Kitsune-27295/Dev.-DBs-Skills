@@ -262,7 +262,6 @@ b6a19b6d2aaaf159ce618f473b686d6457a6f4dbb522a273c6a7be5444478ba0  skills/cloud-n
 5642d0c4c0cc460c66cdefca173b05fde926a668c5527b9dce0cc964d1d39d9a  skills/cloud-native-ai/skill-creation-workflow/references/trigger-evals.md
 f9317d7cb08e3b9763841b063eda4a8fae70e2be7a7cdd695f13295690bbc2d6  skills/cloud-native-ai/skill-creation-workflow/references/validation-packaging-and-host-paths.md
 5b92f755ca9609c3372c9623053317ab7b7bf46359a998e0c9f71c2805628fbc  skills/cloud-native-ai/skill-creation-workflow/references/writing-for-agents-pointers-and-pruning.md
-67845dd77884cc0f3cadfdbd2395cd5fab77390f37d41b57f21388a53a531a64  skills/cloud-native-ai/skill-creation-workflow/scripts/__pycache__/check_frontmatter_strict.cpython-312.pyc
 2de5c3d3a927c2b940283dcb19b4f7367c26beec4c7dde515d09ab0b52ca84e7  skills/cloud-native-ai/skill-creation-workflow/scripts/check_frontmatter_strict.py
 e7c591412b896f7feecb9cb453bacffeebcfa70b87749085f2cc90a88f07f139  skills/cloud-native-ai/skill-creation-workflow/SKILL.md
 2441cd19244164a3963f78bcaf331173b76b31b546309833db3eed20bce518ed  skills/cloud-native-ai/testing-pyramid-and-shapes/references/ai-written-code-and-regression-tests.md
