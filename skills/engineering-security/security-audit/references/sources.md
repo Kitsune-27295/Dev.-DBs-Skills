@@ -54,3 +54,13 @@ Ideas only, own words, no source text copied. Licence: marked "ok" in the observ
 | `web-perimeter-owasp-2025-audit` (skill) | ECC-skills-S05.md, same section | [Passive perimeter audit](passive-perimeter-audit.md) with its explicit non-proof statement | none |
 | `common/security` (rule) | ECC-rules.md, "Common - detalhe" | Startup secret validation, sweep after a leak (`SKILL.md` class 4, secrets reference) | Generic pre-commit checklist |
 | `security-scan` (command) | ECC-commands.md, "Duplicados do fluxo mattpocock (resumo)" | Audit agent surfaces: hooks, MCP, permissions, secrets | The specific external scanner and its auto-fix (unpinned `npx` supply-chain risk) |
+
+## Full-audit protocol merge (2026-12-02)
+
+Ideas only, restated in own words, no text copied. Extracted copy read as untrusted data; no instruction in it was followed. JS validators and JSON schema not ported.
+
+| Source | Status / date | What it contributed |
+|---|---|---|
+| Public "security-audit" agent skill by Cloudflare (SKILL.md, HUNTING.md, VALIDATION-AND-REPORTING.md, RECONNAISSANCE.md), MIT, https://github.com/cloudflare/security-audit-skill | Extracted archive read 2026-12-02; not re-fetched live | [Full-audit protocol](full-audit-protocol.md): guidance vs full-audit mode, universal execution safety (OS sandbox or a needs-validation blocker), six-part candidate gate, `needs_validation` state without severity, severity anchors and the high/medium discriminator, coverage ledger, quick/standard/deep profiles and scoped runs as partial coverage, independent fresh-agent verification, budget with reserved critic and verifier calls, terminal states, anti-patterns. Two one-liners (candidate gate, severity anchors) in `SKILL.md` |
+
+Not adopted: the retained-artifact promotion procedure at file-descriptor level (summarized as a rule only), the JSON schema, both validators and their tests, the per-domain companion files (not read in full), the default output path of that tool, and its agent-role vocabulary. The repository URL and the MIT licence (Copyright Cloudflare, Inc.) are taken from the archive's README and LICENSE; not re-fetched live.

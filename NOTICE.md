@@ -1,6 +1,6 @@
 # Notice: where these skills come from
 
-This repository combines five families of self-contained engineering skills, plus the 2026-12 synthesis in section 4 (120 skills total):
+This repository combines five families of self-contained engineering skills, plus the 2026-12 synthesis in section 4 (122 skills total):
 
 ## 1. Software Architecture, Design Principles & Documentation Skills (65 skills)
 
@@ -56,3 +56,12 @@ New skills:
 Four further module skills from the same synthesis (agent-eval-harness, rule-compliance-measurement, safe-hook-authoring, fact-forcing-pretool-gate) live in the capability-ecosystem repo, inside its packages, and are not part of this catalog.
 
 Each of these skills carries a `references/sources.md` with the origin and license of what informed it.
+
+## 5. 2026-12-02 synthesis (2 new skills, 2 skills extended)
+
+Ideas restated in this pack's own words (no source text or code redistributed); attribution per skill in `references/sources.md`.
+
+- **`frontend-design-craft`** (new): Hallmark (MIT, Hallmark contributors) and Impeccable (Apache-2.0).
+- **`obsidian-vault-cli`** (new): Obsidian Help pages *CLI* and *Connectors* as clipped 2026-12-02, and the public video walkthrough; file-format rules stay with `obsidianmd/obsidian-skills`.
+- **`security-audit`** (extended, `references/full-audit-protocol.md`): cloudflare/security-audit-skill (MIT, Cloudflare, Inc.).
+- **`kiss-yagni-aha`** (extended, `references/shortcut-debt-ledger-and-levels.md`): DietrichGebert/ponytail (MIT).

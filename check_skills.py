@@ -89,6 +89,8 @@ PACK = (
     "solid-principles",
     "ui-audit",
     "write-integrity-fix",
+    "frontend-design-craft",
+    "obsidian-vault-cli",
 )
 NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
