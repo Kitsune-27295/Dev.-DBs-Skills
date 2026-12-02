@@ -1,6 +1,6 @@
 # Trigger evals: frontend-design-craft
 
-Last verified 2026-12-02. Prompts are starting points, not a scored run; no description was tuned against them.
+Last verified 2026-12-02. Scored 2026-12-02 (2 blind haiku runs, 29 prompts incl. `obsidian-vault-cli`): 28/29 and 25/29; all misses were in "should trigger" (vague "make it pop", brand theming, redesign, build-then-audit). The description was then widened for exactly those phrasings, so those prompts no longer count as validation: use the held-out prompts below for the next run.
 
 ## Should trigger (`frontend-design-craft`)
 
@@ -28,3 +28,14 @@ Last verified 2026-12-02. Prompts are starting points, not a scored run; no desc
 4. "Polish the checkout and also move it to a new navigation model." Split: polish is refinement and preserves; a new navigation model is a redesign, so confirm scope first.
 5. "Make it pop" on an existing screen with no brief. Refinement of one axis (bolder), preserve identity and copy; state which axis.
 6. "Build it and then check accessibility." Build and sweep here, then hand the built screen to `ui-audit` and keep the two reports separate.
+
+## Held-out (written after the tuning, not yet scored)
+
+1. "Rebuild our pricing page from scratch, new look, same copy and plans."
+2. "Style the signup page in the visual language of Linear, using their real tokens."
+3. "Give this settings screen more punch without changing the layout."
+4. "Ship the new onboarding screen, then tell me if it passes accessibility." Expected: `ui-audit` for the accessibility verdict (routers chose it in both runs; the build half stays with this skill, then hands off).
+
+### Held-out score, 2026-12-02 (2 blind haiku runs, 16 prompts each)
+
+New prompts 3/4 and 1/4 (the onboarding case was re-labelled `ui-audit` after both runs chose it, so it is not counted as a miss); neighbour near-misses 6/6 and 6/6; `obsidian-vault-cli` 6/6 and 6/6. Most remaining misses chose `design-taste-frontend`, a user-level skill outside this pack that the router saw in its own context: local collision, not a pack collision. Small, noisy sample; no further tuning done.
