@@ -12,7 +12,7 @@ A behaviour spec is the only thing that crosses from the person who studied the 
 | Unknowns ledger | Questions with status answered, partial or unresolved and what would resolve them | `ledger_lint.py` |
 | Behaviour spec | Behaviours, values with provenance, interfaces, unknowns, out-of-bounds list | `provenance_check.py` |
 
-Class meanings are the ones used across this pack (see `oss-deep-audit`): **Observation** read directly, **Inference** reasoned from named Observations, **Gap** not established. The spec adds the rule that an Inference never becomes a fact by being cited.
+Class meanings are the ones used across this pack (see `dependency-supply-chain`): **Observation** read directly, **Inference** reasoned from named Observations, **Gap** not established. The spec adds the rule that an Inference never becomes a fact by being cited.
 
 ## 2. Writing a behaviour entry
 

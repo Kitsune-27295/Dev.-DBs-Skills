@@ -1,13 +1,20 @@
 ---
 name: application-performance
-description: "Make a slow screen, endpoint, job, build or interaction faster with evidence: define the user-visible journey and a target, measure first at every layer (backend timings, browser Core Web Vitals, profiler, realistic benchmarks), keep network and model or third-party latency out of code blame, find the single dominant cost (USE method, Amdahl's law, flame graphs), triage in order (query, N+1, index, payload, cache, rendering, bundle), apply one small fix, re-measure with a negative control, and keep the gain as a benchmark or budget gate in CI. Not for a sudden regression with an unknown cause or anything broken (`diagnosing-bugs`), SQL plans and indexes alone (`database-audit`) or cache design (`caching-strategies`). Use when something is slow by design or growth, when someone says make it faster, or when adding performance gates to CI."
+description: "Make a slow screen, endpoint, job, build, or interaction faster with evidence: define the user-visible journey and target, measure first at every layer (backend timings, Core Web Vitals, profiler, benchmarks), separate external latency from local code, find the dominant cost (USE method, Amdahl's law, flame graphs), triage in order (query, N+1, index, payload, cache, rendering, bundle), fix small, re-measure with a negative control, and add CI budget gates. Also runs bounded benchmark optimization loops (frozen evaluator, independent samples, one hypothesis per variant, run ledger). Not for a sudden regression with an unknown cause or anything broken (use diagnosing-bugs), SQL plans and indexes alone (use database-audit), or cache design (use caching-strategies). Use when something is slow by design or growth, someone says make it faster, adding performance gates to CI, or iterating variants against a frozen benchmark metric."
 ---
 
 # Application Performance — Measure, Find the Dominant Cost, Fix Small, Re-measure
 
 One idea: **speed is a property of a user-visible journey, and every change must be justified by a measurement of that journey, not by a suspicion about the code.** Optimize only the part that dominates the time, prove the effect with the same measurement that exposed it, and keep the proof as a gate so the gain does not erode. Sources and claims not adopted: [references/sources.md](references/sources.md).
 
-Boundaries (one owner per rule): SQL plans, indexes and query rewrites belong to `database-audit`; cache design, invalidation and HTTP caching belong to `caching-strategies`; a wrong or stale value (not a slow one) is `cross-layer-value-trace`; the general debugging loop is `diagnosing-bugs`; the bounded iterate-on-a-metric loop (variants, frozen judge, run ledger) is `benchmark-optimization-loop`; completion evidence is `verification-loop`; accessibility regressions from speed work are `ui-audit`. This skill owns the **method and the end-to-end triage order** that decides which of those to open.
+## Modes
+
+| Mode | Go to | Read when |
+|---|---|---|
+| **Measure, Triage & Gate** (core) | Sections 1–9 below | A screen, endpoint, job, build, or pipeline is slow and you need to define the journey, measure layers, find the dominant cost, apply a fix, and add CI budgets |
+| **Benchmark Optimization Loop** | [mode-benchmark-optimization-loop.md](references/mode-benchmark-optimization-loop.md) | The target and metric are already known and you need a bounded iterate-on-a-metric loop with a frozen evaluator, independent samples, one hypothesis per variant, and a run ledger |
+
+Boundaries (one owner per rule): SQL plans, indexes and query rewrites belong to `database-audit`; cache design, invalidation and HTTP caching belong to `caching-strategies`; a wrong or stale value or a general debugging loop is `diagnosing-bugs`; completion evidence is `verification-loop`; accessibility regressions from speed work are `frontend-design-craft`. This skill owns the **method, end-to-end triage order, and bounded benchmark optimization loop**.
 
 ---
 
@@ -136,6 +143,7 @@ N+1 hides in single-request profiles: count the queries or calls per request and
 
 ## Deep references
 
+- [Benchmark optimization loop](references/mode-benchmark-optimization-loop.md) — read when iterating optimization variants against a frozen evaluator, independent samples, hard constraints, and a run ledger.
 - [Measurement and evidence](references/measurement-and-evidence.md) — when you design the measurement: journeys, measurement card, lab vs field, percentiles, benchmarks and CI budgets
 - [Finding the dominant cost](references/finding-the-dominant-cost.md) — when you must rank candidates: USE method, Amdahl and Little, profilers, flame graphs, one slow vs many fast
 - [Pipeline and latency-critical paths](references/pipeline-and-latency-critical-paths.md) — when the journey is a data pipeline or a hot path with percentile and freshness targets
@@ -143,3 +151,5 @@ N+1 hides in single-request profiles: count the queries or calls per request and
 - [Frontend and browser cost](references/frontend-and-browser-cost.md) — when the slow part is in the browser: Core Web Vitals, LCP subparts, INP phases, DevTools, bundles
 - [Sources and claims not adopted](references/sources.md) — when you must check what was read and which figures are not facts
 - [Trigger evals](references/trigger-evals.md) — when you tune the description
+- [references/ab-harness-build-rules.md](references/ab-harness-build-rules.md) — read when you need A/B harness build rules for agent configurations.
+- [references/ledger-and-noise.md](references/ledger-and-noise.md) — read when you need Ledger and noise.

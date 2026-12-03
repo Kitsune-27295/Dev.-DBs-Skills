@@ -13,7 +13,7 @@ Most caches are allowed to serve a stale or default value on a miss. A quota or 
 3. **Refresh in the background.** A request that finds an entry stale or unknown does not wait for the origin: it excludes the candidate now and schedules a refresh (stale-while-revalidate where the staleness is bounded, otherwise exclude). The next request benefits.
 4. **Cap concurrent refreshes.** Many accounts becoming stale together (cold start, deploy, a shared TTL) would send a burst to the quota source. Bound in-flight refreshes with a semaphore, add TTL jitter per entry, and coalesce so one key is refreshed by one task at a time (single flight). Excess refreshes queue or wait for the next cycle; they do not run in parallel.
 5. **Bound staleness explicitly.** Each entry has a maximum age after which `known_available` degrades to `unknown`. Write the number next to the cache; the right value is the time in which the real quota can change materially.
-6. **Treat refresh failure as unknown, not as the last value.** If the origin errors or times out, keep the old entry's data for diagnostics but do not extend its eligibility. Back off the retry for that key (see `circuit-breaker-retry-telemetry`), and keep a short negative TTL so a failing origin is not hammered.
+6. **Treat refresh failure as unknown, not as the last value.** If the origin errors or times out, keep the old entry's data for diagnostics but do not extend its eligibility. Back off the retry for that key (see `twelve-factor-cloud-native`), and keep a short negative TTL so a failing origin is not hammered.
 7. **Write-through on observed truth.** When a call returns a quota header or an exhausted error, update the entry immediately from that response: it is fresher than any poll.
 8. **Never fall back to "all candidates" when none is known.** If every candidate is unknown or exhausted, return a distinct "no eligible capacity" error to the caller, and let a background refresh run; do not pick one blindly.
 
@@ -39,4 +39,4 @@ Count per state (`known_available`, `known_exhausted`, `unknown`), refresh in-fl
 | All candidates unknown | Distinct no-capacity error, not a blind pick |
 | Response carries exhausted signal | Entry updated at once from that response |
 
-Neighbors: cap and coalesce rebuilds with `rate-limiter-throttler`; stampede defenses in [stampede-and-thundering-herd.md](stampede-and-thundering-herd.md).
+Neighbors: cap and coalesce rebuilds with `api-design`; stampede defenses in [stampede-and-thundering-herd.md](stampede-and-thundering-herd.md).

@@ -112,5 +112,5 @@ Read when you need to know where a rule from the user-level `design-taste-fronte
 
 - Should trigger: "Set the variance, motion and density for this agency landing page and tell me what each setting changes." [`frontend-design-craft`]
 - Should trigger: "Does this brief need Carbon or Fluent, or should we build our own styling?" [`frontend-design-craft`]
-- Near miss: "Which component library should our whole product adopt, and how do we split frontends across teams?" Expected: `micro-frontends-architecture` for the split; this skill only for the look.
+- Near miss: "Which component library should our whole product adopt, and how do we split frontends across teams?" Expected: `bff-pattern` for the split; this skill only for the look.
 - Near miss: "The hero image makes LCP 4 seconds." Expected: `application-performance`.

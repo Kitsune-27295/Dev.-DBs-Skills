@@ -1,6 +1,6 @@
 ---
 name: monolith-architecture
-description: "Single-deployable architecture in two modes: the plain monolith and the Monolith-First decision (one process, in-process calls, ACID transactions, stateless replicas behind a load balancer, extracting only one edge when justified) and the modular monolith (autonomous DDD bounded-context modules with hidden internals, a schema per module, public contracts or in-process events, an architecture test that fails the build on boundary leaks, Spring Modulith and .NET reference designs). Not for independently deployed services (microservices-architecture), layers inside one module (layered-n-tier-architecture), outbox mechanics (saga-transactional-outbox-pattern) or sacrificial-architecture theory (yagni-evolutionary-architecture). Use when starting a greenfield system, deciding monolith vs microservices, reviewing a single deployable, or stopping modules from reaching into each other's code or tables."
+description: "Single-deployable architecture in two modes: the plain monolith and the Monolith-First decision (one process, in-process calls, ACID transactions, stateless replicas behind a load balancer, extracting only one edge when justified) and the modular monolith (autonomous DDD bounded-context modules with hidden internals, a schema per module, public contracts or in-process events, an architecture test that fails the build on boundary leaks, Spring Modulith and .NET reference designs). Not for independently deployed services (microservices-architecture), layers inside one module (clean-architecture), outbox mechanics (event-driven-architecture) or sacrificial-architecture theory (kiss-yagni-aha). Use when starting a greenfield system, deciding monolith vs microservices, reviewing a single deployable, or stopping modules from reaching into each other's code or tables."
 ---
 
 # Monolith Architecture (plain and modular)
@@ -28,7 +28,7 @@ One idea: ship the behavior as a **single deployment unit** with in-process call
 | Microservice Premium | operational, latency, consistency and tooling tax of distribution (owner: `microservices-architecture`) |
 | All-in-One / Layered monolith | one project with everything / one deployable split into internal layers or projects |
 | Horizontal Clone Scaling | run identical stateless replicas behind a load balancer; scale the whole process, not sub-modules |
-| Sacrificial monolith | built to be discarded after reaching market (theory: `yagni-evolutionary-architecture`) |
+| Sacrificial monolith | built to be discarded after reaching market (theory: `kiss-yagni-aha`) |
 | Application module | vertical slice for one bounded context owning its domain, logic and persistence |
 | Public API / named interface | the thin contract (facade, command/query interface, published integration events) and the only types another module may import |
 | Integration event | immutable fact one module publishes so others react, decoupled in time in-process |
@@ -43,7 +43,7 @@ One idea: ship the behavior as a **single deployment unit** with in-process call
 5. **Pay the Microservice Premium only when earned.** No microservices on day one; wait until boundaries stabilize and team size or scaling bottlenecks exceed one deployment unit. Fowler rates his evidence as sparse and the advice tentative.
 
 Evolution order:
-1. Start single-unit with clear folder/package boundaries (`layered-n-tier-architecture`, `clean-architecture`, or Block B).
+1. Start single-unit with clear folder/package boundaries (`clean-architecture`, `clean-architecture`, or Block B).
 2. Automate a fast CI/CD pipeline: unit and integration tests against a real test database on every commit; deploy one artifact atomically.
 3. Scale vertically and horizontally first: tune queries (`database-audit`), cache, add stateless replicas.
 4. Peel off an edge only when one workload (video transcoding, high-frequency webhook ingestion) has radically different scaling or reliability needs; keep the core intact.
@@ -61,9 +61,9 @@ Evolution order:
 
 1. **Hide internals by default.** Entities, value objects, repositories and mappings are package-private or `internal`; only the facade or an integration-events contract is visible. .NET reference: only the IntegrationEvents assembly may be referenced; Spring Modulith: base package is the API, sub-packages are internal.
 2. **No cross-module joins, shared tables or foreign keys.** Own schema per module; the .NET reference forbids shared data and cross-module transactions.
-3. **Prefer asynchronous in-process events over synchronous calls** for reactions between modules. This is this skill's default, not a universal rule: Spring Modulith also allows calls across declared dependencies, the .NET reference prohibits direct calls. Use a synchronous contract call only when an immediate answer is required. Event reliability (outbox, inbox, idempotent handlers): `saga-transactional-outbox-pattern`.
+3. **Prefer asynchronous in-process events over synchronous calls** for reactions between modules. This is this skill's default, not a universal rule: Spring Modulith also allows calls across declared dependencies, the .NET reference prohibits direct calls. Use a synchronous contract call only when an immediate answer is required. Event reliability (outbox, inbox, idempotent handlers): `event-driven-architecture`.
 4. **Cross the boundary with primitives and contract DTOs**, never a domain or ORM entity.
-5. **Each module picks its own internal complexity** (inference from the reference, where only some modules use CQRS and one uses event sourcing): rich DDD in a core module, plain CRUD in a supporting one. Layering inside: `layered-n-tier-architecture`, `clean-architecture`. Per-module registration blocks so no module resolves another's internals: composition-root rules in `solid-principles`.
+5. **Each module picks its own internal complexity** (inference from the reference, where only some modules use CQRS and one uses event sourcing): rich DDD in a core module, plain CRUD in a supporting one. Layering inside: `clean-architecture`, `clean-architecture`. Per-module registration blocks so no module resolves another's internals: composition-root rules in `solid-principles`.
 6. **Verify boundaries in CI.** Spring Modulith `ApplicationModules.of(...).verify()`, NetArchTest (.NET) or ArchUnit (Java) fail the build on illegal access; check cycle support in your tool. Add the check with the first module.
 
 Building order: (1) discover bounded contexts (event storming, domain mapping) and create `modules/<context>` instead of global horizontal layers; (2) isolate persistence: own schema, migration history, ORM context; (3) define the public API and registration block, keep the rest internal; (4) wire reliable messaging only where an event must survive a crash (per-module outbox/inbox, or Spring Modulith's publication registry); (5) lock boundaries with the architecture test on every commit.
@@ -75,7 +75,7 @@ Building order: (1) discover bounded contexts (event storming, domain mapping) a
 | Architecture verification | static | no illegal access, no cycles where supported |
 | Cross-module scenario | integration | A publishes, B's listener reacts (Scenario API or polling probe) |
 
-General test shape: `testing-pyramid-and-shapes`.
+General test shape: `ci-test-reliability`.
 
 **Worth it:** several bounded contexts, growing teams wanting module ownership without service ops cost, a monolith that may later extract a module (Fowler: modular at API and storage makes a split fairly simple; few cases reported). **Not worth it:** single-context CRUD, or needing independent runtimes, languages or release cycles now (`microservices-architecture`).
 

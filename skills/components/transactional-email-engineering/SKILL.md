@@ -11,11 +11,11 @@ One idea: an email module is a small distributed system with a reputation attach
 
 This skill owns only email-specific rules. Link out for everything else:
 
-- Queue, retries, dead letters, graceful shutdown: `background-worker-job-scheduler`; backoff, jitter and breakers: `circuit-breaker-retry-telemetry`; duplicate-safe handlers: `write-integrity-fix`; atomic "write state then send": `saga-transactional-outbox-pattern`.
-- Provider quota and per-user send limits: `rate-limiter-throttler`.
+- Queue, retries, dead letters, graceful shutdown: `background-worker-job-scheduler`; backoff, jitter and breakers: `twelve-factor-cloud-native`; duplicate-safe handlers: `write-integrity-fix`; atomic "write state then send": `event-driven-architecture`.
+- Provider quota and per-user send limits: `api-design`.
 - Reset/verification flow, sessions, token theft: `authn-authz-guard`.
 - Untrusted input parsing: `validator-input-parser`; API error shape: `error-handling-problem-details`; persistence of suppression/outbox rows: `repository-unit-of-work`.
-- Audit of leaked keys and IDOR: `security-audit`; accessibility audit of the product UI: `ui-audit`.
+- Audit of leaked keys and IDOR: `security-audit`; accessibility audit of the product UI: `frontend-design-craft`.
 
 ## 2. Transport and message format
 
@@ -63,7 +63,7 @@ Details: [references/architecture-queue-webhooks-and-security.md](references/arc
 - Separate streams for transactional and marketing: different subdomains or provider streams, different queues and limits, so one reputation cannot sink the other.
 - Provider webhooks (bounce, complaint, delivery, unsubscribe) feed the suppression list. Verify their authenticity, make the handler idempotent, answer fast, process async.
 - Respect provider quotas and rates (an account can start at a low daily quota and 1 message per second, check yours); on throttling errors back off with jitter.
-- Abstract the provider behind a small port so tests and migration do not touch domain code (`hexagonal-architecture`).
+- Abstract the provider behind a small port so tests and migration do not touch domain code (`clean-architecture`).
 
 ## 7. Security
 
@@ -79,7 +79,7 @@ Details: [references/architecture-queue-webhooks-and-security.md](references/arc
 - Unit: render each template with fixtures; snapshot the HTML and plain text; assert headers (From, Reply-To, List-Unsubscribe) and that no placeholder is left unrendered.
 - Integration: a local SMTP sandbox or capture server (or the provider's sandbox) to read what was really sent; test retries, duplicate delivery and webhook replays.
 - Pipeline: lint step from section 5 and a DNS check script for SPF/DKIM/DMARC in staging.
-- Follow `testing-pyramid-and-shapes`; mock the provider port, not the MIME library.
+- Follow `ci-test-reliability`; mock the provider port, not the MIME library.
 
 ## 9. What the agent must not claim
 

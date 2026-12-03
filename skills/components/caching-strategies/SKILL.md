@@ -1,13 +1,13 @@
 ---
 name: caching-strategies
-description: "Decide whether, where and how to cache data so that copies stay safe, boundedly stale and cheap to refresh: private (in-process) vs shared (distributed) caches, cache-aside, read-through, write-through, write-behind, TTL with jitter, eviction, invalidation, stampede protection, and HTTP caching per RFC 9111 (Cache-Control, ETag, Vary, stale-while-revalidate). Not for rate limiting or load shedding (`rate-limiter-throttler`), retry or breaker design (`circuit-breaker-retry-telemetry`), job queues (`background-worker-job-scheduler`) or gateway routing and configuration (`api-gateway-reverse-proxy`). Use when adding or reviewing a cache, choosing a write strategy or TTL, fixing stale data or load spikes after expiry, or setting Cache-Control and ETag headers."
+description: "Decide whether, where and how to cache data so that copies stay safe, boundedly stale and cheap to refresh: private (in-process) vs shared (distributed) caches, cache-aside, read-through, write-through, write-behind, TTL with jitter, eviction, invalidation, stampede protection, and HTTP caching per RFC 9111 (Cache-Control, ETag, Vary, stale-while-revalidate). Not for rate limiting or load shedding (`api-design`), retry or breaker design (`twelve-factor-cloud-native`), job queues (`background-worker-job-scheduler`) or gateway routing and configuration (`api-design`). Use when adding or reviewing a cache, choosing a write strategy or TTL, fixing stale data or load spikes after expiry, or setting Cache-Control and ETag headers."
 ---
 
 # Caching Strategies (in-memory, distributed, HTTP)
 
 One idea: a cache is a **disposable, possibly stale copy** of data owned by something else. Every caching decision answers *who may serve a copy, for how long, and how it is refreshed or killed*; a cache is never where truth lives. Sources, retrieved statuses and unverified claims: [references/sources.md](references/sources.md).
 
-Boundary: this skill is **data reuse**. A cache lowers average load but does not bound peak load, so it is not a limiter (`rate-limiter-throttler`). Retry, backoff and breaker for a failing cache or origin belong to `circuit-breaker-retry-telemetry`. Asynchronous execution belongs to `background-worker-job-scheduler`. Gateway-level response caching is configured via `api-gateway-reverse-proxy`; reusable cache middleware sits in `middleware-interceptor-chain`; data-access abstractions in `repository-unit-of-work`; cache entries holding user data must respect `authn-authz-guard`.
+Boundary: this skill is **data reuse**. A cache lowers average load but does not bound peak load, so it is not a limiter (`api-design`). Retry, backoff and breaker for a failing cache or origin belong to `twelve-factor-cloud-native`. Asynchronous execution belongs to `background-worker-job-scheduler`. Gateway-level response caching is configured via `api-design`; reusable cache middleware sits in `api-design`; data-access abstractions in `repository-unit-of-work`; cache entries holding user data must respect `authn-authz-guard`.
 
 ## 1. First Question: Should This Be Cached at All?
 
@@ -67,7 +67,7 @@ Default for a hot, must-be-fresh key: coalescing plus lock plus jitter. For stal
 
 A cache that answers "may I use this?" (quota, entitlement) must fail closed: unknown means exclude, refresh in the background, cap concurrent refreshes ([references/fail-closed-quota-cache.md](references/fail-closed-quota-cache.md)).
 
-A cold cache is a normal mode (restart, failover, deploy), so also cap concurrent rebuilds with a bulkhead or limiter (`rate-limiter-throttler`, `circuit-breaker-retry-telemetry`).
+A cold cache is a normal mode (restart, failover, deploy), so also cap concurrent rebuilds with a bulkhead or limiter (`api-design`, `twelve-factor-cloud-native`).
 
 ## 6. HTTP Caching (RFC 9111) in Five Rules
 
@@ -86,16 +86,16 @@ An unsafe method (POST, PUT, DELETE) invalidates only the target URI, and `Locat
 | Cache holds the only copy | Cache loss is data loss | Persist to the store; the cache is derived |
 | Delete cache, then write store | Stale refill race | Store first, then invalidate |
 | No TTL | Permanently stale if one invalidation is missed | TTL plus jitter on every set |
-| Cache failure fails the request | Hard dependency on the cache | Timeout, fallback, breaker (`circuit-breaker-retry-telemetry`), and bound the fallback load |
+| Cache failure fails the request | Hard dependency on the cache | Timeout, fallback, breaker (`twelve-factor-cloud-native`), and bound the fallback load |
 | Per-user data under a shared key or `public` | Cross-user leakage | User-scoped key; `private`; `no-store` for secrets |
-| Cache used as an overload shield | Misses are unbounded | Limiter or bulkhead (`rate-limiter-throttler`) |
+| Cache used as an overload shield | Misses are unbounded | Limiter or bulkhead (`api-design`) |
 | Unbounded key cardinality (raw query strings, user input) | Memory blowup, poisoning | Normalize keys; cap size; allowlist params |
 | Identical TTL on a bulk warm-up | Synchronized expiry | Jitter |
 | Instances silently see different data | Hard-to-reproduce bugs | Shared cache, or a short L1 TTL |
 
 ## 8. Observability
 
-Track hit ratio per key class, miss latency, origin QPS just after expiry or flush, eviction count, memory use, lock wait time and stale-served count. A hit-ratio drop together with an origin-QPS rise is the stampede signature (our heuristic). Test cold start and cache-down scenarios explicitly. Metric and trace conventions: `circuit-breaker-retry-telemetry`.
+Track hit ratio per key class, miss latency, origin QPS just after expiry or flush, eviction count, memory use, lock wait time and stale-served count. A hit-ratio drop together with an origin-QPS rise is the stampede signature (our heuristic). Test cold start and cache-down scenarios explicitly. Metric and trace conventions: `twelve-factor-cloud-native`.
 
 ## 9. Content-hash keys for expensive derived results
 
@@ -105,7 +105,7 @@ For a costly pure computation over file or blob content (parse, transcode, embed
 - **Keep the cache a service layer around the pure function**, not inside it: the function stays testable without a cache, and the wrapper owns key derivation, read, write and the corruption rule.
 - Hashing cost must stay well below recompute cost; for very large inputs hash a stable summary only if collisions are acceptable.
 
-Caching of provider prompt prefixes (LLM prompt caching) is a different mechanism with its own pricing and layout rules: `prompt-caching-strategy`.
+Caching of provider prompt prefixes (LLM prompt caching) is a different mechanism with its own pricing and layout rules: `context-and-harness-engineering`.
 
 ## Quick Decision Checklist
 

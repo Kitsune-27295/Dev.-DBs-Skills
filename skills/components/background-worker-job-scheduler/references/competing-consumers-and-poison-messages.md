@@ -41,11 +41,11 @@ def consume(msg):
 
 ## Transient vs permanent failure
 
-Transient (timeout, downstream throttling): let the queue redeliver, with backoff (see `circuit-breaker-retry-telemetry`). Permanent (bad payload, missing referenced record): dead-letter immediately rather than burning retries. Monitor dead-letter depth and age; failed work accumulates silently otherwise. Resubmit after fixing the cause.
+Transient (timeout, downstream throttling): let the queue redeliver, with backoff (see `twelve-factor-cloud-native`). Permanent (bad payload, missing referenced record): dead-letter immediately rather than burning retries. Monitor dead-letter depth and age; failed work accumulates silently otherwise. Resubmit after fixing the cause.
 
 ## Fair concurrency and downstream protection
 
-More consumers only help while downstream capacity exists. Cap max concurrency per consumer and per fleet, and if the downstream is throttled, gate consumers through a rate limiter or capacity lease (see `rate-limiter-throttler`). Priority: separate queues per priority tier (priority-queue pattern) so low-value work cannot starve urgent work. Own inference: size prefetch/batch counts to lock duration so locks do not expire mid-batch.
+More consumers only help while downstream capacity exists. Cap max concurrency per consumer and per fleet, and if the downstream is throttled, gate consumers through a rate limiter or capacity lease (see `api-design`). Priority: separate queues per priority tier (priority-queue pattern) so low-value work cannot starve urgent work. Own inference: size prefetch/batch counts to lock duration so locks do not expire mid-batch.
 
 ## Anti-patterns
 
@@ -58,7 +58,7 @@ More consumers only help while downstream capacity exists. Cap max concurrency p
 
 ## Relationship to neighbors
 
-Reliable publication of the message after a DB commit is the outbox problem: `saga-transactional-outbox-pattern`. Broker topology, events vs commands: `event-driven-architecture`. Race conditions between consumers touching the same row: `write-integrity-fix`.
+Reliable publication of the message after a DB commit is the outbox problem: `event-driven-architecture`. Broker topology, events vs commands: `event-driven-architecture`. Race conditions between consumers touching the same row: `write-integrity-fix`.
 
 ## How an agent should apply this
 

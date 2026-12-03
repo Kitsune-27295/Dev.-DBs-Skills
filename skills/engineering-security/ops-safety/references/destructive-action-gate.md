@@ -47,7 +47,7 @@ Soft delete (a flag, a trash folder, a retention window) turns an irreversible a
 
 ## Logging after the fact
 
-One short entry per executed destructive action: timestamp, what, how many, where, who said yes (role or message reference, not a secret), and the recovery path. Keep row contents and credentials out of the log. The log is for the next person who asks "where did it go?" and for the postmortem if something was wrong (`incident-handling`).
+One short entry per executed destructive action: timestamp, what, how many, where, who said yes (role or message reference, not a secret), and the recovery path. Keep row contents and credentials out of the log. The log is for the next person who asks "where did it go?" and for the postmortem if something was wrong (`diagnosing-bugs`).
 
 ## How an agent should apply this
 

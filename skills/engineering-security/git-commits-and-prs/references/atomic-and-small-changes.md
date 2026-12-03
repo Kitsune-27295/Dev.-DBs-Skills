@@ -64,5 +64,5 @@ If the staged diff exceeds roughly 300 changed lines or touches unrelated direct
 - Put refactors and formatting first, behavior next, each with its tests.
 - Verify each commit builds (run the quick test/build between commits when feasible).
 - Keep generated artifacts out unless the repo tracks them; if so, isolate them.
-- For multi-step migrations or breaking changes, one commit per step, see `parallel-change-expand-contract`; for review of the result, `code-review`.
+- For multi-step migrations or breaking changes, one commit per step, see `twelve-factor-cloud-native`; for review of the result, `code-review`.
 - Do not run the split on pushed history; propose a follow-up instead.

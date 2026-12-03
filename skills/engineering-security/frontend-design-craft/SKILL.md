@@ -1,13 +1,21 @@
 ---
 name: frontend-design-craft
-description: "Method to build or refine a UI so it does not look generated: pick the mode (Persuade, Operate, Read, Experience), let the brief win (pinned fonts, palette, brand; no real brand from memory; no invented metrics, logos or testimonials), refine or redesign, write the visual world and one signature idea before code, hold a checkable floor (tokens at :root, no transition: all, reduced-motion, visible focus, no card-in-card, no emoji icons, hero fits the first screen), then sweep the render and list what was not verified. Also critique, polish and harden. Use when asked to build a landing page, dashboard or component that must not look AI-made, redesign a site or its look, theme a page like a brand, polish, critique or make a screen 'pop', fix a generic template look, or build then check a screen. Not for WCAG or worst-case-data audits (use `ui-audit`), committed browser tests (use `playwright-qa-orchestrator`), frontend splitting (use `micro-frontends-architecture`) or code simplicity (use `kiss-yagni-aha`)."
+description: "Build, refine, redesign, critique, harden, or audit a UI so it does not look generated and holds up under real users and hostile data. Covers craft (mode selection: Persuade, Operate, Read, Experience; brief authority; no invented proof or real brands from memory; visual direction before code; 24-item checkable floor; rendered sweep), critique/polish/harden passes, and read-only UI audits (WCAG 2.2 A/AA conformance, axe/Lighthouse triage, keyboard/focus/ARIA checks, and worst-case data stress tests). Not for committed browser tests (use playwright-qa-orchestrator), frontend splitting (use bff-pattern), or code simplicity (use kiss-yagni-aha). Use when building or redesigning a landing page, dashboard, or component, theming to a brand, polishing or critiquing a generic UI, or running a WCAG 2.2 accessibility or worst-case-data UI audit."
 ---
 
 # Frontend design craft
 
-One idea: **a UI looks made, not generated, when its decisions came from this client's real material and a stated direction, and a short set of defaults every model falls into was checked and removed.** The method is tool-agnostic: any editor, any browser, any linter. Where a rule can be checked mechanically it is marked, so the check can be a `grep`, the project's linter, or a measured look at the render. Origins and what is not adopted: [references/sources.md](references/sources.md).
+One idea: **a UI looks made, not generated, when its decisions came from this client's real material and a stated direction, a short set of defaults every model falls into was checked and removed, and accessibility or hostile-data audits report reproducible observations without silently editing code.** The method is tool-agnostic: any editor, any browser, any linter. Where a rule can be checked mechanically it is marked, so the check can be a `grep`, the project's linter, or a measured look at the render. Origins and what is not adopted: [references/sources.md](references/sources.md).
 
-Order of work: **0 pre-flight, 1 mode, 2 brief, 3 refine or redesign, 4 direction block, 5 build, 6 floor, 7 sweep.** Critique and polish and harden are separate passes (section 8). Details live in the references named in each section and mapped under Deep references.
+## Modes
+
+| Mode | Go to | Read when |
+|---|---|---|
+| **Build / Redesign / Refine** (core) | Sections 0–7 below | Building a new screen, redesigning an existing UI, theming to a brand, or fixing a generic template look |
+| **Critique / Polish / Harden** | Section 8 + [critique-and-polish.md](references/critique-and-polish.md) | Reviewing a design (report-only), running a final pre-ship polish, or fixing overflow, i18n, empty, error, and slow states |
+| **UI Audit (A11y WCAG 2.2 + Worst-case data)** | [mode-ui-audit.md](references/mode-ui-audit.md) | Running a read-only WCAG 2.2 A/AA audit, triaging axe/Lighthouse results, checking keyboard/focus/ARIA, or stress-testing with hostile data (long strings, empty/huge lists, RTL, 200% zoom, 320 px reflow); reports and stops, never edits product code |
+
+Order of work for Build / Redesign / Refine: **0 pre-flight, 1 mode, 2 brief, 3 refine or redesign, 4 direction block, 5 build, 6 floor, 7 sweep.** Details live in the references named in each section and mapped under Deep references.
 
 ## 0. Pre-flight: read before asking or designing
 
@@ -76,7 +84,7 @@ Non-negotiable unless marked **D** (a default a pinned brief or brand may overri
 15. **[J]** **D** No eyebrow above a heading; no single italic, coloured or underlined word inside an otherwise plain heading.
 16. **[R+J]** **D** Copy budget (Persuade): about 80 words per screen; the hero is one headline (7 words or fewer), one sentence, one or two actions. Operate and Read are exempt.
 17. **[M+R]** Body text 16 px or more, prose measure 45-75ch, body line-height 1.5-1.65; nothing under 12 px.
-18. **[M+R]** Contrast measured, not eyeballed: body 4.5:1, large text, icons, field edges and focus rings 3:1, including text on tinted surfaces. Conformance claims go to `ui-audit`.
+18. **[M+R]** Contrast measured, not eyeballed: body 4.5:1, large text, icons, field edges and focus rings 3:1, including text on tinted surfaces. Conformance claims go to UI Audit mode ([mode-ui-audit.md](references/mode-ui-audit.md)).
 19. **[M]** **D** No template punctuation: middle-dot-joined meta strings, arrows glued to link text, decorative status dots.
 20. **[J]** No hand-drawn browser or OS window chrome; no drawn illustration standing in for a photograph or for a product that can be screenshotted.
 21. **[M]** **D** Shadows carry offset and blur; no zero-offset coloured glow, no blurred orbs or mesh blobs behind text.
@@ -96,7 +104,7 @@ Look at the **rendered** result at the sizes it ships at (at least 320-390, abou
 |---|---|---|
 | "Review this design", "why does it look generic" | **Critique** (report only) | Score 10 heuristics 0-4, cognitive load, specificity; P0-P3 findings; no edits |
 | "Final pass before shipping" | **Polish** | Refinement only; system first, triage, whole path; never a hidden redesign |
-| "Make it production-ready", "what if the name is long" | **Harden** (fix side) | Fixes for overflow, i18n, empty, error and slow states; finding them is `ui-audit` |
+| "Make it production-ready", "what if the name is long" | **Harden** (fix side) | Fixes for overflow, i18n, empty, error and slow states; finding them read-only is UI Audit mode ([mode-ui-audit.md](references/mode-ui-audit.md)) |
 | bolder, quieter, simpler, better type or layout | **Refine** | One axis, preserve everything else; no new claims |
 
 Lists and report format: [references/critique-and-polish.md](references/critique-and-polish.md).
@@ -105,17 +113,16 @@ Lists and report format: [references/critique-and-polish.md](references/critique
 
 | Need | Use |
 |---|---|
-| WCAG 2.2 conformance, axe or Lighthouse triage, worst-case data stress test, token extraction and design-system scoring (all read-only) | `ui-audit` |
 | Committed Playwright tests, flaky tests, CI | `playwright-qa-orchestrator` |
-| Splitting a frontend into independently deployed slices | `micro-frontends-architecture` |
+| Splitting a frontend into independently deployed slices | `bff-pattern` |
 | Is this abstraction or component worth building | `kiss-yagni-aha` |
 | Prove a change is done with evidence | `verification-loop` |
 | Slow screen, Core Web Vitals | `application-performance` |
 | HTML email layout | `transactional-email-engineering` |
 
-This skill builds and refines; `ui-audit` reports and stops. When both are asked, build here, then hand the result to `ui-audit` for the access and data-stress findings, and keep the two reports separate.
+Build/Refine modes edit UI code; UI Audit mode ([mode-ui-audit.md](references/mode-ui-audit.md)) reports and stops. When both are asked, build first, then run UI Audit mode for access and worst-case-data findings, keeping the two reports separate.
 
-## 10. Checklist
+## 10. Quick Decision Checklist
 
 - [ ] Mode written; pre-flight block written; brief overrides recorded.
 - [ ] Refine or redesign declared; scope and untouched areas named.
@@ -129,6 +136,7 @@ This skill builds and refines; `ui-audit` reports and stops. When both are asked
 
 Core (read per the sections above):
 
+- [mode-ui-audit.md](references/mode-ui-audit.md): read when running a read-only WCAG 2.2 A/AA accessibility audit, triaging axe/Lighthouse results, or stress-testing a UI with worst-case data (long strings, empty/huge lists, RTL, 200% zoom, 320 px reflow).
 - [floor-and-gates.md](references/floor-and-gates.md): read when walking the floor or when an item is disputed: grep or lint hints, fixes, mode scope, reflexes, browser-default surfaces.
 - [modes-and-direction.md](references/modes-and-direction.md): read at the start of any build or redesign: authority order, brand-truth protocol, refine vs redesign, direction block.
 - [critique-and-polish.md](references/critique-and-polish.md): read when asked to review, polish, harden or make a one-axis change: scoring, report shape, lists.
@@ -170,3 +178,16 @@ Deeper, read only when the condition holds:
 - [taste-redesign-levers.md](references/taste-redesign-levers.md): read when modernising an existing site (lever order, SEO and URL cautions).
 - [taste-coverage-map.md](references/taste-coverage-map.md): read to find where a rule of the former user-level design-taste-frontend skill now lives, and where the pack overrides it.
 - [sources.md](references/sources.md) and [trigger-evals.md](references/trigger-evals.md); provenance of the later sources: [sources-wave2-themes-antipatterns.md](references/sources-wave2-themes-antipatterns.md) and the Provenance section of [taste-coverage-map.md](references/taste-coverage-map.md).
+- [references/a11y-audit-procedure.md](references/a11y-audit-procedure.md) — read when you need A11y audit procedure (WCAG 2.2 A and AA).
+- [references/automated-tooling-axe-lighthouse-playwright.md](references/automated-tooling-axe-lighthouse-playwright.md) — read when you need Automated Tooling: axe-core, Lighthouse, Playwright.
+- [references/design-system-pass.md](references/design-system-pass.md) — read when you need Design-system pass (optional, read-only).
+- [references/keyboard-focus-and-semantics-checks.md](references/keyboard-focus-and-semantics-checks.md) — read when you need Keyboard, Focus and Semantics Checks.
+- [references/layout-failure-signatures.md](references/layout-failure-signatures.md) — read when you need Layout Failure Signatures.
+- [references/platform-attribute-mapping.md](references/platform-attribute-mapping.md) — read when you need Accessibility attribute mapping: web, iOS, Android.
+- [references/playwright-mocked-routes-recipes.md](references/playwright-mocked-routes-recipes.md) — read when you need Playwright Mocked Routes Recipes.
+- [references/review-lenses-and-planted-defect-eval.md](references/review-lenses-and-planted-defect-eval.md) — read when you need Review lenses and the planted-defect eval.
+- [references/severity-and-evidence-format.md](references/severity-and-evidence-format.md) — read when you need Severity and Evidence Format.
+- [references/wcag-2-2-criteria-map.md](references/wcag-2-2-criteria-map.md) — read when you need WCAG 2.2 Criteria Map: How to Test Each One.
+- [references/worst-case-data-catalog.md](references/worst-case-data-catalog.md) — read when you need Worst-Case Data Catalog.
+- [references/worst-case-data-procedure.md](references/worst-case-data-procedure.md) — read when you need Worst-case data procedure.
+- [references/zoom-reflow-and-text-only-checks.md](references/zoom-reflow-and-text-only-checks.md) — read when you need Zoom, Reflow and Text-Only Checks.

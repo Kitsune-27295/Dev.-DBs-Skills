@@ -5,7 +5,7 @@ Sources: https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-a
 ## Definition and internal shapes (Microsoft)
 A monolithic application is self-contained in its behavior: its core runs in one process and ships as one unit; horizontal scaling means cloning the whole app. Shapes:
 - **All-in-one**: one project, folders for concerns. Turns to spaghetti as it grows (UI concerns scattered over many folders, unclear who may depend on whom).
-- **N-layer** (UI, business, data): see `layered-n-tier-architecture` (`layered-vs-clean-dependency-direction.md`).
+- **N-layer** (UI, business, data): see `clean-architecture` (`layered-vs-clean-dependency-direction.md`).
 - **Clean Architecture**: see `clean-architecture`; the guide calls it the most appropriate way to structure non-trivial monoliths. Multiple projects are for organization; it still deploys as a unit.
 
 ## Containers

@@ -13,7 +13,7 @@ Secondary source: the notes contain no rating tables and omit trade-offs for pip
 | Microkernel | minimal core plus independent plug-ins and a registry; Eclipse, Jenkins, browsers | not discussed; fits per-client customization; one quantum |
 | Service-based | UI plus 4-12 coarse domain services, usually one shared DB | pragmatic, cheaper than microservices/EDA, natural DDD fit, better ACID, good modularity; shared schema changes are costly |
 | Event-driven | mediator or broker topology | see below |
-| Space-based | processing units with in-memory data grids, data pumps to the DB | extreme scalability/elasticity for spiky load; data collisions when replicated caches are updated in two instances (detail on the style: `actor-model-space-based-architecture`) |
+| Space-based | processing units with in-memory data grids, data pumps to the DB | extreme scalability/elasticity for spiky load; data collisions when replicated caches are updated in two instances (detail on the style: `microservices-architecture`) |
 | Orchestration-driven SOA | enterprise services plus central orchestrator | judged largely a failure: reuse produced coupling and coordinated deployments |
 | Microservices | one bounded context per service, each self-contained | scalable, elastic, evolvable; network performance cost; heavy cross-service transactions signal wrong granularity; sagas are complex |
 
@@ -38,7 +38,7 @@ Understand the domain, structurally relevant characteristics, data architecture 
 
 ### ADR sections (as in the notes)
 
-Title (numbered), Status (proposed, accepted, suspended/superseded), Context, Decision (emphasize why), Consequences (check benefits outweigh costs), optional Compliance and Notes. The notes recommend a wiki over Git for storage (opinion; a repo-local ADR works too, see `adr-architecture`).
+Title (numbered), Status (proposed, accepted, suspended/superseded), Context, Decision (emphasize why), Consequences (check benefits outweigh costs), optional Compliance and Notes. The notes recommend a wiki over Git for storage (opinion; a repo-local ADR works too, see `arc42-api-contracts-architecture`).
 
 ```
 ADR-007 Status: accepted

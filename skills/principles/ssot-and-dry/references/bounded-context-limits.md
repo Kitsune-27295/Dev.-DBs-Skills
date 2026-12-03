@@ -30,7 +30,7 @@ Sales has `Customer{id, creditLimit, discountTier}`; Support has `Customer{id, c
 class SupportContact: id, channel, open_tickets   # Support's own model
 ```
 
-The `id` is the only shared knowledge; it is carried as a reference, not as a class. Mapper and anti-corruption mechanics: `dto-mapper-anti-corruption-layer`.
+The `id` is the only shared knowledge; it is carried as a reference, not as a class. Mapper and anti-corruption mechanics: `validator-input-parser`.
 
 ## Boundary signals (use when deciding whether to share code)
 
@@ -52,8 +52,8 @@ Use separate models when language and invariants differ. Share code only for con
 ## How an agent should apply this
 
 - Before extracting a cross-module helper, list how each module defines the entities it touches; if definitions differ, do not share the entity type.
-- Put translation at the boundary and test it (`dto-mapper-anti-corruption-layer`).
+- Put translation at the boundary and test it (`validator-input-parser`).
 - Share identifiers and contracts, not domain classes, across contexts.
 - Record the context owner of each fact; the owner is its SSOT.
 - If a "shared" type grows flags, split it per context and delete the flags.
-- Link to `ddd-domain-heuristics-debiasing` for deciding context candidates; do not redraw boundaries here.
+- Link to `defensive-domain-modeling` for deciding context candidates; do not redraw boundaries here.

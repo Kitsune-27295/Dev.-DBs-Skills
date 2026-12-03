@@ -13,7 +13,7 @@ When exploring the codebase, read `GLOSSARY.md` (if it exists) so test names and
 
 Tests verify behavior through public interfaces, not implementation details. Code can change entirely; tests shouldn't. A good test reads like a specification: "user can checkout with valid cart" tells you exactly what capability exists, and it survives refactors because it doesn't care about internal structure.
 
-Name each test after the behaviour it proves, not the function or method under it. See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for mocking guidelines. For selecting test layers (unit vs. integration vs. contract tests) across a codebase, see `testing-pyramid-and-shapes`; for route-level integration tests backed by a real test database and the rule never to weaken failing assertions, see `integration-tests`.
+Name each test after the behaviour it proves, not the function or method under it. See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for mocking guidelines. For selecting test layers (unit vs. integration vs. contract tests) across a codebase, see `ci-test-reliability`; for route-level integration tests backed by a real test database and the rule never to weaken failing assertions, see `integration-tests`.
 
 ## Seams: where tests go
 

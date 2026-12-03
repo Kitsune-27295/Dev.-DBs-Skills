@@ -10,7 +10,7 @@ Fowler's article exists because a workshop discovered that "event-driven" meant 
 |---|---|---|---|
 | Event Notification | "Something changed" (often just an id plus a link back) | Low coupling, trivial to add | Overall flow is invisible in code |
 | Event-Carried State Transfer | The changed data itself | Consumers survive source outages, no query load on the source, lower latency | Copies everywhere, each receiver must maintain its own state correctly |
-| Event Sourcing | The log of every state change is the source of truth | Audit, replay to any past state | Replay with external side effects, schema change over time, extra complexity (detail: `event-sourcing-pattern`) |
+| Event Sourcing | The log of every state change is the source of truth | Audit, replay to any past state | Replay with external side effects, schema change over time, extra complexity (detail: `event-driven-architecture`) |
 | CQRS | Nothing in particular (separate read and write models) | Simpler models in complex domains, asymmetric load | Two models to maintain; many teams misuse it |
 
 ## Event Notification mechanics and trap
@@ -31,11 +31,11 @@ A customer system publishes `CustomerAddressChanged` carrying the new address; e
 2. Not every component needs to read the log; most code can use a derived working copy and never see events.
 3. Snapshots and change lists are two views of the same history; a system can use either and still be event-sourced.
 
-Problems: replay is hard when results depend on outside systems, and event schemas change over time (examples such as emails or card charges are ours; handling: `event-sourcing-pattern`). Fowler advises a clear separation between domain processing and deriving a working copy from the log.
+Problems: replay is hard when results depend on outside systems, and event schemas change over time (examples such as emails or card charges are ours; handling: `event-driven-architecture`). Fowler advises a clear separation between domain processing and deriving a working copy from the log.
 
 ## CQRS in this article
 
-Strictly not about events at all. It is "separate data structures for reading and writing". Fowler's anecdote: a team called event sourcing a disaster because any change took twice the work (updating both read and write models); he suspects confusion with CQRS. He also says many colleagues find CQRS often misused, so weigh its complexity against the benefit. For CQRS detail see the `cqrs-pattern` skill.
+Strictly not about events at all. It is "separate data structures for reading and writing". Fowler's anecdote: a team called event sourcing a disaster because any change took twice the work (updating both read and write models); he suspects confusion with CQRS. He also says many colleagues find CQRS often misused, so weigh its complexity against the benefit. For CQRS detail see the `event-driven-architecture` skill.
 
 ## Decision rules
 
@@ -49,5 +49,5 @@ Strictly not about events at all. It is "separate data structures for reading an
 - When a request says "make it event-driven", ask or state which of the four patterns is meant before designing.
 - If a proposed event name is an imperative (`SendInvoice`), flag it as a probable command and suggest a command message or direct call.
 - Document the multi-hop flow of any notification chain in a sequence diagram, because the code will not show it.
-- Never bundle event sourcing and CQRS in one recommendation unless each is separately justified (`event-sourcing-pattern`, `cqrs-pattern`).
+- Never bundle event sourcing and CQRS in one recommendation unless each is separately justified (`event-driven-architecture`, `event-driven-architecture`).
 - Review event schemas for evolution (versioning, tolerant readers) before accepting event-carried state.

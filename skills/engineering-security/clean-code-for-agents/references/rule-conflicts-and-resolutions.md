@@ -47,7 +47,7 @@ def invoice_header(o): return f"{o.name}\n{o.street}"   # may diverge
 
 ### CF-07 Early abstraction for testability vs integration-first tests
 - G: fast, independent tests, one assert per test; Grug: integration tests at stable seams, mock sparingly.
-- Decision: do not add interfaces solely to mock; test at the seam that exists (owner `testing-pyramid-and-shapes`, `tdd`).
+- Decision: do not add interfaces solely to mock; test at the seam that exists (owner `ci-test-reliability`, `tdd`).
 
 ### CF-08 Performance vs clarity
 - V: write clear code first (Knuth/Beck quotes); Grug: profile first. These agree; combined rule: no obscure micro-optimization without a measurement.

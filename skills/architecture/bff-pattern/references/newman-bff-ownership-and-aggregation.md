@@ -29,7 +29,7 @@ if (wish.status === "rejected") throw wish.reason;        // required part
 return { items: wish.value, stock: stock.status === "fulfilled" ? stock.value : null };
 ```
 
-Timeouts, bulkheads and breakers around each call: `circuit-breaker-retry-telemetry`. Gateway-level aggregation mechanics: `api-gateway-reverse-proxy`.
+Timeouts, bulkheads and breakers around each call: `twelve-factor-cloud-native`. Gateway-level aggregation mechanics: `api-design`.
 
 ## Duplication versus coupling
 

@@ -32,7 +32,7 @@ Further rules:
 - Everything the target process wrote is hostile after exit. Never recurse-copy or glob scratch, extract archives into retained output, or follow symlinks, FIFOs, sockets, devices or hard-linked files. Promote only predeclared, size-bounded regular files, by trusted code outside the sandbox, using no-follow, path-confined opens. If promotion is not possible, discard the file and treat decisive evidence as `needs_validation`. **[heavy]** For a tooling-grade run, this is the only way scratch output becomes retained evidence.
 - Record, for each reproduced check: command, exact input, sandbox limits, and only the allowlisted variable names with safe values. Never capture the ambient environment, credentials or auth state; launch from an empty environment instead of trying to redact one afterwards.
 
-Overlap note: executing untrusted code from an unfamiliar repository also has its own opt-in rules in `oss-deep-audit`; a reverse-engineering style clean room is `artifact-clean-room-playbook`.
+Overlap note: executing untrusted code from an unfamiliar repository also has its own opt-in rules in `dependency-supply-chain`; a reverse-engineering style clean room is `artifact-clean-room-playbook`.
 
 ## 3. Candidate gate
 
@@ -69,7 +69,7 @@ A deployment control that is required but not in the repository (edge rules, bro
 | low | Disclosure of non-secret internals, or an effect needing sustained effort for minimal gain |
 | informational | Confirmed, minimal impact; mainly a prerequisite inside a larger finding |
 
-**High vs medium discriminator:** does the demonstrated result *fully defeat* an explicit control for an action with real consequences, or only *weaken* it? If you cannot state the concrete damage, the severity is lower than it feels. Likelihood, impact and existing defenses are judged separately (lenses and tally: `vulnerability-triage`).
+**High vs medium discriminator:** does the demonstrated result *fully defeat* an explicit control for an action with real consequences, or only *weaken* it? If you cannot state the concrete damage, the severity is lower than it feels. Likelihood, impact and existing defenses are judged separately (lenses and tally: `security-audit`).
 
 Minimum fix per confirmed finding: the invariant to enforce, the narrowest change at the last trusted decision point, and a regression test. The audit describes the fix; it does not edit the target.
 

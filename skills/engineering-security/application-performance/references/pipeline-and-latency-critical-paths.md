@@ -1,6 +1,6 @@
 # Pipeline and latency-critical paths
 
-Read when the journey is a data load or an extract-transfer-load flow, or a hot path judged by percentiles and data age. The method (journey, measure, dominant cost, one fix, re-measure) stays in `SKILL.md`; this file only adds what those two shapes need. Iterating on a metric under a frozen judge: `benchmark-optimization-loop`. Cache design: `caching-strategies`.
+Read when the journey is a data load or an extract-transfer-load flow, or a hot path judged by percentiles and data age. The method (journey, measure, dominant cost, one fix, re-measure) stays in `SKILL.md`; this file only adds what those two shapes need. Iterating on a metric under a frozen judge: `application-performance`. Cache design: `caching-strategies`.
 
 ## 1. Data pipelines
 

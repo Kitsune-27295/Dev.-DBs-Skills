@@ -19,7 +19,7 @@ Data read often and changed rarely; origin slow, contended, or far away. Caching
 
 ## The cache is never the source of truth
 
-Do not store the only copy of anything valuable in the cache; it can vanish at any time. Persist important changes to the data store. The app must keep working if the cache is unavailable: detect failure, fall back to the store, and wrap cache calls in a circuit breaker (see `circuit-breaker-retry-telemetry`). Warning from the article: fallback to the store while a cache recovers can swamp the store with timeouts and failed connections, so combine fallback with limits and stampede protection (see `stampede-and-thundering-herd.md`).
+Do not store the only copy of anything valuable in the cache; it can vanish at any time. Persist important changes to the data store. The app must keep working if the cache is unavailable: detect failure, fall back to the store, and wrap cache calls in a circuit breaker (see `twelve-factor-cloud-native`). Warning from the article: fallback to the store while a cache recovers can swamp the store with timeouts and failed connections, so combine fallback with limits and stampede protection (see `stampede-and-thundering-herd.md`).
 
 ## Concurrency on shared cache entries
 

@@ -42,6 +42,6 @@ class OrderTests {
 - Default inter-module integration to `@ApplicationModuleListener` backed by the registry.
 - Configure resubmission and a staleness policy before production; failed events otherwise sit silently.
 - Choose a completion mode deliberately (ARCHIVE to keep history, DELETE for volume).
-- Reliability theory for outbox and inbox: `saga-transactional-outbox-pattern`.
+- Reliability theory for outbox and inbox: `event-driven-architecture`.
 - Test each module in STANDALONE and treat mock growth as a design smell.
 - Use Scenario for async flows instead of sleeps.

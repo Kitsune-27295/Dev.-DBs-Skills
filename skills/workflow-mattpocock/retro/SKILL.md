@@ -1,6 +1,6 @@
 ---
 name: retro
-description: Conduct a retrospective on a coding session.
+description: "Conduct a retrospective on a coding session to identify concrete improvements to the coding agent's environment (navigation, automated checks, coding standards, AGENTS.md, tool economy, no-ops, and information access). Use when reviewing a finished or bumpy coding session to prevent recurring agent mistakes."
 ---
 
 The user has asked for a **retrospective**. You are suggesting improvements to the coding agent's **environment** to improve future runs.

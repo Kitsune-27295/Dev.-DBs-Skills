@@ -81,4 +81,4 @@ Before merge/release: `git rebase -i` and `reword`. After release: depends on th
 - If a change breaks the public contract, add `!` and a `BREAKING CHANGE:` footer describing what consumers must do.
 - If a diff needs two types, split it into two commits instead of picking the stronger type.
 - Do not claim a version number; say which bump the commits imply (PATCH/MINOR/MAJOR) and let release tooling apply it.
-- Multi-step breaking migrations: each step is its own commit; see `parallel-change-expand-contract`.
+- Multi-step breaking migrations: each step is its own commit; see `twelve-factor-cloud-native`.

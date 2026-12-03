@@ -54,7 +54,7 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 - **Repeated Switches**: the same `switch`/`if`-cascade on the same type recurs across the change. → replace with polymorphism, sum types, or one shared lookup map.
 - **Shotgun Surgery**: one logical change forces scattered edits across many files in the diff. → gather what changes together into one module or vertical slice (`vertical-slice-architecture`).
 - **Divergent Change**: one file or module is edited for several unrelated reasons. → split so each module changes for one actor/reason (`solid-principles`, `layered-refactor`).
-- **Speculative Generality**: abstraction, `IFoo` interfaces, parameters, or hooks added for needs the spec doesn't have. → delete it; inline back until a real need shows (`yagni-evolutionary-architecture`, `solid-principles`).
+- **Speculative Generality**: abstraction, `IFoo` interfaces, parameters, or hooks added for needs the spec doesn't have. → delete it; inline back until a real need shows (`kiss-yagni-aha`, `solid-principles`).
 - **Message Chains**: long `a.b().c().d()` navigation the caller shouldn't depend on. → hide the walk behind one method on the first object (Law of Demeter).
 - **Middle Man**: a class or function that mostly just delegates onward. → cut it, call the real target direct (`codebase-design` deletion test).
 - **Refused Bequest**: a subclass or implementer that ignores or overrides most of what it inherits. → drop the inheritance, use composition.

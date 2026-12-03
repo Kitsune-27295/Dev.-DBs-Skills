@@ -73,4 +73,4 @@ Use when 3+ real variants or run-time choice exist and the conditional is a chan
 - Prefer a function type when the signature has one method.
 - Keep selection outside the context; keep the interface minimal.
 - If strategies need to switch each other, you want State; say so in the review.
-- Test each strategy in isolation and the context with a fake strategy (`testing-pyramid-and-shapes`).
+- Test each strategy in isolation and the context with a fake strategy (`ci-test-reliability`).

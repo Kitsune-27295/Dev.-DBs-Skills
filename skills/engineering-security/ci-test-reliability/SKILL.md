@@ -1,13 +1,22 @@
 ---
 name: ci-test-reliability
-description: "Make tests pass for the right reasons in CI instead of by luck on a quiet workstation: model parallel workers, shards and jobs sharing a host; allocate ports and temp directories atomically; restore global state; control time, randomness and network; wait on state, not sleeps; tear down to quiescence; handle Windows vs POSIX; budget timeouts per lane; treat retries as a diagnostic; quarantine with an expiry; reject masking fixes. Not for choosing test shapes (`testing-pyramid-and-shapes`), real-database route tests (`integration-tests`), Playwright retries (`playwright-qa-orchestrator`) or races in application code (`write-integrity-fix`). Use when CI fails intermittently, when tests touch ports, files, clocks, processes or globals, or when someone proposes retries, serial runs or quarantine."
+description: "Make tests pass for the right reasons in CI and structure test suites deliberately: model parallel workers, shards, and shared hosts; allocate ports and temp dirs atomically; restore globals; control time, randomness, and network; wait on state, not sleeps; tear down to quiescence; handle Windows vs POSIX; budget timeouts; treat retries as diagnostics and quarantine with expiry; plus choose testing shapes (pyramid, trophy, honeycomb), maintain a test collaboration register (rules/bugs to stable test IDs), and track downstream module regression ledgers. Not for real-database route tests (use integration-tests), Playwright browser retries (use playwright-qa-orchestrator), or races in application code (use write-integrity-fix). Use when CI fails intermittently, tests touch ports/files/clocks/globals, someone proposes retries/serial runs/quarantine, or when choosing test shapes, mapping rules to test IDs, or deciding which downstream modules must run after a change."
 ---
 
 # CI Test Reliability
 
-One idea: a test is reliable only if its result depends on the code under test and nothing else, including under the **real** CI topology (parallel workers, shards, shared hosts, other OSes). Fix the cause (shared resource, uncontrolled input, unsynchronized wait), never the symptom (a bigger timeout, a retry, a serial run). Sources and claims: [references/sources.md](references/sources.md).
+One idea: a test is reliable only if its result depends on the code under test and nothing else under the **real** CI topology, and a suite stays trustworthy only when each behavior sits at the lowest proving level and rules and downstream consumers map to runnable commands. Fix the cause (shared resource, uncontrolled input, unsynchronized wait), never the symptom (a bigger timeout, a retry, a serial run). Sources and claims: [references/sources.md](references/sources.md).
 
-Boundaries (one owner per rule): the golden rule "never delete, skip or loosen a test to make it pass" is `integration-tests`; the reproduce-and-bisect loop is `diagnosing-bugs`; proof that a fix worked is `verification-loop`. Other neighbors are in the description. This skill owns test-side isolation, determinism and CI configuration.
+## Modes
+
+| Mode | Go to | Read when |
+|---|---|---|
+| **CI Flake & Isolation** (core) | Sections 1–12 below | CI fails intermittently, tests share ports/files/clocks/globals, or someone proposes retries, serial runs, or quarantine |
+| **Testing Shapes (Pyramid / Trophy / Honeycomb)** | [mode-testing-pyramid-and-shapes.md](references/mode-testing-pyramid-and-shapes.md) | Choosing test levels, debating unit vs integration vs E2E ratios, or aligning suite shape to architecture |
+| **Test Collaboration Register** | [mode-test-collaboration.md](references/mode-test-collaboration.md) | Inventorying tests by module/suite, mapping requirements/risks/bugs to stable test IDs and runnable commands, or closing a bug with a regression guard |
+| **Module Regression Ledger** | [mode-module-regression.md](references/mode-module-regression.md) | Tracking downstream module consumers (3+ interdependent modules) and deciding which acceptance commands must run after a change |
+
+Boundaries (one owner per rule): the golden rule "never delete, skip or loosen a test to make it pass" is `integration-tests`; the reproduce-and-bisect loop is `diagnosing-bugs`; proof that a fix worked is `verification-loop`. Other neighbors are in the description. This skill owns test-side isolation, determinism, CI configuration, testing shapes, and test/regression ledgers.
 
 ---
 
@@ -127,6 +136,9 @@ Reject these as root-cause fixes: a longer timeout with no named awaited state; 
 
 ## Deep references
 
+- [Testing pyramid, trophy, and honeycomb](references/mode-testing-pyramid-and-shapes.md) — read when choosing test levels, debating unit/integration/E2E ratios, or defining solitary vs sociable vs contract test vocabulary.
+- [Test collaboration register](references/mode-test-collaboration.md) — read when inventorying tests per module, mapping requirements/risks/bugs to stable test IDs and commands, or enforcing regression guards on bug close.
+- [Module regression ledger](references/mode-module-regression.md) — read when managing 3+ interdependent modules to record consumers, evidence, acceptance commands, and change propagation rules.
 - [Execution topology and resource allocation](references/execution-topology-and-resource-allocation.md) — read when choosing worker, shard or job settings, or when a test acquires a port, directory or shared service.
 - [Global state, time and waiting](references/global-state-time-and-waiting.md) — read when a test mutates env, timers or globals, uses the clock, or waits for async work.
 - [Windows vs POSIX and timeouts](references/windows-vs-posix-and-timeouts.md) — read when a suite fails on one OS only, or when setting per-lane and per-job timeouts.
@@ -134,3 +146,7 @@ Reject these as root-cause fixes: a longer timeout with no named awaited state; 
 - [Flake triage and evidence](references/flake-triage-and-evidence.md) — read when investigating an existing intermittent failure and deciding what proof to show.
 - [Trigger evals](references/trigger-evals.md) — read when tuning the description or checking that this skill, not a neighbor, should fire.
 - [Sources](references/sources.md) — every URL used, its retrieved status, and claims not adopted as fact.
+- [references/ai-written-code-and-regression-tests.md](references/ai-written-code-and-regression-tests.md) — read when you need AI-written code and regression tests.
+- [references/duplication-pipeline-and-test-code-hygiene.md](references/duplication-pipeline-and-test-code-hygiene.md) — read when you need Avoiding Duplication, Pipeline Placement and Test Code Hygiene.
+- [references/practical-pyramid-layer-by-layer.md](references/practical-pyramid-layer-by-layer.md) — read when you need The Practical Test Pyramid, Layer by Layer.
+- [references/shapes-debate-and-integration-first.md](references/shapes-debate-and-integration-first.md) — read when you need Test Shapes Debate and the Integration-First View.

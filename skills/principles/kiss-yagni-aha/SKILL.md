@@ -1,34 +1,43 @@
 ---
 name: kiss-yagni-aha
-description: "Decide, per edit, whether to build or abstract now: KISS ordering of constructs, small-scale YAGNI for parameters, fields, hooks and interfaces added for later, duplication triage with the Rule of Three as a default and not a law, Wrong Abstraction (Sandi Metz) recovery by inlining, and AHA (Kent C. Dodds) differences-become-arguments, plus smells such as flag parameters and speculative generality. Overview lives in `solid-principles`, the YAGNI cost model in `yagni-evolutionary-architecture`, one-fact-one-home in `ssot-and-dry`. Use when about to extract a helper or base class, add a parameter or extension point for later, extend a shared function with another boolean flag, choose between duplicating and unifying code, or decide whether to write something new or reuse what the repository, platform or an installed dependency already provides."
+description: "Decide whether to build, defer, or abstract now at both code and architecture scale: KISS construct ordering, small-scale YAGNI for speculative parameters and hooks, duplication triage (Rule of Three as default, AHA differences-become-arguments), Wrong Abstraction recovery by inlining, and Evolutionary Architecture YAGNI (Fowler's 4 costs of presumptive features, Enabling Practices, Design Stamina Hypothesis, Sacrificial Architecture). Not for the SOLID/DRY/SSOT overview (use solid-principles), single-source-of-truth mechanics (use ssot-and-dry), or dependency vetting (use dependency-supply-chain). Use when extracting a helper or base class, adding a flag or extension point for later, recovering from a tangled abstraction, deciding to duplicate vs unify, or weighing upfront future-proofing against evolutionary refactoring."
 ---
 
-# KISS, YAGNI & AHA — Code-Level Decision Procedure
+# KISS, YAGNI & AHA (Code-Level Procedure & Evolutionary Architecture Mode)
 
-One idea: every line of shared code is a bet that its callers will keep changing for the **same reason**; make that bet only when you have evidence (real call sites, real differences between them), and undo it cheaply when it loses. Sources and fetch status: [references/sources.md](references/sources.md).
+One idea: every line of shared or speculative code is a bet that future requirements will match your guess; **make that bet only on real evidence** (live callers, observed differences), keep code malleable via tests and refactoring, and undo wrong abstractions cheaply by inlining. Sources and fetch status: [references/sources.md](references/sources.md).
 
-Boundaries (do not redo here): the four YAGNI costs, Design Stamina and Sacrificial Architecture live in `yagni-evolutionary-architecture`; the one-page overview of DRY/SSOT, SOLID and Rule of Three lives in `solid-principles`; DRY-as-single-source-of-truth mechanics belong to `ssot-and-dry`. This skill is the **per-edit procedure** and the **refactoring recipes**.
+Boundaries: the one-page overview of DRY/SSOT, SOLID, and Rule of Three lives in `solid-principles`; DRY-as-single-source-of-truth mechanics belong to `ssot-and-dry`; dependency vetting lives in `dependency-supply-chain`.
 
----
+## Modes / Use cases
 
-## 1. The three questions before you write anything "for later"
+| Mode / Situation | Go to | Read when |
+|---|---|---|
+| **Code-Level KISS / YAGNI / AHA (default)** — per-edit construct ordering, duplication triage, flag-parameter smells, inline-and-reduce recovery | Core procedure below | About to extract a helper, add a speculative flag/parameter, recover a wrong abstraction, or decide duplicate vs unify |
+| **YAGNI & Evolutionary Architecture** — Fowler's 4 YAGNI costs, Enabling Practices, Design Payoff Line, Sacrificial Architecture, 10x/100x rule | [references/mode-yagni-evolutionary-architecture.md](references/mode-yagni-evolutionary-architecture.md) | Justifying deferral of presumptive architectural capabilities, defending test/refactor investment above the Design Payoff Line, or planning a sacrificial v1 |
 
-Ask in this order; stop at the first "no / not yet".
+## Mode synthesis (architecture-scale YAGNI)
+
+- **YAGNI & Evolutionary Architecture:** Counts all four costs of presumptive features (Build, Delay, Carry, Repair), stresses that tests/CI/refactoring *enable* YAGNI rather than violating it, and distinguishes sustained Design Stamina (above the payoff line) from clean-bounded Sacrificial Architecture (~10x now, rewrite before ~100x); see [references/mode-yagni-evolutionary-architecture.md](references/mode-yagni-evolutionary-architecture.md).
+
+## 1. The three questions before writing anything "for later"
+
+Ask in order; stop at the first "no / not yet":
 
 | # | Question | If the answer is... |
 |---|---|---|
-| 1 | Is a caller using this capability **today** (merged code, ticket in this iteration)? | No -> do not write it (small-scale YAGNI; see `references/small-scale-yagni-procedure.md`) |
-| 2 | Would adding it **later** cost much more than now (imagine the refactoring concretely)? | No -> wait; the "cheaper now" belief is usually wrong once delay and carry costs are counted |
-| 3 | Does the speculative version add **complexity** to today's code (extra parameter, indirection, config, generic type)? | No -> a cheap preparation (lookup table for messages, named constant) is fine; YAGNI only bites when complexity grows |
+| 1 | Is a caller using this capability **today** (merged code, ticket in this iteration)? | No -> do not write it ([small-scale YAGNI](references/small-scale-yagni-procedure.md)) |
+| 2 | Would adding it **later** cost much more than now (imagine the refactoring concretely)? | No -> wait; once delay and carry costs are counted, "cheaper now" is usually false |
+| 3 | Does the speculative version add **complexity** to today's code (extra parameter, indirection, config, generic)? | No -> cheap zero-complexity prep (lookup table, named constant) is fine |
 
-YAGNI targets **capabilities**, never malleability: tests, refactoring, small functions, clean names and CI are what make "later" cheap. Never use YAGNI to skip them.
+YAGNI targets **capabilities**, never malleability: tests, refactoring, small functions, clean names, and CI make "later" cheap — never use YAGNI to skip them.
 
 ## 2. KISS as a concrete ordering
 
-Own ordering (synthesis, not from a cited source): pick the first construct that works, in this order. Move down only with a stated reason.
+Pick the first construct that works; move down only with a stated reason:
 
 1. Inline expression / local variable.
-2. Plain function with explicit parameters, returning a value.
+2. Plain function with explicit parameters returning a value.
 3. Plain data (record / dataclass / object literal) + functions over it.
 4. Composition of two or three small functions.
 5. A class with state, only if state genuinely must live with behavior.
@@ -42,81 +51,70 @@ Rejection list: a factory with one product, a strategy with one strategy, an `Ab
 | Observation | Verdict | Action |
 |---|---|---|
 | Two copies, same actor, same reason to change | Tolerate | Copy, add a `// see also` pointer if in different files; do not abstract yet |
-| Three copies, same reason to change, the differences are **values** | Extract | Differences become arguments (see `references/aha-differences-become-arguments.md`) |
-| Three copies, differences are **behaviors/branches** | Wait or extract the stable core only | Extract only the identical middle; leave the varying parts at the call site or pass a function |
-| Copies look alike but belong to different actors / contexts | Coincidence | Keep separate (see `ssot-and-dry` for the knowledge-vs-syntax test) |
-| The same copy-paste bug was fixed in 3+ places | Real pain | Extract now, even before the "third" copy: the rule is a heuristic, pain is evidence |
-| Existing abstraction needs a new boolean/enum parameter that only some callers use | Wrong abstraction signal | Stop; go to section 5 |
+| Three copies, same reason to change, differences are **values** | Extract | Differences become arguments ([AHA reference](references/aha-differences-become-arguments.md)) |
+| Three copies, differences are **behaviors/branches** | Wait or extract stable core only | Extract only the identical middle; keep varying parts at the call site or pass a function |
+| Copies look alike but belong to different actors/contexts | Coincidence | Keep separate (`ssot-and-dry` knowledge-vs-syntax test) |
+| Same copy-paste bug fixed in 3+ places | Real pain | Extract now — pain is evidence |
+| Existing abstraction needs a new boolean/enum flag for one caller | Wrong abstraction signal | Stop; go to Section 5 |
 
-The rule of three is a **default waiting period, not a law**: it exists so that you see enough variation to pick the right seam. If you already understand the variation (e.g. a protocol spec, a math formula), extract at two. If you cannot say what the third caller will vary, wait even at five.
+Rule of Three is a **default waiting period, not a law**: extract at two when variation is fully known (e.g., a protocol spec); wait at five if you still cannot predict how callers diverge.
 
-## 4. Detection heuristics (code smells that say "this abstraction is wrong / premature")
+## 4. Detection heuristics (wrong / premature abstraction smells)
 
-- **Flag parameters:** `fn(x, { skipValidation, isAdmin, legacy })` where callers pass different constants. Each flag is a hidden second function.
-- **Parameter that only one caller passes**, or parameters that are always passed together.
+- **Flag parameters:** `fn(x, { skipValidation, isAdmin, legacy })` where callers pass different constants.
+- **Single-caller parameters** or parameters always passed together.
 - **Conditional ladders keyed on caller identity** (`if (caller === 'invoice') ...`).
-- **Speculative generality:** hooks, abstract methods, config keys, type parameters with no second user.
-- **Dead branches:** code paths that no caller can reach any more because the abstraction was never trimmed.
-- **Name drift:** the helper's name no longer describes what it does for all callers (`processData`, `handleItem`, `Manager`, `Util`).
-- **Fear:** people avoid touching it, or tests must exercise every flag combination.
-- **Pseudo-inheritance:** passing `this`/self into a function that bolts members onto it.
+- **Speculative generality:** hooks, abstract methods, config keys, or type parameters with no second user.
+- **Dead branches** no caller can reach, or **name drift** (`processData`, `handleItem`, `Manager`, `Util`).
+- **Fear:** engineers avoid touching the helper, or tests must cover every flag combination.
 
-Three or more of these on one helper means recover (section 5); one smell means watch and do not extend it further.
+Three or more smells on one helper -> recover (Section 5); one smell -> watch and do not extend further.
 
 ## 5. Recovery recipe: the fastest way forward is back
 
-When a shared abstraction no longer fits a new requirement, do **not** add a flag. Instead:
+When a shared abstraction no longer fits a new requirement, do **not** add a flag:
 
 1. **Inline** the abstraction into every caller (mechanical, tests stay green).
-2. In each caller, use the arguments it passed to see which branches are live; **delete the dead ones** and the unused parameters.
-3. Let each caller's code settle for a while; the callers usually turn out to differ substantially.
-4. **Re-extract** only a genuinely common, clean subset — possibly smaller, differently named, with different seams.
-5. Do not defend the old code because of effort spent (sunk cost); more convolution is evidence of a wrong abstraction, not of importance.
-
-Full step-by-step with before/after and a safety checklist: [references/wrong-abstraction-recovery.md](references/wrong-abstraction-recovery.md).
+2. In each caller, **delete dead branches** and unused parameters revealed by the arguments it passed.
+3. Let each caller settle; callers usually differ substantially.
+4. **Re-extract** only a genuinely common, clean subset — smaller, better named, with cleaner seams.
+5. Ignore sunk cost; convolution is evidence of a wrong abstraction, not importance. Full recipe: [references/wrong-abstraction-recovery.md](references/wrong-abstraction-recovery.md).
 
 ## 6. AHA in one table
 
 | Mode | Behavior | Failure if overdone |
 |---|---|---|
-| Dogmatic DRY | Extract at the first repetition | Wrong abstraction, flag soup |
+| Dogmatic DRY | Extract at first repetition | Wrong abstraction, flag soup |
 | Dogmatic WET | Never extract after the third | Same bug fixed in eight places |
-| **AHA** | **Optimize for ease of change; extract once the differences are understood** | None systematic; needs judgment |
+| **AHA** | **Optimize for ease of change; extract once differences are understood** | None systematic; needs judgment |
 
-Practical AHA loop: copy -> note how the copies differ -> wait for another real use -> if the differences are values, extract with arguments; if they are behaviors, extract less. Abstract when it feels right, not on a fixed count.
+## 7. Exceptions and limits
 
-## 7. Review comments to leave (copy-ready)
-
-- "Which caller needs this parameter today?" (YAGNI)
-- "Could this be a plain function instead of a class/strategy?" (KISS)
-- "Three callers share this flag-less core; the fourth wants a switch. Inline for #4 rather than adding the flag." (Wrong abstraction)
-- "These two blocks change for different actors; I would keep them separate." (Coincidental similarity)
-- "Please delete the extension point until a second implementation exists."
-
-## 8. Exceptions and limits
-
-- **Deliberate boundary.** The second-caller rule does not forbid a seam you place on purpose, for example a repository that isolates storage or a thin wrapper around an external service. Name the boundary and the reason in one line; this is not licence for speculative extension points inside it.
-- **File-length ceiling.** A size limit on source files is a smell detector for hand-written code; test files and generated files are exempt.
-- **Before writing new code,** check whether an existing library or in-repo helper already does it: the research-and-reuse step is owned by `dependency-supply-chain`; the order of sources to try first and a cheap codebase map are in [the reuse ladder](references/reuse-ladder-and-codebase-map.md).
+- **Deliberate boundary:** The second-caller rule does not forbid a named architectural seam (e.g., storage repository or external-service wrapper); name the boundary and reason in one line.
+- **Reuse before writing:** Check existing repo helpers, platform built-ins, or installed dependencies first (`dependency-supply-chain`; see [reuse ladder](references/reuse-ladder-and-codebase-map.md) and [native catalogue](references/native-over-dependency-catalogue.md)).
 
 ## Quick Decision Checklist
 
-1. Is there a real caller for this capability today? If not, delete it.
-2. Is the simplest construct (section 2) enough? Use it.
-3. Count real copies and their reason to change; extract only when differences are understood.
-4. Are callers passing mode flags? Inline and reduce instead of adding another flag.
-5. Did the same fix land in 3+ places recently? Pain justifies extraction now.
-6. Is the "fix" a new abstraction on top of a failing one? Go back (inline) first.
-7. Is the extra layer a named, deliberate boundary (section 8)? If not, it waits for a second caller.
+- [ ] Is there a real caller for this capability today? If not, delete or defer it.
+- [ ] Is the simplest construct (Section 2) enough?
+- [ ] Are real copies counted by reason to change, extracting only when differences are understood?
+- [ ] Are callers passing mode flags? Inline and reduce instead of adding another flag.
+- [ ] Did the same fix land in 3+ places recently? Pain justifies extraction now.
+- [ ] Is the extra layer a named deliberate boundary, or speculative future-proofing?
+- [ ] Are tests, CI, and refactoring protected as YAGNI's enabling practices (never cut in YAGNI's name)?
 
 ## Deep references
 
-- [Small-scale YAGNI procedure](references/small-scale-yagni-procedure.md) — when you are about to add a parameter, field, hook, or generic "just in case"; Fowler's presumptive-feature reasoning applied per edit.
-- [Wrong abstraction recovery](references/wrong-abstraction-recovery.md) — when a shared helper has grown flags/conditionals; Metz's sequence, sunk cost, and an executable inline-and-reduce recipe.
-- [AHA: differences become arguments](references/aha-differences-become-arguments.md) — when deciding whether and how to extract from copies; Dodds' guidance plus Rule of Three status.
-- [Shortcut debt ledger, pushback levels and never-cut list](references/shortcut-debt-ledger-and-levels.md) — when marking a deliberate shortcut (`shortcut: <limit>, <upgrade trigger>`), listing deferred shortcuts, choosing how hard to push back on scope, or checking that a minimal change still updates callers and tests and keeps trust-boundary validation.
-- [Reuse ladder and codebase map](references/reuse-ladder-and-codebase-map.md) — when about to write something that the repository, the platform or an installed dependency may already provide; the order of sources, how to see what exists, a pre-finish self-check, and what to put in a subagent brief.
-- [Benchmark method and command map](references/benchmark-method-and-command-map.md) — when a "saves X% code" claim is cited, when testing a change to a write-less rule without losing safety, or when asked where a vendor command's idea lives in this pack (all figures are labeled vendor claim).
-- [Native over dependency catalogue](references/native-over-dependency-catalogue.md) — when you are about to add a package or a custom widget for deep copy, group by, infinite scroll, modal, number formatting, query strings, pickers, CSV, debounce or email checks: the built-in, its runtime condition and the traps (parser versus validator, always-truthy return, start-anchored regex).
-- [Trigger evals](references/trigger-evals.md) — read when tuning this skill's description or checking that a request belongs here.
-- [Sources](references/sources.md) — fetch status per URL (including the 404 for the Rule of Three page).
+- [Mode: YAGNI & Evolutionary Architecture](references/mode-yagni-evolutionary-architecture.md) — read when weighing Fowler's 4 YAGNI costs, defending Enabling Practices above the Design Payoff Line, or planning a Sacrificial Architecture.
+- [Small-scale YAGNI procedure](references/small-scale-yagni-procedure.md) — read when about to add a parameter, field, hook, or generic "just in case".
+- [Wrong abstraction recovery](references/wrong-abstraction-recovery.md) — read when a shared helper has grown flags/conditionals and needs inline-and-reduce recovery.
+- [AHA: differences become arguments](references/aha-differences-become-arguments.md) — read when deciding whether and how to extract from copies.
+- [Shortcut debt ledger, pushback levels and never-cut list](references/shortcut-debt-ledger-and-levels.md) — read when marking a deliberate shortcut or checking what must never be cut.
+- [Reuse ladder and codebase map](references/reuse-ladder-and-codebase-map.md) — read before writing something the repo, platform, or an installed dependency may already provide.
+- [Benchmark method and command map](references/benchmark-method-and-command-map.md) — read when evaluating "saves X% code" claims or write-less rule changes.
+- [Native over dependency catalogue](references/native-over-dependency-catalogue.md) — read before adding a package for deep copy, groupBy, modals, formatting, CSV, debounce, or email checks.
+- [Trigger evals](references/trigger-evals.md) — read when tuning this skill's description.
+- [Sources](references/sources.md) — read for fetch status per URL.
+- [references/design-stamina-and-sacrificial-architecture.md](references/design-stamina-and-sacrificial-architecture.md) — read when you need Design Stamina Hypothesis and Sacrificial Architecture.
+- [references/evolutionary-design-enabling-practices.md](references/evolutionary-design-enabling-practices.md) — read when you need Evolutionary Design: Enabling Practices, Reversibility and the Will to Design.
+- [references/yagni-costs-and-boundaries.md](references/yagni-costs-and-boundaries.md) — read when you need YAGNI: Four Costs, Presumptive Features and Boundaries.

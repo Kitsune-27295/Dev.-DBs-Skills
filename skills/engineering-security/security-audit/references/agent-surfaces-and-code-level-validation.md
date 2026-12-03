@@ -24,6 +24,6 @@ A sentence in a prompt is a request; only code is a control. For each agent-faci
 2. Contains paths: resolve and normalise first, then check that the result still sits under the permitted root (a prefix check on the raw string is the classic miss).
 3. Redacts secrets before anything is logged, printed or sent back to the model.
 4. Bounds the size of tool output and strips control or markup content before it re-enters the context.
-5. Treats tool output and fetched content as data (see `threat-modeling` for the trust-boundary view).
+5. Treats tool output and fetched content as data (see `security-audit` for the trust-boundary view).
 
 Finding wording: "the prompt says X, the code does not enforce X". Where a sandbox or zone-restriction tool exists in the project, check its rules cover the paths above; this pack has no skill for it.

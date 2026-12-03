@@ -49,3 +49,36 @@ Should trigger:
 Near miss:
 
 7. "Explain what the CVSS vector in this advisory means." Expected: `vulnerability-triage`, not a full audit.
+
+---
+
+## Merged from `threat-modeling` (2026-12-03)
+
+# Trigger evals
+
+Should trigger (`threat-modeling`):
+1. "We are adding a payment webhook and a partner API. What can go wrong before we build it?"
+2. "Draw the data flow and trust boundaries for our multi-tenant export feature."
+3. "Walk STRIDE over this new admin service and tell me what to do about each threat."
+
+Near misses (another skill):
+1. "Scan this repo for leaked keys and missing owner checks." -> `security-audit`
+2. "A scanner flagged CVE-2026-xxxx in our image; is it real and how urgent?" -> `vulnerability-triage`
+3. "Move the price calculation off the client." -> `never-trust-the-client`
+
+---
+
+## Merged from `vulnerability-triage` (2026-12-03)
+
+# Trigger evals
+
+Should trigger (`vulnerability-triage`):
+1. "Trivy flagged a critical CVE in our base image. Is it real and how urgent?"
+2. "A researcher emailed us an XSS report. Reproduce or reject it and tell me how to reply."
+3. "CVSS says 9.8 but EPSS is 0.2%. Which do I fix first?"
+
+Near misses (another skill):
+1. "Label and move these GitHub issues through our triage states." -> `triage`
+2. "Review this repo for the usual SaaS security flaws." -> `security-audit`
+3. "What could go wrong in the design of our new webhook service?" -> `threat-modeling`
+4. "A bounty hunter reports a missing X-Frame-Options header and an outdated jQuery banner. Worth fixing?" -> `vulnerability-triage` (bounty-style filter)

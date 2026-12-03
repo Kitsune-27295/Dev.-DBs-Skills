@@ -1,6 +1,6 @@
 ---
 name: layered-refactor
-description: "Behavior-preserving split of one oversized file or module that mixes screen code, business rules and data or external-service access (database, payment gateway, email) into three layers, with characterization tests first and one small piece moved per step. Not for choosing a layered architecture (layered-n-tier-architecture), redesigning module interfaces (codebase-design) or writing the safety-net tests themselves (integration-tests). Use when every edit to a file breaks something else, nobody dares open it, or a tangled file must be cleaned up without changing behavior."
+description: "Behavior-preserving split of one oversized file or module that mixes screen code, business rules and data or external-service access (database, payment gateway, email) into three layers, with characterization tests first and one small piece moved per step. Not for choosing a layered architecture (clean-architecture), redesigning module interfaces (codebase-design) or writing the safety-net tests themselves (integration-tests). Use when every edit to a file breaks something else, nobody dares open it, or a tangled file must be cleaned up without changing behavior."
 ---
 
 # Layered refactor
@@ -30,7 +30,7 @@ Warning sign: a file you dread opening, where every change has side effects. The
 - No renaming of routes, public props or database columns.
 - Work on a separate branch, not on main. Avoid a second branch changing the same area meanwhile (this pack's process advice, not from the handout).
 - Order in a larger cleanup: tests first, separation last (the handout's order: separation after integration tests, with the tests already protecting you); see `fundamentals-audit`. Characterization at integration level is preferred over mock-heavy unit tests; see `integration-tests`.
-- For deepening a module's interface after it is split, see `codebase-design`; for what the layers may depend on, see `layered-n-tier-architecture`.
+- For deepening a module's interface after it is split, see `codebase-design`; for what the layers may depend on, see `clean-architecture`.
 
 ## Quick Decision Checklist
 

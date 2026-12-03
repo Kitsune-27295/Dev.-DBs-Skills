@@ -1,13 +1,22 @@
 ---
 name: agentic-rag-architecture
-description: "Choose and design the smallest AI system that works for a task needing retrieval or tool use: a direct call, standard RAG, a deterministic workflow, one agent with retrieval tools (agentic RAG) or multi-agent orchestration. Covers when agentic RAG earns its latency and cost, retrieval exposed as a typed tool, an ingest pipeline with hybrid search, access control enforced in the index query, loop caps, and staged evaluation (retrieval, tool selection, groundedness, cost). Not for picking model tiers or delegation briefs (use `model-effort-routing`) or for running a team of agents (use `multi-agent-coordination`). Use when designing, reviewing or evaluating a RAG, agent or LLM-workflow architecture, or when deciding whether a RAG feature needs an agent at all."
+description: "Choose and design the smallest AI system that works for retrieval, tool use, or structured-text extraction: a direct call, standard RAG, deterministic rules/workflow with selective LLM escalation (regex vs LLM), one agent with retrieval tools (agentic RAG), or multi-agent orchestration. Covers when agentic RAG earns its latency and cost, typed retrieval tools, hybrid search ingest pipelines, query-time access control, loop caps, staged evaluation, and confidence-routed deterministic-first extraction. Not for picking model tiers or delegation briefs (use model-effort-routing) or running a team of agents (use multi-agent-coordination). Use when designing, reviewing, or evaluating a RAG, agent, or LLM-workflow architecture, deciding whether RAG needs an agent, or choosing between regex/rules and an LLM for structured text extraction."
 ---
 
 # Agentic & RAG Architecture
 
-One idea: **start at the lowest rung of complexity that meets your evaluation metrics**: one augmented call or a deterministic workflow before an agent, standard RAG before agentic RAG, one agent before several. Climb only when a failing evaluation shows the cheaper rung cannot do the job. Sources, retrieved statuses and unadopted claims: [references/sources.md](references/sources.md).
+One idea: **start at the lowest rung of complexity that meets your evaluation metrics**: deterministic rules or one augmented call before a workflow, standard RAG before agentic RAG, one agent before several. Climb only when a failing evaluation shows the cheaper rung cannot do the job. Sources, retrieved statuses and unadopted claims: [references/sources.md](references/sources.md).
 
-Boundaries (one owner per rule): the five Anthropic workflow patterns and the workflow-versus-agent distinction live in `model-effort-routing` (`references/workflow-vs-agent-patterns.md`); this skill uses them and does not restate them. Running a group of agents (board, roles, stall monitor) is `multi-agent-coordination`. Document-level security principles are `never-trust-the-client` and `security-audit`; stage-by-stage ingest design uses `pipes-and-filters-pattern`.
+Boundaries (one owner per rule): the five Anthropic workflow patterns and the workflow-versus-agent distinction live in `model-effort-routing` (`references/workflow-vs-agent-patterns.md`); this skill uses them and does not restate them. Running a group of agents (board, roles, stall monitor) is `multi-agent-coordination`. Document-level security principles are `never-trust-the-client` and `security-audit`; stage-by-stage ingest design uses `architecture-decision-trees-tradeoffs`.
+
+## Modes and use cases
+
+| Mode / task | Go to / read when |
+|---|---|
+| Choose rung (direct call, standard RAG, workflow, agentic RAG, multi-agent) | Sections 1–4 + [references/multi-agent-orchestration-selection.md](references/multi-agent-orchestration-selection.md) (read before adding a second agent) |
+| Expose retrieval as a typed tool, cap loops, evaluate stages | Sections 3–4 + [references/agentic-rag-tools-loop-and-evaluation.md](references/agentic-rag-tools-loop-and-evaluation.md) (read when exposing retrieval to an agent) |
+| Design or tune ingest, chunking, hybrid search, and query-time ACLs | Section 3 + [references/rag-pipeline-design-and-governance.md](references/rag-pipeline-design-and-governance.md) (read when designing or tuning the RAG pipeline) |
+| Extract structured/semi-structured text cheaply (regex/rules vs LLM) | Section 3 rule 9 + [references/mode-regex-vs-llm-structured-text.md](references/mode-regex-vs-llm-structured-text.md) (read when deciding regex vs LLM or tuning confidence-routed extraction) |
 
 ## 1. Vocabulary
 
@@ -41,6 +50,7 @@ Microsoft's own ladder has three levels (direct call, single agent with tools, m
 6. **Bound every loop:** cap tool calls per request (the guide calls 5 to 10 typical), budget tokens, set timeouts and a fallback, and gate consequential or destructive actions behind a human.
 7. **Do not adopt a framework blind.** Anthropic advises starting with direct API calls and reading the prompts and responses any framework sends.
 8. **Cold-start retrieval subagents get a bounded refine loop:** dispatch, score the relevance of what came back, derive new search terms from the uncovered gaps, repeat, stop at about three cycles or once enough high-relevance context exists. Steps: [agentic RAG tools, loop and evaluation](references/agentic-rag-tools-loop-and-evaluation.md).
+9. **Hybrid deterministic-first extraction for structured text:** for semi-regular text (invoices, forms, logs), build a named regex/rule baseline, clean noise, score confidence, and escalate only low-confidence or tail items to an LLM — setting the threshold from measured sample data. Full playbook: [references/mode-regex-vs-llm-structured-text.md](references/mode-regex-vs-llm-structured-text.md).
 
 ## 4. Evaluate in stages
 
@@ -75,9 +85,11 @@ Evaluate each phase on its own to tune it, but accept the system on the end-to-e
 
 ## Deep references
 
+- [Regex vs LLM for structured text](references/mode-regex-vs-llm-structured-text.md): hybrid deterministic-first extraction, noise cleaning, confidence scoring, and threshold tuning; read when deciding regex vs LLM or routing tail cases.
 - [references/agent-computer-interface-tool-design.md](references/agent-computer-interface-tool-design.md): tool format and poka-yoke rules; read when writing or fixing tool signatures.
 - [references/agentic-rag-tools-loop-and-evaluation.md](references/agentic-rag-tools-loop-and-evaluation.md): retrieval as a tool, loop control, evaluation dimensions; read when exposing retrieval to an agent.
 - [references/rag-pipeline-design-and-governance.md](references/rag-pipeline-design-and-governance.md): ingest and retrieval phases, security, cost; read when designing or tuning the pipeline.
 - [references/multi-agent-orchestration-selection.md](references/multi-agent-orchestration-selection.md): Microsoft's five orchestration patterns with use and avoid rules; read before adding a second agent.
 - [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss prompts for the description.
 - [references/sources.md](references/sources.md): every URL with retrieved status, reading limits, claims not adopted.
+- [references/hybrid-pipeline-design.md](references/hybrid-pipeline-design.md) — read when you need Hybrid Pipeline Design.

@@ -1,6 +1,6 @@
 ---
 name: deep-web-research
-description: "Run a cited, audit-trailed web research pass: decompose the question, collect in capped waves with cheap gather subagents, tier sources against anti-SEO traps, verify decisive claims in a claim ledger with confidence labels and dead-link checks, and write a report that discloses failed angles. Tool-agnostic operations (search, read-page, map-site, crawl-section, extract-structured, interact, parse-document, monitor) with a Firecrawl, then WebSearch/WebFetch, then curl fallback ladder. Not for auditing one repository (use oss-deep-audit) or designing retrieval systems (use agentic-rag-architecture). Use when the user asks for deep or in-depth web research, a state-of-the-art survey, a sourced comparison, fact-checking, vendor/API claims checked across several sources, docs or API facts gathered into a note, or reading legwork delegated to a background agent."
+description: "Run a cited, audit-trailed web research pass: decompose the question, collect in capped waves with cheap gather subagents, tier sources against anti-SEO traps, verify decisive claims in a claim ledger with confidence labels and dead-link checks, and write a report that discloses failed angles. Tool-agnostic operations (search, read-page, map-site, crawl-section, extract-structured, interact, parse-document, monitor) with a Firecrawl, then WebSearch/WebFetch, then curl fallback ladder. Not for auditing one repository (use dependency-supply-chain) or designing retrieval systems (use agentic-rag-architecture). Use when the user asks for deep or in-depth web research, a state-of-the-art survey, a sourced comparison, fact-checking, vendor/API claims checked across several sources, docs or API facts gathered into a note, or reading legwork delegated to a background agent."
 ---
 
 # Deep Web Research
@@ -18,7 +18,7 @@ Each rule has one home: this file states it, the linked reference holds the mech
 | One fact, one known page | One search or read, answer inline. |
 | Sources must agree: comparison, state of the art, vendor or API claim, a decision rests on it | This skill. |
 | Academic corpus (papers, systematic or narrative review) | This skill's collection and ledger, plus [references/academic-literature-review.md](references/academic-literature-review.md). |
-| Audit of an external repository | `oss-deep-audit`. |
+| Audit of an external repository | `dependency-supply-chain`. |
 | Designing a retrieval or RAG system | `agentic-rag-architecture`. |
 | Managing the context window and memory | `context-and-harness-engineering`. |
 | Model tier, effort, delegation, cost | `model-effort-routing` (its research caps are our default). |

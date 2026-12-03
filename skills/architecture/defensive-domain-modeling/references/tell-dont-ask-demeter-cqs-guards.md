@@ -17,7 +17,7 @@ Sources: https://martinfowler.com/bliki/TellDontAsk.html · https://www2.ccs.neu
 - Limit of this reading: the page does not list "preferred supplier" objects, and the C2 Wiki page (Nat Pryce on train wrecks versus fluent chains) could not be read: it returns only a "JavaScript required" shell to both WebFetch and curl. SKILL.md's Pryce-based exception is therefore not re-verified here (not read from source).
 
 ## Command-Query Separation (Fowler, 2005)
-Queries return a result and leave observable state alone; modifiers change state and return nothing. Fowler follows it whenever he can and accepts `pop` as an exception. Full treatment lives in `cqrs-pattern`.
+Queries return a result and leave observable state alone; modifiers change state and return nothing. Fowler follows it whenever he can and accepts `pop` as an exception. Full treatment lives in `event-driven-architecture`.
 
 ## Guard clauses (refactoring.com catalog)
 The page is only a before/after example: three nested `if/else` blocks assigning to a `result` variable become three top-level early returns (`isDead`, `isSeparated`, `isRetired`) then the normal case. No motivation or mechanics text appears there, so the "special cases first, happy path last" guidance is the common reading, not page prose.

@@ -44,7 +44,7 @@ app.use((err, req, res, _next) => {
 });
 ```
 
-Rules: handler is last in the chain (`middleware-interceptor-chain`); it must itself be exception-safe; it redacts sensitive fields before logging (`security-audit` for secret scrubbing); typed domain errors are mapped before reaching it, so only the unexpected arrives.
+Rules: handler is last in the chain (`api-design`); it must itself be exception-safe; it redacts sensitive fields before logging (`security-audit` for secret scrubbing); typed domain errors are mapped before reaching it, so only the unexpected arrives.
 
 ## Testing (own synthesis)
 

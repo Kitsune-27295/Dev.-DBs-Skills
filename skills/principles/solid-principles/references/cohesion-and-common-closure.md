@@ -18,13 +18,13 @@ Consequences (background + inference):
 - Gather classes that change together into one package or module; separate those that change at different times or for different actors.
 - Goal: a typical change request is confined to one package, so release, review and testing effort stay local.
 - It is in tension with reuse-oriented grouping (reuse wants small, independently reusable units; closure wants change-cohesive units). Weigh them by how often the code is reused externally vs. changed internally.
-- Feature-oriented layouts are a practical expression (`package-by-feature-component`, `vertical-slice-architecture`).
+- Feature-oriented layouts are a practical expression (`vertical-slice-architecture`, `vertical-slice-architecture`).
 
 Use as a heuristic, not a citation: do not attribute exact wording to any page.
 
 ## Layer vs feature grouping
 
-Owned by `package-by-feature-component`; use its decision table, and use the measurement below as the evidence.
+Owned by `vertical-slice-architecture`; use its decision table, and use the measurement below as the evidence.
 
 ## Measuring closure (author's recipe)
 

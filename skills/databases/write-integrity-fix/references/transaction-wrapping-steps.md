@@ -1,7 +1,7 @@
 # Transaction wrapping steps (block A, full procedure)
 
 
-One idea: **a transaction makes several writes behave as one, so group the writes that already exist and prove the group fails whole.** Without it, a crash between two writes leaves an order with no items or a payment with no access. Verified facts and claims not adopted: [sources.md](sources.md). Other problems have owners: two requests racing on one row is block B in SKILL.md; one event delivered twice is block C in SKILL.md; consistency across services (outbox, saga) is `saga-transactional-outbox-pattern`. Shared database rules and safety steps: `database-audit`, `fundamentals-audit`.
+One idea: **a transaction makes several writes behave as one, so group the writes that already exist and prove the group fails whole.** Without it, a crash between two writes leaves an order with no items or a payment with no access. Verified facts and claims not adopted: [sources.md](sources.md). Other problems have owners: two requests racing on one row is block B in SKILL.md; one event delivered twice is block C in SKILL.md; consistency across services (outbox, saga) is `event-driven-architecture`. Shared database rules and safety steps: `database-audit`, `fundamentals-audit`.
 
 ## 1. Find every multi-write operation
 
@@ -23,7 +23,7 @@ Put the writes, and the reads that decide the outcome, in one transaction on the
 
 ## 4. Keep external calls outside
 
-Email, payment-provider calls and webhooks go outside the transaction: a rollback cannot recall a sent email, and a slow call holds locks. Two shapes, both this skill's own practice: **commit, then call** (if the call fails, retry; the data is already correct), or **record the intent inside the transaction and send afterwards** (an outbox row; the pattern, its relay and the duplicate-delivery caveat belong to `saga-transactional-outbox-pattern`). A step the database cannot undo (money moved at a provider) is named in the report with how it is compensated, for example a refund.
+Email, payment-provider calls and webhooks go outside the transaction: a rollback cannot recall a sent email, and a slow call holds locks. Two shapes, both this skill's own practice: **commit, then call** (if the call fails, retry; the data is already correct), or **record the intent inside the transaction and send afterwards** (an outbox row; the pattern, its relay and the duplicate-delivery caveat belong to `event-driven-architecture`). A step the database cannot undo (money moved at a provider) is named in the report with how it is compensated, for example a refund.
 
 ## 5. Re-run
 

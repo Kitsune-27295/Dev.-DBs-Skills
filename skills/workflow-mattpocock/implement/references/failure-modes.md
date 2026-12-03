@@ -1,6 +1,6 @@
 # implement and implement-spec: failure modes and workarounds
 
-Read when a run ended oddly (ticket still open, wrong ticket, huge token bill, git state corrupted), when several runs share one checkout, or before using `implement-spec` on a real tracker. Source: upstream docs pages for `implement` and `implement-spec` ("Common questions"), user reports of the upstream skills. This pack differs on one point: it asks before committing (see SKILL.md), so upstream's "ends at the commit" reads here as "ends at the user-confirmed commit".
+Read when a run ended oddly (ticket still open, wrong ticket, huge token bill, git state corrupted), when several runs share one checkout, or before using `implement` on a real tracker. Source: upstream docs pages for `implement` and `implement` ("Common questions"), user reports of the upstream skills. This pack differs on one point: it asks before committing (see SKILL.md), so upstream's "ends at the commit" reads here as "ends at the user-confirmed commit".
 
 ## implement
 
@@ -10,7 +10,7 @@ Read when a run ended oddly (ticket still open, wrong ticket, huge token bill, g
 | `implement #2` works on something unrelated | `#2` resolved against another numbered list in context (a todo file, a checklist) | Pass the issue URL or `owner/repo#2`; check the title it states before work starts (this pack's SKILL already fetches the reference and asks when ambiguous) |
 | One ticket used 100k to 150k tokens | Exploration, a red-green loop per seam, a full suite and a review: over 100k for a non-trivial ticket is normal | Split the ticket (right-size it in `to-tickets`); do not raise effort |
 | Review says it cannot see the changes | `code-review` diffs `<ref>...HEAD`, which excludes uncommitted work | Interim commit first (see `code-review/references/failure-modes.md`), or review from a fresh session after committing |
-| Commits on the wrong branch, a stash vanished, an amend hit another session's commit | Several `/implement` sessions in one checkout share one index, HEAD and `refs/stash` (worktrees do not isolate `refs/stash`) | One session per checkout, or `implement-spec` (own worktree per ticket); never stash in parallel sessions |
+| Commits on the wrong branch, a stash vanished, an amend hit another session's commit | Several `/implement` sessions in one checkout share one index, HEAD and `refs/stash` (worktrees do not isolate `refs/stash`) | One session per checkout, or `implement` (own worktree per ticket); never stash in parallel sessions |
 | Code lands that you cannot yet verify | Upstream commits straight to the current branch and has no PR mode | This pack asks first: it shows the diff summary and check results; say "commit to a branch and open a PR" in the invocation when wanted |
 | The run degrades to "just write the code" | Seams are agreed by `tdd` or upstream in the spec, never inside `implement` | Name the seams in the spec or ticket before running |
 
@@ -29,4 +29,4 @@ Read when a run ended oddly (ticket still open, wrong ticket, huge token bill, g
 ## It is working if
 
 - The session restates the ticket before building; a `tdd` skill call is visible in the trace; the diff is one ticket's vertical slice.
-- For `implement-spec`: several implementers run at once when the graph allows, merges into the integration branch are fast-forwards, and the run ends on one branch with every ticket resolved.
+- For `implement`: several implementers run at once when the graph allows, merges into the integration branch are fast-forwards, and the run ends on one branch with every ticket resolved.

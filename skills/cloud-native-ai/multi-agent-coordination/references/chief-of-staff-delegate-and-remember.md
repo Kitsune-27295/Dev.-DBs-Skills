@@ -18,8 +18,8 @@ When a task plainly recurs, offer the user a recurring job for it, harness permi
 
 Some procedures live in other skills of this pack. Load the skill and follow it:
 
-- **Retro** (`retro`): run a retro on about one in five of your subagents' sessions, including those an `implement-spec` run dispatches. Pick first the ones where something went wrong. In place of retro's last step, decide yourself which candidates are worth pursuing, then pursue them.
-- **Large chunks of work**: write a spec with `to-spec`, break it into tickets with `to-tickets`, publish both to the issue tracker (after the user's confirmation), then implement them with `implement-spec`.
+- **Retro** (`retro`): run a retro on about one in five of your subagents' sessions, including those an `implement` run dispatches. Pick first the ones where something went wrong. In place of retro's last step, decide yourself which candidates are worth pursuing, then pursue them.
+- **Large chunks of work**: write a spec with `to-spec`, break it into tickets with `to-tickets`, publish both to the issue tracker (after the user's confirmation), then implement them with `implement`.
 
 ## Remember
 

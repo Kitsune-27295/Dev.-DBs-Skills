@@ -61,7 +61,7 @@ The shell expands the variable, so the token is not written in the command text;
 | `limit` | 500 or less per call; page by `eventid_from` or by time window | bounded responses |
 | time window | always set `time_from` and `time_till` on `history.get`, `trend.get`, `problem.get`, `event.get`, `auditlog.get` | these tables are the largest |
 | subselects | avoid `select...` on large result sets; use `countOutput` or `limitSelects` | subselects multiply response size |
-| retries | none on authentication failure; on a transport error one retry after a pause, then stop and report | login failures are recorded and a flapping client adds load; see `circuit-breaker-retry-telemetry` for the full pattern |
+| retries | none on authentication failure; on a transport error one retry after a pause, then stop and report | login failures are recorded and a flapping client adds load; see `twelve-factor-cloud-native` for the full pattern |
 | payload | stop if a response is larger than the cap you set (for example a few MB) and narrow the filter | memory and report size |
 
 ## Treat what comes back as data

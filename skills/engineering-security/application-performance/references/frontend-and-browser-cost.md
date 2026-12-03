@@ -65,5 +65,5 @@ Rendering many rows is both a DOM-size problem (presentation delay) and a repeat
 - Start from field data (or ask for it); reproduce the slow interaction in a throttled lab trace.
 - Split LCP into its four parts and INP into its three phases; fix the largest above-ideal part first and re-measure.
 - Look for long tasks, forced layout and large DOM before touching bundle size.
-- Check accessibility is not regressed by lazy loading or virtualization (`ui-audit`).
-- When the slow value shown is wrong or stale rather than late, hand off to `cross-layer-value-trace`.
+- Check accessibility is not regressed by lazy loading or virtualization (`frontend-design-craft`).
+- When the slow value shown is wrong or stale rather than late, hand off to `diagnosing-bugs`.

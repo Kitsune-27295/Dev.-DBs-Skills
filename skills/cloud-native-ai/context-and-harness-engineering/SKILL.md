@@ -1,6 +1,6 @@
 ---
 name: context-and-harness-engineering
-description: "Owns context engineering and harness engineering for LLM agents: the smallest high-signal context per turn, just-in-time retrieval, compaction, structured notes, sub-agent isolation, cache-safe trimming and logging, lean tool definitions, feedforward guides and feedback sensors for coding agents, and report-only audits of always-loaded context. Not for writing, testing, admitting, packaging or hosting an Agent Skill, or SKILL.md spec limits (use skill-creation-workflow), instruction-file routing (use skill-orchestrator), model and effort choice (use model-effort-routing) or RAG and agent topologies (use agentic-rag-architecture). Use when a long task outgrows the context window, a prompt cache keeps invalidating, tool definitions cost too many tokens, an agent repeats the same mistakes, you must audit what an agent loads on every turn, or you want rules injected by session hooks that survive compaction and reach subagents."
+description: "Owns context engineering, harness engineering, and agent operations: minimal high-signal context per turn, JIT retrieval, compaction, sub-agent isolation, cache-safe trimming/logging, prompt caching strategy (prefix layout, tenant key scoping, hit-rate measurement), lean tool definitions, feedforward guides and feedback sensors, always-loaded context audits, transcript cost reports, read-only codebase automation recommendations, and reversible agent-config migrations. Not for authoring/packaging skills or SKILL.md spec limits (use skill-creation-workflow), instruction-file routing (use skill-orchestrator), model/effort choice (use model-effort-routing), or RAG/agent topologies (use agentic-rag-architecture). Use when tasks outgrow context, prompt caches miss or invalidate, tools burn tokens, agents repeat mistakes, or you need a context audit, transcript cost report, automation recommendation, session hook, or config migration."
 ---
 
 # Context & Harness Engineering
@@ -9,15 +9,19 @@ One idea: **model attention is a finite resource and recall degrades as the wind
 
 > **Scope boundary:** runtime LLM application topologies (workflows vs agents, hybrid RAG, tool ergonomics at application level): `agentic-rag-architecture`. Writing, testing, packaging, admitting or hosting a skill and every SKILL.md spec number: `skill-creation-workflow`. Instruction-file routing: `skill-orchestrator`. Model, effort and spend levers: `model-effort-routing`.
 
-## Use cases
+## Modes and use cases
 
-| Task or symptom | Go to |
+| Task or symptom | Go to / read when |
 |---|---|
-| "Context fills up on long tasks" / "agent forgets earlier decisions" | Section 2 and the long-horizon reference |
-| "Our prompt cache keeps getting invalidated" / code that trims or logs context | Cache-safe block and reference |
-| "Tool definitions eat the first turn" / "trim this tool schema" | Tool-definition reference |
-| "The agent keeps repeating the same mistake" / "what checks should run after it edits" | Section 3 (guides and sensors) |
-| "What do we load on every turn, and what should go?" | Context-stack audit reference |
+| "Context fills up on long tasks" / "agent forgets earlier decisions" | Section 2 + [references/long-horizon-context-strategies.md](references/long-horizon-context-strategies.md) (read when a task outgrows one window) |
+| "Our prompt cache keeps invalidating" / code trims or logs context | Section 2 cache-safe block + [references/cache-safe-context-handling.md](references/cache-safe-context-handling.md) (read when code mutates or logs context) |
+| "Design prompt caching, cut repeated prompt spend, estimate cache hit rate" | Section 5 + [references/mode-prompt-caching-strategy.md](references/mode-prompt-caching-strategy.md) (read when laying out prefixes, scoping cache keys, or measuring cache hits) |
+| "Tool definitions eat the first turn" / "trim this tool schema" | [references/tool-definition-context-economy.md](references/tool-definition-context-economy.md) (read when writing or trimming tool definitions) |
+| "The agent keeps repeating the same mistake" / "what checks after edits" | Section 3 + [references/harness-guides-sensors-and-steering.md](references/harness-guides-sensors-and-steering.md) (read when designing guides and sensors) |
+| "What do we load on every turn, and what should go?" | Section 4 + [references/context-stack-audit-report.md](references/context-stack-audit-report.md) (read when auditing always-loaded context) |
+| "How much did our agent sessions cost from transcripts?" | Section 5 + [references/mode-agent-cost-report.md](references/mode-agent-cost-report.md) (read when computing token/dollar reports from session logs) |
+| "What hooks, skills, subagents or MCPs should this repo add?" | Section 5 + [references/mode-codebase-automation-recommender.md](references/mode-codebase-automation-recommender.md) (read when scanning a repo to recommend automations without installing) |
+| "Migrate Claude/Cursor/Codex/Gemini agent configs to another tool" | Section 5 + [references/mode-agent-config-migration.md](references/mode-agent-config-migration.md) (read when discovering, planning, and exporting a reversible config bundle) |
 | "How do skills fit the context budget?" | Section 1 (pointer only) |
 
 ## 1. Skills as a context mechanism (pointer only)
@@ -60,6 +64,13 @@ Operating rules (full text: [references/harness-guides-sensors-and-steering.md](
 
 To audit what an agent loads on every turn (instruction files, auto-loaded memory, hook-injected rules, skill metadata, tool definitions): rank by token cost, classify risk, report the delta against the previous report and change nothing. Procedure and report shape: [references/context-stack-audit-report.md](references/context-stack-audit-report.md) (read when asked to audit always-loaded context). Governance of the instruction files themselves: `skill-orchestrator`. A question of the kind "how much context is left?" is answered only with the harness's own native command, without reading files or running tools; a static estimated audit is run only on explicit request.
 
+## 5. Operational modes (prompt caching, cost reports, automation advice, config migration)
+
+- **Prompt caching strategy:** put stable bytes first (`tools -> system -> messages`) and volatile data last; scope custom cache keys per tenant with authorization checked before reuse; never pad to reach minimum length; report measured hit rates. Full playbook: [references/mode-prompt-caching-strategy.md](references/mode-prompt-caching-strategy.md).
+- **Agent cost report:** parse session JSONL transcripts, deduplicate by `(message.id, requestId)`, price cache reads/writes separately against a dated price table, and tag every figure (`Measured`, `ESTIMATED`, `Billed`, `Extrapolated`, `Unavailable` — never `$0`). Method: [references/mode-agent-cost-report.md](references/mode-agent-cost-report.md).
+- **Codebase automation recommender:** read-only bounded scan of the repo and existing machine surface; recommend at most two items per type (preferring hooks -> instruction rules -> skills -> subagents -> MCP servers) with file evidence and rejected items, installing nothing. Procedure: [references/mode-codebase-automation-recommender.md](references/mode-codebase-automation-recommender.md).
+- **Agent config migration:** read-only discovery across tools, reviewed plan before writing, and a removable new bundle in the target directory — never editing sources, never printing secrets, and reporting every unmigrated item. Workflow: [references/mode-agent-config-migration.md](references/mode-agent-config-migration.md).
+
 ## Mistakes to Catch
 
 - **Bloated always-on context:** a vague description or an oversized always-loaded file puts detail nobody needs into every turn and dilutes the task.
@@ -78,6 +89,10 @@ To audit what an agent loads on every turn (instruction files, auto-loaded memor
 
 ## Deep references
 
+- [Prompt Caching Strategy](references/mode-prompt-caching-strategy.md): read when laying out cacheable prefixes, scoping tenant cache keys, estimating savings, or diagnosing cache misses.
+- [Agent Cost Report](references/mode-agent-cost-report.md): read when calculating token usage and dated-price cost estimates from agent session transcripts.
+- [Codebase Automation Recommender](references/mode-codebase-automation-recommender.md): read when scanning a repo read-only to recommend hooks, instruction rules, skills, subagents, or MCP servers without installing anything.
+- [Agent Config Migration](references/mode-agent-config-migration.md): read when migrating instructions, skills, MCP servers, commands, rules, or subagents between coding agents as a reversible bundle.
 - [Long-Horizon Context Strategies](references/long-horizon-context-strategies.md): read when a task outgrows one window: compaction, notes, sub-agents, just-in-time retrieval.
 - [Cache-Safe Context Handling](references/cache-safe-context-handling.md): read when code trims, rewrites or logs context for a model: prefix stability, volatile-content detection, reversible compaction, logging rules.
 - [Tool Definition Context Economy](references/tool-definition-context-economy.md): read when writing or trimming tool definitions: minimal context, rules on the parameter, bounded outputs, first-turn token measurement.
@@ -86,3 +101,13 @@ To audit what an agent loads on every turn (instruction files, auto-loaded memor
 - [Always-On Rule Injection Hooks](references/always-on-rule-injection-hooks.md): read when designing or debugging session, prompt and subagent hooks that keep a ruleset active: level switching, compaction survival, subagent reach, fail-open stdin, per-project state, injection-safe paths.
 - [Trigger Evals](references/trigger-evals.md): should-trigger and near-miss prompts for this skill's description.
 - [Sources](references/sources.md): every URL with retrieved status, reading limits and claims not adopted.
+- [references/breakdowns-and-honest-limits.md](references/breakdowns-and-honest-limits.md) — read when you need Breakdowns and Honest Limits.
+- [references/config-surfaces-by-agent.md](references/config-surfaces-by-agent.md) — read when you need Configuration Surfaces by Agent.
+- [references/harness-install-matrix.md](references/harness-install-matrix.md) — read when you need Harness Install Matrix (skills folders, frontmatter, hooks, subagents).
+- [references/mapping-and-lossy-conversions.md](references/mapping-and-lossy-conversions.md) — read when you need Mapping and Lossy Conversions.
+- [references/per-host-hook-contracts.md](references/per-host-hook-contracts.md) — read when you need Per-host hook contracts and the always-on tier table.
+- [references/prefix-diagnosis-and-estimate.md](references/prefix-diagnosis-and-estimate.md) — read when you need Prefix Diagnosis and Offline Estimate.
+- [references/pricing-and-estimate-labeling.md](references/pricing-and-estimate-labeling.md) — read when you need Pricing and Estimate Labeling.
+- [references/safe-migration-procedure.md](references/safe-migration-procedure.md) — read when you need Safe Migration Procedure.
+- [references/signals-to-recommendations.md](references/signals-to-recommendations.md) — read when you need Signals to Recommendations.
+- [references/transcript-usage-accounting.md](references/transcript-usage-accounting.md) — read when you need Transcript Usage Accounting.

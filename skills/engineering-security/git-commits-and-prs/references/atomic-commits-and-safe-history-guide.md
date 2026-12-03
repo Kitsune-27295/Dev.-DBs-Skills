@@ -3,7 +3,7 @@
 
 One idea: a commit is the unit of **review, revert, bisect and blame**, so each one should be a single logical change that builds and passes tests, with a message that tells the future reader **why**. History may be polished only while it is private; once shared, it is append-only. Sources and claims: [sources.md](sources.md).
 
-Boundaries: reviewing someone's diff is `code-review`; PR title and body are `git-commits-and-prs` (PR block); acting on reviewer comments is `receiving-code-review`; the consent card for destructive operations is `ops-safety`; the red/green/refactor cadence that produces commits is `tdd`; running a ticket end to end is `implement`; multi-step breaking migrations are `parallel-change-expand-contract` (this skill only says each step is its own commit); recording architecture decisions is `adr-architecture`; deep secret/exposure audits are `security-audit` and `database-audit`; schema rollout across environments is `database-audit`; trust boundaries in code are `never-trust-the-client`.
+Boundaries: reviewing someone's diff is `code-review`; PR title and body are `git-commits-and-prs` (PR block); acting on reviewer comments is `receiving-code-review`; the consent card for destructive operations is `ops-safety`; the red/green/refactor cadence that produces commits is `tdd`; running a ticket end to end is `implement`; multi-step breaking migrations are `twelve-factor-cloud-native` (this skill only says each step is its own commit); recording architecture decisions is `arc42-api-contracts-architecture`; deep secret/exposure audits are `security-audit` and `database-audit`; schema rollout across environments is `database-audit`; trust boundaries in code are `never-trust-the-client`.
 
 ---
 

@@ -108,5 +108,5 @@ This runs through the new pre-commit hooks: a good smoke test that everything wo
 ## Related skills in this pack
 
 - `git-commits-and-prs` for what a good commit looks like once the hook runs.
-- `verification-loop` and `testing-pyramid-and-shapes` for deciding what belongs in the commit-time test run.
+- `verification-loop` and `ci-test-reliability` for deciding what belongs in the commit-time test run.
 - `git-guardrails-claude-code` to stop the agent from bypassing or force-pushing around hooks.

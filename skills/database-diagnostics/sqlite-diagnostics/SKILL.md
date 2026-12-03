@@ -1,6 +1,6 @@
 ---
 name: sqlite-diagnostics
-description: Use when a SQLite file must be checked, audited, shrunk or debugged without changing it - corrupted, locked, bloated, orphan rows, PRAGMA integrity_check, or an app using SQLite in production. Runs 19 ready read-only SELECT scripts (version, journal mode, size and free space, integrity, foreign keys, schema risks, statistics), tested on SQLite 3.49 and 3.53. Not for slow-query tuning (database-audit), fixing constraints (database-audit), backups (database-audit) or other engines.
+description: "Read-only health check for a SQLite file using 19 ready SELECT scripts (version, journal mode, size and free space, integrity, foreign keys, schema risks, statistics), tested on SQLite 3.49 and 3.53. Not for slow-query tuning (database-audit), fixing constraints (database-audit), backups (database-audit) or other engines. Use when a SQLite file must be checked, audited, shrunk or debugged without changing it - corrupted, locked, bloated, orphan rows, PRAGMA integrity_check, or an app using SQLite in production."
 ---
 
 # SQLite diagnostics

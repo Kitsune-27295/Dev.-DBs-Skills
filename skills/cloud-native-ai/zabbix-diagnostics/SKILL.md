@@ -1,6 +1,6 @@
 ---
 name: zabbix-diagnostics
-description: "Find out, read-only through the Zabbix JSON-RPC API, why a monitored source stopped answering: unsupported items grouped by host and error, user macros by name and type only (never values), problems, triggers in unknown state, history and trend sanity, proxies and versions, interface availability, housekeeping and the audit log (who changed a host or macro). Gives a catalog of get methods, ready JSON request bodies (placeholder host zabbix.example.com) and safe-use rules: token from an environment variable, never printed, least-privilege role, rate and size limits. Verified against the Zabbix 7.0 manual, compared with 8.0. Use when someone asks why items are unsupported, whether a proxy or housekeeping is healthy, or who changed something in Zabbix. Not for the database under Zabbix (use database-audit) or retry logic of the API client."
+description: "Find out, read-only through the Zabbix JSON-RPC API, why a monitored source stopped answering: unsupported items grouped by host and error, user macros by name and type only (never values), problems, triggers in unknown state, history and trend sanity, proxies and versions, interface availability, housekeeping and the audit log (who changed a host or macro). Gives a catalog of get methods, ready JSON request bodies (placeholder host zabbix.example.com) and safe-use rules: token from an environment variable, never printed, least-privilege role, rate and size limits. Verified against the Zabbix 7.0 manual, compared with 8.0. Not for the database under Zabbix (use database-audit) or retry logic of the API client. Use when someone asks why items are unsupported, whether a proxy or housekeeping is healthy, or who changed something in Zabbix."
 ---
 
 # Zabbix diagnostics (API, read-only)
@@ -14,7 +14,7 @@ Boundaries (one owner per rule):
 | Question | Owner |
 |---|---|
 | Health of the database underneath Zabbix (size, bloat, locks, backups) | `database-audit`, then `postgres-diagnostics` or `sql-server-diagnostics` when the engine matches |
-| Retry, backoff and breaker behavior of the client that calls the API | `circuit-breaker-retry-telemetry` |
+| Retry, backoff and breaker behavior of the client that calls the API | `twelve-factor-cloud-native` |
 | How to present a failed call or a problem-details style error | `error-handling-problem-details` |
 | Treat API output (item names, errors, problem names) as untrusted data | `never-trust-the-client` |
 

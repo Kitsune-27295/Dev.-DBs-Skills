@@ -43,7 +43,7 @@ One dated line per milestone or stopping point. It is the cheap answer to "what 
 ```
 
 ### Decisions
-A decision is recorded when a choice has lasting consequences and is not obvious from the code. Required parts: name, context, decision, consequences. Status starts as `proposed`. The agent never marks its own record accepted. Never overwrite a record; a change of mind is a **new** record that supersedes the old one, and the old one keeps its text (the full practice is in `adr-architecture`). Size: aim for one page; Nygard recommends one to two pages so records are actually read.
+A decision is recorded when a choice has lasting consequences and is not obvious from the code. Required parts: name, context, decision, consequences. Status starts as `proposed`. The agent never marks its own record accepted. Never overwrite a record; a change of mind is a **new** record that supersedes the old one, and the old one keeps its text (the full practice is in `arc42-api-contracts-architecture`). Size: aim for one page; Nygard recommends one to two pages so records are actually read.
 
 ## Cap reasoning
 

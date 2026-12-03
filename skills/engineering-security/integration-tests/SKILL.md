@@ -1,6 +1,6 @@
 ---
 name: integration-tests
-description: "Put tests on the flows that must not break (signup, login, checkout, payment webhooks, anything touching money, permissions or another user's data) as route-level integration tests against a real test database, from behavior sentences the human approves before any code. Also owns the test golden rule: never delete, skip or loosen a test to make it pass. Not for red-green-refactor on a new feature (`tdd`), browser suites (`playwright-qa-orchestrator`), flaky CI (`ci-test-reliability`) or choosing the suite mix (`testing-pyramid-and-shapes`). Use when an app has no tests on critical flows, an AI change broke something far away, or you must pick which flows to cover."
+description: "Put tests on the flows that must not break (signup, login, checkout, payment webhooks, anything touching money, permissions or another user's data) as route-level integration tests against a real test database, from behavior sentences the human approves before any code. Also owns the test golden rule: never delete, skip or loosen a test to make it pass. Not for red-green-refactor on a new feature (`tdd`), browser suites (`playwright-qa-orchestrator`), flaky CI (`ci-test-reliability`) or choosing the suite mix (`ci-test-reliability`). Use when an app has no tests on critical flows, an AI change broke something far away, or you must pick which flows to cover."
 ---
 
 # Integration tests

@@ -7,7 +7,7 @@ description: "Keep durable, trustworthy memory for coding agents across sessions
 
 One idea: a session is disposable and the next one starts blind, so leave the **smallest durable trace that lets a stranger continue** (few short capped entries, read first, written last, never a transcript), and **decide trust at use time, not at write time**: a note true when written can go stale while still sounding confident, so each claim carries when it was last verified and a periodic sweep re-checks the cheap ones. Sources and claims: [references/sources.md](references/sources.md).
 
-Boundary: this skill owns the session flow and the truth of stored claims. The always-loaded instruction layer (CLAUDE.md, AGENTS.md, auto-memory limits) is `skill-orchestrator`. Context-window techniques and cache-safe handling of memory text and logs: `context-and-harness-engineering` (see `cache-safe-context-handling`). Decision-record form and supersede-not-delete: `adr-architecture`. One owner per fact: `ssot-and-dry`. Checking claims with evidence generally: `verification-loop`. Model/effort choices: `model-effort-routing`.
+Boundary: this skill owns the session flow and the truth of stored claims. The always-loaded instruction layer (CLAUDE.md, AGENTS.md, auto-memory limits) is `skill-orchestrator`. Context-window techniques and cache-safe handling of memory text and logs: `context-and-harness-engineering` (see `cache-safe-context-handling`). Decision-record form and supersede-not-delete: `arc42-api-contracts-architecture`. One owner per fact: `ssot-and-dry`. Checking claims with evidence generally: `verification-loop`. Model/effort choices: `model-effort-routing`.
 
 `handoff` (workflow-mattpocock) is a one-off summary of the current conversation for whoever picks it up now; this skill applies when the trace must outlive sessions (channels, append-only record, consumed marks) or when stored claims need checking.
 
@@ -163,7 +163,7 @@ No stamp = **unverified**: medium at best; re-check before acting on it in anyth
 
 ## 8. Supersede, archive, never delete; contradictions and staleness
 
-- **Supersede:** a new entry states the current truth and names the old; the old keeps its text with `status: superseded` and `superseded_by` (decision-record practice, `adr-architecture`).
+- **Supersede:** a new entry states the current truth and names the old; the old keeps its text with `status: superseded` and `superseded_by` (decision-record practice, `arc42-api-contracts-architecture`).
 - **Archive:** move to an archive location, readable and restorable, after the user confirms; out of the always-loaded path, not gone.
 - **Delete:** only on explicit user request, and still recorded in the report.
 - Never rewrite an entry's voice or restructure during a sweep. An index pointing at renamed or missing files: fix the index.

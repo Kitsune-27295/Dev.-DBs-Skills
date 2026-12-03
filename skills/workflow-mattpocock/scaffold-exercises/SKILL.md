@@ -1,6 +1,6 @@
 ---
 name: scaffold-exercises
-description: "Creates exercise directory structures for AI Hero style course repos (sections, exercises, problem, solution and explainer folders with readmes) that pass the course linter, and renames or moves them with git mv. Not for planning the course content itself (use `grilling` or `to-spec`) nor for generic repository layout (use `repository-root-monorepo-architecture`). Use when the user wants to scaffold exercises, create exercise stubs from a plan, or set up a new course section."
+description: "Creates exercise directory structures for AI Hero style course repos (sections, exercises, problem, solution and explainer folders with readmes) that pass the course linter, and renames or moves them with git mv. Not for planning the course content itself (use `grilling` or `to-spec`) nor for generic repository layout (use `vertical-slice-architecture`). Use when the user wants to scaffold exercises, create exercise stubs from a plan, or set up a new course section."
 ---
 
 # Scaffold Exercises

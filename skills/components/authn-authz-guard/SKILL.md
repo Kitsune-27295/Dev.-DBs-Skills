@@ -7,7 +7,7 @@ description: "Decide who a caller is, whether the session or token still proves 
 
 One idea: **identity, session and permission decisions are three separate mechanisms, each enforced once, centrally, on the server, and denied by default.** Authentication proves who; the session or token carries that proof; authorization decides what that subject may do to this specific object on every request. Sources and retrieval status: [references/sources.md](references/sources.md).
 
-Boundary: this skill owns identity, session, token and permission-decision mechanics. Generic threat review and secure-coding checklists belong to `security-audit`; "never accept client-supplied trust" belongs to `never-trust-the-client`; row-level database policies belong to `database-audit`. Where requests are routed or gateways terminate TLS, see `api-gateway-reverse-proxy` and `middleware-interceptor-chain`; throttling belongs to `rate-limiter-throttler`; input shape checks to `validator-input-parser`; error body shape to `error-handling-problem-details`.
+Boundary: this skill owns identity, session, token and permission-decision mechanics. Generic threat review and secure-coding checklists belong to `security-audit`; "never accept client-supplied trust" belongs to `never-trust-the-client`; row-level database policies belong to `database-audit`. Where requests are routed or gateways terminate TLS, see `api-design` and `api-design`; throttling belongs to `api-design`; input shape checks to `validator-input-parser`; error body shape to `error-handling-problem-details`.
 
 ---
 
@@ -74,7 +74,7 @@ Details: [authorization models](references/authorization-models-and-enforcement.
 
 ## 6. Placement in the Architecture
 
-- Authentication and coarse authorization at the edge or middleware; fine-grained, resource-aware decisions in the application/domain layer where the aggregate is loaded (`hexagonal-architecture`, `clean-architecture`). A gateway check alone does not protect internal callers.
+- Authentication and coarse authorization at the edge or middleware; fine-grained, resource-aware decisions in the application/domain layer where the aggregate is loaded (`clean-architecture`, `clean-architecture`). A gateway check alone does not protect internal callers.
 - Services receive a verified principal (claims) from the edge, then still enforce their own object checks.
 - Authorization policy is a port: domain asks `allows(subject, action, resource)`; adapters supply RBAC/ABAC/ReBAC.
 

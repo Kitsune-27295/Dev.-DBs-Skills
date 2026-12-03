@@ -7,7 +7,7 @@ description: Wire dependency-cruiser into a TypeScript repo so each package is a
 
 Make every package in this repo a **deep module**: a lot of behavior behind a small interface. A package's public surface is its **entry points** (the files at the package root), and everything in its subfolders is hidden. This skill installs [dependency-cruiser](https://github.com/sverweij/dependency-cruiser) and the rules that make the entry points the only way in, then proves the rules bite. Provenance and local changes: [references/sources.md](references/sources.md). Upstream marks this skill as in progress and user-invoked: run it only when the user asks.
 
-For the vocabulary (deep module, interface, seam, depth), load `codebase-design` and use its language throughout. For the folder convention itself, see `package-by-feature-component`.
+For the vocabulary (deep module, interface, seam, depth), load `codebase-design` and use its language throughout. For the folder convention itself, see `vertical-slice-architecture`.
 
 ## 1. The shape this enforces
 
@@ -115,7 +115,7 @@ Then add a **context pointer** to it from the repo's agent-instructions file (`C
 
 ## Related skills in this pack
 
-- `codebase-design` (deep modules, seams) and `package-by-feature-component` (folder layout).
-- `monolith-architecture` and `hexagonal-architecture` for layering rules to fill in the config stub.
+- `codebase-design` (deep modules, seams) and `vertical-slice-architecture` (folder layout).
+- `monolith-architecture` and `clean-architecture` for layering rules to fill in the config stub.
 - `solid-principles` for wiring packages together.
 - `tdd` for testing through the public interface.

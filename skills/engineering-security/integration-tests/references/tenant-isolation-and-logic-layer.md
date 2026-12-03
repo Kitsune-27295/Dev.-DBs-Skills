@@ -21,7 +21,7 @@ Also test writes: B updating or deleting A's row must change nothing (count the 
 
 ## If you need the database to test arithmetic, the logic is in the wrong layer
 
-Totals, discounts, tax, state transitions and similar rules are pure computations. If the only way to test one is to start a database, the rule is entangled with data access. Move it into a function that takes values and returns values, and test it directly, fast and with many cases. Fowler's layering note makes the point by implication: module boundaries are seams for testing, domain logic is easier to test than UI code, and doubles around the slow data layer keep domain tests fast. Then keep few integration tests for the wiring and the policies, which only a real database can prove (`testing-pyramid-and-shapes`).
+Totals, discounts, tax, state transitions and similar rules are pure computations. If the only way to test one is to start a database, the rule is entangled with data access. Move it into a function that takes values and returns values, and test it directly, fast and with many cases. Fowler's layering note makes the point by implication: module boundaries are seams for testing, domain logic is easier to test than UI code, and doubles around the slow data layer keep domain tests fast. Then keep few integration tests for the wiring and the policies, which only a real database can prove (`ci-test-reliability`).
 
 ## How an agent should apply this
 

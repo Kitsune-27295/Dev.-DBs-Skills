@@ -36,11 +36,11 @@ The Google SRE chapter on emergency response gives three cases where well-intend
 2. **Canary every change, however low the risk.** A change judged low risk got a lighter canary and a rare input combination crashed a fleet. The gate asks "what is the smallest first step?" for this reason.
 3. **Sanity checks in automation.** A decommission automation took an empty lookup result as "no filter" and queued machines across many sites for disk erasure. Guards that would have caught it: refuse an empty or unexpectedly large target set; require the count to match an expectation; cap how many items one run can touch; make a retry of a partly failed operation idempotent. If an agent writes or runs a loop over query results, add these checks before the destructive step.
 
-The chapter also stresses calm and escalation: bring more people in, resolve the immediate issue first, and afterwards write it up. That is the hand-off from this skill to `incident-handling`.
+The chapter also stresses calm and escalation: bring more people in, resolve the immediate issue first, and afterwards write it up. That is the hand-off from this skill to `diagnosing-bugs`.
 
 ## A note on rollback planning guidance from cloud providers
 
-Cloud well-architected guides list "plan for unsuccessful changes" as a standard practice: every production change has a defined way back, rollback is automated and tested, and schema changes are made backward compatible so that application rollback does not require undoing data changes. The page body could not be read in this authoring pass (see Reading limits), so treat that as general practice and not as a quotation. The schema-compatibility technique is covered in `parallel-change-expand-contract`.
+Cloud well-architected guides list "plan for unsuccessful changes" as a standard practice: every production change has a defined way back, rollback is automated and tested, and schema changes are made backward compatible so that application rollback does not require undoing data changes. The page body could not be read in this authoring pass (see Reading limits), so treat that as general practice and not as a quotation. The schema-compatibility technique is covered in `twelve-factor-cloud-native`.
 
 ## How an agent should apply this
 

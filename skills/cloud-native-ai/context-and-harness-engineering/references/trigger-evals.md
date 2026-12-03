@@ -30,3 +30,94 @@ Should trigger:
 
 Near miss:
 7. "Add a hook that blocks the commit when the message contains filler phrases." [text-quality-gate]
+
+---
+
+## Merged from `prompt-caching-strategy` (2026-12-03)
+
+# Trigger Evals: prompt-caching-strategy
+
+Last verified 2026-12-01. Check the description against these before editing it. Held-out near-misses are marked.
+
+## Should trigger
+
+1. "My Claude app spends too much on the same system prompt every request." -> `prompt-caching-strategy`
+2. "Why am I getting no cache hits? The usage shows zero cache read tokens." -> `prompt-caching-strategy`
+3. "Estimate the saving before I turn prompt caching on." -> `prompt-caching-strategy`
+4. "Where should the timestamp go so my cached prefix stays stable?" -> `prompt-caching-strategy`
+
+## Near misses (another skill owns it)
+
+1. "Add a Redis cache in front of this product query with a TTL." -> `caching-strategies`
+2. "Should this task use the small model with low effort?" -> `model-effort-routing`
+3. "How much did my Claude Code sessions cost this week?" -> `agent-cost-report`
+4. (held out) "Our compaction code rewrites old messages and the cache keeps missing." -> `context-and-harness-engineering`
+5. (held out) "Set Cache-Control and ETag headers for this API." -> `caching-strategies`
+
+---
+
+## Merged from `agent-cost-report` (2026-12-03)
+
+# Trigger Evals: agent-cost-report
+
+Last verified 2026-11-27. Check the description against these before editing it.
+
+## Should trigger
+
+1. "How much did my Claude Code sessions cost last week? I only have the local transcripts." -> `agent-cost-report`
+2. "My estimate from the logs is $40 but the console shows $52; help me reconcile." -> `agent-cost-report`
+3. "Write a small script that prices cache reads and 1-hour cache writes from the JSONL usage fields." -> `agent-cost-report`
+
+## Near misses (another skill owns it)
+
+1. "Which model and effort should my subagents use to cut cost?" -> `model-effort-routing`
+2. "My CLAUDE.md is huge; how do I shrink what loads each session?" -> `context-and-harness-engineering`
+3. "Design a cache layer for my API's database reads." -> `caching-strategies`
+
+---
+
+## Merged from `codebase-automation-recommender` (2026-12-03)
+
+# Trigger Evals: codebase-automation-recommender
+
+Last verified 2026-11-30. Check the description against these before editing it.
+
+## Should trigger
+
+1. "Look at this repo and tell me which hooks and MCP servers would actually help; do not install anything." -> `codebase-automation-recommender`
+2. "What automation should this Django project have for Claude Code?" -> `codebase-automation-recommender`
+3. "Audit my project setup and recommend skills and subagents for it, with the cost of each." -> `codebase-automation-recommender`
+
+## Near misses (another skill owns it)
+
+1. "Move my Cursor rules and MCP servers to Claude Code." -> `agent-config-migration`
+2. "Write a new skill for our release process." -> `skill-creation-workflow`
+3. "Which of these installed skills apply to this task, and what goes in CLAUDE.md?" -> `skill-orchestrator`
+
+---
+
+## Merged from `agent-config-migration` (2026-12-03)
+
+# Trigger Evals: agent-config-migration
+
+Last verified 2026-11-27. Check the description against these before editing it.
+
+## Should trigger
+
+1. "I'm switching from Cursor to Claude Code; move my rules and MCP servers over without losing anything." -> `agent-config-migration`
+2. "Write an import command that reads another agent's config and creates a removable bundle." -> `agent-config-migration`
+3. "Convert my .mcp.json servers into Codex config.toml tables." -> `agent-config-migration`
+
+## Near misses (another skill owns it)
+
+1. "Which rules should live in CLAUDE.md and which should be hooks?" -> `skill-orchestrator`
+2. "Restructure my SKILL.md so it loads lean." -> `skill-creation-workflow`
+3. "Create a new skill from scratch for our release process." -> `skill-creation-workflow`
+
+## Added 2026-12-02 (per-host hook contracts; not run against a host)
+
+Should trigger:
+4. "I'm moving from Cursor to Goose: which of my hooks survive, and where does Goose read always-on rules?" -> `agent-config-migration`
+
+Near miss:
+4. "Which of these rules should be hooks instead of CLAUDE.md lines?" -> `skill-orchestrator`

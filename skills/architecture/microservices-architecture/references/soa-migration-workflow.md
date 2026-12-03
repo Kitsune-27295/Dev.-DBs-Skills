@@ -24,19 +24,19 @@ One idea: both SOA and Microservices decompose software into network-accessible 
 4. **Trade Reuse for Decoupling consciously:** In SOA, sharing a single `CustomerEntityService` across 15 applications saves code duplication but means every change requires a 15-team committee and synchronous cross-system calls. In Microservices, replicate the subset of data each Bounded Context needs via **Event-Carried State Transfer** (`event-driven-architecture`) so services stay autonomous.
 5. **Migrate from SOA to Microservices incrementally (Strangler Fig + Anti-Corruption Layer):**
    - Do not rewrite an entire ESB/SOA estate in one big bang.
-   - Wrap legacy SOA/ESB endpoints behind an **Anti-Corruption Layer (ACL)** (`dto-mapper-anti-corruption-layer`) so new Bounded Contexts are not polluted by legacy canonical schemas. Strangler Application and ACL are Richardson's refactoring patterns; applying them to an ESB estate is agent inference, since IBM and AWS give no migration path.
+   - Wrap legacy SOA/ESB endpoints behind an **Anti-Corruption Layer (ACL)** (`validator-input-parser`) so new Bounded Contexts are not polluted by legacy canonical schemas. Strangler Application and ACL are Richardson's refactoring patterns; applying them to an ESB estate is agent inference, since IBM and AWS give no migration path.
    - Untangle the **Shared SOA Database** first (split schemas by Bounded Context) before splitting runtime services.
 
 ## Evaluation and migration workflow
 
 1. **Audit the current service estate against the 6 dimensions above:** Identify whether your "microservices" are actually coarse-grained SOA services sharing one database or blocked on a central integration team.
 2. **Isolate the Canonical Schema trap:** apply rules 1 and 5 (per-context contracts behind an ACL).
-3. **Extract business orchestration out of the ESB:** Move workflow state machines out of the transport bus into domain-owned **Saga Orchestrators** (`saga-transactional-outbox-pattern`) or application services wrapped in code-level tests.
+3. **Extract business orchestration out of the ESB:** Move workflow state machines out of the transport bus into domain-owned **Saga Orchestrators** (`event-driven-architecture`) or application services wrapped in code-level tests.
 4. **Decouple shared databases:** apply rule 5 (single-service table ownership; cross-boundary data via versioned APIs or domain events).
 
 ## Testing strategy
 
-For an SOA integration estate, test protocol mediation, schema validation, ACL translation and ESB fault isolation, so one slow legacy backend does not stall the rest (agent inference). For a microservices estate, see `microservices-architecture` and `testing-pyramid-and-shapes`.
+For an SOA integration estate, test protocol mediation, schema validation, ACL translation and ESB fault isolation, so one slow legacy backend does not stall the rest (agent inference). For a microservices estate, see `microservices-architecture` and `ci-test-reliability`.
 
 ## When each earns its keep
 

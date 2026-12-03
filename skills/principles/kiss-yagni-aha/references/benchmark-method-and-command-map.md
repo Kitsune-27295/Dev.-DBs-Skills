@@ -80,10 +80,10 @@ The vendor's commands are slash-command plumbing for an always-on session mode. 
 | Vendor command | Idea | Where it lives here |
 |---|---|---|
 | `/ponytail` with a level argument (lite, full, ultra, off) | Always-on mode and pushback level | Levels only, in [the ledger reference](shortcut-debt-ledger-and-levels.md) section 3; no persistent mode |
-| `/ponytail-review` | Review a diff: logic, safety, load, tests, speed, lean | `code-review` for the diff; lean lens in `simplification-audit` (review and repo-audit procedures) |
-| `/ponytail-audit` | Whole-repo quality audit, ranked | `simplification-audit` (same reference, whole-repo order) |
+| `/ponytail-review` | Review a diff: logic, safety, load, tests, speed, lean | `code-review` for the diff; lean lens in `clean-code-for-agents` (review and repo-audit procedures) |
+| `/ponytail-audit` | Whole-repo quality audit, ranked | `clean-code-for-agents` (same reference, whole-repo order) |
 | `/ponytail-debt` | Harvest `shortcut:` comments into a ledger | [Ledger procedure](shortcut-debt-ledger-and-levels.md) section 2 |
 | `/ponytail-gain` | Show benchmark averages as a scoreboard | Not ported; section 3 point 10 keeps its honesty rule |
 | `/ponytail-help` | Reference card | This table |
 
-To build such a harness yourself (selftest with good and bad references, offline rescore, contamination proof, blind judge), see `benchmark-optimization-loop`, reference `ab-harness-build-rules.md`.
+To build such a harness yourself (selftest with good and bad references, offline rescore, contamination proof, blind judge), see `application-performance`, reference `ab-harness-build-rules.md`.

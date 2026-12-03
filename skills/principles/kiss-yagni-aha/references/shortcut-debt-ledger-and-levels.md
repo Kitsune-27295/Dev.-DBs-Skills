@@ -30,7 +30,7 @@ Use when asked "what did we defer", "list the shortcuts", or before a release or
 4. **Rank.** Order rows so the likeliest-to-bite come first: limit already reached or close (check real load or data size where visible), then rows with no trigger, then the rest. Tag a row `no-trigger` when the comment names no upgrade condition.
 5. **Report.** One line per row: `<file>:<line>, what was simplified. limit: <...>. upgrade: <...>.` End with `<N> markers, <M> with no trigger.` or, if none, `No shortcut debt.`
 
-Boundary: this lists deliberate deferrals. Finding code that can be deleted, with consumer evidence, is `simplification-audit`; ranking by business value is a planning task, not this one.
+Boundary: this lists deliberate deferrals. Finding code that can be deleted, with consumer evidence, is `clean-code-for-agents`; ranking by business value is a planning task, not this one.
 
 ## 3. Pushback levels (how hard to challenge scope)
 

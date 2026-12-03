@@ -12,7 +12,7 @@ Use only when someone asked for a release decision on a PR or build. Run it in P
 |---|---|---|
 | Critical journeys | the P1 rows of the plan, run once (SCOPE) | any P1 fails, unclassified or class B |
 | Visual regression at three widths | snapshots at a narrow, a middle and a wide viewport (for example 375, 768, 1280), reviewed, never blindly overwritten (INTEG) | an unexplained diff on a P1 page |
-| Automated accessibility scan | an axe-style rule run on the P1 pages; scope and WCAG judgment stay with `ui-audit` | a new serious or critical violation |
+| Automated accessibility scan | an axe-style rule run on the P1 pages; scope and WCAG judgment stay with `frontend-design-craft` | a new serious or critical violation |
 | Console and network | no uncaught console errors, no failed first-party requests on the P1 path | any |
 
 Verdict rules: **SHIP** only when every row passed from commands run this turn (VBC); otherwise **NO-SHIP** with the failing row, its class (FCLASS) and the evidence path. Skipped or unverified rows are listed and make the verdict at most "SHIP with named risk", decided by the human. A flaky pass is not a pass: report it.

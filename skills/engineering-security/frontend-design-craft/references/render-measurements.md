@@ -1,6 +1,6 @@
 # Render measurements
 
-Read when the sweep ([sweep-and-evidence.md](sweep-and-evidence.md)) must measure instead of eyeball: contrast over images, focus rings, the fold at three desktop sizes, density, mass, spacing, pictures. Every method below works from any browser, headless or DevTools: a screenshot plus a few lines of script run in the page. Numbers are the source author's taste defaults except contrast (WCAG 2.2), the 44px hit area and the 16px body, which are standards owned by `ui-audit` for conformance claims. The gate each measurement feeds is named in brackets and described in [gates-extended.md](gates-extended.md) or [floor-and-gates.md](floor-and-gates.md).
+Read when the sweep ([sweep-and-evidence.md](sweep-and-evidence.md)) must measure instead of eyeball: contrast over images, focus rings, the fold at three desktop sizes, density, mass, spacing, pictures. Every method below works from any browser, headless or DevTools: a screenshot plus a few lines of script run in the page. Numbers are the source author's taste defaults except contrast (WCAG 2.2), the 44px hit area and the 16px body, which are standards owned by `frontend-design-craft` for conformance claims. The gate each measurement feeds is named in brackets and described in [gates-extended.md](gates-extended.md) or [floor-and-gates.md](floor-and-gates.md).
 
 ## 1. Capture protocol
 
@@ -103,4 +103,4 @@ At 1440 list the paragraphs, list items, heads, descriptions, cells and captions
 
 ## 10. What a render cannot see
 
-The other colour scheme; hover and active states; real data lengths and empty or error states; scripting-off behaviour; screen-reader order; print; widths between the eight sizes. Say so in the report ([sweep-and-evidence.md](sweep-and-evidence.md) section 4) and use `ui-audit` for the access and worst-case-data findings. When no browser is reachable, mark every row here "not verified".
+The other colour scheme; hover and active states; real data lengths and empty or error states; scripting-off behaviour; screen-reader order; print; widths between the eight sizes. Say so in the report ([sweep-and-evidence.md](sweep-and-evidence.md) section 4) and use `frontend-design-craft` for the access and worst-case-data findings. When no browser is reachable, mark every row here "not verified".

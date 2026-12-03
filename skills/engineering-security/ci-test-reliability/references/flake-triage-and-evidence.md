@@ -17,7 +17,7 @@ A commenter on that post makes a useful triage point (a reader's view, not Googl
 
 ## What the data says about where to look first
 
-Google's 2017 post studied its corpus: flakiness rises with test size (reported 0.5% of small, 1.6% of medium, 14% of large tests flaky over a week), and RAM use and binary size correlate strongly with flakiness (r2 of 0.76 to 0.82 in the buckets reported). Tool choice matters (WebDriver and emulator tests were flakier) but size predicted more than tool. Practical reading for an agent: a flaky large or heavy test usually has more moving parts to isolate, so first ask whether a smaller test can carry the same assertion (`testing-pyramid-and-shapes`); results are from one company's corpus and are a prior, not a law.
+Google's 2017 post studied its corpus: flakiness rises with test size (reported 0.5% of small, 1.6% of medium, 14% of large tests flaky over a week), and RAM use and binary size correlate strongly with flakiness (r2 of 0.76 to 0.82 in the buckets reported). Tool choice matters (WebDriver and emulator tests were flakier) but size predicted more than tool. Practical reading for an agent: a flaky large or heavy test usually has more moving parts to isolate, so first ask whether a smaller test can carry the same assertion (`ci-test-reliability`); results are from one company's corpus and are a prior, not a law.
 
 Fowler's list of recurring causes: lack of isolation, asynchronous behavior, remote services, time, resource leaks. His resource-leak trick: shrink a pool to size one and make it throw when empty, so the first test after a leak fails and points at the culprit; the same "increase constraints so bugs surface" idea applies to a constant random seed.
 

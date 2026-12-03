@@ -225,7 +225,7 @@ Hourly trends:
 
 `num` is how many values existed in that hour: a low `num` in a run of hours is a collection gap even when averages look normal.
 
-Reading it (own interpretation): no history but trends present means history was housekept before the window you asked for, which is retention, not an outage; no history and no trends inside the retention means no values arrived (return to unsupported items); values present but wrong is a value-path question, handed to `cross-layer-value-trace`. Show the values exactly as the API returns them, without rounding. Print values only for numeric items; for character, log and text items report counts and times.
+Reading it (own interpretation): no history but trends present means history was housekept before the window you asked for, which is retention, not an outage; no history and no trends inside the retention means no values arrived (return to unsupported items); values present but wrong is a value-path question, handed to `diagnosing-bugs`. Show the values exactly as the API returns them, without rounding. Print values only for numeric items; for character, log and text items report counts and times.
 
 ## How an agent should apply this
 
