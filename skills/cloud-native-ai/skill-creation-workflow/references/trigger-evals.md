@@ -37,3 +37,6 @@ Added 2026-12-02 (wave 2; not run against a host):
 - Should trigger: "We ship one skill to Claude Code, Codex and Cursor and the copies keep drifting. How do we keep them in sync and keep one version number?" [skill-creation-workflow]
 - Should trigger: "With 100 skills installed some of them show up as just a name to the model. How do I test whether my description still fires?" [skill-creation-workflow]
 - Near miss: "How do I write the YAML for a GitHub Actions workflow that publishes to npm?" [dependency-supply-chain or ci-test-reliability; not this skill]
+
+Added 2026-12-03 (`adding-skills-support`; not run against a host):
+- Should trigger: "We are adding Agent Skills support to our internal coding agent. How should we discover `.agents/skills/`, handle malformed YAML, wrap activated skills, and protect them during context compaction?" [skill-creation-workflow]

@@ -1,6 +1,6 @@
 # Skill Format and Authoring Rules (Spec + Anthropic Best Practices)
 
-Sources: https://agentskills.io/specification · https://github.com/agentskills/agentskills · https://raw.githubusercontent.com/agentskills/agentskills/main/skills-ref/README.md · https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices · https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview · https://code.claude.com/docs/en/skills · Last verified 2026-11-27. The 2026-12-01 live re-check of the first two pages failed (the `capture-ingest` scrape returned "Connection closed" on every attempt), so every spec number below is **not re-verified** since 2026-11-27.
+Sources: https://agentskills.io/specification · https://agentskills.io/home (verified verbatim 2026-12-03) · https://github.com/agentskills/agentskills · https://raw.githubusercontent.com/agentskills/agentskills/main/skills-ref/README.md · https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices · https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview · https://code.claude.com/docs/en/skills (last verified 2026-11-27).
 
 ## Contents
 - Spec: what is mandatory vs recommended
@@ -26,7 +26,7 @@ The open standard (code Apache-2.0, docs CC-BY-4.0, "originally developed by Ant
 | `metadata` | optional map of string keys to string values; pick reasonably unique key names |
 | `allowed-tools` | optional, space-separated pre-approved tools, **experimental**, support varies by agent |
 
-Body: no format restrictions. Suggested content: step-by-step instructions, input/output examples, edge cases. The agent loads the whole body on activation, so split long content into referenced files. Optional folders `scripts/`, `references/`, `assets/` are recommendations. Keep references one level deep, with relative paths from the skill root. Progressive disclosure numbers (recommendations, not parser limits): metadata about 100 tokens, body under 5,000 tokens, `SKILL.md` under 500 lines.
+Body: no format restrictions. Suggested content: step-by-step instructions, input/output examples, edge cases. The agent loads the whole body on activation, so split long content into referenced files. Optional folders `scripts/`, `references/`, `assets/` are recommendations. Keep references one level deep, with relative paths from the skill root. Progressive disclosure runs in three stages (**Discovery → Activation → Execution**); its numbers (recommendations, not parser limits) are metadata about 100 tokens, body under 5,000 tokens, `SKILL.md` under 500 lines.
 
 Validation: `skills-ref validate ./my-skill` checks that the frontmatter is valid and follows the naming rules. The `skills-ref` README documents `validate`, `read-properties` and `to-prompt` (emits the `<available_skills>` XML), and says the library is "intended for demonstration purposes only" and "not meant to be used in production". It does not validate the body. The spec's wording of unicode in `name` is the strict reading: ASCII `a-z` and digits are the safe choice for portability.
 

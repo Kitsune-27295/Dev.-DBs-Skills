@@ -1,6 +1,6 @@
 # Validation, Packaging and Host Paths
 
-Sources: https://agentskills.io/specification · https://github.com/agentskills/agentskills · https://code.claude.com/docs/en/skills · https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview · https://antigravity.google/docs/skills/ · https://developers.openai.com/api/docs/guides/tools-skills · https://learn.chatgpt.com/docs/build-skills · https://learn.microsoft.com/en-us/agent-framework/agents/skills · Last verified 2026-11-27
+Sources: https://agentskills.io/specification (verified verbatim 2026-12-03) · Vendor/host pages (last verified 2026-11-27): https://github.com/agentskills/agentskills · https://code.claude.com/docs/en/skills · https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview · https://antigravity.google/docs/skills/ · https://developers.openai.com/api/docs/guides/tools-skills · https://learn.chatgpt.com/docs/build-skills · https://learn.microsoft.com/en-us/agent-framework/agents/skills
 
 ## Contents
 - Validators

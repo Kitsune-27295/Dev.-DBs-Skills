@@ -1,6 +1,6 @@
 # Scripts in skills: designing for an agent
 
-Sources: https://agentskills.io/skill-creation/using-scripts (read 2026-12-01, HTTP 200, no visible date); wording is original. Read when a skill needs a command or script, in step 3 of the workflow.
+Sources: https://agentskills.io/skill-creation/using-scripts (verified verbatim 2026-12-03, no visible date); wording is original. Read when a skill needs a command or script, in step 3 of the workflow.
 
 ## One-off command or bundled script
 
@@ -14,7 +14,7 @@ Sources: https://agentskills.io/skill-creation/using-scripts (read 2026-12-01, H
 
 ## Referencing them from SKILL.md
 
-Relative paths from the skill root, an "Available scripts" list with one line each, and the exact run command in a code block (for example `bash scripts/validate.sh "$INPUT_FILE"`). The guide shows only running scripts; this pack also labels a script **read** when the agent should study it instead (see step 3).
+Relative paths from the skill root, an "Available scripts" list with one line each, and the exact run command in a code block (for example `bash scripts/validate.sh "$INPUT_FILE"`). The same relative-path convention applies inside `references/*.md` — script execution paths in code blocks are relative to the skill directory root, because commands run from there. The guide shows only running scripts; this pack also labels a script **read** when the agent should study it instead (see step 3).
 
 ## Agent-friendly interface (the guide's rules)
 

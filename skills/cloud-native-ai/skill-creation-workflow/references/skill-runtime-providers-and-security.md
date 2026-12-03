@@ -1,19 +1,48 @@
 # Skill Runtime, Providers and Security
 
-Sources: https://learn.microsoft.com/en-us/agent-framework/agents/skills · https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills · https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview · Last verified 2026-11-27
+Sources: https://agentskills.io/client-implementation/adding-skills-support (verified verbatim 2026-12-03) · https://learn.microsoft.com/en-us/agent-framework/agents/skills · https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills · https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview · Vendor pages last verified 2026-11-27
 
 Note: the Microsoft page is about 100 KB; the final 228 characters (the end of the skills-vs-workflows comparison) were not read.
 
 ## Contents
-- Four runtime stages
-- Skill sources
+- Vendor-neutral client implementation (agentskills.io)
+- Four runtime stages (Microsoft Agent Framework)
+- Skill sources (Microsoft Agent Framework)
 - Provider pipeline: aggregate, dedupe, cache, filter
 - Approval and script execution
 - Skills versus workflows
 - Security checklist
 - How an agent should apply this
 
-## Four runtime stages
+## Vendor-neutral client implementation (agentskills.io)
+
+Any skills-compatible agent follows the same progressive-disclosure lifecycle (read [skill-spec-and-authoring-rules.md](skill-spec-and-authoring-rules.md) when checking spec limits or field rules):
+
+1. **Discover skills at session start.**
+   - **Scopes:** scan both client-native and cross-client `.agents/skills/` paths at project level (`<project>/.<client>/skills/`, `<project>/.agents/skills/`) and user level (`~/.<client>/skills/`, `~/.agents/skills/`); optionally scan `.claude/skills/`, ancestor directories up to the git root (monorepos), XDG config paths, or org/built-in locations.
+   - **Scan rules:** look for subdirectories containing `SKILL.md`; skip `.git/` and `node_modules/`, optionally respect `.gitignore`, and bound scans (e.g., max depth 4–6 levels, max ~2,000 directories).
+   - **Collisions:** **project-level skills override user-level skills**; within the same scope, pick a consistent rule (first- or last-found) and log a warning.
+   - **Trust gating:** gate project-level skill loading on user trust for the repository so freshly cloned untrusted repos cannot silently inject instructions.
+   - **Cloud / sandboxed agents:** project skills travel with the cloned repo; provision user/org skills via config repo, URLs/packages, or upload UI; bundle built-in skills as static deployment assets.
+2. **Parse `SKILL.md` with lenient client validation.**
+   - Split YAML frontmatter (`---`) from the Markdown body and store `{name, description, location}` keyed by `name` (cache body or lazy-read from `location`; derive the base directory from `location`).
+   - **Malformed YAML fallback:** skills authored for other clients often have unquoted colons in `description:`; wrap or convert to a block scalar and retry before failing.
+   - **Lenient client loading (contrast with strict authoring checks in step 6):** warn and still load on cosmetic issues (name ≠ directory or over length); skip and log an error only when `description` is missing/empty or YAML is unparseable.
+3. **Disclose the catalog (Tier 1).**
+   - Present `name`, `description` (and `location` unless a dedicated activation tool returns the skill base directory) in a structured block (`<available_skills>` XML, JSON, or list) in the system prompt or embedded in the activation tool's description, accompanied by concise behavioral instructions.
+   - **Filter by hiding:** exclude disabled, permission-denied, or `disable-model-invocation` skills from the catalog entirely rather than listing and blocking at activation time.
+   - **Empty catalog:** if zero skills are found, omit the catalog, behavioral instructions, and activation tool completely.
+4. **Activate skills (Tier 2).**
+   - **Model-driven:** either standard file-read on `location` or a dedicated `activate_skill` tool whose `name` parameter is constrained to an enum of valid skill names.
+   - **User-explicit:** support slash or mention syntax (`/skill-name`, `$skill-name`) with optional autocomplete so the harness injects the skill directly.
+   - **Structured wrapping:** a dedicated tool can strip or keep frontmatter and wrap output in `<skill_content name="...">` with the skill directory path and a `<skill_resources>` file listing (cap large listings; never eagerly read resource files).
+   - **Permission allowlisting:** allowlist skill directories so reading bundled `scripts/`, `references/`, or `assets/` does not trigger per-file confirmation dialogs.
+5. **Manage skill context over time (session context lifecycle).**
+   - **Protect from context compaction:** exempt loaded skill content from pruning/summarization (via protected tool-output flags or `<skill_content>` tags); losing skill instructions mid-session causes silent degradation.
+   - **Deduplicate activations:** track already-activated skills in the session and skip re-injection.
+   - **Optional subagent delegation:** run complex skills in an isolated subagent session that returns a summary.
+
+## Four runtime stages (Microsoft Agent Framework)
 | Stage | Tool | Cost | Notes |
 |---|---|---|---|
 | Advertise | none | about 100 tokens per skill, each run | names and descriptions injected into the system prompt |
@@ -58,6 +87,7 @@ Anthropic's article and overview and Microsoft's page agree: a skill is instruct
 6. Disable approval only for sources you control.
 
 ## How an agent should apply this
+- Follow the vendor-neutral 5-step client lifecycle when adding skills support to an agent: bounded multi-scope discovery (`.agents/skills/` + project-overrides-user + trust gating), lenient YAML fallback, hidden filtered skills, `<skill_content>`/`<skill_resources>` wrapping with skill-dir allowlisting, and compaction exemption + activation deduplication.
 - Design skills for three disclosure tiers: `SKILL.md` as the routing layer, bulk in resources.
 - For multi-tenant hosting, call out cache-key isolation and dedup order (first registration wins) explicitly.
 - Default to read-only auto-approval plus gated script execution; never recommend the demo subprocess runner for production.
