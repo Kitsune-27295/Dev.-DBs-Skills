@@ -121,6 +121,11 @@ ae00b9c581deedabe4f148f2f5dbd1328e44b1f45e7c95281ae1418dbf35cdb7  skills/cloud-n
 6ebc4c1f5b74c0de1720acfc87edf6e9938c7058d7e2d187cdace910db0831d8  skills/cloud-native-ai/agent-memory/references/stamping-supersede-and-sweep-report.md
 77d05efd71015df336829e04d440208ab6ca2fd01a59d57b4cffe167f60f7f6f  skills/cloud-native-ai/agent-memory/references/trigger-evals.md
 a7d97e7c90bf432ccacc0f6964c822d58f5da2be754b9fce7b49d1cc654c18b9  skills/cloud-native-ai/agent-memory/SKILL.md
+1926ea5acf64c16d74ea05ee1228200f3c8837dfed42243ba6fccc36be2d5332  skills/cloud-native-ai/agent-rules-authoring/references/rule-authoring-template.md
+b0c0fd425ad8d2d94956b1ddb2e981f824599c6248d01190be1df59a9fff1dfb  skills/cloud-native-ai/agent-rules-authoring/references/sources.md
+6084eeb96df51c7b1372cc69eadf408c1c6b76a44d72687b5bdb7bbb2572157d  skills/cloud-native-ai/agent-rules-authoring/references/trigger-evals.md
+043ef2649d738eadada21fea3a7390e53ef7c3fc28c02a8fc2f0495a7c5635bf  skills/cloud-native-ai/agent-rules-authoring/references/triggers-budgets-and-permissions.md
+9154dffd027dde870bb7b0404e224c87881077a8bb96079c4e9cb6110585d318  skills/cloud-native-ai/agent-rules-authoring/SKILL.md
 1e58c9fe66e4d67406722e9609dd2ec09d46e6033c5f773bd99a38eb41384c4f  skills/cloud-native-ai/agentic-rag-architecture/references/agent-computer-interface-tool-design.md
 b4329ea9f77f3e0b098db9957a6c7b2d88d73ac34c159b2c721cf7181810d1b4  skills/cloud-native-ai/agentic-rag-architecture/references/agentic-rag-tools-loop-and-evaluation.md
 cfbe5681529ae9ea05443b3c2db898c4807c108658b49dfc6e2ea131b5d95d20  skills/cloud-native-ai/agentic-rag-architecture/references/hybrid-pipeline-design.md
