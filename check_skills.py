@@ -34,6 +34,7 @@ PACK = (
     "vertical-slice-architecture",
     # cloud-native-ai
     "agent-memory",
+    "agent-rules-authoring",
     "agentic-rag-architecture",
     "context-and-harness-engineering",
     "deep-web-research",
