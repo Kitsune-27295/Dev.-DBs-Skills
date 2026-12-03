@@ -46,7 +46,7 @@ Owned entirely by [comments-why-not-what.md](comments-why-not-what.md) (rules CM
 
 ## Objects, data, tests
 - Hide internals; avoid half-object half-data hybrids; small objects with few fields (G). Prefer many explicit functions to passing behavior selectors (G).
-- Tests (G): one assert per test is a heuristic; the stronger criteria are readable, fast, independent, repeatable. Test strategy lives in `tdd` and `testing-pyramid-and-shapes`.
+- Tests (G): one assert per test is a heuristic; the stronger criteria are readable, fast, independent, repeatable. Test strategy lives in `tdd` and `ci-test-reliability`.
 
 ## Smells named by G and V
 G lists six (rigidity, fragility, immobility, needless complexity, needless repetition, opacity); V keeps four (rigidity, complexity, fragility, immobility). Needless complexity is the one LLM output most often triggers; see [code-smells-for-agent-generated-code.md](code-smells-for-agent-generated-code.md).

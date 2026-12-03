@@ -4,7 +4,7 @@ Read when the REA tools are connected and you need to pick the tool family that 
 
 ## 1. When to use REA at all
 
-Use it when a claim depends on a shipped binary or package, decompilation, requested runtime evidence or a version comparison. A plain source repository needs ordinary tools (`oss-deep-audit`), not REA. Do not run setup or diagnostics before an investigation; call the tool you need. If the user says only "my app", ask which one: list installed candidates from the OS install folders and let them choose; a saved report, fixture or example never selects the target.
+Use it when a claim depends on a shipped binary or package, decompilation, requested runtime evidence or a version comparison. A plain source repository needs ordinary tools (`dependency-supply-chain`), not REA. Do not run setup or diagnostics before an investigation; call the tool you need. If the user says only "my app", ask which one: list installed candidates from the OS install folders and let them choose; a saved report, fixture or example never selects the target.
 
 ## 2. Route the target (identify by magic bytes, not extension)
 

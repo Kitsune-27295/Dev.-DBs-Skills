@@ -88,8 +88,8 @@ When a concept you need has no entry, either you are inventing language the proj
 
 ## Related skills in this pack
 
-- `adr-architecture`: deeper guidance on architecture decision records.
-- `ddd-domain-heuristics-debiasing`: domain-driven design heuristics and bias checks.
+- `arc42-api-contracts-architecture`: deeper guidance on architecture decision records.
+- `defensive-domain-modeling`: domain-driven design heuristics and bias checks.
 - `grilling`: pairs with this skill during interviews.
 - `to-spec`: specs use the glossary this skill maintains.
 

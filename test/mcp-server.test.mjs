@@ -10,7 +10,7 @@ import { createMcpHandler } from "../src/mcp-core.mjs";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PACK_ROOT = path.resolve(__dirname, "..");
 
-test("MCP initialize, tools/list, resources/list, and prompts/list expose all 131 skills", async () => {
+test("MCP initialize, tools/list, resources/list, and prompts/list expose all 83 skills", async () => {
   const handle = createMcpHandler(PACK_ROOT);
 
   const init = await handle({
@@ -40,14 +40,14 @@ test("MCP initialize, tools/list, resources/list, and prompts/list expose all 13
   ]);
 
   const listCall = await handle({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "list_skills", arguments: {} } });
-  assert.equal(listCall.result.structuredContent.count, 131);
+  assert.equal(listCall.result.structuredContent.count, 83);
 
   const resourcesRes = await handle({ jsonrpc: "2.0", id: 4, method: "resources/list" });
   assert.equal(resourcesRes.result.resources[0].uri, "skill://index.json");
-  assert.equal(resourcesRes.result.resources.length, 132);
+  assert.equal(resourcesRes.result.resources.length, 84);
 
   const promptsRes = await handle({ jsonrpc: "2.0", id: 5, method: "prompts/list" });
-  assert.equal(promptsRes.result.prompts.length, 131);
+  assert.equal(promptsRes.result.prompts.length, 83);
 });
 
 test("MCP skill consumption tools, resources, prompts, and traversal protection", async () => {
@@ -59,13 +59,13 @@ test("MCP skill consumption tools, resources, prompts, and traversal protection"
     method: "tools/call",
     params: { name: "search_skills", arguments: { query: "hexagonal", limit: 5 } },
   });
-  assert.equal(searchRes.result.structuredContent.matches[0].name, "hexagonal-architecture");
+  assert.equal(searchRes.result.structuredContent.matches[0].name, "clean-architecture");
 
   const getRes = await handle({
     jsonrpc: "2.0",
     id: 11,
     method: "tools/call",
-    params: { name: "get_skill", arguments: { name: "grill-me" } },
+    params: { name: "get_skill", arguments: { name: "grilling" } },
   });
   assert.match(getRes.result.content[0].text, /grilling/);
   assert.doesNotMatch(getRes.result.content[0].text, /disable-model-invocation/);
@@ -94,7 +94,7 @@ test("MCP skill consumption tools, resources, prompts, and traversal protection"
     params: { uri: "skill://index.json" },
   });
   const indexPayload = JSON.parse(resRead.result.contents[0].text);
-  assert.equal(indexPayload.count, 131);
+  assert.equal(indexPayload.count, 83);
 
   const promptRes = await handle({
     jsonrpc: "2.0",
@@ -116,11 +116,11 @@ test("MCP install_skills and check_installed_skills handle dry_run, idempotency,
       method: "tools/call",
       params: {
         name: "install_skills",
-        arguments: { skills: ["grill-me", "grilling"], project_dir: tmpDir, agent: "antigravity", dry_run: true },
+        arguments: { skills: ["to-spec", "grilling"], project_dir: tmpDir, agent: "antigravity", dry_run: true },
       },
     });
-    assert.deepEqual(dryRun.result.structuredContent.installed, ["grill-me", "grilling"]);
-    assert.equal(fs.existsSync(path.join(tmpDir, ".agents", "skills", "grill-me")), false);
+    assert.deepEqual(dryRun.result.structuredContent.installed, ["to-spec", "grilling"]);
+    assert.equal(fs.existsSync(path.join(tmpDir, ".agents", "skills", "to-spec")), false);
 
     const firstInstall = await handle({
       jsonrpc: "2.0",
@@ -128,12 +128,12 @@ test("MCP install_skills and check_installed_skills handle dry_run, idempotency,
       method: "tools/call",
       params: {
         name: "install_skills",
-        arguments: { skills: ["grill-me", "grilling"], project_dir: tmpDir, agent: "antigravity" },
+        arguments: { skills: ["to-spec", "grilling"], project_dir: tmpDir, agent: "antigravity" },
       },
     });
     assert.equal(firstInstall.result.structuredContent.ok, true);
-    assert.deepEqual(firstInstall.result.structuredContent.installed, ["grill-me", "grilling"]);
-    assert.ok(fs.existsSync(path.join(tmpDir, ".agents", "skills", "grill-me", "SKILL.md")));
+    assert.deepEqual(firstInstall.result.structuredContent.installed, ["to-spec", "grilling"]);
+    assert.ok(fs.existsSync(path.join(tmpDir, ".agents", "skills", "to-spec", "SKILL.md")));
 
     const repeatInstall = await handle({
       jsonrpc: "2.0",
@@ -141,12 +141,12 @@ test("MCP install_skills and check_installed_skills handle dry_run, idempotency,
       method: "tools/call",
       params: {
         name: "install_skills",
-        arguments: { skills: ["grill-me", "grilling"], project_dir: tmpDir, agent: "antigravity" },
+        arguments: { skills: ["to-spec", "grilling"], project_dir: tmpDir, agent: "antigravity" },
       },
     });
-    assert.deepEqual(repeatInstall.result.structuredContent.upToDate, ["grill-me", "grilling"]);
+    assert.deepEqual(repeatInstall.result.structuredContent.upToDate, ["to-spec", "grilling"]);
 
-    const installedFile = path.join(tmpDir, ".agents", "skills", "grill-me", "SKILL.md");
+    const installedFile = path.join(tmpDir, ".agents", "skills", "to-spec", "SKILL.md");
     fs.appendFileSync(installedFile, "\n<!-- local edit -->\n", "utf8");
 
     const skippedInstall = await handle({
@@ -155,10 +155,10 @@ test("MCP install_skills and check_installed_skills handle dry_run, idempotency,
       method: "tools/call",
       params: {
         name: "install_skills",
-        arguments: { skills: ["grill-me", "grilling"], project_dir: tmpDir, agent: "antigravity", force: false },
+        arguments: { skills: ["to-spec", "grilling"], project_dir: tmpDir, agent: "antigravity", force: false },
       },
     });
-    assert.deepEqual(skippedInstall.result.structuredContent.skipped, ["grill-me"]);
+    assert.deepEqual(skippedInstall.result.structuredContent.skipped, ["to-spec"]);
 
     const forcedInstall = await handle({
       jsonrpc: "2.0",
@@ -166,11 +166,11 @@ test("MCP install_skills and check_installed_skills handle dry_run, idempotency,
       method: "tools/call",
       params: {
         name: "install_skills",
-        arguments: { skills: ["grill-me", "grilling"], project_dir: tmpDir, agent: "antigravity", force: true },
+        arguments: { skills: ["to-spec", "grilling"], project_dir: tmpDir, agent: "antigravity", force: true },
       },
     });
     assert.equal(forcedInstall.result.structuredContent.ok, true);
-    assert.deepEqual(forcedInstall.result.structuredContent.overwritten, ["grill-me"]);
+    assert.deepEqual(forcedInstall.result.structuredContent.overwritten, ["to-spec"]);
 
     const checkRes = await handle({
       jsonrpc: "2.0",
@@ -204,7 +204,7 @@ test("MCP install_skills and check_installed_skills handle dry_run, idempotency,
       params: { name: "check_installed_skills", arguments: {} },
     });
     assert.equal(packCheck.result.structuredContent.ok, true);
-    assert.equal(packCheck.result.structuredContent.checkedCount, 131);
+    assert.equal(packCheck.result.structuredContent.checkedCount, 83);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
@@ -249,15 +249,15 @@ test("bin/mcp-server.mjs handles JSON-RPC over real stdio", async () => {
 
 test("Category layout: catalog reports categories, installs are flat, duplicate names are rejected", async () => {
   const { loadCatalog, installSkills, checkSkillsFolder } = await import("../src/mcp-core.mjs");
-  const hex = loadCatalog(PACK_ROOT).find((s) => s.name === "hexagonal-architecture");
-  assert.equal(hex.category, "architecture");
-  assert.equal(hex.path, "skills/architecture/hexagonal-architecture");
+  const clean = loadCatalog(PACK_ROOT).find((s) => s.name === "clean-architecture");
+  assert.equal(clean.category, "architecture");
+  assert.equal(clean.path, "skills/architecture/clean-architecture");
 
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "dev-dbs-layout-"));
   try {
-    const res = installSkills(PACK_ROOT, { targetDir: tmpDir, skills: ["hexagonal-architecture", "tdd"] });
+    const res = installSkills(PACK_ROOT, { targetDir: tmpDir, skills: ["clean-architecture", "tdd"] });
     assert.equal(res.ok, true, res.problems.join("; "));
-    assert.ok(fs.existsSync(path.join(tmpDir, "hexagonal-architecture", "SKILL.md")));
+    assert.ok(fs.existsSync(path.join(tmpDir, "clean-architecture", "SKILL.md")));
     assert.ok(fs.existsSync(path.join(tmpDir, "tdd", "SKILL.md")));
     assert.ok(!fs.existsSync(path.join(tmpDir, "architecture")));
 

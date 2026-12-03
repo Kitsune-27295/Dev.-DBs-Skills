@@ -22,7 +22,7 @@ arc42 (Hruschka and Starke, "proven in practice since 2005") answers what to doc
 
 ## Combining arc42, C4 and ADRs (vickybytes)
 
-- **Roles:** arc42 is the document skeleton, C4 the diagram levels, ADRs the decision log. Which C4 level sits in which section is this pack's convention (see the map in SKILL.md), not something arc42 states. Diagram notation lives in `c4-model-architecture`; decision records live in `adr-architecture`.
+- **Roles:** arc42 is the document skeleton, C4 the diagram levels, ADRs the decision log. Which C4 level sits in which section is this pack's convention (see the map in SKILL.md), not something arc42 states. Diagram notation lives in `arc42-api-contracts-architecture`; decision records live in `arc42-api-contracts-architecture`.
 - **Just enough:** document what matters and skip what the code already shows.
 - **Freshness rules:** keep docs in version control and review them in pull requests; update them in the same change (definition of done); name owners; generate diagrams where possible; review key records each quarter; show last-verified dates.
 - **Common mistakes:** too much detail, no clear audience, missing rationale, diagrams without explanation, writing once and never updating.

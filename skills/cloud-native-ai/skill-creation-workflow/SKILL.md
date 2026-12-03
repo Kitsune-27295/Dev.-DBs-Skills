@@ -7,7 +7,7 @@ description: "Owns the lifecycle of an Agent Skill (SKILL.md) and agentskills.io
 
 One idea: **a skill is shipped like code: define the behavior it must change, measure it against a no-skill baseline, keep it small, and test its trigger separately from its output.** Every specification number lives in exactly one file, [references/skill-spec-and-authoring-rules.md](references/skill-spec-and-authoring-rules.md); this file gives the order of work and points there. Sources, retrieved statuses and unverified claims: [references/sources.md](references/sources.md).
 
-> **Scope boundary:** routing and instruction files: `skill-orchestrator`. Model and effort choice: `model-effort-routing`. Context-window curation, compaction, cache safety, tool-definition economy, harness guides and sensors, context-stack audits: `context-and-harness-engineering`. Body writing style: `clean-code-for-agents`, `text-quality-gate`. Broader third-party code review: `dependency-supply-chain`, `oss-deep-audit`.
+> **Scope boundary:** routing and instruction files: `skill-orchestrator`. Model and effort choice: `model-effort-routing`. Context-window curation, compaction, cache safety, tool-definition economy, harness guides and sensors, context-stack audits: `context-and-harness-engineering`. Body writing style: `clean-code-for-agents`, `text-quality-gate`. Broader third-party code review: `dependency-supply-chain`, `dependency-supply-chain`.
 
 ## Use cases
 

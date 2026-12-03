@@ -4,7 +4,7 @@ Sources: https://upstash.com/kb/thundering-herd-problem-cache-stampede (vendor k
 
 ## The failure
 
-A hot key expires (or is evicted/flushed). Every request arriving in the next hundreds of milliseconds misses, none knows another is rebuilding, and all hit the database. The window lasts as long as one rebuild takes: the Upstash example is 10 req/s with a 3 s query giving roughly 30 rebuilds. Triggers: hot-key expiry under peak load, slow rebuilds, bulk warm-up jobs that write thousands of keys with the same TTL, cache restarts. Symptom: hits drop while misses and database load spike right after expiry or a flush. The same shape appears in client retries against a recovering server (our observation; see `circuit-breaker-retry-telemetry`).
+A hot key expires (or is evicted/flushed). Every request arriving in the next hundreds of milliseconds misses, none knows another is rebuilding, and all hit the database. The window lasts as long as one rebuild takes: the Upstash example is 10 req/s with a 3 s query giving roughly 30 rebuilds. Triggers: hot-key expiry under peak load, slow rebuilds, bulk warm-up jobs that write thousands of keys with the same TTL, cache restarts. Symptom: hits drop while misses and database load spike right after expiry or a flush. The same shape appears in client retries against a recovering server (our observation; see `twelve-factor-cloud-native`).
 
 ## Five mitigations (and what each does not solve)
 
@@ -60,7 +60,7 @@ Soft lifetime (value becomes stale) and hard TTL (example 10x). After the soft l
 - Hot key that must be current: lock plus coalescing.
 - Key tolerant of seconds of staleness (listings, counts, feeds): stale-while-revalidate.
 - Many keys written together: add jitter in addition.
-- Caching does not bound peak load: every miss reaches the origin, so also protect the origin with a limiter or bulkhead (see `rate-limiter-throttler`), and add retries with backoff via `circuit-breaker-retry-telemetry`.
+- Caching does not bound peak load: every miss reaches the origin, so also protect the origin with a limiter or bulkhead (see `api-design`), and add retries with backoff via `twelve-factor-cloud-native`.
 
 ## Anti-patterns
 

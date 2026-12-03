@@ -3,7 +3,7 @@
 
 One idea: a dependency is a decision with a lifetime. Declare what you accept (a range), record what you got (a lock), install exactly that in CI, and change it one deliberate step at a time. Sources and what was not confirmed: [sources.md](sources.md).
 
-Out of scope here, owned elsewhere: SBOMs, SLSA, advisory databases, license compliance, typosquatting and dependency confusion, CI hardening belong to `dependency-supply-chain` (supply-chain block). Judging one advisory belongs to `vulnerability-triage`. Auditing an external repository belongs to `oss-deep-audit`. Commit shape belongs to `git-commits-and-prs` (commit block). Flaky CI belongs to `ci-test-reliability`. Cloud app conventions (dependencies declared explicitly) are in `twelve-factor-cloud-native`.
+Out of scope here, owned elsewhere: SBOMs, SLSA, advisory databases, license compliance, typosquatting and dependency confusion, CI hardening belong to `dependency-supply-chain` (supply-chain block). Judging one advisory belongs to `security-audit`. Auditing an external repository belongs to `dependency-supply-chain`. Commit shape belongs to `git-commits-and-prs` (commit block). Flaky CI belongs to `ci-test-reliability`. Cloud app conventions (dependencies declared explicitly) are in `twelve-factor-cloud-native`.
 
 ## 1. SemVer 2.0.0: the promise and its limits
 

@@ -44,7 +44,7 @@ Each: **done**, **prove it** (from files alone), and when it is **not proven**.
 
 | Item | Done means |
 |---|---|
-| readable-contrast | a full scan of rendered pages finds no low-contrast text; fix at the shared token. A page that runs a script or takes another host's stylesheet is not proven. Method: `ui-audit` |
+| readable-contrast | a full scan of rendered pages finds no low-contrast text; fix at the shared token. A page that runs a script or takes another host's stylesheet is not proven. Method: `frontend-design-craft` |
 | no-generic-ai-patterns | the mechanical rules of the floor come back clean, fixed in the project's own design language: `frontend-design-craft` (floor and gates) |
 | real-packages | every direct npm dependency exists under that exact name; an invented name is a finding (find the one meant), a scoped name that is missing is a private package (name its registry in `.npmrc`). Names routed to another registry by `.npmrc` are not asked. Local, git, URL, `workspace:`, `*` and `latest` ranges are skipped |
 | current-dependencies | no direct dependency two or more major lines behind latest (0.x: the minor is the line; a 1.0 or later is past every 0.x); not judged when over a tenth of the ranges are unreadable. Upgrade one at a time, test after each: `dependency-supply-chain` |

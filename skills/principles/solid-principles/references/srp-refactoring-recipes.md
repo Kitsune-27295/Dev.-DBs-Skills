@@ -20,7 +20,7 @@ Two or more distinct actors = candidate split. One actor = stop.
 1. Find method groups using disjoint field sets.
 2. Create a class for each group; move fields and methods.
 3. Original class delegates (temporary) so callers are untouched.
-4. Migrate callers, delete delegations (`parallel-change-expand-contract`).
+4. Migrate callers, delete delegations (`twelve-factor-cloud-native`).
 
 ## Recipe 3: pull I/O to the edge
 

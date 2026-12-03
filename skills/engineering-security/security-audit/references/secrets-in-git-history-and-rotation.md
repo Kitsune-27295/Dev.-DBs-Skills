@@ -2,7 +2,7 @@
 
 Sources: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html · https://github.com/gitleaks/gitleaks · Last verified 2026-11-27
 
-Depth for class 4 of `security-audit`. For dependency and supply-chain review use `oss-deep-audit`; for how to keep secrets server-side in new code use `never-trust-the-client`.
+Depth for class 4 of `security-audit`. For dependency and supply-chain review use `dependency-supply-chain`; for how to keep secrets server-side in new code use `never-trust-the-client`.
 
 ## Why history matters
 

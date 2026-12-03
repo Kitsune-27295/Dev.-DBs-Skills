@@ -52,13 +52,13 @@ Before deleting or rewriting an odd-looking check, find why it exists (git blame
 
 ## 7. Tests, logs, types (briefly)
 
-Write tests after the shape firms; prefer integration tests at stable seams (CF-07), and for a bug write the reproducing test first. Types are most valuable for discoverability; avoid type-level cleverness for plain tasks. Log major branches with a correlation ID. Detail belongs to `tdd`, `testing-pyramid-and-shapes`, `error-handling-problem-details`.
+Write tests after the shape firms; prefer integration tests at stable seams (CF-07), and for a bug write the reproducing test first. Types are most valuable for discoverability; avoid type-level cleverness for plain tasks. Log major branches with a correlation ID. Detail belongs to `tdd`, `ci-test-reliability`, `error-handling-problem-details`.
 
 ## 8. When abstraction is justified (link, do not duplicate)
 
 - Second real use and same fact: `ssot-and-dry`, `solid-principles`.
 - Variation points that already exist: `solid-principles`.
-- Timing/YAGNI/AHA arguments: `kiss-yagni-aha`, `yagni-evolutionary-architecture`.
+- Timing/YAGNI/AHA arguments: `kiss-yagni-aha`, `kiss-yagni-aha`.
 - Structure across modules: `codebase-design`, `layered-refactor`.
 - Invariants worth a type: `defensive-domain-modeling`.
 - Review stance: `code-review`.

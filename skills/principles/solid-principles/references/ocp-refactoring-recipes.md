@@ -29,7 +29,7 @@ Symptom: `if kind == X` in pricing, rendering, export. Move all behaviors of one
 
 ## Recipe C: parallel change for live systems
 
-When the conditional is in production code with many callers: introduce the strategy interface, route one branch through it, ship; migrate the next branch; delete the conditional last (`parallel-change-expand-contract`).
+When the conditional is in production code with many callers: introduce the strategy interface, route one branch through it, ship; migrate the next branch; delete the conditional last (`twelve-factor-cloud-native`).
 
 ## Recipe D: plugin registration at the edge
 

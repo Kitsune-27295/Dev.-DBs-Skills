@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Dev.-DBs-Skills: agent skills for software architecture, engineering fundamentals, security and databases, one plugin per category.",
-    "version": "2.0.0"
+    "version": "4.0.0"
   },
   "plugins": [
     {

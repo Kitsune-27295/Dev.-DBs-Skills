@@ -35,7 +35,7 @@ LLMs lean toward Dispensables and Couplers by over-building, and Bloaters by ove
 | 11 | Switch Statements (OO Abusers) | the same type switch repeated in several places | Replace Conditional with Polymorphism only when repeated; one switch stays |
 | 12 | Shotgun Surgery (Change Preventers) | adding one field requires edits in many layers/files created by the agent itself | Move Method/Field to colocate; remove needless layers |
 
-Also watch: Data Class (DTOs duplicating domain types without a boundary reason; see `dto-mapper-anti-corruption-layer`) and Feature Envy (a method mostly poking another object's fields; Move Method).
+Also watch: Data Class (DTOs duplicating domain types without a boundary reason; see `validator-input-parser`) and Feature Envy (a method mostly poking another object's fields; Move Method).
 
 ## Dead code rule (DC-01, owned here)
 

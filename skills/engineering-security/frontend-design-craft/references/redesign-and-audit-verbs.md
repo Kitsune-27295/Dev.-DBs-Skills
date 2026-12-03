@@ -47,7 +47,7 @@ Compare:  before and after screenshots side by side
 
 ## 2. Technical audit report (report only)
 
-A code-level audit of what is measurable, not a design critique, and not a conformance claim: formal WCAG triage and worst-case data stress are `ui-audit`. Score each dimension 0-4 and fix nothing.
+A code-level audit of what is measurable, not a design critique, and not a conformance claim: formal WCAG triage and worst-case data stress are `frontend-design-craft`. Score each dimension 0-4 and fix nothing.
 
 | # | Dimension | What to check | 0 | 4 |
 |---|---|---|---|---|

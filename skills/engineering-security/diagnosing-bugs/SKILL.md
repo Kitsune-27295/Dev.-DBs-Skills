@@ -1,11 +1,19 @@
 ---
 name: diagnosing-bugs
-description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.
+description: "Systematic diagnosis for hard bugs, wrong values, performance regressions, and live incidents: build a tight, deterministic, red-capable feedback loop before hypothesising, reproduce and minimize, rank falsifiable hypotheses, instrument with tagged probes, lock in a regression test at the right seam, and clean up. Also covers cross-layer value tracing (walking a wrong, zero, or stale value forward hop-by-hop from its source of truth) and incident handling (two-track live analyst brief plus blameless postmortem). Not for slowness by design or growth (use application-performance), SQL plan tuning alone (use database-audit), or destructive production recovery steps (use ops-safety). Use when debugging a hard bug, crash, failing test, performance regression, stalled agent run, wrong/stale displayed value, or unexpected live incident and postmortem."
 ---
 
 # Diagnosing Bugs
 
-A discipline for hard bugs. Skip phases only when explicitly justified.
+One idea: **never guess before you can observe; build a tight red-capable feedback loop (or walk a bad value forward hop-by-hop from its source of truth), separate live mitigation from root-cause analysis, and leave a regression guard and blameless record behind.** Skip phases only when explicitly justified.
+
+## Modes
+
+| Mode | Go to | Read when |
+|---|---|---|
+| **Bug & Regression Diagnosis** (core) | Phases 1–6 below | Debugging a hard bug, crash, failing test, performance regression, or stalled agent run ([agent-run-failures.md](references/agent-run-failures.md)) |
+| **Cross-Layer Value Trace** | [mode-cross-layer-value-trace.md](references/mode-cross-layer-value-trace.md) | A number or status on screen differs from the database/report, shows empty/zero/all-green falsely, or is stale — walk it forward hop-by-hop from source of truth |
+| **Incident Handling & Postmortem** | [mode-incident-handling.md](references/mode-incident-handling.md) | An unexpected live failure stalls a first fix attempt and needs a two-track background analyst brief, or after mitigation to write a blameless postmortem and follow-ups |
 
 When exploring the codebase, read `GLOSSARY.md` (if it exists) to get a clear mental model of the relevant modules, and check ADRs in the area you're touching.
 
@@ -141,6 +149,15 @@ Required before declaring done:
 - [ ] Throwaway prototypes deleted (or moved to a clearly-marked debug location)
 - [ ] The hypothesis that turned out correct is stated in the commit / PR message, so the next debugger learns
 
+## Quick Decision Checklist
+
+- [ ] Secrets redacted (`<REDACTED>`) in every shown command, log, and artifact?
+- [ ] Tight, deterministic, red-capable feedback loop built and run before hypothesising?
+- [ ] Repro minimized so every remaining element is load-bearing?
+- [ ] 3–5 falsifiable hypotheses ranked before probing; probes tagged `[DEBUG-...]`?
+- [ ] Regression test written at a real seam before the fix (or missing seam flagged)?
+- [ ] Original loop passes, all `[DEBUG-...]` logs and throwaway harnesses removed, winning hypothesis recorded?
+
 ## Related skills in this pack
 
 - `write-integrity-fix`: once the loop is red and the cause class is known (concurrent read-decide-write, partial multi-table writes, retries and duplicates).
@@ -149,4 +166,22 @@ Required before declaring done:
 - `playwright-qa-orchestrator`: headless browser loops, traces and failure classification for web apps.
 - `code-review`: reviewing the fix before it ships.
 
-Attribution and license: [references/sources.md](references/sources.md).
+## Deep references
+
+- [Cross-layer value trace](references/mode-cross-layer-value-trace.md) — read when a displayed number or state is wrong, zero, empty, or stale and must be traced forward hop-by-hop from its source of truth.
+- [Incident handling and blameless postmortem](references/mode-incident-handling.md) — read when a live failure needs a two-track analyst brief (lead mitigates, analyst investigates) or a blameless postmortem with owned follow-ups.
+- [Agent run failures](references/agent-run-failures.md) — read when the broken thing is an AI agent session that stalled, looped, or produced a fake recovery.
+- [Sources](references/sources.md) — attribution, license, and reference provenance.
+- [references/absence-and-failure-semantics.md](references/absence-and-failure-semantics.md) — read when you need Absence and Failure Semantics.
+- [references/action-items-and-follow-through.md](references/action-items-and-follow-through.md) — read when you need Action Items and Follow-Through.
+- [references/analyst-brief-procedure.md](references/analyst-brief-procedure.md) — read when you need Analyst brief procedure.
+- [references/analyst-brief-template.md](references/analyst-brief-template.md) — read when you need Analyst Brief Template.
+- [references/blameless-language-and-facilitation.md](references/blameless-language-and-facilitation.md) — read when you need Blameless Language and Facilitation.
+- [references/contracts-and-hop-tests.md](references/contracts-and-hop-tests.md) — read when you need Contracts and Hop Tests.
+- [references/hop-evidence-ledger.md](references/hop-evidence-ledger.md) — read when you need Hop Evidence Ledger.
+- [references/postmortem-procedure.md](references/postmortem-procedure.md) — read when you need Postmortem procedure.
+- [references/postmortem-structure-and-template.md](references/postmortem-structure-and-template.md) — read when you need Postmortem Structure and Template.
+- [references/reviewing-analyst-proposals.md](references/reviewing-analyst-proposals.md) — read when you need Reviewing Analyst Proposals and Capturing the Lesson.
+- [references/roles-and-live-state.md](references/roles-and-live-state.md) — read when you need Roles and Live State for Agent Incidents.
+- [references/timeline-evidence-and-redaction.md](references/timeline-evidence-and-redaction.md) — read when you need Timeline, Evidence and Redaction.
+- [references/value-and-freshness-checks.md](references/value-and-freshness-checks.md) — read when you need Value and Freshness Checks.

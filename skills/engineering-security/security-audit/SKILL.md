@@ -1,11 +1,21 @@
 ---
 name: security-audit
-description: "Find out whether an app, especially an AI-generated or vibe-coded one, is safe to launch: a read-only review of the five most common SaaS flaws (missing tenant or owner isolation, permissions enforced only in the browser, IDOR, leaked keys including git history, unsanitized input or XSS) plus a diff mode for pull requests. Detects the stack first, reports only findings verified in code with file:line and severity, records what is correct, and drafts ready-to-paste issues. Not for fixing client-side business rules (use never-trust-the-client), database exposure (use database-audit), login or OAuth design (use authn-authz-guard), design-time threats (use threat-modeling) or one scanner alert (use vulnerability-triage). Use when asked for a security review, pre-launch check, security pass over a pull request, or an explicit full, end-to-end or pen-test style audit."
+description: "Read-only security review, threat modeling, and vulnerability triage across any stack: audit apps (especially AI-generated or vibe-coded) for the five common SaaS flaws (missing tenant/owner isolation, browser-only permissions, IDOR, leaked keys including git history, XSS/unhandled input), review PR diffs for missing controls, run design-time threat modeling (four questions, DFDs with trust boundaries, STRIDE mitigations and tests), triage scanner alerts/CVEs into evidence-backed verdicts separating severity from priority, or run an explicit opt-in full audit. Not for fixing client-side business rules (use never-trust-the-client), database exposure (use database-audit), login/OAuth design (use authn-authz-guard), or vetting untrusted third-party repos (use dependency-supply-chain). Use when asked for a pre-launch security review, PR security diff, design-time threat model, scanner/CVE triage, or an explicit full or pen-test style audit."
 ---
 
-# Security audit (five flaws, any stack)
+# Security audit (five flaws, threat modeling, triage)
 
-An AI delivers an application that works and does not warn you which doors it left open. The same AI can find the holes once told to be suspicious. It does not know your business rules, so a generic "find the vulnerabilities" fails: name the five classes. Read-only on the project: change no source file, run no migration, install nothing globally. The only writes are the report, its generator script and its isolated environment, in a report folder (default `docs/security-audit/`).
+One idea: **treat every claim as unverified until proven in real code or design boundaries; audit read-only against named flaw classes, model threats before building, and triage findings into evidence-backed verdicts that separate severity from priority.** An AI delivers an application that works and does not warn you which doors it left open; naming the classes and trying to disprove each candidate keeps reports factual. Read-only on the project: change no source file, run no migration, install nothing globally. The only writes are the report, its generator script and its isolated environment, in a report folder (default `docs/security-audit/`).
+
+## Modes
+
+| Mode | Go to | Read when |
+|---|---|---|
+| **Five-Class Code Audit** (default, read-only) | Step 0, Five Classes & Audit Rules below | Auditing an app (especially AI-generated/vibe-coded) pre-launch for tenant isolation, browser-only auth, IDOR, leaked keys, and XSS |
+| **Diff Review** | [diff-review-mode.md](references/diff-review-mode.md) | Reviewing a pull request or local diff to hunt missing, widened, or removed security controls |
+| **Threat Modeling (design-time)** | [mode-threat-modeling.md](references/mode-threat-modeling.md) | Designing or changing a service, endpoint, trust boundary, data class, or integration — draw DFDs with trust boundaries and run STRIDE into decisions and tests |
+| **Vulnerability Triage (finding in, verdict out)** | [mode-vulnerability-triage.md](references/mode-vulnerability-triage.md) | Triaging a scanner alert, CVE, or security bug report — reproduce or reject adversarially, separate severity from priority, assign owner and SLA |
+| **Full / End-to-End Audit** (opt-in only) | [full-audit-protocol.md](references/full-audit-protocol.md) | Only on an explicit full, end-to-end, or pen-test request (never by default; ask one clarifying question if ambiguous) |
 
 ## Step 0: detect the stack
 
@@ -29,7 +39,7 @@ Language, framework, ORM or query builder, auth mechanism, frontend, deploy file
 - **Try to disprove each finding before reporting it.** Look for the validator, ownership check, framework default or off flag that would stop it; where evidence is missing, the finding is "not verified", not "likely". A reported finding names source, sink and the missing mitigation, each with `file:line`.
 - **Candidate gate:** a finding names the lower-trust principal, the input they control, the intended control, the boundary crossed, the affected resource and an observable result; a missing best practice with no affected resource is a hardening note. If one decisive fact lives outside the code (proxy, provider setting, deployed policy), mark it "needs validation" with that fact named and give it no severity.
 - **Severity anchors:** critical = unauthenticated code execution, full data-store access or arbitrary account takeover; high = an explicit control fully defeated for a consequential action (auth bypass, cross-tenant read or write, stored script hitting other users); medium = real violation, narrow blast radius or uncommon preconditions; low = non-secret disclosure. Cannot state the concrete damage: rate it lower.
-- Judge reachability, impact and existing defenses as separate questions; the severity and verdict tally follows a fixed rule, not an overall impression: lenses and tally in `vulnerability-triage` (`references/adversarial-verification-and-tally.md`).
+- Judge reachability, impact and existing defenses as separate questions; the severity and verdict tally follows a fixed rule, not an overall impression: lenses and tally in Vulnerability Triage mode ([mode-vulnerability-triage.md](references/mode-vulnerability-triage.md)) and [adversarial-verification-and-tally.md](references/adversarial-verification-and-tally.md).
 
 ## Deliverable
 
@@ -85,7 +95,7 @@ Tool output feeds the audit; it does not replace the five-class review. Run tool
 
 ## Diff review mode (a pull request or local diff)
 
-When the target is a change, not the whole repository, ask whether the diff introduces, widens or removes a security control, and hunt the check that is **missing**; risk classification, checks and output shape: [references/diff-review-mode.md](references/diff-review-mode.md). Rating and routing a finding: `vulnerability-triage`; a design-level change: `threat-modeling`; style and correctness: `code-review`.
+When the target is a change, not the whole repository, ask whether the diff introduces, widens or removes a security control, and hunt the check that is **missing**; risk classification, checks and output shape: [references/diff-review-mode.md](references/diff-review-mode.md). Rating and routing a finding: Vulnerability Triage mode ([mode-vulnerability-triage.md](references/mode-vulnerability-triage.md)); a design-level change: Threat Modeling mode ([mode-threat-modeling.md](references/mode-threat-modeling.md)); style and correctness: `code-review`.
 
 ## Quick Decision Checklist
 
@@ -101,6 +111,8 @@ When the target is a change, not the whole repository, ask whether the diff intr
 
 ## Deep references
 
+- [Threat modeling](references/mode-threat-modeling.md) — read before or around design changes (new service, endpoint, trust boundary, data class, or third-party integration) for DFDs, trust boundaries, STRIDE enumeration, and mitigation decisions.
+- [Vulnerability triage](references/mode-vulnerability-triage.md) — read when triaging a scanner alert, CVE, or bug report to normalize intake, reproduce or reject adversarially, separate severity from priority, and output a verdict record.
 - [Sources](references/sources.md) — origin of the five-class list, retrieved statuses, reading limits and claims not adopted.
 - [Report and issues](references/report-and-issues.md) — read when writing the report and the issue drafts.
 - [Trigger evals](references/trigger-evals.md) — read when tuning the description.
@@ -114,3 +126,10 @@ When the target is a change, not the whole repository, ask whether the diff intr
 - [Full-audit protocol](references/full-audit-protocol.md) — read only on an explicit full-audit request: execution safety, candidate gate, severity anchors, ledger and profiles, verification, budget, terminal states.
 - Full-audit companions (read only inside a full audit, per the map above): [recon and coverage units](references/recon-and-coverage-units.md), [hunting waves and critics](references/hunting-waves-and-critics.md), [attack-class catalog](references/attack-classes-catalog.md), [validation and reporting contract](references/validation-and-reporting-contract.md), and the ten `references/domain-*.md` files.
 - [Diff review mode](references/diff-review-mode.md) — read when reviewing a pull request or diff: risk classification, absent-control hunting, OWASP-derived checks, introduced vs pre-existing findings.
+- [references/dfd-and-trust-boundaries.md](references/dfd-and-trust-boundaries.md) — read when you need DFD and Trust Boundaries.
+- [references/disclosure-routing-and-identifiers.md](references/disclosure-routing-and-identifiers.md) — read when you need Disclosure, Routing and Identifiers.
+- [references/exploitability-reachability-and-signals.md](references/exploitability-reachability-and-signals.md) — read when you need Exploitability, Reachability and External Signals.
+- [references/rating-mitigation-and-validation.md](references/rating-mitigation-and-validation.md) — read when you need Rating, Mitigation and Validation.
+- [references/reproduce-or-reject-and-verdicts.md](references/reproduce-or-reject-and-verdicts.md) — read when you need Reproduce or Reject, and Verdicts.
+- [references/severity-vs-priority-cvss-ssvc-owasp.md](references/severity-vs-priority-cvss-ssvc-owasp.md) — read when you need Severity vs Priority: CVSS, SSVC, OWASP Risk Rating.
+- [references/stride-and-privacy-threat-enumeration.md](references/stride-and-privacy-threat-enumeration.md) — read when you need STRIDE and Privacy Threat Enumeration.

@@ -99,3 +99,94 @@ Same upstream, licence and handling as the second pass (MIT, Copyright (c) 2025-
 | README "Design principles" | "Multiple runs improve coverage": single run found roughly half of what repeated runs found, labelled a vendor claim | [full-audit-protocol.md](full-audit-protocol.md) section 5 |
 
 Notes: the ledger summary matched the source on every point checked; its gap list (missing literal reason strings, glossary, wiring) was accurate and is now closed. In the ported tests and validator fixtures, ledger examples cite `ATTACK-CLASSES.md#...` while this pack's references use `attack-classes-catalog.md#...`; block references are opaque text, so a test derived from this pack must not assert the file name. Not taken: the verbatim recon prompts (kept as the table in [recon](recon-and-coverage-units.md); nothing lost), contact and install text. The vendor half-figure is unverified here.
+
+---
+
+## Merged from `threat-modeling` (2026-12-03)
+
+# Sources: Threat Modeling
+
+Last verified 2026-11-27. All pages fetched with WebFetch (model-written summaries or page text), all answered 200 OK.
+
+| Source | What it contributed |
+|---|---|
+| https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html | Four-question process, DFDs with trust boundaries, STRIDE as a starting point for technical designs (used for illustration, other approaches listed), likelihood x impact caveats (hard to estimate, ignores fix effort), mitigate/eliminate/transfer/accept attributed to Shostack, validation questions, living model, team pitfalls |
+| https://owasp.org/www-project-threat-modeling/ | Project hub only (leaders, related tools such as Threat Dragon and PyTM); no Manifesto text |
+| https://www.threatmodelingmanifesto.org/ | Definition, five values, four principles, five patterns, four anti-patterns |
+| https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats | STRIDE category definitions and the pointed questions it prompts; no per-element table |
+| https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-getting-started | Diagram, identify, mitigate, validate; DFD notation; trust boundaries; status values (Not Started, Needs Investigation, Mitigated, Not Applicable); two-meeting rhythm; assets as optional entry point |
+| https://learn.microsoft.com/en-us/windows-hardware/drivers/driversecurity/threat-modeling-for-drivers (page updated 2026-06 per its metadata) | DFD symbols, STRIDE scenario table, chained threats, threat trees and outlines, fast-path outline, DREAD (legacy scoring) |
+| https://shostack.org/resources/threat-modeling | Four Question Framework; recommended: kill chains, STRIDE, DFDs, message sequence diagrams; deprecated: attack trees, DREAD, OCTAVE, Trike |
+| https://linddun.org | Free privacy framework from DistriNet, KU Leuven, first published 2010; flavors GO, PRO, MAESTRO (MAESTRO page says more info coming); follows STRIDE principles and shares its system model |
+| https://linddun.org/threat-types/ | Seven threat type definitions |
+| https://capec.mitre.org/about/index.html | CAPEC as a catalog of attack patterns with mitigation guidance, established by DHS in 2007; the page does not link it to CWE or ATT&CK |
+| https://attack.mitre.org/resources/ | ATT&CK as observed adversary tactics and techniques; cautions against chasing full coverage |
+
+## Reading limits
+
+- Summaries, not raw HTML; facts not stated were not adopted.
+- Firecrawl has no credits; WebFetch was the reader. Third-party skills were not used as text sources.
+- https://linddun.org/threats/ was not re-fetched (it only links to the type pages).
+
+## Claims not adopted as fact
+
+- STRIDE-per-element table: no fetched page prints it; the mapping is the common SDL convention from general knowledge, labeled as such.
+- Boundary-placement rules, the threat-sentence format, the likelihood/impact/effort scheme, update triggers, and "accept needs owner, reason, review date" are this skill's own.
+- "OWASP suggests an overview plus detail diagrams", "OWASP says a whiteboard is fine", "OWASP asks for mitigations to become requirements", "OWASP warns against technique padding", and "Shostack describes CVSS as severity scoring": not found on the pages read this round; removed or relabeled as the skill's own.
+- Anti-patterns "one-and-done", "padding" and "compliance theater" are this skill's; the Manifesto lists four.
+- DREAD: Shostack labels it deprecated while the Microsoft driver guide still teaches it; the skill follows Shostack for defaults.
+
+---
+
+## Merged from `vulnerability-triage` (2026-12-03)
+
+# Sources: Vulnerability Triage
+
+Last verified 2026-11-27. Fetched with WebFetch (model-written summaries; the OWASP guide PDF was extracted to text locally).
+
+| Source | Status 2026-11-27 | What it contributed |
+|---|---|---|
+| https://www.first.org/cvss/v4-0/specification-document | 200 OK; spec v1.2 (2024-06-18), v4.0 presented as current | Metric groups, base metric values, Exploit Maturity (Not Defined counts as Attacked), security requirements default High, supplemental metric names, CVSS-B/BT/BE/BTE, qualitative ranges, out-of-scope factors. The page never says "severity not risk" in those words |
+| https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc | 200 OK | SEI and CISA origin (2019, CISA tree 2020), five decision points, outcomes Track, Track*, Attend, Act with one-line meanings; branch logic not on the page |
+| https://certcc.github.io/SSVC/howto/ | 200 OK | Other decision points and outcome words (immediate, scheduled, deferred, out-of-cycle); no value sets |
+| https://certcc.github.io/SSVC/reference/decision_points/exploitation/ | 200 OK | none, public PoC, active |
+| https://certcc.github.io/SSVC/reference/decision_points/automatable/ | 200 OK | Four kill-chain steps, yes/no; safer default is yes when unknown |
+| https://certcc.github.io/SSVC/reference/decision_points/technical_impact/ | 200 OK | partial, total |
+| https://owasp.org/www-community/OWASP_Risk_Rating_Methodology | 308 to https://community.owasp.org/OWASP_Risk_Rating_Methodology, then 200 OK | Six steps, factors, 0-9 bands, matrix, customization; page says the method is widely debated and names NIST SP 800-30 and others as alternatives |
+| https://www.first.org/epss/ | 200 OK | EPSS definition, probability and percentile, daily scores, data partners |
+| https://www.first.org/epss/faq | 200 OK | Not a risk score, uncorrelated with CVSS, no multiplying, no universal threshold, 0.10 commonly cited without authority, no labels |
+| https://www.first.org/epss/articles/prob_percentile_bins | 200 OK | Probability as primary figure with percentile, "15.3% (92nd)" format, no bins |
+| https://www.cisa.gov/known-exploited-vulnerabilities-catalog | 200 OK | Purpose, entry fields, advice to use as a prioritization input; cites BOD 26-04 (earlier text cited BOD 22-01); inclusion criteria not stated |
+| https://cwe.mitre.org/about/index.html | 200 OK | CWE definition, CISA sponsorship, run by a MITRE-operated institute |
+| https://www.cve.org/About/Overview | 200 OK but only the page title rendered | Not used |
+| https://www.cve.org/Resources/Media/Archives/OldWebsite/index.html | 200 OK (archived, marked obsolete) | CVE mission, CNAs add every record; scoring is a link to NVD |
+| https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html | 200 OK | Coordinated disclosure, roles, Project Zero 90-day example, security.txt, safe harbor |
+| https://www.rfc-editor.org/rfc/rfc9116 | 200 OK | Location, required Contact and Expires (under a year ahead), optional fields, signing recommended |
+| https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/about-repository-security-advisories | 200 OK | Draft advisories, private fork, CVE request via GitHub CNA (about 72 hours), publishing effects, add fix version first |
+| https://github.com/OWASP/www-project-code-review-guide | 200 OK | Archived read-only 2025-04-11; 3.0 text is outdated; CC BY-SA 4.0 |
+| https://owasp.github.io/www-project-code-review-guide/assets/OWASP_Code_Review_Guide_v2.pdf (old owasp.org path answers 308) | 200 OK; text extracted locally | Static analysis limits, human triage, "real risk", "every entry point should be authorized" |
+| https://top10.owasp.org/2021/A01_2021-Broken_Access_Control | 200 OK | Deny by default, server-side enforcement |
+
+## Reading limits
+
+- Summaries, not raw HTML, except the PDF. Facts not stated were not adopted.
+- The Code Review Guide 2.0 predates some practices; only its triage and authorization points were used.
+- https://owasp.org/www-project-code-review-guide/ landing page and https://www.first.org/epss/model, /using (404 earlier) were not re-fetched.
+
+## Claims not adopted
+
+- SSVC branch logic and the CERT/CC deployer tree: not defined on the pages read; no tree is reproduced.
+- Mapping KEV, EPSS and public PoC onto the exploitation input, the evidence ladder, verdict set and suppression rules: this skill's synthesis.
+- Remediation deadlines: omitted on purpose.
+- CVE record field definitions and inclusion rules: the current cve.org pages did not render.
+- 90-day timeline: only as one team's example. EPSS 0.10: only as FIRST states it.
+- "Static analysis does not follow dynamic data flow or business logic" and "bug bounty only with a mature process": not found in the sources; removed.
+- "CVSS is risk-agnostic by statement": the spec lists out-of-scope factors but does not use that wording.
+
+## Merge deltas (2026-12-01, ticket 72)
+
+| Origin | Licence | Ficha | Adopted idea (own words) |
+|---|---|---|---|
+| `security-bounty-hunter` (ECC skill) | MIT (ECC v2.2.3) per the ficha; idea only, no text copied (lead to confirm origin header) | `ECC-skills-S05.md`, "MERGE / REJECT (max 2 linhas)" | Filter "remotely reachable through controlled input"; list of classes commonly rejected as noise; closing question "would this be paid?". |
+
+Not adopted as fact: the noise-class list is the author's summary of common program policy, not a claim from the ficha or a cited page; programs differ, so it is a default, not a rule.

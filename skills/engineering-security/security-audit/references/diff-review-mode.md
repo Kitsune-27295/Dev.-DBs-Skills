@@ -66,12 +66,12 @@ A diff hides the most common failure: **a control that is absent**. For each new
 
 ## Step 4: report only what the diff supports
 
-- Report **verified** issues: file, line, snippet, why it is exploitable, severity (`vulnerability-triage` for rating and priority). Mark anything unverifiable as "not verified" and say why.
+- Report **verified** issues: file, line, snippet, why it is exploitable, severity (`security-audit` for rating and priority). Mark anything unverifiable as "not verified" and say why.
 - Separate **introduced by this change** from **pre-existing in touched code**. Raise pre-existing items once, as follow-up for the full audit, not as blockers of this change.
 - Record what is correct (for example "new route reuses the ownership middleware") so coverage is visible.
 - Suggest the direction of the fix, not a rewrite; leave style to `code-review`.
-- Keep exploit details out of public pull request comments for an unfixed exploitable flaw; follow the private route in `vulnerability-triage`.
-- If the change alters architecture, a trust boundary or the data it handles, recommend a short `threat-modeling` update instead of trying to review it line by line.
+- Keep exploit details out of public pull request comments for an unfixed exploitable flaw; follow the private route in `security-audit`.
+- If the change alters architecture, a trust boundary or the data it handles, recommend a short `security-audit` update instead of trying to review it line by line.
 
 ## Output shape
 
@@ -95,4 +95,4 @@ A diff hides the most common failure: **a control that is absent**. For each new
 - Run the category checks only for the categories the diff touches; name the ones skipped.
 - Report introduced versus pre-existing issues separately, each verified or marked not verified.
 - Route exploitable-and-unfixed findings privately; keep pull request comments free of working exploit text.
-- Escalate design-level changes to `threat-modeling`, and rate findings with `vulnerability-triage`.
+- Escalate design-level changes to `security-audit`, and rate findings with `security-audit`.

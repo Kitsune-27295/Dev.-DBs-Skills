@@ -24,6 +24,6 @@ This is a maximal-autonomy design: rich modules plus outbox, event sourcing and 
 - Copy the boundary rules first (one public contract assembly, own schema, no cross-module calls), the machinery later.
 - Add outbox/inbox only when an event must not be lost across a transaction boundary.
 - Give each module its own composition root so it can be extracted (rule owner: the Composition Root block of `solid-principles`).
-- Outbox mechanics beyond this file: `saga-transactional-outbox-pattern`.
+- Outbox mechanics beyond this file: `event-driven-architecture`.
 - Add architecture tests in the first module, not after violations appear.
 - Choose CQRS or event sourcing per module on need.

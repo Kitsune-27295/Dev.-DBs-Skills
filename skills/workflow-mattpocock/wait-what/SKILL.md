@@ -28,5 +28,5 @@ Provenance: [references/sources.md](references/sources.md). Upstream makes this 
 
 ## Related skills in this pack
 
-- `grilling` and `grill-me` for question-driven alignment.
+- `grilling` and `grilling` for question-driven alignment.
 - `clean-code-for-agents` for naming and vocabulary discipline.

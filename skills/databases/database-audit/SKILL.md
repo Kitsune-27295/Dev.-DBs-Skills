@@ -86,7 +86,7 @@ Start at the first area with a high-risk finding. The handout lists areas 4 to 6
 - List every table with keys, types and constraints; flag text columns that hold numbers or dates and data copied across tables.
 - Money as `float` or `double` is a finding (the skill's own guidance); `money` is a poor fit; use `numeric` or integer cents plus a currency column. Moments in time: `timestamptz`, not naive `timestamp`.
 - For each code-side validation write the equivalent constraint: foreign key, `not null`, `unique` (email, slug, external id, one profile per user), `check`.
-- **Count the damage first**: read-only count of orphans, duplicates, nulls, out-of-range rows on a restored copy, or hand the query to the owner. `unique` needs clean rows; `NOT VALID` then `VALIDATE CONSTRAINT` avoids long locks on large tables (procedure in `parallel-change-expand-contract`).
+- **Count the damage first**: read-only count of orphans, duplicates, nulls, out-of-range rows on a restored copy, or hand the query to the owner. `unique` needs clean rows; `NOT VALID` then `VALIDATE CONSTRAINT` avoids long locks on large tables (procedure in `twelve-factor-cloud-native`).
 - One rule per migration, each reversible, with a plan for offending rows (fix, or quarantine and ask).
 - Renames and retypes are another change. The foreign-key index belongs to area 7.
 - Tests on a real test database prove a bad insert is rejected (`integration-tests`).

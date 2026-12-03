@@ -1,6 +1,6 @@
 # Lanes, pipelines, loops and evaluator pairs
 
-Read when you plan the split of a large task, run a merge queue, operate a long loop, or pair a generator with a strict evaluator. Roles, board, ownership table, stall and stop rules stay in `SKILL.md`; model tier, effort and cap numbers stay in `model-effort-routing`. Multi-voice decision support is `council`, not this file.
+Read when you plan the split of a large task, run a merge queue, operate a long loop, or pair a generator with a strict evaluator. Roles, board, ownership table, stall and stop rules stay in `SKILL.md`; model tier, effort and cap numbers stay in `model-effort-routing`. Multi-voice decision support is `multi-agent-coordination`, not this file.
 
 ## 1. Lane matrix
 

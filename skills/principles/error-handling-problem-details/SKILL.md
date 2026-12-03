@@ -1,13 +1,13 @@
 ---
 name: error-handling-problem-details
-description: "Design errors as a contract: classify failures as expected (typed Result values) or unexpected (exceptions caught once by a global handler), shape HTTP error bodies with RFC 9457 Problem Details, keep stack traces and internals out of responses (OWASP), and compose fallible steps in a Railway-Oriented pipeline. Owns the combinators (bind, map, tee, tryCatch, plus) and recovery ownership. Not for domain type modeling (`defensive-domain-modeling`), request validation mechanics (`validator-input-parser`) or retries and breakers (`circuit-breaker-retry-telemetry`). Use when designing an API error format, writing a global exception handler, choosing Result vs throw or reviewing error responses for leakage."
+description: "Design errors as a contract: classify failures as expected (typed Result values) or unexpected (exceptions caught once by a global handler), shape HTTP error bodies with RFC 9457 Problem Details, keep stack traces and internals out of responses (OWASP), and compose fallible steps in a Railway-Oriented pipeline. Owns the combinators (bind, map, tee, tryCatch, plus) and recovery ownership. Not for domain type modeling (`defensive-domain-modeling`), request validation mechanics (`validator-input-parser`) or retries and breakers (`twelve-factor-cloud-native`). Use when designing an API error format, writing a global exception handler, choosing Result vs throw or reviewing error responses for leakage."
 ---
 
 # Error Handling: Problem Details, Result Pipelines & Leak-Safe Responses
 
 One idea: separate **what the machine and caller need** (stable, typed, documented error contract) from **what the operator needs** (full detail in server logs) and from **what the attacker must not get** (stack traces, paths, versions); and inside the code, make expected failures **values** that flow through composition, and unexpected failures **exceptions** caught once at a global boundary. Sources and fetch status: [references/sources.md](references/sources.md).
 
-Boundaries (do not redo here): modeling domain types and parsing input live in `defensive-domain-modeling`; the request validation step in `validator-input-parser`; retries, breakers and telemetry in `circuit-breaker-retry-telemetry`; authentication/authorization failures in `authn-authz-guard`; chain placement of the global handler in `middleware-interceptor-chain`; threat review in `security-audit` and `never-trust-the-client`.
+Boundaries (do not redo here): modeling domain types and parsing input live in `defensive-domain-modeling`; the request validation step in `validator-input-parser`; retries, breakers and telemetry in `twelve-factor-cloud-native`; authentication/authorization failures in `authn-authz-guard`; chain placement of the global handler in `api-design`; threat review in `security-audit` and `never-trust-the-client`.
 
 ---
 

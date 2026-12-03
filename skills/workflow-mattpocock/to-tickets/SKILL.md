@@ -1,6 +1,6 @@
 ---
 name: to-tickets
-description: "Break a plan, spec, or conversation into tracer-bullet vertical-slice tickets, each declaring its blocking edges, published to the configured tracker or local .scratch/. Use after to-spec or when decomposing a feature into deliverable slices."
+description: "Break a plan, spec, or conversation into tracer-bullet vertical-slice tickets, each declaring its blocking edges, published to the configured tracker or local .scratch/. Use when decomposing a spec or feature into deliverable vertical slices after to-spec."
 ---
 
 # To Tickets
@@ -34,9 +34,9 @@ Break the work into **tracer bullet** tickets (aligned with `vertical-slice-arch
 
 </vertical-slice-rules>
 
-Give each ticket its **blocking edges**: the other tickets that must complete before it can start. A ticket with no blockers can start immediately. When a plan has non-trivial parallel branches, optionally render the ticket dependency DAG in a compact `mermaid` `flowchart TD` block alongside the list so reviewers can inspect parallelism at a glance.
+Give each ticket its **blocking edges**: the other tickets that must complete before it can start. A ticket with no blockers can start immediately. When a plan has non-trivial parallel branches, optionally render the ticket dependency DAG in a compact `arc42-api-contracts-architecture` `flowchart TD` block alongside the list so reviewers can inspect parallelism at a glance.
 
-**Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change (rename a column, retype a shared symbol, swap a contract) whose **blast radius** fans across the whole codebase, so a single edit breaks dozens/thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract** (see `parallel-change-expand-contract` for zero-downtime DB/API mechanics):
+**Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change (rename a column, retype a shared symbol, swap a contract) whose **blast radius** fans across the whole codebase, so a single edit breaks dozens/thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract** (see `twelve-factor-cloud-native` for zero-downtime DB/API mechanics):
 1. **Expand:** add the new form beside the old so nothing breaks.
 2. **Migrate:** move call sites over in batches sized by blast radius (per package, per directory), each batch its own ticket blocked by the expand ticket, keeping CI green batch to batch because the old form still exists.
 3. **Contract:** delete the old form once no caller remains, in a ticket blocked by every migrate batch.

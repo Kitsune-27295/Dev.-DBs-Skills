@@ -1,13 +1,22 @@
 ---
 name: multi-agent-coordination
-description: "Run several agents on one parallelizable task without losing control: first decide whether multi-agent is worth its cost, then use a coordinator that delegates and judges but never does the work, a shared append-only board with sequence numbers, named roles, disjoint file ownership, a stall monitor, independent cross-review, merge rulings, stop conditions and cost caps. Vendor-neutral. Not for choosing model tier, effort or one delegation brief (use `model-effort-routing`), for picking an orchestration topology inside an LLM application (use `agentic-rag-architecture`) or for durable memory between sessions (use `agent-memory`). Use when splitting work across parallel subagents or teammates, designing a swarm or agent team, acting as a chief of staff that delegates everything to subagents and keeps a dated wiki, or when a multi-agent run stalls, collides on files or overspends."
+description: "Coordinate multiple agents on parallelizable work or multi-voice decisions without losing control: decide whether multi-agent pays off, run a coordinator that delegates and judges without coding, enforce an append-only board, named roles, disjoint file ownership, stall monitoring, independent cross-review, merge rulings, stop conditions and caps; or run a four-voice Council (commit first to prevent mirroring, spawn isolated Sceptic/Pragmatist/Critic subagents, synthesize while preserving dissent). Vendor-neutral. Not for choosing model tier, effort or one delegation brief (use model-effort-routing), picking an LLM-app orchestration topology (use agentic-rag-architecture), or durable session memory (use agent-memory). Use when splitting work across parallel subagents or teammates, designing a swarm or chief-of-staff loop, diagnosing stalls or file collisions, or running a multi-voice council on a high-stakes choice."
 ---
 
 # Multi-Agent Coordination
 
-One idea: several agents are worth their cost only when the work splits into pieces that can truly proceed independently; then one **coordinator delegates and judges but never does the work**, and the group runs on a shared append-only **board**, disjoint **file ownership**, a **stall monitor**, independent **cross-review**, explicit **merge rules** and hard **stop conditions**. Everything else (more agents, more chat) is overhead. Sources and claims: [references/sources.md](references/sources.md).
+One idea: several agents are worth their cost only when the work splits into pieces that can truly proceed independently; then one **coordinator delegates and judges but never does the work**, and the group runs on a shared append-only **board**, disjoint **file ownership**, a **stall monitor**, independent **cross-review**, explicit **merge rules** and hard **stop conditions**. For high-stakes judgment calls rather than work splits, use **Council mode** to get independent voices and preserve dissent. Sources and claims: [references/sources.md](references/sources.md).
 
-Boundaries (one owner per rule): `model-effort-routing` owns model tier, effort, the minimum delegation brief, escalation and the cost-cap numbers; this skill only adds the group protocol on top and never restates them. `skill-orchestrator` decides which skills and instructions apply at task start. `agent-memory` owns durable memory and handoff between sessions. `verification-loop` owns acceptance criteria, the evidence ledger and the completion states. `council` owns multi-voice decision support (not a work split).
+Boundaries (one owner per rule): `model-effort-routing` owns model tier, effort, the minimum delegation brief, escalation and the cost-cap numbers; this skill only adds the group protocol on top and never restates them. `skill-orchestrator` decides which skills and instructions apply at task start. `agent-memory` owns durable memory and handoff between sessions. `verification-loop` owns acceptance criteria, the evidence ledger and the completion states.
+
+## Modes and use cases
+
+| Mode / task | Go to / read when |
+|---|---|
+| Parallel delivery team / swarm (board, roles, file ownership, merge) | Sections 1–10 + [references/board-protocol-and-roles.md](references/board-protocol-and-roles.md) (read when setting up roles, board entries, and ownership) |
+| Lanes, merge queues, unattended loops, generator-evaluator pairs | Section 5 & 10 + [references/lanes-pipelines-and-loops.md](references/lanes-pipelines-and-loops.md) (read when planning lanes, merge queues, or loops) |
+| Chief of staff (one session delegates all work, keeps dated wiki) | [references/chief-of-staff-delegate-and-remember.md](references/chief-of-staff-delegate-and-remember.md) (read when delegating every task to fresh subagents and maintaining a wiki) |
+| Council (four-voice decision support, preserved dissent) | Section 11 + [references/mode-council.md](references/mode-council.md) (read when weighing a real choice between defensible options with 3 isolated voices) |
 
 ---
 
@@ -113,6 +122,10 @@ Set these **before launch**, write them on the board, and enforce them.
 
 See [stop conditions and cost control](references/stop-conditions-and-cost-control.md).
 
+## 11. Council mode (multi-voice decision support)
+
+When weighing a high-stakes choice between defensible options rather than splitting parallel work, commit to your own position first (anti-mirroring), spawn three isolated subagents (**Sceptic**, **Pragmatist**, **Critic**) with only the neutral question and constraints, and synthesize agreements alongside preserved dissent — labelled as same-vendor review, with the final call owned by the user. Full protocol: [references/mode-council.md](references/mode-council.md).
+
 ## Anti-patterns
 
 | Smell | Fix |
@@ -141,6 +154,7 @@ See [stop conditions and cost control](references/stop-conditions-and-cost-contr
 
 ## Deep references
 
+- [Council: four-voice decision support](references/mode-council.md) — read when running an anti-mirroring multi-voice decision council (Sceptic, Pragmatist, Critic) with preserved dissent.
 - [When multi-agent pays off](references/when-multi-agent-pays-off.md) — read before launching: evidence for and against, pattern choice, sizing.
 - [Board protocol and roles](references/board-protocol-and-roles.md) — read when designing the board, entries, roles and ownership table.
 - [Lanes, pipelines and loops](references/lanes-pipelines-and-loops.md) — read when planning lanes, a merge queue, an unattended loop or a generator-evaluator pair.

@@ -13,7 +13,7 @@ Read before charting a map, when a session starts writing production code, when 
 | Grilling questions are three paragraphs long | Verbosity of current models, not of the skill; it hides why a question is asked | Lower reasoning effort, or a plain-language instruction in global instructions. Expect heavy thinking: that is the purpose |
 | Blockers are inferred from text (a tracker with no native blocking, such as self-hosted Gitea) | No dependency links | It works, but supervise it and correct the graph by hand |
 | The map lives as local markdown in the repo | Material stored in the repo persists by accident | Acceptable when a public tracker would fill with agent-planning tickets; otherwise prefer the real tracker |
-| Not sure whether to use it | The descriptions do not say where your task sits | Session count decides: fits one session means `grilling` or `grill-with-docs`; multi-session with an unclear route means wayfinder. Greenfield is not required |
+| Not sure whether to use it | The descriptions do not say where your task sits | Session count decides: fits one session means `grilling` or `grilling`; multi-session with an unclear route means wayfinder. Greenfield is not required |
 | "Destination" is asked at the start | Ambiguous wording | It is the end of the whole map, not the first session: a spec to hand off, a decision to lock, a proof of concept, or an in-place change |
 | The map is cleared but no spec or tickets exist | Wayfinder's tickets are decision tickets, all closed | Run `to-spec` on the map issue, then `to-tickets`; go straight to `implement` only when the effort turned out small |
 

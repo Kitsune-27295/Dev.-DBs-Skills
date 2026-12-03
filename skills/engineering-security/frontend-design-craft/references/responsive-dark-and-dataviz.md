@@ -1,6 +1,6 @@
 # Responsive, dark mode and data visualisation
 
-Read when a layout must hold from 320 to 1920 px, when a page ships a second colour scheme, or when it shows charts, figures or a dashboard. Numbers are **taste defaults** unless marked as a standard (WCAG contrast ratios and touch-target minimums are standards; conformance claims go to `ui-audit`).
+Read when a layout must hold from 320 to 1920 px, when a page ships a second colour scheme, or when it shows charts, figures or a dashboard. Numbers are **taste defaults** unless marked as a standard (WCAG contrast ratios and touch-target minimums are standards; conformance claims go to `frontend-design-craft`).
 
 ## 1. Responsive
 

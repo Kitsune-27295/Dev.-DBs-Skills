@@ -1,6 +1,6 @@
 ---
 name: write-integrity-fix
-description: "Fix code whose writes break when something goes wrong or happens twice: half-written rows after a crash midway, negative stock, a coupon used twice or overbooked seats from simultaneous requests, a double charge, duplicate emails or a repeated webhook from a retry or double click. Routes the symptom to a database transaction, a race ladder (unique constraint, atomic conditional UPDATE, row lock) or idempotency (processed-events table, signature on the raw body, idempotency keys), and proves each fix with a failing-first test. Not for consistency across services (use saga-transactional-outbox-pattern) or slow queries and schema review (use database-audit). Use when a multi-write action leaves partial data, concurrent requests break a limit, or a retry repeats an effect."
+description: "Fix code whose writes break when something goes wrong or happens twice: half-written rows after a crash midway, negative stock, a coupon used twice or overbooked seats from simultaneous requests, a double charge, duplicate emails or a repeated webhook from a retry or double click. Routes the symptom to a database transaction, a race ladder (unique constraint, atomic conditional UPDATE, row lock) or idempotency (processed-events table, signature on the raw body, idempotency keys), and proves each fix with a failing-first test. Not for consistency across services (use event-driven-architecture) or slow queries and schema review (use database-audit). Use when a multi-write action leaves partial data, concurrent requests break a limit, or a retry repeats an effect."
 ---
 
 # Write-integrity fix
@@ -15,7 +15,7 @@ One idea: **make the database, not the application's hope, enforce that a write 
 | Negative stock, coupon used twice, overbooked seats, balance wrong, two simultaneous requests both win | B | Race ladder: unique constraint, then atomic conditional UPDATE, then row lock |
 | Same webhook twice, retry, double click, double charge, duplicate emails, credit added twice | C | Idempotency: processed-events table, signature on raw body, idempotency keys |
 | Webhook that writes several rows and may be retried or run concurrently | A + C (+ B) | Stamp the event id and the writes in one transaction; unique key arbitrates the concurrent duplicate |
-| Consistency across services or databases | none here | `saga-transactional-outbox-pattern` |
+| Consistency across services or databases | none here | `event-driven-architecture` |
 
 Different identity: A is one request failing midway; B is different requests competing for one limited resource; C is the same request or event repeating. Pick by that question.
 
@@ -33,7 +33,7 @@ Different identity: A is one request failing midway; B is different requests com
 - Without an explicit `BEGIN`, PostgreSQL commits each statement alone: separate statements or API calls are separate commits. Check what your client library does.
 - Put the writes and the reads that decide the outcome in one transaction (or one function or endpoint), roll back on any error, let the error reach the caller. In PostgreSQL an error leaves the block aborted: only `ROLLBACK` or `COMMIT` work, so catch-and-continue fails; use a savepoint on purpose.
 - Keep it short: row locks last until the transaction ends. Never hold one across user input or a slow call.
-- Email, payments and webhooks stay outside: commit then call (retry if it fails), or write an outbox row inside and send after (pattern owned by `saga-transactional-outbox-pattern`). A step the database cannot undo is named with its compensation (a refund).
+- Email, payments and webhooks stay outside: commit then call (retry if it fails), or write an outbox row inside and send after (pattern owned by `event-driven-architecture`). A step the database cannot undo is named with its compensation (a refund).
 - Proof test: force an error after the first write; assert nothing was written and the caller got the error.
 
 Full procedure: [references/transaction-wrapping-steps.md](references/transaction-wrapping-steps.md).

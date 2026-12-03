@@ -1,6 +1,6 @@
 ---
 name: triage
-description: Move issues and external PRs through a state machine of triage roles, categorize, verify, grill if needed, and write agent-ready briefs.
+description: "Move issues and external PRs through a state machine of triage roles, categorize, verify, grill if needed, and write agent-ready briefs. Use when triaging incoming issues or external PRs on a project tracker before implementation."
 ---
 
 # Triage

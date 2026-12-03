@@ -4,7 +4,7 @@ Sources: https://martinfowler.com/bliki/Yagni.html · Last verified 2026-11-27
 
 ## What Fowler's article says (relevant to single edits)
 
-- A **presumptive feature** is code supporting a capability nobody can use yet. The article names four costs (build, delay, carry, repair) — see `yagni-evolutionary-architecture` for the cost model; this file only uses them as a checklist per edit.
+- A **presumptive feature** is code supporting a capability nobody can use yet. The article names four costs (build, delay, carry, repair) — see `kiss-yagni-aha` for the cost model; this file only uses them as a checklist per edit.
 - Predictions are often wrong; the article cites Kohavi et al.: only about one in three features moved its target metric, so a speculative feature is more likely unneeded than needed.
 - The argument applies at **small scale**: abstractions, parameters, fields, methods. Fowler himself does not extend a regex highlighter beyond what he needs and does not add fields or methods before use. Small decisions escape planning but add up to less complexity and faster urgent work.
 - Two practical techniques: (1) **imagine the later refactoring** and see that it is often cheap; (2) **cheap preparations** with no added complexity (his example: message lookup tables instead of inline strings, easing later translation).

@@ -56,7 +56,7 @@ def finance_report(order):   return to_html(order.lines + order.cost_lines)
 - Characterization tests exist for each caller (or add them first).
 - Inline one caller per commit; run the tests each time.
 - Use IDE "inline function" refactoring where available; avoid hand-editing logic while inlining.
-- Keep public/exported signatures stable until the last caller migrates (`parallel-change-expand-contract` when the function crosses a module or API boundary).
+- Keep public/exported signatures stable until the last caller migrates (`twelve-factor-cloud-native` when the function crosses a module or API boundary).
 - Do not rename and restructure in the same commit.
 
 ## Anti-patterns

@@ -28,7 +28,7 @@ Detect: same subject (same path, tool, person, setting) with different values in
 |---|---|---|
 | Environment fact vs environment fact | The live environment | Fix or supersede both; keep the verified value |
 | Preference vs preference | The newer entry, unless the user says otherwise | Mark the older `superseded`; ask the user when the stakes are high |
-| Decision vs decision | Neither automatically | Propose an explicit superseding decision; a person accepts (`adr-architecture`) |
+| Decision vs decision | Neither automatically | Propose an explicit superseding decision; a person accepts (`arc42-api-contracts-architecture`) |
 | Memory vs instruction file | The instruction file owns rules (`skill-orchestrator`) | Remove or link the memory copy; one owner (`ssot-and-dry`) |
 
 The Claude Code docs warn that two contradictory instructions may be followed arbitrarily and advise reviewing instruction files periodically for outdated or conflicting content; the same applies to memory entries. The docs' `/doctor prompt-audit` checks instruction files for outdated or conflicting content and proposes edits without applying them; auto-memory entries are not among the files it is described as covering, which is why this skill exists.

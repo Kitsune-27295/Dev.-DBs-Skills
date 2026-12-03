@@ -10,7 +10,7 @@ Design the interface before the implementation, with a versioned contract such a
 
 ## 14 Telemetry
 
-Expose three kinds of data: application metrics, health status and domain events. Short-lived containers cannot be inspected by logging into a machine, so the app must provide the data itself: structured logs, a Prometheus-compatible metrics endpoint, distributed tracing; OpenTelemetry is named as the common standard. Quoted in the article: "What an application does not reveal about itself, no platform can make visible after the fact." Instrumentation design lives in `circuit-breaker-retry-telemetry`.
+Expose three kinds of data: application metrics, health status and domain events. Short-lived containers cannot be inspected by logging into a machine, so the app must provide the data itself: structured logs, a Prometheus-compatible metrics endpoint, distributed tracing; OpenTelemetry is named as the common standard. Quoted in the article: "What an application does not reveal about itself, no platform can make visible after the fact." Instrumentation design lives in `twelve-factor-cloud-native`.
 
 ## 15 Authentication and Authorization
 

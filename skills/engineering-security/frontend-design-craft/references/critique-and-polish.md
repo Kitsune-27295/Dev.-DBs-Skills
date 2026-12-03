@@ -4,7 +4,7 @@ Read when the ask is "review this design", "final pass", "make it production-rea
 
 ## 1. Critique (report only)
 
-Edit nothing. Output is a report the owner acts on. Boundary: access conformance (WCAG) and hostile-data stress are `ui-audit`; critique judges usability, hierarchy and specificity.
+Edit nothing. Output is a report the owner acts on. Boundary: access conformance (WCAG) and hostile-data stress are `frontend-design-craft`; critique judges usability, hierarchy and specificity.
 
 **Steps**
 
@@ -69,7 +69,7 @@ Refinement, never a hidden redesign: if the concept is wrong, say so and stop. W
 
 ## 3. Harden (the fix side)
 
-Designs that work only with perfect data are not production-ready. **Finding** the failures (hostile values through mocked responses, 320 px, 200% zoom, right-to-left) is `ui-audit` worst-case data mode, read-only; **fixing** them is this list. Work from the finding list if one exists.
+Designs that work only with perfect data are not production-ready. **Finding** the failures (hostile values through mocked responses, 320 px, 200% zoom, right-to-left) is `frontend-design-craft` worst-case data mode, read-only; **fixing** them is this list. Work from the finding list if one exists.
 
 - **Overflow and wrapping:** `min-width: 0` on flex and grid children that shrink; `overflow-wrap: break-word` for long unbreakable strings (e-mails, URLs, German compounds); one-line ellipsis only on secondary text with the full value available on focus or activation; line clamp for multi-line previews; never truncate numbers, amounts or dates; middle-truncate identifiers that differ at the end.
 - **Size stability:** `aspect-ratio` or explicit size on images and embeds; reserved space for async content; skeletons that match final layout; no layout jump on load or error.

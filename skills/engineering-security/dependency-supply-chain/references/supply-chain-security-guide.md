@@ -3,7 +3,7 @@
 
 One idea: every package, build step and workflow you consume is code you did not write and run with your privileges, so reduce what you trust, make what you trust verifiable, and write down what you ship. Evidence and limits live in [sources.md](sources.md).
 
-Boundaries: versions, lockfile mechanics, resolution per ecosystem, purl identity and reproducible builds belong to `dependency-supply-chain` (versions and locks block). Whether a given CVE is reachable and how urgent it is belongs to `vulnerability-triage`. Auditing an external repository before adopting it belongs to `oss-deep-audit`. Modeling threats of a whole system belongs to `threat-modeling`. Application-code flaws belong to `security-audit`. Flaky CI belongs to `ci-test-reliability`.
+Boundaries: versions, lockfile mechanics, resolution per ecosystem, purl identity and reproducible builds belong to `dependency-supply-chain` (versions and locks block). Whether a given CVE is reachable and how urgent it is belongs to `security-audit`. Auditing an external repository before adopting it belongs to `dependency-supply-chain`. Modeling threats of a whole system belongs to `security-audit`. Application-code flaws belong to `security-audit`. Flaky CI belongs to `ci-test-reliability`.
 
 ## 1. Threat classes and the control that answers each
 
@@ -48,7 +48,7 @@ An SBOM is an inventory of components and relationships for one build or release
 - Query endpoint: `POST https://api.osv.dev/v1/query` with a JSON body; batch endpoint `POST https://api.osv.dev/v1/querybatch`.
 - Body by name and ecosystem: `{"package":{"name":"lodash","ecosystem":"npm"},"version":"4.17.20"}`; ecosystem names are case-sensitive.
 - Follow `next_page_token` until it disappears. Set the version in one place only.
-- A hit is an input to `vulnerability-triage`, not a verdict; a miss means "not in OSV", not "safe".
+- A hit is an input to `security-audit`, not a verdict; a miss means "not in OSV", not "safe".
 
 Detail and schema notes: [osv-vulnerability-data-and-license-compliance.md](osv-vulnerability-data-and-license-compliance.md).
 
@@ -74,7 +74,7 @@ Rule lives in `SKILL.md` section 4 (SPDX ids, permissive vs copyleft, flag for l
 - [ ] CI token read-only by default; actions pinned; no untrusted input in shell.
 - [ ] Provenance verified against a named builder before any SLSA statement.
 - [ ] SBOM generated from the build, with scope and completeness stated.
-- [ ] OSV or scanner hits routed to `vulnerability-triage`; decision and expiry recorded.
+- [ ] OSV or scanner hits routed to `security-audit`; decision and expiry recorded.
 - [ ] Licenses listed by SPDX identifier; doubtful ones flagged for human review.
 - [ ] Report says what was not checked.
 

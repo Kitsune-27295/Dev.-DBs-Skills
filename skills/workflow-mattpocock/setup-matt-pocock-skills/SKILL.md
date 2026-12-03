@@ -1,6 +1,6 @@
 ---
 name: setup-matt-pocock-skills
-description: "Configure a repo for the engineering workflow skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Use before first use of to-spec, to-tickets, implement, or code-review when docs/agents/ is missing."
+description: "Configure a repo for the engineering workflow skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Use when initializing a repo for to-spec, to-tickets, implement, or code-review, or when docs/agents/ is missing."
 ---
 
 # Setup Matt Pocock's Skills
@@ -9,7 +9,7 @@ Scaffold the per-repo configuration that the engineering workflow skills assume:
 
 - **Issue tracker**: where issues live (GitHub by default; GitLab, local `.scratch/`, or custom tracker also supported out of the box)
 - **Triage labels**: the strings used for the five canonical triage roles (only when a triage workflow is enabled)
-- **Domain docs**: where `GLOSSARY.md` and ADRs live (`docs/adr/`, compatible with `adr-architecture` and `ddd-domain-heuristics-debiasing`), and the consumer rules for reading them
+- **Domain docs**: where `GLOSSARY.md` and ADRs live (`docs/adr/`, compatible with `arc42-api-contracts-architecture` and `defensive-domain-modeling`), and the consumer rules for reading them
 
 This is a prompt-driven skill, not a deterministic script. Explore, present what you found, confirm with the user, then write.
 
@@ -22,11 +22,11 @@ Look at the current repo to understand its starting state. Read whatever exists;
 - `git remote -v` and `.git/config`: is this a GitHub or GitLab repo? Which one?
 - `AGENTS.md` and `CLAUDE.md` at the repo root: does either exist? Is there already an `## Agent skills` section in either?
 - `GLOSSARY.md` and `GLOSSARY-MAP.md` at the repo root, and any legacy `CONTEXT.md` / `CONTEXT-MAP.md`. If a legacy file exists, offer to `git mv` it to its `GLOSSARY` name and update references in `docs/agents/domain.md`.
-- `docs/adr/` and any `src/*/docs/adr/` directories (see `adr-architecture` for Nygard/MADR/Y-Statement conventions)
+- `docs/adr/` and any `src/*/docs/adr/` directories (see `arc42-api-contracts-architecture` for Nygard/MADR/Y-Statement conventions)
 - `docs/agents/`: does this skill's prior output already exist?
 - `.scratch/`: a sign that a local-markdown issue tracker convention is already in use
 - Is the `triage` skill installed? (a `triage` skill folder alongside this one, or `triage` in your available skills.) This decides whether Section B runs at all.
-- Monorepo signals (`repository-root-monorepo-architecture`): a `pnpm-workspace.yaml`, a `workspaces` field in `package.json`, or populated `packages/*` with their own `src/`. These are present only in a genuinely large multi-package repo; their absence means single-context, which fits almost every repo.
+- Monorepo signals (`vertical-slice-architecture`): a `pnpm-workspace.yaml`, a `workspaces` field in `package.json`, or populated `packages/*` with their own `src/`. These are present only in a genuinely large multi-package repo; their absence means single-context, which fits almost every repo.
 
 ### 2. Present findings and ask
 
@@ -59,7 +59,7 @@ The defaults are the five canonical roles, each label string equal to its name: 
 
 **Section C: Domain docs.** Default to **single-context** (one `GLOSSARY.md` + `docs/adr/` at the repo root). This fits almost every repo; write it without asking.
 
-Offer **multi-context** (a root `GLOSSARY-MAP.md` pointing to per-context `GLOSSARY.md` files, aligned with DDD Bounded Contexts in `ddd-domain-heuristics-debiasing` and `solid-principles`) only when exploration found monorepo signals. Then confirm which layout they want.
+Offer **multi-context** (a root `GLOSSARY-MAP.md` pointing to per-context `GLOSSARY.md` files, aligned with DDD Bounded Contexts in `defensive-domain-modeling` and `solid-principles`) only when exploration found monorepo signals. Then confirm which layout they want.
 
 ### 3. Confirm and edit
 
@@ -114,6 +114,6 @@ For "other" issue trackers, write `docs/agents/issue-tracker.md` from scratch us
 
 ### 5. Done
 
-Tell the user the setup is complete and which engineering skills (`to-spec`, `to-tickets`, `implement`, `tdd`, `code-review`, `adr-architecture`) will now read from these files. Mention they can edit `docs/agents/*.md` directly later; re-running this skill is only necessary if they want to switch issue trackers or restart from scratch.
+Tell the user the setup is complete and which engineering skills (`to-spec`, `to-tickets`, `implement`, `tdd`, `code-review`, `arc42-api-contracts-architecture`) will now read from these files. Mention they can edit `docs/agents/*.md` directly later; re-running this skill is only necessary if they want to switch issue trackers or restart from scratch.
 
 > Sources & MIT attribution: [references/sources.md](references/sources.md).

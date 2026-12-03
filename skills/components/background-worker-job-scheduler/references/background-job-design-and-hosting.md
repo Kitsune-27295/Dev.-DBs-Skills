@@ -58,7 +58,7 @@ Multiple job instances contend for databases/storage. Options: pessimistic locki
 
 ## Coordination of multi-step jobs
 
-Four building blocks: discrete steps joined by queues (pipes and filters; see `pipes-and-filters-pattern`), an orchestrator for sequencing/timeouts/progress (scheduler agent supervisor), compensating steps for failures (`saga-transactional-outbox-pattern`), and leader election when one active coordinator is required (see `leader-election-and-singleton-scheduling.md`).
+Four building blocks: discrete steps joined by queues (pipes and filters; see `architecture-decision-trees-tradeoffs`), an orchestrator for sequencing/timeouts/progress (scheduler agent supervisor), compensating steps for failures (`event-driven-architecture`), and leader election when one active coordinator is required (see `leader-election-and-singleton-scheduling.md`).
 
 ## Reliability, security, observability, scaling
 
@@ -70,7 +70,7 @@ Rules live in `SKILL.md` sections 4, 4b and 8. Additions from the 2026-03 page: 
 - Timer in every web instance with no single-run guard.
 - Unbounded retry of permanent failures (poison loop).
 - Monitoring only job start.
-- Scaling workers past what the database or downstream API accepts (pair with `rate-limiter-throttler`).
+- Scaling workers past what the database or downstream API accepts (pair with `api-design`).
 
 ## How an agent should apply this
 

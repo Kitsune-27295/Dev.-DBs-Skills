@@ -1,28 +1,29 @@
 ---
 name: dependency-supply-chain
-description: "Choose, declare, lock, update and defend dependencies: what SemVer 2.0.0 does and does not promise, ranges versus lockfiles (applications lock, libraries declare ranges), deterministic CI installs, diamond and transitive conflicts per ecosystem (npm/pnpm/Yarn, pip/uv/Poetry, Go, Cargo, NuGet), purl and reproducible builds, plus supply-chain threats (dependency confusion, typosquatting, install scripts, CI compromise), SLSA v1.0, SBOM (CycloneDX, SPDX), OSV, vulnerable-dependency handling and license flagging. States that a clean scan or an SBOM is not proof of safety. Not for judging one advisory (use vulnerability-triage) or auditing an external repository (use oss-deep-audit). Use when adding, removing, pinning or upgrading a dependency, editing a manifest or lockfile, fixing a version conflict or non-reproducible install, setting up a CI install step, hardening CI or dependency intake, generating an SBOM or reviewing provenance, or responding to a suspicious or vulnerable package."
+description: "Choose, declare, lock, update, defend, and vet dependencies: SemVer 2.0.0 guarantees and limits, ranges vs lockfiles (apps lock, libraries declare ranges), deterministic CI installs, diamond/transitive conflicts across npm/pnpm/Yarn/pip/uv/Poetry/Go/Cargo/NuGet, purl and reproducible builds, supply-chain threats (dependency confusion, typosquatting, install scripts, CI compromise), SLSA v1.0, SBOM (CycloneDX, SPDX), OSV, license flagging, plus read-only OSS deep audits of untrusted external repositories using a strict safety envelope and Observation/Inference/Gap evidence ledger. Not for triaging one CVE or scanner alert (use security-audit) or auditing your own application code (use security-audit). Use when adding, pinning, or upgrading dependencies, fixing version conflicts or CI installs, hardening CI or SBOM/SLSA provenance, responding to a suspicious package, or auditing an external third-party repository before adoption."
 ---
 
 # Dependency Supply Chain
 
-One idea: a dependency is a decision with a lifetime and code you did not write. Declare what you accept (a range), record what you got (a lock), install exactly that in CI, change it one deliberate step at a time, and reduce, verify and write down what you trust. Sources and unconfirmed claims: [references/sources.md](references/sources.md).
+One idea: a dependency is a decision with a lifetime and code you did not write — declare what you accept (a range), record what you got (a lock), install exactly that in CI, treat external repositories as untrusted read-only data labeled Observation/Inference/Gap, and verify what you trust. Sources and unconfirmed claims: [references/sources.md](references/sources.md).
 
-Boundaries: whether one CVE is reachable and how urgent it is belongs to `vulnerability-triage`; auditing an external repository before adopting it belongs to `oss-deep-audit`; whole-system threats belong to `threat-modeling`; application-code flaws to `security-audit`; commit shape to `git-commits-and-prs`; flaky CI to `ci-test-reliability`; cloud app conventions to `twelve-factor-cloud-native`.
+Boundaries: whether one CVE is reachable and how urgent it is, whole-system threat modeling, and auditing your own application code belong to `security-audit`; commit shape to `git-commits-and-prs`; flaky CI to `ci-test-reliability`; cloud app conventions to `twelve-factor-cloud-native`; shipped binary/firmware clean-room analysis to `artifact-clean-room-playbook`.
 
-## Which block do I need
+## Modes and routing
 
-| Task or symptom | Go to |
-|---|---|
-| Adding a package | Section 1 (one intake list), then 2 |
-| Bumping a version, "update everything" | Section 3, ecosystem table |
-| What does `^1.2` / `0.x` / SemVer promise | Block A, [semver-and-version-constraints.md](references/semver-and-version-constraints.md) |
-| CI rewrites or ignores the lock, `latest` floats | Block A, [lockfiles-and-deterministic-installs-by-ecosystem.md](references/lockfiles-and-deterministic-installs-by-ecosystem.md) |
-| Two packages need different versions of a third | Block A, [resolution-and-diamond-conflicts.md](references/resolution-and-diamond-conflicts.md) |
-| Package identity, non-reproducible build | Block A, [purl-and-reproducible-builds.md](references/purl-and-reproducible-builds.md) |
-| Typosquat, confusion, install-script or workflow compromise | Block B, [threats-and-ci-hardening-controls.md](references/threats-and-ci-hardening-controls.md) |
-| "Which SLSA level are we" | Block B, [slsa-and-provenance.md](references/slsa-and-provenance.md) |
-| Produce or read an SBOM | Block B, [sbom-cyclonedx-spdx-and-minimum-elements.md](references/sbom-cyclonedx-spdx-and-minimum-elements.md) |
-| Advisory hit, license question | Sections 4-5, [osv-vulnerability-data-and-license-compliance.md](references/osv-vulnerability-data-and-license-compliance.md) |
+| Task or symptom | Go to | Read when |
+|---|---|---|
+| **OSS Deep Audit** (vet an external repo before adopting) | [mode-oss-deep-audit.md](references/mode-oss-deep-audit.md) | Auditing an untrusted third-party repository read-only (never run install/build scripts; shallow `--no-checkout` clone; Observation/Inference/Gap evidence ledger) |
+| Adding a package | Section 1 (one intake list), then 2 | Deciding whether to adopt, extend, or build a new dependency |
+| Bumping a version, "update everything" | Section 3, ecosystem table | Upgrading dependencies safely one step at a time |
+| What does `^1.2` / `0.x` / SemVer promise | Block A, [semver-and-version-constraints.md](references/semver-and-version-constraints.md) | Choosing version ranges or assessing breaking-change risk |
+| CI rewrites or ignores the lock, `latest` floats | Block A, [lockfiles-and-deterministic-installs-by-ecosystem.md](references/lockfiles-and-deterministic-installs-by-ecosystem.md) | Setting up deterministic read-only CI installs |
+| Two packages need different versions of a third | Block A, [resolution-and-diamond-conflicts.md](references/resolution-and-diamond-conflicts.md) | Resolving diamond or transitive version conflicts |
+| Package identity, non-reproducible build | Block A, [purl-and-reproducible-builds.md](references/purl-and-reproducible-builds.md) | Using purl syntax, `SOURCE_DATE_EPOCH`, or hash pinning |
+| Typosquat, confusion, install-script or workflow compromise | Block B, [threats-and-ci-hardening-controls.md](references/threats-and-ci-hardening-controls.md) | Hardening CI workflows, runners, or subprocess environments |
+| "Which SLSA level are we" | Block B, [slsa-and-provenance.md](references/slsa-and-provenance.md) | Verifying provenance or claiming a SLSA Build level |
+| Produce or read an SBOM | Block B, [sbom-cyclonedx-spdx-and-minimum-elements.md](references/sbom-cyclonedx-spdx-and-minimum-elements.md) | Generating or reviewing CycloneDX/SPDX inventories |
+| Advisory hit, license question | Sections 4–5, [osv-vulnerability-data-and-license-compliance.md](references/osv-vulnerability-data-and-license-compliance.md) | Querying OSV or flagging SPDX licenses for human/legal review |
 
 ## Block A. Versions, locks, resolution
 
@@ -48,7 +49,7 @@ CI hardening: default token read-only, raise per job; pin third-party actions to
 
 - **SLSA v1.0 (Build track only).** L0 none; L1 provenance exists (forgeable); L2 hosted build with signed provenance; L3 hardened, isolated builds with the signing secret out of reach of build steps. Provenance counts only if a consumer verifies signer, builder identity and external parameters. Claim a level only when you can name the platform producing the evidence.
 - **SBOM.** An inventory of components and relationships for one build or release; formats CycloneDX (JSON/XML) and SPDX. Generate from the build or lockfile, not from memory; record tool, time and scope; state completeness honestly (CycloneDX compositions: complete, incomplete, unknown). One generated after the fact may not match what was built. Store next to the release; sign or hash it.
-- **OSV.** `POST https://api.osv.dev/v1/query` (batch: `/v1/querybatch`); body `{"package":{"name":"lodash","ecosystem":"npm"},"version":"4.17.20"}`; ecosystem names are case-sensitive; follow `next_page_token` until it disappears; set the version in one place only. A hit feeds `vulnerability-triage`; a miss means "not in OSV", not "safe".
+- **OSV.** `POST https://api.osv.dev/v1/query` (batch: `/v1/querybatch`); body `{"package":{"name":"lodash","ecosystem":"npm"},"version":"4.17.20"}`; ecosystem names are case-sensitive; follow `next_page_token` until it disappears; set the version in one place only. A hit feeds `security-audit`; a miss means "not in OSV", not "safe".
 
 ## 1. Before adding a dependency (one list)
 
@@ -89,7 +90,7 @@ Identify each component's license with an SPDX identifier (`MIT`, `Apache-2.0`, 
 
 ## 5. One vulnerable-dependency rule
 
-Ask `vulnerability-triage` first whether the flaw is reachable. Then in order of preference: patch (upgrade to a fixed version, run tests); workaround (provider mitigation or disabling the feature, temporary, documented, alert suppression scoped to that advisory); replace with a maintained alternative; last resort, backport the security change onto your version line and track its upkeep. For a transitive package act through the direct dependency that pulls it in. Record the decision and the expiry date of any accepted risk; risk acceptance is a named owner's call, not the agent's.
+Ask `security-audit` first whether the flaw is reachable. Then in order of preference: patch (upgrade to a fixed version, run tests); workaround (provider mitigation or disabling the feature, temporary, documented, alert suppression scoped to that advisory); replace with a maintained alternative; last resort, backport the security change onto your version line and track its upkeep. For a transitive package act through the direct dependency that pulls it in. Record the decision and the expiry date of any accepted risk; risk acceptance is a named owner's call, not the agent's.
 
 ## 6. What the agent must not claim
 
@@ -99,7 +100,7 @@ Ask `vulnerability-triage` first whether the flaw is reachable. Then in order of
 - "Compliant": license output is a list for review, not a legal opinion.
 - Any number, version or standard status you did not read this session: say "not verified".
 
-## Merged checklist
+## Quick Decision Checklist
 
 - [ ] Need stated; name verified; maintenance, weight and license checked; right group (runtime or dev)?
 - [ ] Application: lock committed; library: wide range, no exact pin?
@@ -110,11 +111,13 @@ Ask `vulnerability-triage` first whether the flaw is reachable. Then in order of
 - [ ] Conflict fixed with a direct requirement or central pin, not a hand-edited lock?
 - [ ] CI token read-only; actions pinned; no untrusted input in shell?
 - [ ] SLSA level stated only with verified provenance; SBOM from the build with scope and completeness?
-- [ ] Scanner hits routed to `vulnerability-triage`; decision and expiry recorded; licenses flagged by SPDX id?
+- [ ] Scanner hits routed to `security-audit`; decision and expiry recorded; licenses flagged by SPDX id?
+- [ ] External repo audit stayed strictly read-only with no install/build execution and Observation/Inference/Gap labels?
 - [ ] Report says what was not checked.
 
 ## Deep references
 
+- [mode-oss-deep-audit.md](references/mode-oss-deep-audit.md): read when auditing an untrusted external/third-party repository before adoption (safety envelope, `--no-checkout` shallow clone, Observation/Inference/Gap evidence ledger, scope tiers).
 - [semver-and-version-constraints.md](references/semver-and-version-constraints.md): read for SemVer rules, range syntax, what is not guaranteed.
 - [lockfiles-and-deterministic-installs-by-ecosystem.md](references/lockfiles-and-deterministic-installs-by-ecosystem.md): read when setting a CI install step or lockfile policy.
 - [resolution-and-diamond-conflicts.md](references/resolution-and-diamond-conflicts.md): read when a version conflict appears.
@@ -127,3 +130,11 @@ Ask `vulnerability-triage` first whether the flaw is reachable. Then in order of
 - [supply-chain-security-guide.md](references/supply-chain-security-guide.md): read for the full original text of the supply-chain guide.
 - [sources.md](references/sources.md): read for retrieved statuses, reading limits, claims not adopted.
 - [trigger-evals.md](references/trigger-evals.md): read when tuning the description or checking neighbors.
+- [references/existing-audit-skills-compared.md](references/existing-audit-skills-compared.md) — read when you need Existing Audit Skills Compared.
+- [references/rea-evidence-and-phase-discipline.md](references/rea-evidence-and-phase-discipline.md) — read when you need REA evidence and phase discipline.
+- [references/rea-report-and-handoff-patterns.md](references/rea-report-and-handoff-patterns.md) — read when you need REA report and handoff patterns.
+- [references/rea-to-oss-audit-mapping.md](references/rea-to-oss-audit-mapping.md) — read when you need REA concepts mapped to an open-source repository audit.
+- [references/read-only-report-folder-and-leads.md](references/read-only-report-folder-and-leads.md) — read when you need Read-Only Report Folder, Unapplied Patches and Unverified Leads.
+- [references/repo-recon-and-health-checks.md](references/repo-recon-and-health-checks.md) — read when you need Repo Recon and Health Checks.
+- [references/report-templates-and-verdict-rubric.md](references/report-templates-and-verdict-rubric.md) — read when you need Report Templates and Verdict Rubric.
+- [references/security-and-supply-chain-pass.md](references/security-and-supply-chain-pass.md) — read when you need Security and Supply-Chain Pass.

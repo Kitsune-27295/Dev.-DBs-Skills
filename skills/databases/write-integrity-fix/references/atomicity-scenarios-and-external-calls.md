@@ -36,7 +36,7 @@ tx: insert order, insert outbox(send_email)   # atomic together
 worker: read outbox, send, mark done
 ```
 
-Commit-then-call can lose the call if the process dies right after commit; the outbox shape avoids that but delivers at least once, so the receiver must tolerate duplicates (owner: `saga-transactional-outbox-pattern`; dedupe: block C of SKILL.md). A payment taken at a provider cannot be rolled back by the database; name the compensation (refund, reversal).
+Commit-then-call can lose the call if the process dies right after commit; the outbox shape avoids that but delivers at least once, so the receiver must tolerate duplicates (owner: `event-driven-architecture`; dedupe: block C of SKILL.md). A payment taken at a provider cannot be rolled back by the database; name the compensation (refund, reversal).
 
 ## Forced-failure test
 

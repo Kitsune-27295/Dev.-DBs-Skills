@@ -2,7 +2,7 @@
 
 Read when auditing a build you ship, or one you are authorized to audit. Script: `scripts/exposure_checks.py`. Sources: [sources.md](sources.md) · Last verified 2026-11-30
 
-The question is narrow: **what does this packaged build give to anyone who downloads it?** It is not a vulnerability scan of your code (`security-audit`), nor of your dependencies (`dependency-supply-chain`), nor a threat model (`threat-modeling`). It is also not a grade: there is no pass verdict, because a clean run only says these checks did not see these exposures in this coverage.
+The question is narrow: **what does this packaged build give to anyone who downloads it?** It is not a vulnerability scan of your code (`security-audit`), nor of your dependencies (`dependency-supply-chain`), nor a threat model (`security-audit`). It is also not a grade: there is no pass verdict, because a clean run only says these checks did not see these exposures in this coverage.
 
 ## 1. Run it
 

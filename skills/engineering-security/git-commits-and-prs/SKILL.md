@@ -7,7 +7,7 @@ description: "Turn a working-tree diff into atomic, reviewable commits, keep sha
 
 One idea: a commit is the unit of **review, revert, bisect and blame**; a PR description is a **permanent public record** of what changes and why. Each commit is one logical change that builds and passes tests; history is polished only while private. Sources and claims: [references/sources.md](references/sources.md).
 
-Boundaries: judging a diff is `code-review`; acting on reviewer comments is `receiving-code-review`; proof the work is done is `verification-loop`; consent card for destructive operations is `ops-safety`; red/green/refactor cadence is `tdd`; running a ticket end to end is `implement`; breaking multi-step migrations are `parallel-change-expand-contract` (each step its own commit); architecture decisions are `adr-architecture`; deep secret and exposure audits are `security-audit` and `database-audit`; trust boundaries are `never-trust-the-client`.
+Boundaries: judging a diff is `code-review`; acting on reviewer comments is `receiving-code-review`; proof the work is done is `verification-loop`; consent card for destructive operations is `ops-safety`; red/green/refactor cadence is `tdd`; running a ticket end to end is `implement`; breaking multi-step migrations are `twelve-factor-cloud-native` (each step its own commit); architecture decisions are `arc42-api-contracts-architecture`; deep secret and exposure audits are `security-audit` and `database-audit`; trust boundaries are `never-trust-the-client`.
 
 ## Which block do I need
 

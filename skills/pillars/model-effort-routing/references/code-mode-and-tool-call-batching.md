@@ -61,7 +61,7 @@ Safety rules written for individual tool calls still apply, but the places they 
 
 ## 7. What this file does not own
 
-Tool-definition economy and context hygiene belong to `context-and-harness-engineering`. Measuring a real session and pricing it belong to `agent-cost-report`. Hook design for blocking dangerous commands belongs to `git-guardrails-claude-code`. This file only places Code Mode among the spend levers.
+Tool-definition economy and context hygiene belong to `context-and-harness-engineering`. Measuring a real session and pricing it belong to `context-and-harness-engineering`. Hook design for blocking dangerous commands belongs to `git-guardrails-claude-code`. This file only places Code Mode among the spend levers.
 
 ## How an agent should apply this
 
@@ -69,6 +69,6 @@ Tool-definition economy and context hygiene belong to `context-and-harness-engin
 - Suggest it only for batch-shaped work, after confirming the requirement checklist for the user's version, surface and provider.
 - If the user turns it on, keep the deny rules and hooks that guard destructive commands; do not rely on a rule in an instruction file.
 - An `ask` rule on `REPL` can keep the code from starting a subagent; the page says to remove the rule if that happens.
-- To judge it, compare two comparable sessions with `agent-cost-report` and record model turns, tokens, wall time and a quality check, with several tasks and not one.
+- To judge it, compare two comparable sessions with `context-and-harness-engineering` and record model turns, tokens, wall time and a quality check, with several tasks and not one.
 - Quote savings only with their basis: vendor illustration, one-run anecdote or own measurement.
 - Re-check the version-gated facts against the current documentation before repeating them; the feature may change or be removed in any release.

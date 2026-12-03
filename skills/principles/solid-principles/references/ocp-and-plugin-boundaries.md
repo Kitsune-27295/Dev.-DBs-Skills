@@ -55,4 +55,4 @@ Use when changes arrive repeatedly on a known axis (providers, formats, tariffs,
 - Verify the dependency direction with an import check: core must not import variants.
 - Put registration and defaults at the composition point (DIP block of `SKILL.md`).
 - Measure success by "new variant touched zero existing files".
-- For whole-system plugin shapes link to `microkernel-plugin-architecture` and `hexagonal-architecture`; do not re-derive them here.
+- For whole-system plugin shapes link to `architecture-decision-trees-tradeoffs` and `clean-architecture`; do not re-derive them here.

@@ -4,7 +4,7 @@ Read when you design, review or debug a hook that keeps a ruleset (a coding disc
 
 Last verified 2026-12-02 against one public MIT-licensed hook implementation (attribution in [sources.md](sources.md)), read in full and restated in this pack's words. Nothing was run, and none of it was checked against the hosts' own documentation: host behavior below is **the implementer's claim, dated**, and changes between releases. Re-check each host before relying on it.
 
-Boundaries: why the rules exist and how guides pair with sensors is [harness guides, sensors and steering](harness-guides-sensors-and-steering.md); what is paid on every turn is [context-stack audit](context-stack-audit-report.md); prefix stability is [cache-safe handling](cache-safe-context-handling.md); blocking hooks that scan outgoing text belong to `text-quality-gate`; which rules belong in instruction files at all belongs to `skill-orchestrator`. Per-host contracts and the host table: `agent-config-migration`, reference `per-host-hook-contracts.md`.
+Boundaries: why the rules exist and how guides pair with sensors is [harness guides, sensors and steering](harness-guides-sensors-and-steering.md); what is paid on every turn is [context-stack audit](context-stack-audit-report.md); prefix stability is [cache-safe handling](cache-safe-context-handling.md); blocking hooks that scan outgoing text belong to `text-quality-gate`; which rules belong in instruction files at all belongs to `skill-orchestrator`. Per-host contracts and the host table: `context-and-harness-engineering`, reference `per-host-hook-contracts.md`.
 
 ## 1. Rule file or hook: pick one, not both
 
@@ -104,5 +104,5 @@ Off clears state and prints nothing on every host; compaction keeps level or off
 ## 12. Limits and claims
 
 - All host facts are the implementer's, taken from its own tests and notes; one host's behavior was additionally read from the shipped client (version in the per-host reference). Treat each as a claim to re-verify.
-- Hook execution is not delivery: the vendor's live check asks the model to quote the injected header. A passing check says the rules **reached** the model, not how often it follows them; that needs a behavior comparison (see `benchmark-optimization-loop`, reference `ab-harness-build-rules.md`).
+- Hook execution is not delivery: the vendor's live check asks the model to quote the injected header. A passing check says the rules **reached** the model, not how often it follows them; that needs a behavior comparison (see `application-performance`, reference `ab-harness-build-rules.md`).
 - Not taken: the status-line scripts, the dashboard "band" that reads a hook flag and imports past sessions, per-host manifests, install and uninstall scripts (distribution is owned elsewhere), and the statusline nudge wording.

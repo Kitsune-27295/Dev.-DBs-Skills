@@ -63,7 +63,7 @@ error_handler(e):
 ## How an agent should apply this
 
 - Pick broker topology for simple fan-out and mediator/orchestrator for multistep transactions needing restart.
-- Require a correlation ID and an event version field in every event contract you design; consumers must be idempotent (`saga-transactional-outbox-pattern`). Field names and the idempotency key are our convention, not the page's.
+- Require a correlation ID and an event version field in every event contract you design; consumers must be idempotent (`event-driven-architecture`). Field names and the idempotency key are our convention, not the page's.
 - Specify the failure path (retry, DLQ, compensation) alongside the happy path.
 - Choose streaming over pub/sub only when replay or late consumers are real requirements.
 - Reject EDA for plain synchronous interactions; say why (operational overhead, eventual consistency).

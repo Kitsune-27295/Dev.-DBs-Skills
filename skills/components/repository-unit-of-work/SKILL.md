@@ -7,7 +7,7 @@ description: "Decide how the domain loads and saves aggregates and where a trans
 
 One idea: **the domain talks to a collection-like abstraction of aggregates, and one Unit of Work decides when that in-memory work becomes a single transaction.** Everything else (SQL dialect, ORM, caching) is an adapter detail. Sources, statuses and claims not adopted: [references/sources.md](references/sources.md).
 
-Boundary: this skill owns the persistence abstraction and transaction scope. SQL tuning is `database-audit`; schema and constraints are `database-audit`; diagnosing a broken transaction is `write-integrity-fix`; boundary data shapes and model translation are `dto-mapper-anti-corruption-layer`; command/query split itself is `cqrs-pattern`; port/adapter structure is `hexagonal-architecture` and `clean-architecture`.
+Boundary: this skill owns the persistence abstraction and transaction scope. SQL tuning is `database-audit`; schema and constraints are `database-audit`; diagnosing a broken transaction is `write-integrity-fix`; boundary data shapes and model translation are `validator-input-parser`; command/query split itself is `event-driven-architecture`; port/adapter structure is `clean-architecture` and `clean-architecture`.
 
 ---
 
@@ -36,7 +36,7 @@ Microsoft's guide states that EF's `DbContext` already implements both patterns 
 |---|---|
 | One unit per command/use case, opened and committed by the application layer | Domain must not own transaction boundaries |
 | Repositories never commit | Single commit point |
-| Modify one aggregate per transaction by default | Aggregate = consistency boundary; cross-aggregate effects go through domain events (`saga-transactional-outbox-pattern`) |
+| Modify one aggregate per transaction by default | Aggregate = consistency boundary; cross-aggregate effects go through domain events (`event-driven-architecture`) |
 | Write outbox rows/events in the same unit | Atomic state + message |
 | Never hold a unit across user think time or remote calls | Locks and stale data |
 | Retry the whole unit on transient/optimistic conflicts, idempotently | `write-integrity-fix` |
@@ -52,19 +52,19 @@ with uow:                      # begin
 
 ## 4. Reads Do Not Need Repositories
 
-Queries change no state, so use query services or read models (plain SQL, projections) returning view-shaped data; repositories are for loading aggregates to change them. This avoids bending aggregate repositories into reporting engines. See [persistence-testing-and-cqrs-reads.md](references/persistence-testing-and-cqrs-reads.md) and `cqrs-pattern`.
+Queries change no state, so use query services or read models (plain SQL, projections) returning view-shaped data; repositories are for loading aggregates to change them. This avoids bending aggregate repositories into reporting engines. See [persistence-testing-and-cqrs-reads.md](references/persistence-testing-and-cqrs-reads.md) and `event-driven-architecture`.
 
 ## 5. Testing
 
 - Domain and use-case tests: in-memory fake repositories, no database.
 - Adapters: a shared contract test run against both the fake and the real engine, so fakes cannot drift.
-- Few integration tests against the real database; many fast unit tests (`testing-pyramid-and-shapes`, `integration-tests`).
+- Few integration tests against the real database; many fast unit tests (`ci-test-reliability`, `integration-tests`).
 - A mock-only strategy is rejected; the mapping and transaction behavior need real-engine verification.
 
 ## 6. Placement in Microservices
 
 - Each service owns its database; repositories exist only for that service's aggregates (`microservices-architecture`).
-- Never a repository over another service's tables; call its API through an adapter that translates models (`dto-mapper-anti-corruption-layer`).
+- Never a repository over another service's tables; call its API through an adapter that translates models (`validator-input-parser`).
 - Domain entities are not API payloads; translate at the boundary.
 
 ## Reject on Sight

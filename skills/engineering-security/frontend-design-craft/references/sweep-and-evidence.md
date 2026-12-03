@@ -33,7 +33,7 @@ When no browser is reachable, say so and downgrade: run the mechanical pass, rea
 
 ## 2. Hand-offs
 
-- **Accessibility conformance, worst-case data, token extraction and scoring:** `ui-audit` (read-only). Pass it the built screen and the states list; keep its report separate from this one.
+- **Accessibility conformance, worst-case data, token extraction and scoring:** `frontend-design-craft` (read-only). Pass it the built screen and the states list; keep its report separate from this one.
 - **Committed browser tests:** `playwright-qa-orchestrator`. Pass it the sizes and states you checked so the tests can assert them.
 - **"Is it done" with falsifiable acceptance criteria:** `verification-loop`.
 - **Performance beyond the first paint hygiene in floor item 24:** `application-performance`.

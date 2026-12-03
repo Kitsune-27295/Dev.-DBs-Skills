@@ -27,7 +27,7 @@ Retrieved 2026-12-02 from local archives (not re-verified online). This file bel
 5. `marquee` is a `<marquee>` element or an infinite sideways-translating animation; the ledger's "track depth <= 4" belongs to the text-occlusion rule's ticker recognition.
 6. The motion reviewer's dispositions are `ship`, `fix`, `recapture`; only the finish reviewer also uses `rebuild`. The ledger gave one four-word vocabulary for both.
 7. Theme keyword count: the authoring README says 10 to 25; the shipped validator only refuses fewer than 8.
-8. The ledger said the comparison tool's gate defaults to 0.75; in the source the threshold has no default (0.75 is the usage example) and the build-state gates are 0.72 (hero), 0.65 (responsive) and 0.4 (plate). Stated in `ui-audit` as taste defaults.
+8. The ledger said the comparison tool's gate defaults to 0.75; in the source the threshold has no default (0.75 is the usage example) and the build-state gates are 0.72 (hero), 0.65 (responsive) and 0.4 (plate). Stated in `frontend-design-craft` as taste defaults.
 9. The antipattern JSON in this archive has 62 rules and no `layout-transition`; a decision entry in `DELTAS.md` says the registry counted 59 rules after that retirement; the two counts were not reconciled (the entry may predate later additions). The catalogue follows the JSON and the registry source, which agree on 62.
 
 ## Reading limits
@@ -55,6 +55,6 @@ Should trigger (`frontend-design-craft`):
 
 Near-misses:
 
-1. "Is this page WCAG 2.2 AA conformant, and what does axe say?" Expected `ui-audit` (conformance), not this skill's catalogue.
+1. "Is this page WCAG 2.2 AA conformant, and what does axe say?" Expected `frontend-design-craft` (conformance), not this skill's catalogue.
 2. "Tune a Playwright suite so the visual checks stop being flaky in CI." Expected `playwright-qa-orchestrator`.
 3. "Review this pull request for bugs." Expected `code-review`, not the design reviewer contract.

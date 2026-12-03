@@ -2,7 +2,7 @@
 
 Sources: https://github.com/agentskills/agentskills · https://github.com/anthropics/skills · https://github.com/google/skills · https://github.com/openai/plugins · https://github.com/openai/skills (read through the GitHub API and raw files only; nothing cloned, nothing run) · Last verified 2026-11-27
 
-Method: the read-only, evidence-first approach of `oss-deep-audit`. Labels: Observation (seen in a fetched file or API field), Inference (reasoned), Gap (not seen). Fetches were summarized by a small model, so counts and wording are second-hand.
+Method: the read-only, evidence-first approach of `dependency-supply-chain`. Labels: Observation (seen in a fetched file or API field), Inference (reasoned), Gap (not seen). Fetches were summarized by a small model, so counts and wording are second-hand.
 
 ## Contents
 - agentskills/agentskills

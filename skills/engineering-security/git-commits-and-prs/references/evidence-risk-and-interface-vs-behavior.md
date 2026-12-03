@@ -60,7 +60,7 @@ When both are "None" and it is a pure refactor, say so explicitly: "No interface
 | Detection | What will show it is wrong: metric, alert, log line |
 | Known weakness | Stated plainly |
 
-Pair with `parallel-change-expand-contract` for breaking interface moves and `database-audit` for schema ordering.
+Pair with `twelve-factor-cloud-native` for breaking interface moves and `database-audit` for schema ordering.
 
 ## Failure modes
 

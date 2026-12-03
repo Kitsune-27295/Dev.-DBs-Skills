@@ -39,7 +39,7 @@ One row per session end. All fields required, none defaulted:
 
 Why "no defaults": a handoff with an invented field reads exactly like a real one, and the next session trusts it as a starting point. An empty value must be a decision made by the writer, not an omission. This rule is borrowed from an own, private handoff skill (idea only); the reasoning is this skill's.
 
-Corrections: a past row is never edited. Append a new row with `corrects: <date or id of the old row>` and the right content. This mirrors supersede-not-delete practice in decision records (Nygard keeps the old record and links the replacement; see `adr-architecture`).
+Corrections: a past row is never edited. Append a new row with `corrects: <date or id of the old row>` and the right content. This mirrors supersede-not-delete practice in decision records (Nygard keeps the old record and links the replacement; see `arc42-api-contracts-architecture`).
 
 ### Minimal validator (own example)
 

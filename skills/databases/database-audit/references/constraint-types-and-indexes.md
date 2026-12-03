@@ -24,7 +24,7 @@ Foreign key actions: `NO ACTION` (default; checked at statement end, can be defe
 - `NOT VALID` on `ADD CONSTRAINT` skips the check of existing rows; new writes are checked at once. The ALTER TABLE page (PostgreSQL 19) allows it for foreign-key, `CHECK` and not-null constraints, not for `UNIQUE` or `PRIMARY KEY`. Whether not-null `NOT VALID` exists in older versions was not checked: read your version's page.
 - `VALIDATE CONSTRAINT` scans for violations under `SHARE UPDATE EXCLUSIVE`, which does not block concurrent updates (a foreign key also needs `ROW SHARE` on the referenced table). Plain `ADD FOREIGN KEY` takes `SHARE ROW EXCLUSIVE` on both tables; most other `ADD` forms take `ACCESS EXCLUSIVE`.
 - Unique or primary key without a long lock: build `CREATE UNIQUE INDEX CONCURRENTLY` first, then `ADD CONSTRAINT ... USING INDEX` (the index must be a plain b-tree, not partial, no expressions; not supported on partitioned tables; for a primary key, columns not yet `NOT NULL` need a full scan).
-- Rollout order and the large-table playbook belong to `parallel-change-expand-contract`.
+- Rollout order and the large-table playbook belong to `twelve-factor-cloud-native`.
 
 ## The index asymmetry
 

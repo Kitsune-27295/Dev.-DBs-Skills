@@ -15,7 +15,7 @@ Do not start a new system with microservices, even one you expect to grow large.
 |---|---|
 | Modular monolith then split | Modular at API and storage levels; Fowler would be more comfortable having heard more success stories; rules in the "Modular monolith" block of `SKILL.md` |
 | Peel services off at the edges | A large monolith usually stays at the core; most new work goes into services |
-| Sacrificial monolith | Build it to be discarded if it gets you to market fast; theory in `yagni-evolutionary-architecture` |
+| Sacrificial monolith | Build it to be discarded if it gets you to market fast; theory in `kiss-yagni-aha` |
 | Coarse-grained start ("duolith") | A couple of large services to learn multi-service operation; split further when boundaries settle |
 Caveat: you cannot assume any system can be decomposed; many have too many inter-module dependencies, and attempts often become messes. Gradual extraction worked mainly where the monolith was already well modularized.
 

@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Compact the current conversation into a handoff document for another agent to pick up, or hand it off to a fresh background agent that continues the work immediately.
+description: "Compact the current conversation into a handoff document in the OS temp directory for another agent to pick up, or launch a fresh background agent that continues the work immediately. Use when ending a long session, switching agents, or handing off in-progress work with pointers to existing artifacts."
 ---
 
 Write a handoff document summarizing the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows) - not the current workspace.

@@ -66,7 +66,7 @@ Climb on evidence only: **single call** -> **chaining** -> **routing** -> **para
 | Scope change | requirement moved | re-triage |
 | Substantive | wrong result, failed check, conceptual error | counts toward escalation |
 
-- 1st substantive failure: one tier up, failed attempt attached. 2nd: **fresh top-tier pass**, high effort, root cause before more edits. 3rd: stop and **ask the user**. Same error twice with no new signal: no identical third attempt. Loop bound 2-3 per role; one layer owns retries (`circuit-breaker-retry-telemetry`).
+- 1st substantive failure: one tier up, failed attempt attached. 2nd: **fresh top-tier pass**, high effort, root cause before more edits. 3rd: stop and **ask the user**. Same error twice with no new signal: no identical third attempt. Loop bound 2-3 per role; one layer owns retries (`twelve-factor-cloud-native`).
 - **Checker floor:** challenger and auditor on different tiers; the implementer never approves its own work.
 - **Retry only transient errors** (timeout, rate limit, 5xx), on the same route; a wrong answer is never retried unchanged.
 - **Routing decision record:** applies to routers and cascades only: each routed call logs model, effort, reason and fallback model. Do not log a self-assessed "confidence"; escalation rests on checks and failures, not on the model's own score.
@@ -123,7 +123,7 @@ This skill and `skill-orchestrator` are the pack's two pillars, one start-of-tas
 
 ## Boundaries
 
-`context-and-harness-engineering`: context shaping, not model choice. `agentic-rag-architecture`: retrieval design. `circuit-breaker-retry-telemetry`: breaker and retry mechanics; here only retry ownership. `rate-limiter-throttler`: throttling; here quota-aware agent counts. `caching-strategies`: caching design; here only prompt-cache effects. `yagni-evolutionary-architecture`: no router before evidence. `architecture-decision-trees-tradeoffs`: general trade-offs. `code-review`: how to review; here the reviewer's tier. `implement`: ticket execution; here its workers' tier. `grilling`: clarify intent first when ambiguity is the worst dimension.
+`context-and-harness-engineering`: context shaping, not model choice. `agentic-rag-architecture`: retrieval design. `twelve-factor-cloud-native`: breaker and retry mechanics; here only retry ownership. `api-design`: throttling; here quota-aware agent counts. `caching-strategies`: caching design; here only prompt-cache effects. `kiss-yagni-aha`: no router before evidence. `architecture-decision-trees-tradeoffs`: general trade-offs. `code-review`: how to review; here the reviewer's tier. `implement`: ticket execution; here its workers' tier. `grilling`: clarify intent first when ambiguity is the worst dimension.
 
 ## Deep references
 

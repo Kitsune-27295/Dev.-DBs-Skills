@@ -43,7 +43,7 @@ Separate these two lists; reviewers handle them differently. "None" is a valid a
 | **Interface** | Public functions and exports, CLI commands and flags, configuration keys, environment variables, API routes, schemas, file or protocol formats, event names | Who depends on this, and can they still work? |
 | **Behavior** | Observable results: defaults, output, timing, performance, ordering, error messages, side effects, data written | What will users or systems notice? |
 
-State only what the diff guarantees. A claim with no test or observation behind it goes under "not verified", not under "Changes". If a change affects existing tests or documented behavior, say why the expectation changed. Breaking changes: say so in the title or first lines, say who is affected, and point to the migration path (`parallel-change-expand-contract`).
+State only what the diff guarantees. A claim with no test or observation behind it goes under "not verified", not under "Changes". If a change affects existing tests or documented behavior, say why the expectation changed. Breaking changes: say so in the title or first lines, say who is affected, and point to the migration path (`twelve-factor-cloud-native`).
 
 ---
 
@@ -57,7 +57,7 @@ State only what the diff guarantees. A claim with no test or observation behind 
 4. For visible changes: before and after screenshots, recordings or output. For performance: before and after numbers with conditions (machine, data size, runs).
 5. For refactors with no behavior change: how that is shown (unchanged tests, snapshot comparison).
 
-Use the same evidence discipline as `verification-loop`: list only checks that actually ran in this session; mark the rest "not run". Pick the right kind of test with `testing-pyramid-and-shapes`; do not paste whole logs, link or summarize them.
+Use the same evidence discipline as `verification-loop`: list only checks that actually ran in this session; mark the rest "not run". Pick the right kind of test with `ci-test-reliability`; do not paste whole logs, link or summarize them.
 
 ---
 
@@ -68,7 +68,7 @@ One short block, always present for anything beyond a trivial change:
 - **Door:** one-way (data migration, public API, irreversible side effect) or two-way (revert restores the previous state).
 - **Blast radius:** who or what is affected if this is wrong (one screen, one service, all tenants, stored data).
 - **Rollback:** the exact action: revert the commit, flip a flag (`feature-flag-toggle-engine`), run a down-migration, redeploy a version. If a rollback is not possible, say so and what mitigates it.
-- **Ordering and prerequisites:** migrations before code, config before deploy, backward compatibility window (`database-audit`, `parallel-change-expand-contract`).
+- **Ordering and prerequisites:** migrations before code, config before deploy, backward compatibility window (`database-audit`, `twelve-factor-cloud-native`).
 - **Known weaknesses:** shortcomings of the chosen approach, stated plainly; hiding them costs trust.
 
 A small PR is also cheaper to revert; see [size-splitting-and-ai-disclosure.md](size-splitting-and-ai-disclosure.md).

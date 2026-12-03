@@ -1,6 +1,6 @@
 ---
 name: to-spec
-description: "Turn the current conversation, plan, or requirements into a structured spec and publish it to the project issue tracker (or local .scratch/). Use after planning or grilling to synthesize agreed decisions without re-interviewing."
+description: "Turn the current conversation, plan, or requirements into a structured spec with testing seams and publish it to the project issue tracker (or local .scratch/). Use when synthesizing agreed decisions after planning or grilling without re-interviewing the user."
 ---
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
@@ -9,9 +9,9 @@ The issue tracker and domain docs layout should have been configured (`docs/agen
 
 ## Process
 
-1. **Explore & align domain language:** Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary (`GLOSSARY.md`) throughout the spec, and respect any ADRs in `docs/adr/` (see `adr-architecture`). Where significant architectural or API/schema choices were made in the conversation, reference `architecture-decision-trees-tradeoffs`, `arc42-api-contracts-architecture`, or `database-audit`. Two checks belong here, before any writing: **extract the patterns** the codebase already uses for this kind of change (structure, naming, error handling, existing tests) so the spec follows them; and, for work spanning several services or modules, **collect the invariants, interfaces and unresolved decisions** and put them in Implementation Decisions (the spec doubles as the implementation-requirements PRD).
+1. **Explore & align domain language:** Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary (`GLOSSARY.md`) throughout the spec, and respect any ADRs in `docs/adr/` (see `arc42-api-contracts-architecture`). Where significant architectural or API/schema choices were made in the conversation, reference `architecture-decision-trees-tradeoffs`, `arc42-api-contracts-architecture`, or `database-audit`. Two checks belong here, before any writing: **extract the patterns** the codebase already uses for this kind of change (structure, naming, error handling, existing tests) so the spec follows them; and, for work spanning several services or modules, **collect the invariants, interfaces and unresolved decisions** and put them in Implementation Decisions (the spec doubles as the implementation-requirements PRD).
 
-2. **Sketch testing seams:** Sketch out the seams at which you're going to test the feature (using `codebase-design` vocabulary: **module**, **interface**, **seam**). Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better — the ideal number is one. Where deciding between unit, DB-backed route integration, or contract seams, align with `testing-pyramid-and-shapes` and `integration-tests`.
+2. **Sketch testing seams:** Sketch out the seams at which you're going to test the feature (using `codebase-design` vocabulary: **module**, **interface**, **seam**). Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better — the ideal number is one. Where deciding between unit, DB-backed route integration, or contract seams, align with `ci-test-reliability` and `integration-tests`.
 
 Check with the user that these seams match their expectations (and note what each seam catches and what it misses); if the user requested an autonomous end-to-end workflow, document the chosen seams directly in the spec and proceed.
 

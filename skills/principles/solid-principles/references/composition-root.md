@@ -67,4 +67,4 @@ Always have one root for an application. Avoid a root in reusable libraries; exp
 - In libraries, accept dependencies via parameters and provide an optional factory for common defaults.
 - Keep the root declarative and test it with one smoke test that builds the full graph.
 - Prefer Pure DI until the wiring is clearly painful; then adopt a container confined to the root.
-- Combine with `hexagonal-architecture`: the root is where adapters meet ports.
+- Combine with `clean-architecture`: the root is where adapters meet ports.
