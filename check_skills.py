@@ -38,6 +38,7 @@ PACK = (
     "agentic-rag-architecture",
     "context-and-harness-engineering",
     "deep-web-research",
+    "flow-engineering",
     "mcp-apps",
     "multi-agent-coordination",
     "skill-creation-workflow",
