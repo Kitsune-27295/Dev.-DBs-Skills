@@ -1,6 +1,6 @@
 # Creation Workflow and Degrees of Freedom
 
-Sources: https://agentskills.io/skill-creation/best-practices · https://agentskills.io/skill-creation/evaluating-skills · https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices · https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md · Last verified 2026-11-27
+Sources: https://agentskills.io/skill-creation/best-practices · https://agentskills.io/skill-creation/evaluating-skills (verified verbatim 2026-12-03) · https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices · https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md (last verified 2026-11-27)
 
 ## Contents
 - Start from real expertise
@@ -17,7 +17,7 @@ Both the open specification's guide and Anthropic's authoring guide warn against
 
 ## Baseline first
 
-Anthropic's guide describes evaluation-driven development: run the agent on representative tasks without the skill, write down the specific failures, build at least three scenarios around those gaps, measure the baseline, then write the minimum instructions that close the gaps. The point is to document problems that exist rather than imagined ones. If the agent already handles the whole task, the skill may add nothing; that is a valid result and saves tokens.
+Anthropic's guide describes evaluation-driven development: run the agent on representative tasks without the skill, write down the specific failures, build at least three scenarios around those gaps, measure the baseline, then write the minimum instructions that close the gaps. The point is to document problems that exist rather than imagined ones. If the agent already handles the whole task, the skill may add nothing; that is a valid result and saves tokens. When refining from real runs, read execution traces (not just final outputs); wasted time usually traces to three causes: instructions too vague (the agent tries several paths), instructions inapplicable to the current task (followed anyway), or too many options without a clear default.
 
 ## Placing content
 
@@ -25,11 +25,11 @@ Ask of every paragraph: would the agent get this wrong without it? If not, cut i
 
 ## Calibrating freedom
 
-Anthropic frames three levels. High freedom (text guidance) fits tasks where many approaches work and context decides. Medium freedom (templates, parameterized scripts) fits a preferred pattern with some variation. Low freedom (exact command, no extra flags) fits fragile or order-critical operations. The bridge-and-field image helps: guardrails where a mistake is costly, open space elsewhere. For flexible parts, a stated reason beats a bare rule because the agent can adapt when it understands the purpose. Give one default tool or path with a short escape hatch instead of a list of equals.
+Anthropic frames three levels. High freedom (text guidance) fits tasks where many approaches work and context decides. Medium freedom (templates, parameterized scripts) fits a preferred pattern with some variation. Low freedom (exact command, no extra flags) fits fragile or order-critical operations. The bridge-and-field image helps: guardrails where a mistake is costly, open space elsewhere. For flexible parts, a stated reason beats a bare rule because the agent can adapt when it understands the purpose. Give one default tool or path with a short escape hatch instead of a list of equals. Favor procedures over declarations: teach the agent how to approach a class of problems rather than what to produce for one instance, so the method generalizes even when templates or constraints are specific.
 
 ## Gotchas and templates
 
-The specification guide calls out gotchas as often the most valuable content: concrete facts that defy assumption (a soft-delete column, three names for one id). Keep them in `SKILL.md`, and add a line each time you correct the agent by hand. Output formats are more reliable as a short concrete template than as prose.
+The specification guide calls out gotchas as often the most valuable content: concrete facts that defy assumption (a soft-delete column, three names for one id). Keep them in `SKILL.md` — for non-obvious issues, the agent may not recognize the trigger to open a separate reference file — and add a line each time you correct the agent by hand. Output formats are more reliable as a short concrete template than as prose.
 
 ## Worked example
 

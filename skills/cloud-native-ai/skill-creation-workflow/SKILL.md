@@ -1,6 +1,6 @@
 ---
 name: skill-creation-workflow
-description: "Owns the lifecycle of an Agent Skill (SKILL.md) and the agentskills.io specification facts: capture intent and a no-skill baseline, run the admission check, design the folder, write a trigger-focused description, validate, evaluate triggers and with-skill vs baseline output, package per host, review a pack for redundancy, and apply the runtime, approval and supply-chain rules for hosting third-party skills. Not for context-window curation or harness guides and sensors (use context-and-harness-engineering), instruction-file routing (use skill-orchestrator), model and effort choice (use model-effort-routing) or reviewing a dependency's code (use dependency-supply-chain). Use when asked to create, write, scaffold, test, tune the description of, package, publish, install or port a skill, prune its wording, whether something should be a skill, what the spec allows (name length, frontmatter keys, 500 lines), why an installer skips a skill (YAML), or how to host or audit third-party skills."
+description: "Owns the lifecycle of an Agent Skill (SKILL.md) and agentskills.io spec facts: capture intent and a baseline, run admission, design the folder, write a trigger-focused description, validate, evaluate triggers and with-skill vs baseline output, package per host, review pack redundancy, and apply client-implementation, runtime, approval and supply-chain rules. Not for context-window curation or harness guides and sensors (use context-and-harness-engineering), instruction-file routing (use skill-orchestrator), model and effort choice (use model-effort-routing) or reviewing a dependency's code (use dependency-supply-chain). Use when asked to create, write, scaffold, test, tune the description of, package, publish, install or port a skill, prune its wording, whether something should be a skill, what the spec allows (name length, frontmatter keys, 500 lines), why an installer skips a skill (YAML), or how to add skills support to an agent or audit third-party skills."
 ---
 
 # Skill Creation Workflow
@@ -19,7 +19,7 @@ One idea: **a skill is shipped like code: define the behavior it must change, me
 | "How long can the name / description / body be? Which frontmatter keys?" | Spec reference (single owner) |
 | "Does the skill beat no skill? Compare two versions" | Evaluate (steps 7 and 8) and the isolation checklist |
 | "Package / install / port to Codex, Claude.ai, API, Antigravity" | Package (step 9) and the host-paths reference |
-| "Host skills in our agent framework" / "is this third-party skill safe?" | Runtime and supply chain (step 10) |
+| "Host skills or add skills support to an agent" / "is this third-party skill safe?" | Runtime, client implementation and supply chain (step 10) |
 | "Our skill pack has overlapping rules" | Redundancy review (step 11) |
 | "What do the public skills repos contain, can I borrow?" | Reference-repos notes (step 9) |
 | "Review the quality of every skill we have" / "save what we learned as a skill" / "lint this skill for portability" / "which skills should our history suggest" | Stocktake reference (steps 1, 9 and 11) |
@@ -28,7 +28,7 @@ One idea: **a skill is shipped like code: define the behavior it must change, me
 
 - Specification facts (field table, limits, layout, progressive disclosure, `skills-ref`, vendor rules, authoring principles): only in the spec reference. Do not copy its numbers into another file.
 - **Pack conventions, not spec:** description at most 1,000 characters; any "Not for X (use Y)" clause goes **before** a final "Use when ..." sentence; frontmatter limited to `name` and `description`; body at most 500 lines (`check_skills.py` enforces it); links one level deep, each with a "read when" condition. A byte budget is not a rule (the older "13 KB" figure is dropped; lines and tokens are the measures).
-- Verify counts by script, never by eye. Facts that changed after 2026-11-27 are **not re-verified** (see the sources file).
+- Verify counts by script, never by eye. Official `agentskills.io` pages were verified verbatim on 2026-12-03; host-specific vendor pages were last verified on 2026-11-27 (see the sources file).
 
 ## 1. Capture intent (before any file exists)
 
@@ -94,9 +94,11 @@ Is the result better? 2 or 3 realistic prompts first; run each **with the skill*
 - Shipping to several hosts or through plugin marketplaces: one canonical body, generated or checked copies, one version everywhere, idempotent install and uninstall ([references/multi-host-distribution.md](references/multi-host-distribution.md), read when more than one host or a marketplace is involved). Keeping a library of skills, its docs pages and its router in step: [references/library-maintenance-invariants.md](references/library-maintenance-invariants.md) and [references/docs-page-per-skill-template.md](references/docs-page-per-skill-template.md).
 - Write `references/sources.md` while researching: URL, real retrieved status, what it contributed, reading limits, claims **not** adopted, licence of anything reused. Reuse third-party text only with a confirmed licence; otherwise take ideas and rewrite in your own words. Before borrowing from the public repositories read [references/reference-repos-audit-notes.md](references/reference-repos-audit-notes.md).
 
-## 10. Hosting and third-party skills (runtime and supply chain)
+## 10. Hosting, client implementation and third-party skills (runtime and supply chain)
 
-A skill is instructions plus code, so a malicious one can inject prompts, exfiltrate data or run unintended actions. Full text, sources and security checklist: [references/skill-runtime-providers-and-security.md](references/skill-runtime-providers-and-security.md) (read when hosting skills in an agent runtime or auditing someone else's skill).
+A skill is instructions plus code, so a malicious one can inject prompts, exfiltrate data or run unintended actions. Full text, vendor-neutral client lifecycle, sources and security checklist: [references/skill-runtime-providers-and-security.md](references/skill-runtime-providers-and-security.md) (read when adding skills support to an agent, hosting skills in a runtime, or auditing someone else's skill).
+
+- **Vendor-neutral client lifecycle (`agentskills.io`):** scan client-native and `.agents/skills/` scopes with bounded depth (project overrides user; trust-gate untrusted repos), parse with lenient YAML fallback (quote unquoted colons) while skipping missing descriptions, disclose a structured catalog (hide filtered skills; omit when empty), activate via file-read or an enum-constrained `activate_skill` tool (`<skill_content>` + `<skill_resources>`, allowlist skill dirs), and **exempt skill content from context compaction** while deduplicating activations.
 
 - **Review as third-party code** before enabling: read `SKILL.md`, scripts, dependencies, bundled resources and outbound URLs; install only from trusted, versioned sources; treat MCP skill servers as untrusted input.
 - **Approval:** skill tools require approval by default; auto-approve read-only tools at most; keep script execution gated; the bundled subprocess runner is demonstration-only, production needs a sandbox, limits and audit logging.
@@ -182,7 +184,7 @@ One idea: <single sentence>.
 - [references/description-writing-and-trigger-evals.md](references/description-writing-and-trigger-evals.md): description patterns, eval set design, train/validation loop, routing A/B check, output-eval layout. Read in steps 4, 7 and 8.
 - [references/eval-isolation-checklist.md](references/eval-isolation-checklist.md): harness isolation, pinned model, blind judge, release gate, persistence scenarios. Read in step 8 for comparisons.
 - [references/validation-packaging-and-host-paths.md](references/validation-packaging-and-host-paths.md): validators, packaging, install paths and limits per host. Read in steps 6 and 9.
-- [references/skill-runtime-providers-and-security.md](references/skill-runtime-providers-and-security.md): runtime stages, skill sources, provider pipeline, approval, security checklist. Read in step 10.
+- [references/skill-runtime-providers-and-security.md](references/skill-runtime-providers-and-security.md): vendor-neutral client implementation (`agentskills.io`), runtime stages, skill sources, provider pipeline, approval, security checklist. Read in step 10 when adding skills support to an agent or hosting third-party skills.
 - [references/writing-for-agents-pointers-and-pruning.md](references/writing-for-agents-pointers-and-pruning.md): context pointers, the two loads, information hierarchy, completion criteria, leading words, negation, pruning, invocation choice, router skills. Read in steps 3 to 5 when writing or pruning a body or description, or when an agent skips or rushes part of a document.
 - [references/scripts-for-agents.md](references/scripts-for-agents.md): one-off command vs bundled script, inline dependencies, agent-friendly script interface. Read in step 3 when adding a script.
 - [references/redundancy-review.md](references/redundancy-review.md): script pass, reviewer protocol, applying cuts, guard. Read in step 11.
