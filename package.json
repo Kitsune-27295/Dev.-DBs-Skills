@@ -1,6 +1,6 @@
 {
   "name": "dev-dbs-skills",
-  "version": "4.2.0",
+  "version": "4.3.0",
   "description": "MCP server and portable skill pack for 85 consolidated software architecture, engineering workflow, security, and database skills.",
   "type": "module",
   "bin": {

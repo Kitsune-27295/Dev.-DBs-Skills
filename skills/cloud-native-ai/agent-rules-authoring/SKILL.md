@@ -1,13 +1,13 @@
 ---
 name: agent-rules-authoring
-description: "Authors, structures, and validates project rules (`.agents/rules/*.md`, `AGENTS.md`, `GEMINI.md`) for Google Antigravity IDE and multi-IDE workspaces: picks the right `snake_case` trigger (`always_on`, `model_decision`, `glob`, `manual`), stays within the 24,000-byte per-file cap and 20,000-token shared rules budget, separates advisory rules from enforced `Deny > Ask > Allow` permissions, and delegates multi-step procedures to `.agents/skills/`. Not for creating Agent Skills (`skill-creation-workflow`), routing skills or auditing `CLAUDE.md` Karpathy rules (`skill-orchestrator`), or model and effort selection (`model-effort-routing`). Use when creating, auditing, or fixing `.agents/rules/*.md` files, choosing Antigravity rule triggers or globs, configuring `Deny`/`Ask`/`Allow` permission precedence, splitting `AGENTS.md` from modular rules, or scaffolding a `.agents/rules/rule-authoring.md` meta-rule."
+description: "Creates, audits and keeps lean the instruction files agents read: `CLAUDE.md`, `AGENTS.md` (agents.md format), `GEMINI.md` and `.agents/rules/*.md` or `.claude/rules`. Covers one home per fact between them, nested precedence, Karpathy-style behavior rules merged with project facts, rule triggers and globs, size budgets, and what must be enforced by permissions or hooks instead of prose. Not for creating Agent Skills (`skill-creation-workflow`), choosing which skills apply to a task (`skill-orchestrator`), or model and effort selection (`model-effort-routing`). Use when writing, updating, trimming, splitting or auditing `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` or rule files, adding `AGENTS.md` to a repo or monorepo, fixing a rule that is ignored, or promoting a recurring preference into a rule."
 ---
 
-# Agent Rules Authoring (`.agents/rules/*.md` & Multi-IDE)
+# Agent Rules Authoring (`CLAUDE.md`, `AGENTS.md`, rules & Multi-IDE)
 
 One idea: **keep passive rules short, properly triggered, and inside the host's byte and token budgets; put hard security boundaries in `Deny`/`Ask` permissions or hooks, and delegate multi-step procedures to `.agents/skills/`.**
 
-> **Scope boundary:** `SKILL.md` authoring and `agentskills.io` spec facts: `skill-creation-workflow`. Skill selection protocol, `CLAUDE.md` Karpathy template and conflict resolution: `skill-orchestrator`. Model/effort routing and 4 KB always-loaded instruction budget: `model-effort-routing`.
+> **Scope boundary:** `SKILL.md` authoring and `agentskills.io` spec facts: `skill-creation-workflow`. Skill selection protocol and conflict resolution: `skill-orchestrator`, which also holds the Karpathy template and the version-sensitive `AGENTS.md`/`CLAUDE.md` facts this skill points to. Model/effort routing and 4 KB always-loaded instruction budget: `model-effort-routing`.
 
 ## 1. Choose the right artifact before writing
 
@@ -17,6 +17,25 @@ One idea: **keep passive rules short, properly triggered, and inside the host's 
 | Scoped passive constraint for specific files or topics | `.agents/rules/<name>.md` (`glob`, `model_decision`, `manual`, or minimal `always_on`) | Advisory |
 | Multi-step procedure, checklist, or bundled scripts | `.agents/skills/<name>/SKILL.md` (progressive disclosure; see `skill-creation-workflow`) | Advisory |
 | Zero-exception security or destructive-command block | Permissions (`Deny` / `Ask`) or lifecycle hooks (`hooks.json`) | **Enforced** |
+
+## 1a. Manage `CLAUDE.md` and `AGENTS.md`
+
+**`AGENTS.md`** ([agents.md](https://agents.md/)) is a README for agents: plain Markdown, no required fields, any headings, at the repository root. Usual content: project overview, build and test commands, code style, testing, security, commit and PR rules. A subproject may carry its own: the file nearest to the edited one wins, and an explicit user prompt overrides every file. It complements `README.md` and does not replace it. The [examples](https://agents.md/#examples) are short: headings such as setup commands, code style, testing instructions and PR instructions, each a terse imperative bullet with the exact command in backticks and `<placeholder>` names. Write that way: a command to run, not a description of the project.
+
+**`CLAUDE.md`** holds what only Claude Code needs. Tool-neutral facts live in `AGENTS.md` and `CLAUDE.md` imports it (`@AGENTS.md`) or links it; never hand-edit two copies. Instruction files concatenate rather than override, so remove contradictions instead of relying on order.
+
+**Behavior rules** (Karpathy-style, one line each, merged with the project's facts): think before coding (state assumptions, ask when a wrong guess is costly); simplicity first (only what was asked); surgical changes (touch only what the request needs); goal-driven execution (name the check that proves done; turn a bug into a failing test first). Merge them with project facts and keep the trade-off note: trivial edits skip the ritual. Full text and template: `skill-orchestrator` section 5; do not paste a second copy.
+
+**Update procedure**
+1. Measure lines and bytes of the file and everything it imports; if over budget, cut before adding.
+2. Check every command and path against the repository; delete what is stale or the model already knows.
+3. Give each fact one home: shared in `AGENTS.md`, tool-specific in `CLAUDE.md`, file-scoped in a rule with a trigger, procedures in a skill.
+4. Resolve conflicts by rewording; project rules win over generic behavior rules.
+5. Move anything a command can check into a hook, permission or CI.
+6. For each new line name the failure or recurring need it prevents.
+7. Run the project's own instruction checks (budgets, link and rule tests).
+
+Details: `skill-orchestrator` references `agents-md-standard-and-interoperability.md`, `claude-md-official-guidance-and-limits.md` and `karpathy-claude-md-audit-and-update-procedure.md`.
 
 ## 2. Pick the trigger and write valid YAML frontmatter
 
@@ -72,6 +91,7 @@ Validate every new or edited rule before shipping:
 
 ## Quick Decision Checklist
 
+- [ ] For `CLAUDE.md`/`AGENTS.md`: is each fact in one home, every command verified, and the file inside its budget?
 - [ ] Should this be a passive rule rather than a `.agents/skills/` procedure or a `Deny`/`Ask` permission?
 - [ ] Is `trigger` in `snake_case` with its required companion field (`description` or `globs`) properly quoted?
 - [ ] Is the file well under 24,000 bytes (including `@`-include references) and protecting the 20,000-token `always_on` pool?
