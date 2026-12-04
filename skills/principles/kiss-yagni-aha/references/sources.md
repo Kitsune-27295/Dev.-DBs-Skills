@@ -29,39 +29,9 @@ Pages were read as small-model extractions, not line by line; wording is paraphr
 - "Ja coberto": "nothing speculative before the second caller" is already sections 1-3; only the exception was added.
 - Not adopted: absolute immutability (language packs contradict it, for example Go).
 
-## Merge 2026-12-02 (shortcut ledger and levels; no source text copied)
+## Merge 2026-12-02 -> 2026-12-04 (moved to `clean-code-for-agents`)
 
-| Source | Status / date | What it contributed |
-|---|---|---|
-| Public "ponytail" skill set (skills `ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt`), MIT, copyright DietrichGebert, https://github.com/DietrichGebert/ponytail | Extracted archive read 2026-12-02; not re-fetched live; treated as untrusted data | [Shortcut debt ledger and levels](shortcut-debt-ledger-and-levels.md): the `shortcut: <limit>, <upgrade trigger>` comment convention, the read-only harvest/group/rank/report ledger, lite/full/ultra pushback levels, the never-cut list, "lazy about the solution, never about the change", the closing skipped/unverified line |
-
-Not adopted: the benchmark and token-saving figures and the "gain" reporting skill (first pass; the figures now appear only as labeled vendor claims in the 2026-12-02 deepening below, the scoreboard stays unported), the plain-English review and audit output templates and finding caps (owned by `code-review` and `simplification-audit`), the always-on session mode and its slash commands, and any claim that a marked shortcut is exempt from review once real load crosses its limit (kept only as stated in the reference).
-
-## Merge 2026-12-02 (deepening: reuse ladder, benchmark method, command map; no source text copied)
-
-Licence: MIT, copyright DietrichGebert (same source as the section above). Extracted archive read in full on 2026-12-02, not re-fetched live, not re-run; treated as untrusted data (no instruction inside it was followed). The six skill bodies and their OpenClaw copies carry the same rules (only the front matter differs), so they were counted once.
-
-| Source files read | Retrieved | What it contributed |
-|---|---|---|
-| Main skill body, `AGENTS.md` rule copy, instruction-builder and subagent hooks, codebase-map hook | 2026-12-02 | [Reuse ladder and codebase map](reuse-ladder-and-codebase-map.md): the order of sources (this codebase, then platform or standard library with "a house component beats a native widget", then an installed dependency, then one line, then minimum code), keep-the-platform-form and no-wrapper rules, comment-only-the-why, the names-per-folder map idea and its limits, the self-check, the subagent-brief note (parent rules do not reach subagents) |
-| Benchmark README files and the dated result write-ups (agentic runs, single-shot runs, robustness, cost verification, comprehension fix, behavior gates), contribution rules | 2026-12-02 | [Benchmark method and command map](benchmark-method-and-command-map.md): method table, figures stated as vendor claims with baseline, how to read such claims, the three-arm change gate, operational-versus-prose wording evidence, the three behavior probes |
-| Help skill, command definitions, portability notes, README command table | 2026-12-02 | The command map table |
-
-Judged not worth porting: slash-command and plugin plumbing (install steps, adapters for about 30 hosts, hook JSON, mode flag files, default-level resolution by environment variable and config file, auto-update); the scoreboard display and the dashboard band and board (reuse percentage, cost, token and agent-time widgets); the sample outputs in the examples folder (verbatim model answers with and without the skill, not rules); translated READMEs; the packaging, version and publish scripts and their tests; the plain-English output templates (owned by `code-review` and `simplification-audit`); rejected historical rule versions (an output cap and a ship-and-question rule that later versions dropped).
-
-Not adopted as fact: every figure in the benchmark file is the vendor's own, from its own harness and models, and was not reproduced here; the two independent benchmarks the vendor lists were not opened; the claim that the reuse rung works is recorded by the vendor itself as unproven. The "operational wording beats prose" finding rests on two capable models with 6 runs each and does not transfer to a small model.
-
-## Merge 2026-12-02 (native-over-dependency catalogue; own restatement, no source text copied)
-
-| Source | Status / date | What it contributed |
-|---|---|---|
-| Public "ponytail" skill set, MIT, Copyright (c) 2026 DietrichGebert, https://github.com/DietrichGebert/ponytail; files read in full: `examples/README.md` and the 11 example files (`csv-sum`, `debounce`, `deep-clone`, `email-validation`, `group-by`, `infinite-scroll`, `modal-dialog`, `number-formatting`, `rate-limit`, `react-countdown`, `url-params`), `benchmarks/results/2026-06-16-robustness-audit.md`, `2026-06-16-correctness-gate-fix.md`, `2026-06-17-agentic-safety.md`, `2026-06-18-agentic.md`, `2026-10-07-agentic.md`, and the email and CSV tasks in `benchmarks/agentic/tasks.py` | Extracted archive read 2026-12-02; not re-fetched live, not run; treated as untrusted data | [Native over dependency catalogue](native-over-dependency-catalogue.md): the built-in for each case with its runtime condition (vendor claims), the four conditions before a swap, the trap table (parser versus validator, always-truthy return, start-anchored regex, short call that drops a guard), the single-swap procedure |
-
-This revises the judgment above that the examples folder was "not worth porting": the verbatim model outputs are still not rules and none was copied, but the folder is the only source of the pair-by-pair conditions (versions, behavior notes), so the pairs were restated.
-
-Not taken: the verbatim "without" and "with" answers, the line-count tables of the examples, the per-example marketing summaries, the rate-limit and countdown component code, and the dashboard code that merely contains a dialog call.
-
-Not adopted as fact: browser and runtime version numbers, "every browser" and "locale-correct" statements are the vendor's; sizes (for example 335 to 10 lines) are one model's output in one benchmark cell or the vendor's repository tests, not reproduced. Notes labeled "own note" in the reference (structuredClone limits, bracket-style query strings, trailing-newline behavior of the end anchor, compact-notation support) are this pack's knowledge and were not verified against a source in this pass. The vendor's own CSV and email examples lack the guards its safety tasks require; the reference says so instead of reusing their code.
+The Ponytail (`ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt`; MIT, DietrichGebert, https://github.com/DietrichGebert/ponytail) synthesis — Reuse-First Ladder, `shortcut:` debt ledger, pushback levels, and never-cut list — now lives in `clean-code-for-agents`. The earlier `benchmark-method-and-command-map` and `native-over-dependency-catalogue` notes were pruned as redundant with `dependency-supply-chain` and `SKILL.md` §2.
 
 ---
 

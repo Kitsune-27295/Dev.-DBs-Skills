@@ -91,7 +91,7 @@ When a shared abstraction no longer fits a new requirement, do **not** add a fla
 ## 7. Exceptions and limits
 
 - **Deliberate boundary:** The second-caller rule does not forbid a named architectural seam (e.g., storage repository or external-service wrapper); name the boundary and reason in one line.
-- **Reuse before writing:** Check existing repo helpers, platform built-ins, or installed dependencies first (`dependency-supply-chain`; see [reuse ladder](references/reuse-ladder-and-codebase-map.md) and [native catalogue](references/native-over-dependency-catalogue.md)).
+- **Reuse-first ladder, `shortcut:` debt ledger & pushback levels:** Owned by `clean-code-for-agents` (use it for day-to-day authoring, reuse checks, `shortcut:` markers, and diff/repo bloat audits; `dependency-supply-chain` owns library vetting).
 
 ## Quick Decision Checklist
 
@@ -109,10 +109,6 @@ When a shared abstraction no longer fits a new requirement, do **not** add a fla
 - [Small-scale YAGNI procedure](references/small-scale-yagni-procedure.md) — read when about to add a parameter, field, hook, or generic "just in case".
 - [Wrong abstraction recovery](references/wrong-abstraction-recovery.md) — read when a shared helper has grown flags/conditionals and needs inline-and-reduce recovery.
 - [AHA: differences become arguments](references/aha-differences-become-arguments.md) — read when deciding whether and how to extract from copies.
-- [Shortcut debt ledger, pushback levels and never-cut list](references/shortcut-debt-ledger-and-levels.md) — read when marking a deliberate shortcut or checking what must never be cut.
-- [Reuse ladder and codebase map](references/reuse-ladder-and-codebase-map.md) — read before writing something the repo, platform, or an installed dependency may already provide.
-- [Benchmark method and command map](references/benchmark-method-and-command-map.md) — read when evaluating "saves X% code" claims or write-less rule changes.
-- [Native over dependency catalogue](references/native-over-dependency-catalogue.md) — read before adding a package for deep copy, groupBy, modals, formatting, CSV, debounce, or email checks.
 - [Trigger evals](references/trigger-evals.md) — read when tuning this skill's description.
 - [Sources](references/sources.md) — read for fetch status per URL.
 - [references/design-stamina-and-sacrificial-architecture.md](references/design-stamina-and-sacrificial-architecture.md) — read when you need Design Stamina Hypothesis and Sacrificial Architecture.

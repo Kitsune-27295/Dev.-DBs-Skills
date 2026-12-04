@@ -1,6 +1,6 @@
 # Reuse ladder and codebase map: where a capability comes from before you write it
 
-Last verified 2026-12-02. Synthesis of ideas from a public MIT-licensed "lazy senior developer" skill set (attribution in [sources.md](sources.md)), restated in this skill's own words. `SKILL.md` section 2 orders the constructs **inside** new code and section 8 points to `dependency-supply-chain` for library research; this file adds the order of **sources** to try before any new code exists, plus a cheap way to see what the repository already has. Shortcut markers, pushback levels and the never-cut list are in [the ledger reference](shortcut-debt-ledger-and-levels.md).
+Last verified 2026-12-04. Synthesis of ideas from `ponytail-main` (MIT, [sources.md](sources.md)), owned by `clean-code-for-agents`. `SKILL.md` section 1 holds the Reuse-First Ladder and `dependency-supply-chain` owns library research; this file adds the codebase map procedure. Shortcut markers, pushback levels and the never-cut list are in [shortcut-debt-ledger-and-levels.md](shortcut-debt-ledger-and-levels.md).
 
 ## 1. The ladder: stop at the first rung that holds
 
@@ -36,15 +36,3 @@ Use at the start of a task in an unfamiliar or large repository, when the questi
 6. **Search by job, not by name**: the same job is often named differently in two places, and a fresh duplicate usually hides behind a different verb.
 
 Limits: a map built from names cannot see dynamic registries, generated code or behavior; when the map and a grep disagree, trust the grep and read the code.
-
-## 4. Self-check before you finish
-
-For each new function or component you added, you can say in one line which existing helper you looked at and why it did not fit. If you cannot, run section 3 once more. Two near-identical helpers in one change is the signal; handle the merge with the duplication triage in `SKILL.md` section 3.
-
-## 5. When you delegate
-
-A rule you hold in the parent conversation does **not** reach a subagent you start: the vendor needed a dedicated hook to inject its ruleset into subagents. In this pack, put the rungs you want enforced and the never-cut list in the subagent brief itself, and ask for the closing "skipped / not checked" line back. For choosing model and effort per delegation, see `model-effort-routing`.
-
-## 6. How well does it work? (vendor claim, read with care)
-
-In the vendor's own tests, the "already in this codebase" rung did not change behavior on the models tried: both the no-skill and the skill arm reused a hidden helper in every run, so its benefit was recorded as **unproven rather than demonstrated**; the vendor noted that triggering duplication would likely need a far larger, messier codebase. Treat the rung as sound guidance whose effect you should check in your own repository. Method and caveats: [benchmark method and command map](benchmark-method-and-command-map.md).

@@ -59,7 +59,7 @@ Steps:
 
 - Every finding needs a **concrete case**: "this input or situation leads to this wrong result". No case, no finding.
 - Re-read the lines and confirm: the caller exists, the value can really be empty, the code really is unused. For "unused", apply the whole consumer-evidence rule (`SKILL.md` section 4), not a single search.
-- A comment of the form `shortcut: <limit>, <upgrade trigger>` that names its limit is a **decision, not a finding**, unless the expected load already crosses the limit (the marker convention is in `kiss-yagni-aha`, shortcut debt ledger).
+- A comment of the form `shortcut: <limit>, <upgrade trigger>` that names its limit is a **decision, not a finding**, unless the expected load already crosses the limit (the marker convention is in [shortcut-debt-ledger-and-levels.md](shortcut-debt-ledger-and-levels.md)).
 - Propose the **smallest fix that works**, preferring one that deletes code. Never propose a layer, framework or config the problem does not need.
 - No style taste, no "consider", no vague worry. A relocation of complexity is not a fix (`SKILL.md` section 3).
 
