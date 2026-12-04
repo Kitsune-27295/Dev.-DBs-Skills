@@ -10,6 +10,9 @@ Verified 2026-12-03.
 | `https://agentskills.io/home` | Read verbatim 2026-12-03 | Separation between passive rules and modular on-demand Agent Skills (`SKILL.md`, `scripts/`, `references/`, `assets/`) |
 | Pack owners (`skill-orchestrator`, `context-and-harness-engineering`) | Cross-referenced locally 2026-12-03 | Deterministic enforcement vs advisory prose, `.claude/rules/` (`paths:`) via `skill-orchestrator`, `.cursor/rules/*.mdc` mapping via `context-and-harness-engineering` |
 
+| `https://agents.md/` and `#examples` | Read 2026-12-04 (HTTP 200) | Purpose, no required fields, suggested sections, nearest-file precedence, relation to README, shape of the example file |
+| `https://github.com/multica-ai/andrej-karpathy-skills` (`CLAUDE.md`) | Read 2026-12-04 (HTTP 200) | Four behavior principles, trade-off note, in own wording |
+
 ## Reading limits & claims not adopted
 - User-supplied third-party references (`lytos.org`, `inference.sh`, `medium.com`, `agenticskills.io`, `coreyhaines31/marketingskills`) were not directly fetched; no unverified claims or text were copied from them.
 - CLI unavailability of `manual` rules comes from grounded search commentary rather than the built-in `docs/rules.md`; verify against the target Antigravity CLI version before relying on it.

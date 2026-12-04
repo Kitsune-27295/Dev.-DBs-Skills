@@ -9,10 +9,11 @@ Added 2026-12-03 (not yet run against a host). Expected skill in brackets.
 4. "My `command(git)` rule is in `Allow`, why does Antigravity still ask for confirmation when `command(*)` is in `Ask`?" [`agent-rules-authoring`]
 5. "Generate a `.agents/rules/rule-authoring.md` meta-rule template for our workspace so the agent validates future rules." [`agent-rules-authoring`]
 6. "How do we map `.agents/rules/*.md` triggers to `.claude/rules/` and `.cursor/rules/` for a multi-IDE team?" [`agent-rules-authoring`]
+7. "Audit our `CLAUDE.md` and add an `AGENTS.md` without duplicating them." [`agent-rules-authoring`]
 
 ## Near misses (belong to neighbors)
 1. "Scaffold a new Agent Skill `SKILL.md` with bundled scripts and run trigger evals for its description." [`skill-creation-workflow`]
-2. "Audit our `CLAUDE.md` and adopt Karpathy-style behavioral rules." [`skill-orchestrator`]
+2. "Which skills should apply to this task, and in what order?" [`skill-orchestrator`]
 3. "Choose which model tier and reasoning effort each subagent should use for this refactor." [`model-effort-routing`]
 4. "Our agent's context window fills up during long multi-file refactors; design compaction and prompt caching." [`context-and-harness-engineering`]
 5. "Set up Husky pre-commit hooks with Prettier and typecheck." [`setup-pre-commit`]

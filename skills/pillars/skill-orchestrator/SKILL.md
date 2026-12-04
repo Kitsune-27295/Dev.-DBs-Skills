@@ -1,6 +1,6 @@
 ---
 name: skill-orchestrator
-description: "Decides which instructions and skills apply to a task and in what order, and keeps CLAUDE.md, AGENTS.md, GEMINI.md and Cursor rules lean, consistent and honest about what is advisory versus enforced by hooks or permissions; carries the Karpathy-style CLAUDE.md template (Think Before Coding, Simplicity First, Surgical Changes, Goal-Driven Execution). Pairs with `model-effort-routing` (model, effort, delegation); skill file structure and authoring belong to `skill-creation-workflow`, context theory to `context-and-harness-engineering`. Use when auditing, writing or trimming CLAUDE.md or AGENTS.md, adopting Karpathy-style rules, choosing which skills apply to a task, designing or reviewing a router or meta-skill, resolving skill conflicts or over- and under-triggering, or deciding what must be enforced by a hook instead of prose."
+description: "Decides which instructions and skills apply to a task and in what order, and keeps CLAUDE.md, AGENTS.md, GEMINI.md and Cursor rules lean, consistent and honest about what is advisory versus enforced by hooks or permissions; carries the Karpathy-style CLAUDE.md template (Think Before Coding, Simplicity First, Surgical Changes, Goal-Driven Execution). Pairs with `model-effort-routing` (model, effort, delegation); writing and updating instruction files belongs to `agent-rules-authoring`, skill file structure to `skill-creation-workflow`, context theory to `context-and-harness-engineering`. Use when adopting Karpathy-style rules, choosing which skills apply to a task, designing or reviewing a router or meta-skill, resolving skill conflicts or over- and under-triggering, or deciding what must be enforced by a hook instead of prose."
 ---
 
 # Skill Orchestrator
@@ -13,7 +13,7 @@ One idea: **instruction files and skills are text the model may or may not follo
 |---|---|
 | Non-trivial task, skills installed | Section 2. |
 | One-step task you can answer, or you are a dispatched subagent | Skip all of this. |
-| Auditing, writing or trimming CLAUDE.md, AGENTS.md, GEMINI.md, Cursor rules | Sections 3 to 5. |
+| Auditing, writing or trimming CLAUDE.md, AGENTS.md, GEMINI.md, Cursor rules | `agent-rules-authoring` section 1a; the facts it points to are in sections 3 to 5 here. |
 | Writing or reviewing a router, meta-skill or description | Section 6. |
 | Two skills, or a skill and an instruction, disagree | Section 7. |
 | Skill structure, size, progressive disclosure; spec and authoring | `skill-creation-workflow`. Context theory: `context-and-harness-engineering`. |
