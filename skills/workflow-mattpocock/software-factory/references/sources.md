@@ -11,3 +11,11 @@
 ## Not adopted
 
 - Upstream harness metadata (`agents/openai.yaml`) and any frontmatter key other than `name` and `description`.
+
+## 2026-12-07: foundations before automation
+
+| Source | Status / date | What it contributed |
+|---|---|---|
+| Lauren Tan (SpaceXSI), AI Engineer talk "All Code Is Slop (Except Mine)", https://www.youtube.com/watch?v=O_zcc6Xl12g | Transcript pasted by the owner and read 2026-12-07; not re-fetched | [foundations-before-automation.md](foundations-before-automation.md): the trust pyramid as an order of effort, the correction ladder, the copy-the-codebase risk, foundations before automation, review by verification artifacts. |
+
+Not adopted as fact: the figures (about 11,000 PRs in a month, a revert rate near 0.5%, 227 contributors, 70% of tokens on verification) are self-reported by an employee of the company that sells the tool; the 70% is a quoted tweet; none independently verified. A revert rate misses defects nobody reverted. Reduced human review and auto-merged fix PRs are not adopted for tenant isolation, money or secret code. Banning 99% of comments is a team choice. TLA+, Lean and property-based UI tests are experimental in the talk. Results depend on the model and the codebase.
