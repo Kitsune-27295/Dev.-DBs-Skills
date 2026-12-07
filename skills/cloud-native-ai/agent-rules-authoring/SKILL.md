@@ -60,7 +60,7 @@ Standalone `AGENTS.md` and `GEMINI.md` files take **no frontmatter**. Modular fi
 
 ## 4. Separate advisory rules from `Deny > Ask > Allow` permissions
 
-Text rules guide judgment; they cannot guarantee a block. Enforce security and destructive boundaries in Antigravity permissions, where conflicts resolve strictly as:
+Text rules guide judgment; they cannot guarantee a block. A correction becomes a check (or a design change that removes the class) before it becomes a rule: `software-factory` (`references/foundations-before-automation.md`). Enforce security and destructive boundaries in Antigravity permissions, where conflicts resolve strictly as:
 
 `Deny` (highest) > `Ask` (middle) > `Allow` (lowest)
 

@@ -62,6 +62,17 @@ Every trigger is an accelerator. Accelerators without brakes make a slop cannon.
 
 Add one automated trigger at a time, throttled at first (one bug report in ten, a clock once a day), with human review on every PR. Open the throttle as the brakes earn trust, and cap every loop of runs at a few tries before a human.
 
+### Foundations before automation
+
+Automating a loop whose output is slop multiplies the slop and the tokens, and agents copy the patterns they find in the codebase. So order the effort: deterministic layers (types, lint, tests, boundaries) first, verification next, prose last.
+
+- Turn every correction into a check, or remove the class by design; a lint or sensor message names the root-cause fix. Prose is the last rung.
+- Fix or fence a bad pattern before pointing a trigger at that area; open the throttle only once the checks fail on a seeded defect.
+- Review reads verification artifacts (screenshots, recordings, check output); never skip deep human review or auto-merge code for tenant isolation, money or secrets.
+- The source numbers are one vendor employee's self-report, unverified.
+
+Ladder, copy risk, review artifacts and caveats: [references/foundations-before-automation.md](references/foundations-before-automation.md) (read before switching on an automated trigger or when an agent repeats a mistake).
+
 ### Fill every slot
 
 Each service is a slot. One product can fill several slots, and one server can host several services. Three designs, side by side:
