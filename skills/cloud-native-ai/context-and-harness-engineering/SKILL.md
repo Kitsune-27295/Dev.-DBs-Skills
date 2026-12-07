@@ -17,6 +17,7 @@ One idea: **model attention is a finite resource and recall degrades as the wind
 | "Our prompt cache keeps invalidating" / code trims or logs context | Section 2 cache-safe block + [references/cache-safe-context-handling.md](references/cache-safe-context-handling.md) (read when code mutates or logs context) |
 | "Design prompt caching, cut repeated prompt spend, estimate cache hit rate" | Section 5 + [references/mode-prompt-caching-strategy.md](references/mode-prompt-caching-strategy.md) (read when laying out prefixes, scoping cache keys, or measuring cache hits) |
 | "Tool definitions eat the first turn" / "trim this tool schema" | [references/tool-definition-context-economy.md](references/tool-definition-context-economy.md) (read when writing or trimming tool definitions) |
+| "Does removing this tool, rule or hook hurt?" / "new model: re-test our harness" / "compare harness variants on cost" | Section 3, rule 7 + [references/harness-change-measurement.md](references/harness-change-measurement.md) (read when adding, pruning or merging tools, rules or hooks, or after a model upgrade) |
 | "The agent keeps repeating the same mistake" / "what checks after edits" | Section 3 + [references/harness-guides-sensors-and-steering.md](references/harness-guides-sensors-and-steering.md) (read when designing guides and sensors) |
 | "What do we load on every turn, and what should go?" | Section 4 + [references/context-stack-audit-report.md](references/context-stack-audit-report.md) (read when auditing always-loaded context) |
 | "How much did our agent sessions cost from transcripts?" | Section 5 + [references/mode-agent-cost-report.md](references/mode-agent-cost-report.md) (read when computing token/dollar reports from session logs) |
@@ -59,6 +60,7 @@ Operating rules (full text: [references/harness-guides-sensors-and-steering.md](
 4. **Harnessability:** strong typing, explicit module boundaries and opinionated frameworks make sensors easier to build. The human job is steering: turn a recurring failure into a tighter guide or a new sensor.
 5. **Task-local harness with an eval gate:** for one-off work, assemble the smallest set of guides and sensors for that task, with a pass/fail gate before the result is accepted; extract a reusable skill only when the same work repeats (`skill-creation-workflow` owns how); keep the user's input boundaries (what was given, what is off limits) intact through every step.
 6. **Deterministic harness scorecard:** a harness audit runs fixed checks grouped in fixed categories, each normalised to 0-10, with no ad hoc points; the same checks on the same commit must give the same score. Judge a harness change by repeated attempts (pass@k), designed in the capability-ecosystem repo (packages/eval-bench), not restated here.
+7. **Measure a harness change on accuracy and cost per task.** Before adding, merging or pruning a tool, rule or hook, and again after every model upgrade, run a fixed task set on the same model and record tokens, turns, tool calls, cache-hit share and cost per task next to the pass rate; keep the cheaper variant only if accuracy holds, and repeat runs for noise. The talk behind this (Schmid, Google DeepMind) reported about half the cost per task at equal score for a bash-only harness, from single runs on a vendor model, not independently verified; "delete 90%" is its title, not a rule, and the gain depends on the model (a weaker one chains fewer commands). Pushes, migrations and secrets stay behind permissions and hooks whatever the ablation shows. Protocol: [references/harness-change-measurement.md](references/harness-change-measurement.md) (read before changing the tool set); skills and instruction files use the off-switch test in `skill-creation-workflow`.
 
 ## 4. Context-stack audit (report-only)
 
@@ -77,6 +79,7 @@ To audit what an agent loads on every turn (instruction files, auto-loaded memor
 - **Feedforward only:** strict `AGENTS.md` or skill rules with no fast sensor to catch violations.
 - **Unbounded history:** tens of thousands of tokens of raw tool logs kept in a long task instead of clearing, notes, compaction or delegation.
 - **Trimming the prefix in place:** editing or reordering early context to save tokens invalidates the cache for the whole conversation.
+- **Pruning on accuracy alone, or on one run:** a leaner harness that passes the same tasks can still cost more turns, or lose a guard; record cost per task, repeat runs, and test on the model you route to.
 - **A quiet sensor taken as proof:** a sensor that never fires may mean good quality or weak detection; seed a known defect to find out.
 
 ## Quick Decision Checklist
@@ -96,6 +99,7 @@ To audit what an agent loads on every turn (instruction files, auto-loaded memor
 - [Long-Horizon Context Strategies](references/long-horizon-context-strategies.md): read when a task outgrows one window: compaction, notes, sub-agents, just-in-time retrieval.
 - [Cache-Safe Context Handling](references/cache-safe-context-handling.md): read when code trims, rewrites or logs context for a model: prefix stability, volatile-content detection, reversible compaction, logging rules.
 - [Tool Definition Context Economy](references/tool-definition-context-economy.md): read when writing or trimming tool definitions: minimal context, rules on the parameter, bounded outputs, first-turn token measurement.
+- [Harness Change Measurement](references/harness-change-measurement.md): read when adding, pruning or merging tools, rules or hooks, or re-testing a harness after a model upgrade: accuracy plus cost per task, ablation, guarded-path limits.
 - [Harness Guides, Sensors and the Steering Loop](references/harness-guides-sensors-and-steering.md): read when designing feedforward and feedback controls for coding agents.
 - [Context Stack Audit (Report-Only)](references/context-stack-audit-report.md): read when asked to audit always-loaded context: token ranking, risk classes, delta against the previous report.
 - [Always-On Rule Injection Hooks](references/always-on-rule-injection-hooks.md): read when designing or debugging session, prompt and subagent hooks that keep a ruleset active: level switching, compaction survival, subagent reach, fail-open stdin, per-project state, injection-safe paths.

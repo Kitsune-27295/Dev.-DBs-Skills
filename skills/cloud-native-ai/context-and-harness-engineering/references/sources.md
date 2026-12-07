@@ -203,3 +203,11 @@ Not adopted as fact: all rows are the vendor's claims for the versions named (Cu
 ## 2026-12-02: harness install matrix
 
 Impeccable (`pbakaus/impeccable`, Apache-2.0, Copyright 2025 Paul Bakaus): `docs/HARNESSES.md`, `README.md`, `scripts/lib/transformers/providers.js`, `scripts/lib/utils.js`, `docs/CLI-CONTRACT.md`, retrieved 2026-12-02 from the archive. Vendor pages for Codex, Antigravity, GitHub Copilot, Devin, Gemini, Grok, Hermes, Kiro, OpenCode, Qoder, Rovo Dev and Vibe were fetched 2026-12-02 (WebFetch); cells keep their V (vendor), I (Impeccable only) or ? (no source) marker. Not verified: Pi, Oh My Pi, Trae, Trae China, Veto, Muse, the agentskills.io client list.
+
+## 2026-12-07: harness change measurement
+
+| Source | Status / date | What it contributed |
+|---|---|---|
+| Philipp Schmid (Google DeepMind), AI Engineer talk "I deleted 90% of my harness (and it got better)", https://www.youtube.com/watch?v=AnUH-wLTizU | Transcript pasted by the owner and read 2026-12-07; not re-fetched, not run | [Harness change measurement](harness-change-measurement.md): record tokens, turns and cost per task next to accuracy; re-test the harness at each model upgrade; the figures reported there. |
+
+Not adopted as fact: all numbers (about 350 tasks, four harnesses, about half the cost per task at near-equal score, 2.2 to 3.7 against 1.3 to 1.8 commands per call, up to about three times fewer tokens) are the speaker's own, from single runs per task on his vendor's models, and were not independently verified. The cache-hit effect is the speaker's inference. "Delete 90%" is a title, not a measured figure. The one-script-versus-tools example (about 10 turns against 2) is an illustration. The forecast towards typed code and MCP with structured outputs is an opinion.

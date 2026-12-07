@@ -125,7 +125,7 @@ a7d97e7c90bf432ccacc0f6964c822d58f5da2be754b9fce7b49d1cc654c18b9  skills/cloud-n
 4db1540f8f59e819ff850a72856c4ae738600c1f518d4f6a6682c7176450abe4  skills/cloud-native-ai/agent-rules-authoring/references/sources.md
 c66dbbac350f07685714f6df945ff48e9f37c012cb0d86e0145fbfe569dcc784  skills/cloud-native-ai/agent-rules-authoring/references/trigger-evals.md
 043ef2649d738eadada21fea3a7390e53ef7c3fc28c02a8fc2f0495a7c5635bf  skills/cloud-native-ai/agent-rules-authoring/references/triggers-budgets-and-permissions.md
-f5db605cf79a04d1cc5b32b84068ecd9329208abe77a685087e8c53cc6bd7e05  skills/cloud-native-ai/agent-rules-authoring/SKILL.md
+3951a66785d1eb2dfa9a2af80d5fb777f245a800e32c14e9dd231b08fd3950d6  skills/cloud-native-ai/agent-rules-authoring/SKILL.md
 1e58c9fe66e4d67406722e9609dd2ec09d46e6033c5f773bd99a38eb41384c4f  skills/cloud-native-ai/agentic-rag-architecture/references/agent-computer-interface-tool-design.md
 b4329ea9f77f3e0b098db9957a6c7b2d88d73ac34c159b2c721cf7181810d1b4  skills/cloud-native-ai/agentic-rag-architecture/references/agentic-rag-tools-loop-and-evaluation.md
 cfbe5681529ae9ea05443b3c2db898c4807c108658b49dfc6e2ea131b5d95d20  skills/cloud-native-ai/agentic-rag-architecture/references/hybrid-pipeline-design.md
@@ -140,6 +140,7 @@ f9a4633873d8b028e022e9301e0357c874feb2fd28cc9027253b83384967494c  skills/cloud-n
 82ab733cfb24e82e60b7ebd934bec61cd721d1aab38d308aaeee8872026efa22  skills/cloud-native-ai/context-and-harness-engineering/references/cache-safe-context-handling.md
 492a0625f2a8c8cc05bd109761ce910a63067e2e67c9205074fdb840c8642cb6  skills/cloud-native-ai/context-and-harness-engineering/references/config-surfaces-by-agent.md
 0ae88447dc1a1974ef4bb7f7c907037dddc33cb2954519a1676ddd5232268d39  skills/cloud-native-ai/context-and-harness-engineering/references/context-stack-audit-report.md
+f2d10b287eb411fbdb10c82e1c73b0410e64074968f3452b7735b21686bea679  skills/cloud-native-ai/context-and-harness-engineering/references/harness-change-measurement.md
 f251bf2b041882b5b3a7189b02f070506be4aebd8d6852b8c5341e9400b9ffbc  skills/cloud-native-ai/context-and-harness-engineering/references/harness-guides-sensors-and-steering.md
 bb7b17349ac9c8edd1e9357defd71804a300a34ef657060ecc065c943275f4ba  skills/cloud-native-ai/context-and-harness-engineering/references/harness-install-matrix.md
 92b8c1ca47a0b4621606425e2f31323c8b3a7bb95b7ded24b2dc1273a4705a90  skills/cloud-native-ai/context-and-harness-engineering/references/long-horizon-context-strategies.md
@@ -153,11 +154,11 @@ b171e25b6772dc57f5663d21b6a35e62022f0d58162d5cb2d23530a6252e531e  skills/cloud-n
 92b23c6a8fb90f027c5017cadc08218e844eea12eb0df09591fb07bf93641a86  skills/cloud-native-ai/context-and-harness-engineering/references/pricing-and-estimate-labeling.md
 ae98040db49f4d1513d5daa2ab058c6b25651bbf6e64d8a85d34bc754aba50e3  skills/cloud-native-ai/context-and-harness-engineering/references/safe-migration-procedure.md
 bd1d6fae0f04fc8e1c48e53b7fff24175fe7deb5b0dcebde0547c4fa04456dc7  skills/cloud-native-ai/context-and-harness-engineering/references/signals-to-recommendations.md
-6e5278b6824f0658e16ab7e6574599b2e2dc2d0a16a76d3ea1edce3232f1af19  skills/cloud-native-ai/context-and-harness-engineering/references/sources.md
+2d7dc26fa59238cc516c17c82fe05132bba4b2c8842958ad0a64dcb41336d3ae  skills/cloud-native-ai/context-and-harness-engineering/references/sources.md
 864502a21016522697075754013af88b639c7be25783772bc8be32778032290e  skills/cloud-native-ai/context-and-harness-engineering/references/tool-definition-context-economy.md
 863cc8e0f45c38f6f920e982efe32ae4825c735ea47aec887d4f1e6f437a3363  skills/cloud-native-ai/context-and-harness-engineering/references/transcript-usage-accounting.md
-1832371e461ef2879baa24f81c8c259d51f2a09023d005abaef312093a30fb55  skills/cloud-native-ai/context-and-harness-engineering/references/trigger-evals.md
-246827765c0f3f9bf74556b1e6dea27138e83ce30b244f0cae150c80f7e285a5  skills/cloud-native-ai/context-and-harness-engineering/SKILL.md
+12e2de39a3df5fea3002cc350fee7e7fcd91ea312137db69846a316f3cabb943  skills/cloud-native-ai/context-and-harness-engineering/references/trigger-evals.md
+46379d5015f063a8599ad4e635c13e9e7135619635f6f3d772a40392e282c91d  skills/cloud-native-ai/context-and-harness-engineering/SKILL.md
 e3232f19ead9e5073dd5d91fabd82c22b43b1fc38182ec586bc2dbd9dce5963f  skills/cloud-native-ai/deep-web-research/references/academic-literature-review.md
 92e843e340b40d8f501f184f0088d8c19ba17795049db056c1b6b90ffd2cd703  skills/cloud-native-ai/deep-web-research/references/budget-and-stopping-rules.md
 515dc9f242600f70acf42bd47a77f5f3290a1d2429b371cacf22ead75cd6f45f  skills/cloud-native-ai/deep-web-research/references/claim-ledger-and-citation-validation.md
@@ -220,7 +221,7 @@ f793bfb78efd8f27fa6b55ca78ceac394c37b1060d8205b60cb23fd0dc533970  skills/cloud-n
 dbae6811c1fecc871fb38980e94189b22b9c51202c4566e8370be0f2d357ee22  skills/cloud-native-ai/skill-creation-workflow/references/validation-packaging-and-host-paths.md
 5b92f755ca9609c3372c9623053317ab7b7bf46359a998e0c9f71c2805628fbc  skills/cloud-native-ai/skill-creation-workflow/references/writing-for-agents-pointers-and-pruning.md
 2de5c3d3a927c2b940283dcb19b4f7367c26beec4c7dde515d09ab0b52ca84e7  skills/cloud-native-ai/skill-creation-workflow/scripts/check_frontmatter_strict.py
-de888bc4753ea21330273f6d8aad716a5c07a894e86cdf9e89c1626e6219be57  skills/cloud-native-ai/skill-creation-workflow/SKILL.md
+dc6128acbe9fc0790c184034cbdd57cd8a8327243806549d0e091f7ab20b57e5  skills/cloud-native-ai/skill-creation-workflow/SKILL.md
 d292e713fea747d7c9574d25b364dd66be6fa8e57ea199c2b47895ceaeab92c0  skills/cloud-native-ai/text-quality-gate/references/hard-tells-and-counted-signals.md
 037b2957c10ec08183964cc76a57afcc62255a32922edecf109428b9ed6aef90  skills/cloud-native-ai/text-quality-gate/references/rule-vs-gate-and-wiring.md
 ec0a22834b375d6fabc6e082b0f251624da11a1e0aeac3d72f848b0a00315d5c  skills/cloud-native-ai/text-quality-gate/references/sources.md

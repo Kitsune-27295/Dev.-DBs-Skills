@@ -121,3 +121,13 @@ Should trigger:
 
 Near miss:
 4. "Which of these rules should be hooks instead of CLAUDE.md lines?" -> `skill-orchestrator`
+
+## Added 2026-12-07 (harness change measurement; not run against a host)
+
+Should trigger:
+5. "A new model shipped. How do I check which of our tools and hooks are now dead weight, and what to record so the cheaper harness does not quietly get worse?" -> `context-and-harness-engineering`
+6. "Compare our 12-tool harness with a shell-only one: which numbers do I collect besides pass rate?" -> `context-and-harness-engineering`
+
+Near miss:
+5. "Should this one skill be deleted after the model upgrade?" -> `skill-creation-workflow` (off-switch test)
+6. "How many repeats and what noise threshold for this benchmark loop?" -> `application-performance`
