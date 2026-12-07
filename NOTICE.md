@@ -1,6 +1,6 @@
 # Notice: where these skills come from
 
-This repository combines five families of self-contained engineering skills, plus the 2026-12 synthesis in section 4 (131 skills total):
+This repository distributes **62 self-contained engineering skills** across 7 categories. The current catalog (v5.0) is founded on all 60 skills from `cursor/plugins/pstack` (MIT) plus `agent-rules-authoring` and `skill-creation-workflow`, with ideas and guardrails synthesized from `dietrichgebert/ponytail` (MIT), `mattpocock/skills` (MIT), Lauren Tan / SpaceXSI (`O_zcc6Xl12g`), and the mined prior `main` (`a13b0d2`) catalog documented in sections 1–6 below:
 
 ## 1. Software Architecture, Design Principles & Documentation Skills (65 skills)
 
@@ -73,3 +73,13 @@ Ledger: every one of the 6,409 file paths of the five repos was accounted for (r
 - **New, from mattpocock/skills:** `ask-matt`, `grill-with-docs`, `implement-spec`, `improve-codebase-architecture`, `migrate-to-shoehorn`, `scaffold-exercises`, `software-factory`, `teach`; `writing-workflow` merges writing-fragments, writing-shape and writing-beats.
 - **Folded into neighbours:** `pr` into `git-commits-and-prs`, `claude-handoff` into `handoff`, `research` into `deep-web-research`, `writing-for-agents` into `skill-creation-workflow`, `chief-of-staff` into `multi-agent-coordination`, `loop-me` into `grilling`, `perfect-docs` into `diataxis-documentation-architecture`.
 - **Deepened:** `security-audit` (Cloudflare, MIT: references, ten domain companions, validators and schema as scripts), `frontend-design-craft` (Hallmark MIT, Impeccable Apache-2.0, Copyright 2025 Paul Bakaus), `simplification-audit` and `kiss-yagni-aha` (ponytail, MIT), `fundamentals-audit`, `ui-audit`, `context-and-harness-engineering`, `agent-config-migration`, `benchmark-optimization-loop`, `skill-creation-workflow`.
+
+## 7. Current Catalog Consolidation (62 skills: `pstack` foundation + multi-source synthesis)
+
+- **Foundation (60 skills, intact):** All 60 skills from [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack) (MIT License) across `pillars`, `architecture`, `principles`, `cloud-native-ai`, `documentation`, `workflow-mattpocock`, and `engineering-security`.
+- **Companion harness skills (+2 skills):** `agent-rules-authoring` and `skill-creation-workflow` (under `cloud-native-ai/`), kept alongside the 60 `pstack` skills for AGENTS.md/CLAUDE.md authoring and strict frontmatter/packaging validation.
+- **Sequential absorption & `a13b0d2` mining:**
+  - `dietrichgebert/ponytail` (MIT): laziness-first sizing, shortcut debt ledger, and deletion discipline integrated into `principle-do-not-overcomplicate`, `principle-prefer-simple-solutions`, `correct`, and `poteto-mode`.
+  - `mattpocock/skills` (MIT): spec-driven interrogation, tracer-bullet vertical slicing, seam-oriented TDD, and fresh-context review integrated into `interrogate`, `sharpen`, `tdd`, `architect`, and `benchmark-checklist`.
+  - Lauren Tan / SpaceXSI (`https://www.youtube.com/watch?v=O_zcc6Xl12g`): deliberate agent-workflow modes and verification-first discipline integrated into `poteto-mode`, `create-verification-skill`, and `principle-guard-the-context-window`.
+  - Prior `main` (`a13b0d2`) mined audit & database rules (`fundamentals-audit`, `database-audit`, SQL/PostgreSQL/SQLite diagnostics, and ECC clean-room patterns): integrated into `interrogate`, `principle-model-the-domain`, `principle-make-operations-idempotent`, `architect`, `correct`, `poteto-help`, `setup-pstack`, `principle-guard-the-context-window`, `why`, and `benchmark-checklist`.

@@ -1,31 +1,27 @@
 # Dev.-DBs-Skills
 
-Catálogo unificado de **85 Agent Skills** portáteis ([`agentskills.io`](https://agentskills.io)) para **Claude Code**, **Antigravity IDE**, **Codex CLI**, **Cursor**, **VS Code** e **Windsurf**, utilizáveis e instaláveis via **servidor MCP (*stdio*)** ou **CLI Python / `npx skills`**.
+Catálogo unificado de **62 Agent Skills** portáteis ([`agentskills.io`](https://agentskills.io)) para **Claude Code**, **Antigravity IDE**, **Codex CLI**, **Cursor**, **VS Code** e **Windsurf**, utilizáveis e instaláveis via **servidor MCP (*stdio*)** ou **CLI Python / `npx skills`**.
 
 ---
 
 ## O que este projeto faz
 
-Reúne num único pacote verificável **85 skills autocontidas** cobrindo todo o ciclo de engenharia de software e dados:
+Reúne num único pacote verificável **62 skills autocontidas** — fundadas integralmente nas 60 skills de `cursor/plugins/pstack` (MIT) mais `agent-rules-authoring` e `skill-creation-workflow`, enriquecidas com regras sintetizadas de `dietrichgebert/ponytail` (MIT), `mattpocock/skills` (MIT), Lauren Tan / SpaceXSI e auditorias mineradas de engenharia e bancos de dados:
 
-- **Skills pilares (2):** `skill-orchestrator` + `model-effort-routing` formam o protocolo de início de tarefa: a primeira decide quais instruções e skills se aplicam e em que ordem (incluindo regras comportamentais estilo Karpathy para `CLAUDE.md`/`AGENTS.md`), a segunda decide modelo, esforço e delegação, sempre pela solução mais econômica e eficaz.
-- **Arquitetura & Design de Software (9 skills):** estilos arquiteturais (Hexagonal, Clean, Layered, Modular Monolith, Microservices, EDA, CQRS, Event Sourcing, Vertical Slice, BFF, Micro-Frontends, Microkernel, Actor Model/Space-Based), DDD estratégico, SSOT/SOLID pragmático, modelagem defensiva e módulos profundos.
-- **Componentes de Software (8 skills):** Router/Front Controller, API Gateway/Reverse Proxy, Middleware, Cache, Background Worker, Rate Limiter, AuthN/AuthZ, Repository/Unit of Work, DTO/Mapper/ACL, Validator, Feature Flags, State Machine, E-mail transacional.
-- **Princípios & Conceitos Fundamentais (4 skills):** aprofundamentos de SSOT/DRY, OCP, SRP, DIP/Composition Root, KISS/YAGNI/AHA, Value Objects e Problem Details/Result.
-- **Cloud-Native, Resiliência, Evolução & IA (12 skills):** coordenação multiagente, MCP Apps, memória de sessão e higiene de memória, portão de qualidade de texto, relatório de custo de agentes, migração de configuração e diagnóstico Zabbix, orquestração de instruções e skills (CLAUDE.md/AGENTS.md, roteamento), roteamento de modelo e esforço (a opção mais econômica e eficaz), pesquisa profunda na web com citações verificadas, 12/15-Factor, Circuit Breaker/Retry/OpenTelemetry, Expand–Contract zero-downtime, YAGNI evolutivo, pirâmides/troféus de testes, Agentic RAG e Context/Harness Engineering, criação de skills.
-- **Documentação, Diagramas & Contratos (3 skills):** ADRs, arc42 + OpenAPI/AsyncAPI, C4 Model, Diátaxis e Mermaid.
-- **Workflow de Engenharia — Matt Pocock Pack (25 skills):** triagem, *wayfinder*, retrospectiva, *handoff*, protótipo, modelagem de domínio, guardrails de git, *wizard*, módulos profundos em TS, pre-commit e questionários (12 skills adicionadas do upstream MIT, mais `ask-matt`, `improve-codebase-architecture`, `software-factory`, `teach`, `migrate-to-shoehorn` e `scaffold-exercises` na segunda passada de 2026-12-02; `pr`, `claude-handoff`, `research`, `writing-for-agents`, `chief-of-staff`, `loop-me` e `perfect-docs` foram fundidos em skills vizinhas), fluxo ponta a ponta (`setup-matt-pocock-skills` → `grilling` → `to-spec` → `to-tickets` → `implement` + `tdd` → `code-review`), com invocação autônoma pelo modelo liberada para execuções completas de ponta a ponta.
-- **Fundamentos de Engenharia & Segurança (17 skills):** revisão e descrição de PRs, desempenho de aplicações, auditorias de simplificação, acessibilidade (WCAG), testes confiáveis no CI, ameaças e triagem de vulnerabilidades, verificação em ciclo fechado, segurança operacional e pós-mortem sem culpa, auditoria geral, diagnóstico de bugs por loop de feedback (`diagnosing-bugs`), automação de QA com Playwright (ciclo completo com guardrails anti-batota), padrões de escrita de código limpo para agentes, auditoria somente leitura de repositórios open-source externos, commits atômicos e higiene Git, proteção anti-client-trust, *race conditions*, idempotência, refatoração incremental em camadas, testes de integração com DB real e auditoria de segurança, gestão de dependências e cadeia de suprimentos, estudo *clean-room* de artefactos compilados com auditoria de exposição de releases.
-- **Bancos de Dados & Governança (2 skills):** auditoria de SQL Server, auditoria em 7 frentes, exposição e RLS, *backup & restore drill*, controle de custos, transações ACID, *constraints* de esquema, *migrations* e performance (`EXPLAIN ANALYZE`).
-- **Diagnósticos de Motores SQL em Produção (3 skills):** 80 scripts só de leitura para PostgreSQL (16–18), SQL Server (2019–2025) e SQLite (3.49–3.53).
+- **Skills Pilares (3):** `poteto-help` (índice e roteamento do catálogo), `setup-pstack` (bootstrap de projeto, tracker e `GLOSSARY.md`/`docs/adr/`) e `automate-me` (automação recorrente).
+- **Arquitetura & Design (3):** `architect` (arquitetura, DDD, fronteiras, schema e trade-offs), `blast-radius` (análise de impacto) e `correct` (correção de rumo e remoção de código morto).
+- **Princípios de Engenharia (24):** 24 princípios focados (`principle-*`), incluindo guarda de janela de contexto, modelagem de domínio, operações idempotentes, módulos profundos, simplicidade (`do-not-overcomplicate`, `prefer-simple-solutions`), desacoplamento e tratamento de erros.
+- **Cloud-Native, Agentes & Harness (10):** `agent-rules-authoring`, `skill-creation-workflow`, `swarm`, `recall`, `reflect`, `arena`, `ketchup`, `ketchup-video`, `make-bot-ui` e `unslop`.
+- **Documentação & Ensino (2):** `teach` e `technical-writing`.
+- **Workflow & Modos de Pensamento (9):** `poteto-mode`, `sharpen`, `reframe`, `why`, `how`, `figure-it-out`, `show-me-your-work`, `in-your-own-words` e `bro`.
+- **Verificação, TDD & Segurança (11):** `interrogate` (entrevista de spec, invariantes e segurança/SQL), `tdd`, `benchmark-checklist`, `statechart`, `create-verification-skill`, `maintain-verification-skill`, `create-formal-verification-skill`, `maintain-formal-verification-skill`, `typescript-best-practices`, `no-comments` e `no-prose`.
 
 ## Por que usar este repositório
 
 - **Zero dependências externas em runtime:** tanto o servidor MCP em Node.js ESM ([bin/mcp-server.mjs](bin/mcp-server.mjs)) como os scripts CLI ([install_skills.py](install_skills.py) e [check_skills.py](check_skills.py)) usam exclusivamente bibliotecas padrão.
-- **Dupla via de consumo (MCP + instalação local):** carregue instruções sob demanda via *progressive disclosure* (`skill://index.json`, `get_skill`) sem poluir o contexto com as 85 skills de uma vez, ou instale uma seleção exata no workspace/máquina.
+- **Dupla via de consumo (MCP + instalação local):** carregue instruções sob demanda via *progressive disclosure* (`skill://index.json`, `get_skill`) sem poluir o contexto com as 62 skills de uma vez, ou instale uma seleção exata no workspace/máquina.
 - **Integridade verificada por SHA-256 e validação estática:** cada arquivo em `skills/` possui hash registrado em [MANIFEST.sha256](MANIFEST.sha256) e passa por validação de frontmatter, links relativos e referências cruzadas.
-- **Portabilidade multi-agente:** o instalador (`install_skills`, `--agent` no Python) conhece `claude`, `antigravity`, `agents`, `codex` (lê `.agents/skills` e `~/.agents/skills`, confirmado na doc do fornecedor), `cursor`, `copilot`, `devin`, `dsh`, `gemini`, `grok`, `hermes`, `kiro`, `opencode`, `qoder`, `rovodev` e `vibe`; um agente desconhecido agora é erro (antes instalava em silêncio em `.claude/skills`). Matriz com o que foi verificado e o que não foi: `skills/cloud-native-ai/context-and-harness-engineering/references/harness-install-matrix.md`.
-
+- **Portabilidade multi-agente:** o instalador (`install_skills`, `--agent` no Python) conhece `claude`, `antigravity`, `agents`, `codex`, `cursor`, `copilot`, `devin`, `dsh`, `gemini`, `grok`, `hermes`, `kiro`, `opencode`, `qoder`, `rovodev` e `vibe`.
 ---
 
 ## Início Rápido (Getting Started)
@@ -87,15 +83,15 @@ codex mcp add dev-dbs-skills -- npx -y github:Kitsune-27295/Dev.-DBs-Skills
 ```
 
 Depois de conectado, basta pedir ao agente no chat:
-- *"Lista ou pesquisa skills de arquitetura/SQL neste MCP e aplica `clean-architecture`."*
-- *"Usa `install_skills` para instalar `grilling`, `to-spec` e `tdd` neste projeto para o Antigravity/Claude."*
+- *"Lista ou pesquisa skills de arquitetura/princípios neste MCP e aplica `architect`."*
+- *"Usa `install_skills` para instalar `interrogate`, `sharpen` e `tdd` neste projeto para o Antigravity/Claude."*
 
 ### 2. Instalar via CLI sem servidor MCP
 
 **Script Python incluído ([install_skills.py](install_skills.py)):**
 
 ```bash
-# Instalar todas as 85 skills no projeto atual (./.claude/skills)
+# Instalar todas as 62 skills no projeto atual (./.claude/skills)
 python install_skills.py --project .
 
 # Instalar globalmente no usuário (~/.claude/skills)
@@ -116,14 +112,14 @@ python install_skills.py --target ~/.gemini/config/skills --force
 npx skills add Kitsune-27295/Dev.-DBs-Skills -g -a claude,antigravity --copy -y
 
 # Apenas uma skill específica
-npx skills add Kitsune-27295/Dev.-DBs-Skills -g -a claude,antigravity -s 'clean-architecture' --copy -y
+npx skills add Kitsune-27295/Dev.-DBs-Skills -g -a claude,antigravity -s 'architect' --copy -y
 ```
 
 ---
 
 ### 3. Instalar como plugin do Claude Code (por categoria)
 
-O repositório é também um *marketplace* do Claude Code ([.claude-plugin/marketplace.json](.claude-plugin/marketplace.json)): cada categoria de `skills/` é um plugin, e `dev-dbs-all` traz todas. As skills de plugin são invocadas com prefixo (`/dev-dbs-architecture:clean-architecture`).
+O repositório é também um *marketplace* do Claude Code ([.claude-plugin/marketplace.json](.claude-plugin/marketplace.json)): cada categoria de `skills/` é um plugin, e `dev-dbs-all` traz todas. As skills de plugin são invocadas com prefixo (`/dev-dbs-architecture:architect`).
 
 ```text
 /plugin marketplace add Kitsune-27295/Dev.-DBs-Skills
@@ -137,163 +133,86 @@ Implementado em [src/mcp-core.mjs](src/mcp-core.mjs) e exposto em [bin/mcp-serve
 
 | Superfície MCP | Identificadores | O que faz |
 |---|---|---|
-| **Tools — Descoberta & Uso** | `list_skills`, `search_skills`, `get_skill`, `read_skill_file` | Lista/pesquisa as 85 skills, lê `SKILL.md` sob demanda (com `include_references` opcional) e acede a `references/sources.md`, templates e scripts `.sql` com proteção contra *path traversal*. |
+| **Tools — Descoberta & Uso** | `list_skills`, `search_skills`, `get_skill`, `read_skill_file` | Lista/pesquisa as 62 skills, lê `SKILL.md` sob demanda (com `include_references` opcional) e acede a `references/sources.md`, templates e scripts `.sql` com proteção contra *path traversal*. |
 | **Tools — Instalação & Auditoria** | `install_skills`, `check_installed_skills` | Copia 1, várias ou todas (`["*"]`) as skills para `claude`, `antigravity`, `agents`, `codex`, `cursor` ou `target_dir`, verifica hashes SHA-256 em [MANIFEST.sha256](MANIFEST.sha256) e valida links/frontmatter. |
 | **Resources** | `skill://index.json`, `skill://{name}/{+path}` | Expõe o catálogo JSON completo e qualquer arquivo interno via URI `skill://`. |
-| **Prompts** | Todas as 85 skills em `prompts/list` / `prompts/get` | Permite invocar qualquer skill como *prompt*/*slash* do cliente MCP com argumento opcional `context`. |
+| **Prompts** | Todas as 62 skills em `prompts/list` / `prompts/get` | Permite invocar qualquer skill como *prompt*/*slash* do cliente MCP com argumento opcional `context`. |
 
 ---
 
-## Catálogo Completo (85 Skills)
+## Catálogo Completo (62 Skills)
 
 | # | Categoria | Skill | Resumo |
 |---:|---|---|---|
-| 1 | Skills Pilares | [`model-effort-routing`](skills/pillars/model-effort-routing/SKILL.md) | Find the most economical effective solution: pick the model tier and reasoning effort a task deserves, route and delegate to subagents, a... |
-| 2 | Skills Pilares | [`skill-orchestrator`](skills/pillars/skill-orchestrator/SKILL.md) | Decides which instructions and skills apply to a task and in what order, and keeps CLAUDE.md, AGENTS.md, GEMINI.md and Cursor rules lean,... |
-| 3 | Arquitetura & Design de Software | [`architecture-decision-trees-tradeoffs`](skills/architecture/architecture-decision-trees-tradeoffs/SKILL.md) | Choose an architecture style, hosting model, or technology by ranking driving -ilities, counting architectural quanta, and naming trade-o... |
-| 4 | Arquitetura & Design de Software | [`bff-pattern`](skills/architecture/bff-pattern/SKILL.md) | Design client-aligned frontend and edge architectures: Backend for Frontend (BFF) — one team-owned edge backend per user experience (web,... |
-| 5 | Arquitetura & Design de Software | [`clean-architecture`](skills/architecture/clean-architecture/SKILL.md) | Keep business rules independent of frameworks, UI, and databases across four classic boundary styles: Clean Architecture concentric circl... |
-| 6 | Arquitetura & Design de Software | [`codebase-design`](skills/architecture/codebase-design/SKILL.md) | Shared vocabulary for designing deep modules |
-| 7 | Arquitetura & Design de Software | [`defensive-domain-modeling`](skills/architecture/defensive-domain-modeling/SKILL.md) | Model domains strategically and defensively so invalid states cannot exist: parse raw data into stronger types once, build immutable Valu... |
-| 8 | Arquitetura & Design de Software | [`event-driven-architecture`](skills/architecture/event-driven-architecture/SKILL.md) | Design and review event-driven systems by naming the exact pattern and pairing it with reliable delivery: Event Notification, Event-Carri... |
-| 9 | Arquitetura & Design de Software | [`microservices-architecture`](skills/architecture/microservices-architecture/SKILL.md) | Design, review, and split distributed service architectures: Microservices (independently deployable subdomain services, private database... |
-| 10 | Arquitetura & Design de Software | [`monolith-architecture`](skills/architecture/monolith-architecture/SKILL.md) | Single-deployable architecture in two modes: the plain monolith and the Monolith-First decision (one process, in-process calls, ACID tran... |
-| 11 | Arquitetura & Design de Software | [`vertical-slice-architecture`](skills/architecture/vertical-slice-architecture/SKILL.md) | Organize codebases along the axis of change across three granularities: Vertical Slice Architecture (per-request slices holding endpoint,... |
-| 12 | Componentes de Software | [`api-design`](skills/components/api-design/SKILL.md) | Design and review HTTP APIs and their request-handling edge: REST resource naming, method semantics, status codes, cursor pagination, fil... |
-| 13 | Componentes de Software | [`authn-authz-guard`](skills/components/authn-authz-guard/SKILL.md) | Decide who a caller is, whether the session or token still proves it, and what that caller may do to this object: password and MFA rules,... |
-| 14 | Componentes de Software | [`background-worker-job-scheduler`](skills/components/background-worker-job-scheduler/SKILL.md) | Design and review background workers, job schedulers, and local state-machine or workflow lifecycles: async off-request execution, queue... |
-| 15 | Componentes de Software | [`caching-strategies`](skills/components/caching-strategies/SKILL.md) | Decide whether, where and how to cache data so that copies stay safe, boundedly stale and cheap to refresh: private (in-process) vs share... |
-| 16 | Componentes de Software | [`feature-flag-toggle-engine`](skills/components/feature-flag-toggle-engine/SKILL.md) | Add, structure and retire feature flags without scattering them through the code: pick the toggle category (release, experiment, ops, per... |
-| 17 | Componentes de Software | [`repository-unit-of-work`](skills/components/repository-unit-of-work/SKILL.md) | Decide how the domain loads and saves aggregates and where a transaction starts and ends: one Repository per aggregate root (not per tabl... |
-| 18 | Componentes de Software | [`transactional-email-engineering`](skills/components/transactional-email-engineering/SKILL.md) | Engineer an application's outbound email module: RFC 5321/5322 basics and submission, SPF/DKIM/DMARC (DMARC now RFC 9989/9990/9991), mail... |
-| 19 | Componentes de Software | [`validator-input-parser`](skills/components/validator-input-parser/SKILL.md) | Turn untrusted input into proven typed values and clean boundary shapes at trust and context boundaries: size limits, decode once, schema... |
-| 20 | Princípios & Conceitos Fundamentais | [`error-handling-problem-details`](skills/principles/error-handling-problem-details/SKILL.md) | Design errors as a contract: classify failures as expected (typed Result values) or unexpected (exceptions caught once by a global handle... |
-| 21 | Princípios & Conceitos Fundamentais | [`kiss-yagni-aha`](skills/principles/kiss-yagni-aha/SKILL.md) | Decide whether to build, defer, or abstract now at both code and architecture scale: KISS construct ordering, small-scale YAGNI for specu... |
-| 22 | Princípios & Conceitos Fundamentais | [`solid-principles`](skills/principles/solid-principles/SKILL.md) | Apply SOLID without ceremony: the no-ceremony test (no IFoo for a single implementation behind no I/O or test seam), Liskov and Interface... |
-| 23 | Princípios & Conceitos Fundamentais | [`ssot-and-dry`](skills/principles/ssot-and-dry/SKILL.md) | Decide where one piece of knowledge should live and stop it drifting: DRY as a single authoritative representation (SSOT), the five kinds... |
-| 24 | Cloud-Native, Resiliência, Evolução & IA | [`agent-memory`](skills/cloud-native-ai/agent-memory/SKILL.md) | Keep durable, trustworthy memory for coding agents across sessions |
-| 25 | Cloud-Native, Resiliência, Evolução & IA | [`agent-rules-authoring`](skills/cloud-native-ai/agent-rules-authoring/SKILL.md) | Authors, structures, and validates project rules (`.agents/rules/*.md`, `AGENTS.md`, `GEMINI.md`) for Google Antigravity IDE and multi-ID... |
-| 26 | Cloud-Native, Resiliência, Evolução & IA | [`agentic-rag-architecture`](skills/cloud-native-ai/agentic-rag-architecture/SKILL.md) | Choose and design the smallest AI system that works for retrieval, tool use, or structured-text extraction: a direct call, standard RAG,... |
-| 27 | Cloud-Native, Resiliência, Evolução & IA | [`context-and-harness-engineering`](skills/cloud-native-ai/context-and-harness-engineering/SKILL.md) | Owns context engineering, harness engineering, and agent operations: minimal high-signal context per turn, JIT retrieval, compaction, sub... |
-| 28 | Cloud-Native, Resiliência, Evolução & IA | [`deep-web-research`](skills/cloud-native-ai/deep-web-research/SKILL.md) | Run a cited, audit-trailed web research pass: decompose the question, collect in capped waves with cheap gather subagents, tier sources a... |
-| 29 | Cloud-Native, Resiliência, Evolução & IA | [`flow-engineering`](skills/cloud-native-ai/flow-engineering/SKILL.md) | Designs, selects, and governs AI and software execution flows: procedural (SKILL.md), thinking (Gemini Thinking, Planner-Executor), agen... |
-| 30 | Cloud-Native, Resiliência, Evolução & IA | [`mcp-apps`](skills/cloud-native-ai/mcp-apps/SKILL.md) | Build, review or debug an MCP App, an interactive UI attached to an MCP tool, from the public ext-apps specification (SEP-1865): a ui://... |
-| 31 | Cloud-Native, Resiliência, Evolução & IA | [`multi-agent-coordination`](skills/cloud-native-ai/multi-agent-coordination/SKILL.md) | Coordinate multiple agents on parallelizable work or multi-voice decisions without losing control: decide whether multi-agent pays off, r... |
-| 32 | Cloud-Native, Resiliência, Evolução & IA | [`skill-creation-workflow`](skills/cloud-native-ai/skill-creation-workflow/SKILL.md) | Owns the lifecycle of an Agent Skill (SKILL.md) and agentskills.io spec facts: capture intent and a baseline, run admission, design the f... |
-| 33 | Cloud-Native, Resiliência, Evolução & IA | [`text-quality-gate`](skills/cloud-native-ai/text-quality-gate/SKILL.md) | Design a deterministic quality gate for generated text (docs, commit messages, code comments, PR and issue text, chat replies): a script... |
-| 34 | Cloud-Native, Resiliência, Evolução & IA | [`twelve-factor-cloud-native`](skills/cloud-native-ai/twelve-factor-cloud-native/SKILL.md) | Design and review cloud-native services across three modes: (1) Twelve-Factor and 15-factor design (env config, stateless processes, buil... |
-| 35 | Cloud-Native, Resiliência, Evolução & IA | [`zabbix-diagnostics`](skills/cloud-native-ai/zabbix-diagnostics/SKILL.md) | Find out, read-only through the Zabbix JSON-RPC API, why a monitored source stopped answering: unsupported items grouped by host and erro... |
-| 36 | Documentação, Diagramas & Contratos | [`arc42-api-contracts-architecture`](skills/documentation/arc42-api-contracts-architecture/SKILL.md) | Author and review architecture documentation, executable API contracts, decision records, and diagrams: the 12-section arc42 template; Op... |
-| 37 | Documentação, Diagramas & Contratos | [`diataxis-documentation-architecture`](skills/documentation/diataxis-documentation-architecture/SKILL.md) | Classify, structure, write, split or audit technical documentation with the Diataxis framework and the explore/exploit writing workflow:... |
-| 38 | Documentação, Diagramas & Contratos | [`obsidian-vault-cli`](skills/documentation/obsidian-vault-cli/SKILL.md) | Operate an Obsidian vault safely from an agent: pick Obsidian CLI (running app), direct file edits, or Headless; run preflight (app runni... |
-| 39 | Workflow de Engenharia — Matt Pocock Pack | [`ask-matt`](skills/workflow-mattpocock/ask-matt/SKILL.md) | A router that answers which skill or flow of this pack fits the current situation: the main idea-to-ship flow, the on-ramps (triage, bugs... |
-| 40 | Workflow de Engenharia — Matt Pocock Pack | [`code-review`](skills/workflow-mattpocock/code-review/SKILL.md) | Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's d... |
-| 41 | Workflow de Engenharia — Matt Pocock Pack | [`domain-modeling`](skills/workflow-mattpocock/domain-modeling/SKILL.md) | Build and sharpen a project's domain model |
-| 42 | Workflow de Engenharia — Matt Pocock Pack | [`git-guardrails-claude-code`](skills/workflow-mattpocock/git-guardrails-claude-code/SKILL.md) | Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute |
-| 43 | Workflow de Engenharia — Matt Pocock Pack | [`grilling`](skills/workflow-mattpocock/grilling/SKILL.md) | Grill the user relentlessly through a frontier-based design tree about a plan, decision, idea, product bet, or workflow loops worth deleg... |
-| 44 | Workflow de Engenharia — Matt Pocock Pack | [`handoff`](skills/workflow-mattpocock/handoff/SKILL.md) | Compact the current conversation into a handoff document in the OS temp directory for another agent to pick up, or launch a fresh backgro... |
-| 45 | Workflow de Engenharia — Matt Pocock Pack | [`implement`](skills/workflow-mattpocock/implement/SKILL.md) | Implement work from a spec or set of tickets using TDD at pre-agreed seams, layered checks, and two-axis code review; or orchestrate an e... |
-| 46 | Workflow de Engenharia — Matt Pocock Pack | [`improve-codebase-architecture`](skills/workflow-mattpocock/improve-codebase-architecture/SKILL.md) | Scans a codebase for deepening opportunities (shallow modules that could become deep ones), presents the candidates as a visual HTML repo... |
-| 47 | Workflow de Engenharia — Matt Pocock Pack | [`migrate-to-shoehorn`](skills/workflow-mattpocock/migrate-to-shoehorn/SKILL.md) | Migrates test files from `as` type assertions to @total-typescript/shoehorn (`fromPartial`, `fromAny`, `fromExact`) so tests can pass par... |
-| 48 | Workflow de Engenharia — Matt Pocock Pack | [`prototype`](skills/workflow-mattpocock/prototype/SKILL.md) | Build a throwaway prototype to answer a design question |
-| 49 | Workflow de Engenharia — Matt Pocock Pack | [`retro`](skills/workflow-mattpocock/retro/SKILL.md) | Conduct a retrospective on a coding session to identify concrete improvements to the coding agent's environment (navigation, automated ch... |
-| 50 | Workflow de Engenharia — Matt Pocock Pack | [`scaffold-exercises`](skills/workflow-mattpocock/scaffold-exercises/SKILL.md) | Creates exercise directory structures for AI Hero style course repos (sections, exercises, problem, solution and explainer folders with r... |
-| 51 | Workflow de Engenharia — Matt Pocock Pack | [`setup-matt-pocock-skills`](skills/workflow-mattpocock/setup-matt-pocock-skills/SKILL.md) | Configure a repo for the engineering workflow skills: set up its issue tracker, triage label vocabulary, and domain doc layout |
-| 52 | Workflow de Engenharia — Matt Pocock Pack | [`setup-pre-commit`](skills/workflow-mattpocock/setup-pre-commit/SKILL.md) | Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo |
-| 53 | Workflow de Engenharia — Matt Pocock Pack | [`setup-ts-deep-modules`](skills/workflow-mattpocock/setup-ts-deep-modules/SKILL.md) | Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable o... |
-| 54 | Workflow de Engenharia — Matt Pocock Pack | [`software-factory`](skills/workflow-mattpocock/software-factory/SKILL.md) | Shared vocabulary for designing a software factory, a system of agents that turns tickets, PRs and schedules into merged code on remote i... |
-| 55 | Workflow de Engenharia — Matt Pocock Pack | [`tdd`](skills/workflow-mattpocock/tdd/SKILL.md) | Test-driven development |
-| 56 | Workflow de Engenharia — Matt Pocock Pack | [`teach`](skills/workflow-mattpocock/teach/SKILL.md) | Teaches the user a new skill or concept over several sessions, using the current directory as a stateful teaching workspace: MISSION.md,... |
-| 57 | Workflow de Engenharia — Matt Pocock Pack | [`to-questionnaire`](skills/workflow-mattpocock/to-questionnaire/SKILL.md) | Turn a decision you can't fully answer into a questionnaire for someone else to fill in |
-| 58 | Workflow de Engenharia — Matt Pocock Pack | [`to-spec`](skills/workflow-mattpocock/to-spec/SKILL.md) | Turn the current conversation, plan, or requirements into a structured spec with testing seams and publish it to the project issue tracke... |
-| 59 | Workflow de Engenharia — Matt Pocock Pack | [`to-tickets`](skills/workflow-mattpocock/to-tickets/SKILL.md) | Break a plan, spec, or conversation into tracer-bullet vertical-slice tickets, each declaring its blocking edges, published to the config... |
-| 60 | Workflow de Engenharia — Matt Pocock Pack | [`triage`](skills/workflow-mattpocock/triage/SKILL.md) | Move issues and external PRs through a state machine of triage roles, categorize, verify, grill if needed, and write agent-ready briefs |
-| 61 | Workflow de Engenharia — Matt Pocock Pack | [`wait-what`](skills/workflow-mattpocock/wait-what/SKILL.md) | Stop |
-| 62 | Workflow de Engenharia — Matt Pocock Pack | [`wayfinder`](skills/workflow-mattpocock/wayfinder/SKILL.md) | Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve t... |
-| 63 | Workflow de Engenharia — Matt Pocock Pack | [`wizard`](skills/workflow-mattpocock/wizard/SKILL.md) | Generate an interactive bash wizard that walks a human through steps only they can perform |
-| 64 | Fundamentos de Engenharia & Segurança | [`application-performance`](skills/engineering-security/application-performance/SKILL.md) | Make a slow screen, endpoint, job, build, or interaction faster with evidence: define the user-visible journey and target, measure first... |
-| 65 | Fundamentos de Engenharia & Segurança | [`artifact-clean-room-playbook`](skills/engineering-security/artifact-clean-room-playbook/SKILL.md) | Study a lawfully obtained artifact you did not build from source (native binary, .NET or JVM assembly, Electron or web bundle, APK or IPA... |
-| 66 | Fundamentos de Engenharia & Segurança | [`ci-test-reliability`](skills/engineering-security/ci-test-reliability/SKILL.md) | Make tests pass for the right reasons in CI and structure test suites deliberately: model parallel workers, shards, and shared hosts; all... |
-| 67 | Fundamentos de Engenharia & Segurança | [`clean-code-for-agents`](skills/engineering-security/clean-code-for-agents/SKILL.md) | Authoring rules, pre-handoff self-review, simplification audits, and clean-code-for-agents analysis that keep agent-written code lean and... |
-| 68 | Fundamentos de Engenharia & Segurança | [`dependency-supply-chain`](skills/engineering-security/dependency-supply-chain/SKILL.md) | Choose, declare, lock, update, defend, and vet dependencies: SemVer 2.0.0 guarantees and limits, ranges vs lockfiles (apps lock, librarie... |
-| 69 | Fundamentos de Engenharia & Segurança | [`diagnosing-bugs`](skills/engineering-security/diagnosing-bugs/SKILL.md) | Systematic diagnosis for hard bugs, wrong values, performance regressions, and live incidents: build a tight, deterministic, red-capable... |
-| 70 | Fundamentos de Engenharia & Segurança | [`frontend-design-craft`](skills/engineering-security/frontend-design-craft/SKILL.md) | Build, refine, redesign, critique, harden, or audit a UI so it does not look generated and holds up under real users and hostile data |
-| 71 | Fundamentos de Engenharia & Segurança | [`fundamentals-audit`](skills/engineering-security/fundamentals-audit/SKILL.md) | Read-only audit of an application, especially an AI-built one, against five engineering fundamentals at once (integration tests, client t... |
-| 72 | Fundamentos de Engenharia & Segurança | [`git-commits-and-prs`](skills/engineering-security/git-commits-and-prs/SKILL.md) | Turn a working-tree diff into atomic, reviewable commits, keep shared history safe, and write the pull request that carries them: when to... |
-| 73 | Fundamentos de Engenharia & Segurança | [`integration-tests`](skills/engineering-security/integration-tests/SKILL.md) | Put tests on the flows that must not break (signup, login, checkout, payment webhooks, anything touching money, permissions or another us... |
-| 74 | Fundamentos de Engenharia & Segurança | [`layered-refactor`](skills/engineering-security/layered-refactor/SKILL.md) | Behavior-preserving split of one oversized file or module that mixes screen code, business rules and data or external-service access (dat... |
-| 75 | Fundamentos de Engenharia & Segurança | [`never-trust-the-client`](skills/engineering-security/never-trust-the-client/SKILL.md) | Move decisions that must be trusted from the browser or app to the server, and keep secrets out of what ships to the client: prices, disc... |
-| 76 | Fundamentos de Engenharia & Segurança | [`ops-safety`](skills/engineering-security/ops-safety/SKILL.md) | Two operational disciplines for agents |
-| 77 | Fundamentos de Engenharia & Segurança | [`playwright-qa-orchestrator`](skills/engineering-security/playwright-qa-orchestrator/SKILL.md) | Run evidence-based browser QA on any web app with Playwright: discover the project, rank risk, plan, write and run only the relevant test... |
-| 78 | Fundamentos de Engenharia & Segurança | [`receiving-code-review`](skills/engineering-security/receiving-code-review/SKILL.md) | Handle review comments on your own pull request or patch, as author or agent: read every comment first, restate it, verify its claim agai... |
-| 79 | Fundamentos de Engenharia & Segurança | [`security-audit`](skills/engineering-security/security-audit/SKILL.md) | Read-only security review, threat modeling, and vulnerability triage across any stack: audit apps (especially AI-generated or vibe-coded)... |
-| 80 | Fundamentos de Engenharia & Segurança | [`verification-loop`](skills/engineering-security/verification-loop/SKILL.md) | Closed-loop verification for agent work: a task is done only when every falsifiable acceptance criterion (AC-1..n) has evidence from a co... |
-| 81 | Bancos de Dados & Governança | [`database-audit`](skills/databases/database-audit/SKILL.md) | Read-only audit and router for an application's database across seven areas - exposure (open port, leaked key, tables the public API can... |
-| 82 | Bancos de Dados & Governança | [`write-integrity-fix`](skills/databases/write-integrity-fix/SKILL.md) | Fix code whose writes break when something goes wrong or happens twice: half-written rows after a crash midway, negative stock, a coupon... |
-| 83 | Diagnósticos de Motores SQL em Produção | [`postgres-diagnostics`](skills/database-diagnostics/postgres-diagnostics/SKILL.md) | Read-only health check for PostgreSQL servers (16, 17 or 18) using 31 ready SELECT scripts per version: uptime and settings, connections... |
-| 84 | Diagnósticos de Motores SQL em Produção | [`sql-server-diagnostics`](skills/database-diagnostics/sql-server-diagnostics/SKILL.md) | Diagnose or audit a SQL Server instance in two modes |
-| 85 | Diagnósticos de Motores SQL em Produção | [`sqlite-diagnostics`](skills/database-diagnostics/sqlite-diagnostics/SKILL.md) | Read-only health check for a SQLite file using 19 ready SELECT scripts (version, journal mode, size and free space, integrity, foreign ke... |
-
-## Migração v3 → v4 (131 → 83 skills consolidadas)
-
-Consolidação de clusters redundantes de mesmo escopo/categoria (48 skills absorvidas em 26 donos, mantendo todos os conteúdos únicos em `references/mode-*.md` e `references/sources.md`):
-
-| Dono (`v4`) | Skills absorvidas (`v3`) |
-|---|---|
-| `frontend-design-craft` | `ui-audit` |
-| `ci-test-reliability` | `testing-pyramid-and-shapes`, `test-collaboration`, `module-regression` |
-| `diagnosing-bugs` | `cross-layer-value-trace`, `incident-handling` |
-| `application-performance` | `benchmark-optimization-loop` |
-| `security-audit` | `threat-modeling`, `vulnerability-triage` |
-| `clean-code-for-agents` | `simplification-audit`, `change-impact` |
-| `dependency-supply-chain` | `oss-deep-audit` |
-| `clean-architecture` | `hexagonal-architecture`, `layered-n-tier-architecture`, `mvc-architecture` |
-| `event-driven-architecture` | `event-sourcing-pattern`, `cqrs-pattern`, `saga-transactional-outbox-pattern` |
-| `microservices-architecture` | `serverless-architecture`, `actor-model-space-based-architecture` |
-| `architecture-decision-trees-tradeoffs` | `microkernel-plugin-architecture`, `pipes-and-filters-pattern` |
-| `vertical-slice-architecture` | `package-by-feature-component`, `repository-root-monorepo-architecture` |
-| `bff-pattern` | `micro-frontends-architecture` |
-| `defensive-domain-modeling` | `ddd-domain-heuristics-debiasing` |
-| `api-design` | `api-gateway-reverse-proxy`, `router-front-controller-routing`, `middleware-interceptor-chain`, `rate-limiter-throttler` |
-| `validator-input-parser` | `dto-mapper-anti-corruption-layer` |
-| `background-worker-job-scheduler` | `state-machine-workflow-engine` |
-| `arc42-api-contracts-architecture` | `adr-architecture`, `c4-model-architecture`, `mermaid` |
-| `diataxis-documentation-architecture` | `writing-workflow` |
-| `kiss-yagni-aha` | `yagni-evolutionary-architecture` |
-| `context-and-harness-engineering` | `prompt-caching-strategy`, `agent-cost-report`, `codebase-automation-recommender`, `agent-config-migration` |
-| `multi-agent-coordination` | `council` |
-| `agentic-rag-architecture` | `regex-vs-llm-structured-text` |
-| `twelve-factor-cloud-native` | `circuit-breaker-retry-telemetry`, `parallel-change-expand-contract` |
-| `grilling` | `grill-me`, `grill-with-docs` |
-| `implement` | `implement-spec` |
-
-## Migração v2 → v3 (133 skills consolidadas)
-
-Fusões que removem nomes antigos (o conteúdo foi preservado em `references/` da skill nova). Atualize instalações e *prompts* que citam o nome antigo.
-
-| Nome(s) antigo(s) | Skill atual |
-|---|---|
-| `monolithic-architecture`, `modular-monolith-architecture` | `monolith-architecture` |
-| `soa-vs-microservices-architecture` | `microservices-architecture` |
-| `screaming-architecture` | `package-by-feature-component` |
-| `value-objects-type-invariants` | `defensive-domain-modeling` |
-| `pragmatic-solid-and-ssot`, `single-responsibility-cohesion`, `open-closed-principle`, `dependency-inversion-composition-root` | `solid-principles` |
-| `agent-skills-context-engineering` | skill-creation-workflow (spec, authoring) · context-and-harness-engineering (contexto) |
-| `agent-session-memory`, `memory-hygiene` | `agent-memory` |
-| `transaction-fix`, `race-condition-fix`, `idempotency-fix` | `write-integrity-fix` |
-| `database-exposure`, `backup-restore-drill`, `database-cost-guard`, `schema-and-constraints`, `migrations-and-environments`, `query-performance` | `database-audit` |
-| `sql-server-audit` | `sql-server-diagnostics` |
-| `dependency-management-and-versioning`, `software-supply-chain-security` | `dependency-supply-chain` |
-| `a11y-audit`, `worst-case-data-ui-check` | `ui-audit` |
-| `incident-analyst-brief`, `blameless-postmortem` | `incident-handling` |
-| `git-atomic-commits`, `pr-description` | `git-commits-and-prs` |
+| 1 | Skills Pilares | [`automate-me`](skills/pillars/automate-me/SKILL.md) | Use when asked for \"automate me\", \"create/update/refresh my -mode skill\", \"turn/capture my preferences or working style into a... |
+| 2 | Skills Pilares | [`poteto-help`](skills/pillars/poteto-help/SKILL.md) | Guides users through pstack setup, /poteto-mode, start-of-task skill selection (max 3 skills, process -> implementation -> review, p... |
+| 3 | Skills Pilares | [`setup-pstack`](skills/pillars/setup-pstack/SKILL.md) | Configure which models pstack uses per role, complexity levels 0-4, subagent model routing, 4 KB always-on budget, and fallback poli... |
+| 4 | Arquitetura & Design | [`architect`](skills/architecture/architect/SKILL.md) | Sketch types, signatures, and module seams before code using Matt Pocock deep-module vocabulary (Module, Interface, Implementation,... |
+| 5 | Arquitetura & Design | [`blast-radius`](skills/architecture/blast-radius/SKILL.md) | Find what a change could break beyond the diff across six axes (Code, Data, Interfaces, Tests, Docs, Release), gate migrations/break... |
+| 6 | Arquitetura & Design | [`correct`](skills/architecture/correct/SKILL.md) | Apply the SpaceXSI Inverse Trust Pyramid and pstack /correct ratchet: turn repeated agent mistakes into architecture, directory-stru... |
+| 7 | Princípios de Engenharia | [`principle-attack-the-premise`](skills/principles/principle-attack-the-premise/SKILL.md) | Apply when two or more fixes that share one premise have failed the same gate. Write the premise down and test it directly before yo... |
+| 8 | Princípios de Engenharia | [`principle-boundary-discipline`](skills/principles/principle-boundary-discipline/SKILL.md) | Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network,... |
+| 9 | Princípios de Engenharia | [`principle-build-the-lever`](skills/principles/principle-build-the-lever/SKILL.md) | Apply to any non-trivial work, not just bulk work: edits, migrations, analyses, checks. Build the tool that does it or proves it (co... |
+| 10 | Princípios de Engenharia | [`principle-encode-lessons-in-structure`](skills/principles/principle-encode-lessons-in-structure/SKILL.md) | Apply when you catch yourself writing the same instruction a second time, or notice a recurring correction. Encode the rule as a lin... |
+| 11 | Princípios de Engenharia | [`principle-exhaust-the-design-space`](skills/principles/principle-exhaust-the-design-space/SKILL.md) | Apply when facing a novel UI interaction or architectural decision with no precedent in the codebase. Build 2-3 competing prototypes... |
+| 12 | Princípios de Engenharia | [`principle-experience-first`](skills/principles/principle-experience-first/SKILL.md) | Apply when product, UX, or feature-scope tradeoffs come up. Choose user delight over implementation convenience; ship fewer polished... |
+| 13 | Princípios de Engenharia | [`principle-explain-the-number`](skills/principles/principle-explain-the-number/SKILL.md) | Apply before you measure, and before you trust, report, or act on a number you measured: a speedup, a regression, a throughput, a la... |
+| 14 | Princípios de Engenharia | [`principle-fix-root-causes`](skills/principles/principle-fix-root-causes/SKILL.md) | Apply when debugging. Trace each symptom back to the first place the system went wrong and fix it there. A guard is a fix only when... |
+| 15 | Princípios de Engenharia | [`principle-foundational-thinking`](skills/principles/principle-foundational-thinking/SKILL.md) | Apply SpaceXSI foundations-before-software-factories and Matt Pocock software-factory design: choose core types/data structures, seq... |
+| 16 | Princípios de Engenharia | [`principle-guard-the-context-window`](skills/principles/principle-guard-the-context-window/SKILL.md) | Apply when context is filling up: large outputs, long files, repeated reads, fan-out planning. Route bulk to subagents; keep summari... |
+| 17 | Princípios de Engenharia | [`principle-laziness-protocol`](skills/principles/principle-laziness-protocol/SKILL.md) | Apply Ponytail lazy-senior-dev discipline and Reuse-First Ladder: solve the whole problem with the least new code (skip -> codebase... |
+| 18 | Princípios de Engenharia | [`principle-make-operations-idempotent`](skills/principles/principle-make-operations-idempotent/SKILL.md) | Apply when designing idempotent commands, database transactions, race-condition ladders (unique constraint, atomic conditional UPDAT... |
+| 19 | Princípios de Engenharia | [`principle-migrate-callers-then-delete-legacy-apis`](skills/principles/principle-migrate-callers-then-delete-legacy-apis/SKILL.md) | Apply when introducing a new internal API while old callers still exist. Migrate callers and delete the old API in the same wave ins... |
+| 20 | Princípios de Engenharia | [`principle-minimize-reader-load`](skills/principles/principle-minimize-reader-load/SKILL.md) | Apply when reviewing or shaping code that's hard to trace. Count layers between question and answer, and hidden state in the reader'... |
+| 21 | Princípios de Engenharia | [`principle-model-the-domain`](skills/principles/principle-model-the-domain/SKILL.md) | Model domain language, bounded contexts, GLOSSARY.md / GLOSSARY-MAP.md, ADRs, invalid-state-proof data structures, and 7-area read-o... |
+| 22 | Princípios de Engenharia | [`principle-never-block-on-the-human`](skills/principles/principle-never-block-on-the-human/SKILL.md) | Apply when tempted to ask 'should I do X?' on reversible work. Use when invoking principle-never-block-on-the-human. |
+| 23 | Princípios de Engenharia | [`principle-outcome-oriented-execution`](skills/principles/principle-outcome-oriented-execution/SKILL.md) | Apply during planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture; don't preserve smo... |
+| 24 | Princípios de Engenharia | [`principle-prove-it-works`](skills/principles/principle-prove-it-works/SKILL.md) | Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, insp... |
+| 25 | Princípios de Engenharia | [`principle-redesign-from-first-principles`](skills/principles/principle-redesign-from-first-principles/SKILL.md) | Apply when integrating a new requirement into an existing design. Use when invoking principle-redesign-from-first-principles. |
+| 26 | Princípios de Engenharia | [`principle-separate-before-serializing-shared-state`](skills/principles/principle-separate-before-serializing-shared-state/SKILL.md) | Apply when concurrent actors might write to the same file, branch, key, or state object. Eliminate the sharing first; serialize stru... |
+| 27 | Princípios de Engenharia | [`principle-sequence-verifiable-units`](skills/principles/principle-sequence-verifiable-units/SKILL.md) | Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how you stack commits and PRs. Break work into small uni... |
+| 28 | Princípios de Engenharia | [`principle-subtract-before-you-add`](skills/principles/principle-subtract-before-you-add/SKILL.md) | Apply when sequencing an addition, refactor, simplification, or safe deletion audit (Ponytail Gain): remove dead code, redundant val... |
+| 29 | Princípios de Engenharia | [`principle-test-behavior-not-implementation`](skills/principles/principle-test-behavior-not-implementation/SKILL.md) | Apply when you write, change, or keep a test. Assert what the code's users can observe, so that the test fails when that behavior br... |
+| 30 | Princípios de Engenharia | [`principle-type-system-discipline`](skills/principles/principle-type-system-discipline/SKILL.md) | Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states un... |
+| 31 | Cloud-Native, Agentes & Harness | [`agent-rules-authoring`](skills/cloud-native-ai/agent-rules-authoring/SKILL.md) | Creates, audits and keeps lean the instruction files agents read: `CLAUDE.md`, `AGENTS.md` (agents.md format), `GEMINI.md` and `.age... |
+| 32 | Cloud-Native, Agentes & Harness | [`arena`](skills/cloud-native-ai/arena/SKILL.md) | Spawn N parallel candidates at the same task, pick a base, graft the strongest parts of the losers into it. Use when asked for /aren... |
+| 33 | Cloud-Native, Agentes & Harness | [`ketchup`](skills/cloud-native-ai/ketchup/SKILL.md) | Catch the user up on what changed in this chat since their last message, in plain words and small visuals. List every item waiting o... |
+| 34 | Cloud-Native, Agentes & Harness | [`ketchup-video`](skills/cloud-native-ai/ketchup-video/SKILL.md) | Catch the user up like /ketchup, with a short subtitled video of slides for what happened and the waiting calls as text under it. Us... |
+| 35 | Cloud-Native, Agentes & Harness | [`make-bot-ui`](skills/cloud-native-ai/make-bot-ui/SKILL.md) | Use when building a custom UI (page, dashboard, buttons) that should wake a Grok Bot over a webhook, when the user must provide a we... |
+| 36 | Cloud-Native, Agentes & Harness | [`recall`](skills/cloud-native-ai/recall/SKILL.md) | Reconstruct working context from chat history, live state, dated chief-of-staff wiki logs, and shared records; or compact in-flight... |
+| 37 | Cloud-Native, Agentes & Harness | [`reflect`](skills/cloud-native-ai/reflect/SKILL.md) | Mine the active transcript for durable learnings and route each to a concrete edit on an existing skill. Use when the user says refl... |
+| 38 | Cloud-Native, Agentes & Harness | [`skill-creation-workflow`](skills/cloud-native-ai/skill-creation-workflow/SKILL.md) | Owns the lifecycle of an Agent Skill (SKILL.md) and agentskills.io spec facts: capture intent and a baseline, run admission, design... |
+| 39 | Cloud-Native, Agentes & Harness | [`swarm`](skills/cloud-native-ai/swarm/SKILL.md) | Fan out N parallel workers, drain them, and return one report. Use when asked for /swarm, 'swarm this', or parallel coverage, races,... |
+| 40 | Cloud-Native, Agentes & Harness | [`unslop`](skills/cloud-native-ai/unslop/SKILL.md) | Cut AI tells from any writing. Use when invoking unslop. |
+| 41 | Documentação & Ensino | [`teach`](skills/documentation/teach/SKILL.md) | Explain a body of work plainly so a person actually understands it. Runs the `how` and `why` skills and weaves what they find into o... |
+| 42 | Documentação & Ensino | [`technical-writing`](skills/documentation/technical-writing/SKILL.md) | Layered technical-writing and library-docs standard: Diátaxis 4 forms, Google developer style, STE, Global English, explore/exploit... |
+| 43 | Workflow & Modos de Pensamento | [`bro`](skills/workflow-mattpocock/bro/SKILL.md) | Restate the last message in plain human language, with no jargon. Use when invoking bro. |
+| 44 | Workflow & Modos de Pensamento | [`figure-it-out`](skills/workflow-mattpocock/figure-it-out/SKILL.md) | Design an auditable playbook when no narrower one fits: a large migration, an ambitious multi-part change, or work a human reviews a... |
+| 45 | Workflow & Modos de Pensamento | [`how`](skills/workflow-mattpocock/how/SKILL.md) | Use when asked for \"how does X work\", code walkthroughs before changing something, and placement / ownership / layering questions... |
+| 46 | Workflow & Modos de Pensamento | [`in-your-own-words`](skills/workflow-mattpocock/in-your-own-words/SKILL.md) | Restate in your own words what you think the user's goals are and what problem they're trying to solve. Use when asked for /in-your-... |
+| 47 | Workflow & Modos de Pensamento | [`poteto-mode`](skills/workflow-mattpocock/poteto-mode/SKILL.md) | poteto's rigorous execution mode (`pstack` 22 playbooks + Matt Pocock `to-spec -> to-tickets -> implement -> triage -> retro` lifecy... |
+| 48 | Workflow & Modos de Pensamento | [`reframe`](skills/workflow-mattpocock/reframe/SKILL.md) | Teach the expert words for what the operator is building, borrow words from neighboring fields that solved the same problem, then re... |
+| 49 | Workflow & Modos de Pensamento | [`sharpen`](skills/workflow-mattpocock/sharpen/SKILL.md) | Make a task deeper and resolve design-tree decisions through relentless frontier grilling (including human-in-the-loop workflow loop... |
+| 50 | Workflow & Modos de Pensamento | [`show-me-your-work`](skills/workflow-mattpocock/show-me-your-work/SKILL.md) | Keep a reviewable decision trail for long-running or unattended work: a TSV log with one row per decision (what, why, evidence, resu... |
+| 51 | Workflow & Modos de Pensamento | [`why`](skills/workflow-mattpocock/why/SKILL.md) | Investigate design rationale, regressions, postmortems, or primary-source technical questions (commit/PR archaeology, primary-source... |
+| 52 | Verificação, TDD & Segurança | [`benchmark-checklist`](skills/engineering-security/benchmark-checklist/SKILL.md) | Vet a perf measurement (limiter, tuning, limits, errors, repeatability, relevance, and whether the work happened) before you report... |
+| 53 | Verificação, TDD & Segurança | [`create-formal-verification-skill`](skills/engineering-security/create-formal-verification-skill/SKILL.md) | Generate a project-local skill that formally verifies the code where a bug costs the most and tests reach the least, in any language... |
+| 54 | Verificação, TDD & Segurança | [`create-verification-skill`](skills/engineering-security/create-verification-skill/SKILL.md) | Generate a project-local verification skill that drives your app the way a user does — any language, framework, or platform. Use whe... |
+| 55 | Verificação, TDD & Segurança | [`interrogate`](skills/engineering-security/interrogate/SKILL.md) | Adversarial diff and PR review, plus read-only fundamentals audit (`AUDIT.md`, pre-run safety, fix run order: integration tests -> c... |
+| 56 | Verificação, TDD & Segurança | [`maintain-formal-verification-skill`](skills/engineering-security/maintain-formal-verification-skill/SKILL.md) | Bring a project's formal verification back in line with the code after the code changes: find the commits that touched verified code... |
+| 57 | Verificação, TDD & Segurança | [`maintain-verification-skill`](skills/engineering-security/maintain-verification-skill/SKILL.md) | Periodic pass that keeps a project's verification skill and feature map honest: parallel source readers per feature, one live sessio... |
+| 58 | Verificação, TDD & Segurança | [`no-comments`](skills/engineering-security/no-comments/SKILL.md) | Strip workaround/excuse comments with Comment Sicko, ban inline justification comments (SpaceXSI), encode claimed constraints as lin... |
+| 59 | Verificação, TDD & Segurança | [`no-prose`](skills/engineering-security/no-prose/SKILL.md) | Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by bli... |
+| 60 | Verificação, TDD & Segurança | [`statechart`](skills/engineering-security/statechart/SKILL.md) | Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid. Report shortest bug paths for TLA+, and plain-English lemma gr... |
+| 61 | Verificação, TDD & Segurança | [`tdd`](skills/engineering-security/tdd/SKILL.md) | Test-driven bug fixing and vertical-slice integration tests: write one failing behavioral test first against a real non-production d... |
+| 62 | Verificação, TDD & Segurança | [`typescript-best-practices`](skills/engineering-security/typescript-best-practices/SKILL.md) | TypeScript best practices. Use when reading or editing any .ts or .tsx file. |
 
 ## Validação e Testes
 
 Execute antes de abrir *pull requests* ou após sincronizar atualizações:
 
 ```bash
-# 1. Validar frontmatter YAML, links relativos e referências cruzadas das 85 skills e o MANIFEST.sha256 (após editar qualquer arquivo em skills/: python check_skills.py --write-manifest)
+# 1. Validar frontmatter YAML, links relativos e referências cruzadas das 62 skills e o MANIFEST.sha256 (após editar qualquer arquivo em skills/: python check_skills.py --write-manifest)
 python check_skills.py skills
 
 # 2. Redundância: parágrafos repetidos entre skills (cópia quase literal falha; o resto vai para revisão)
@@ -313,114 +232,83 @@ node --test test/mcp-server.test.mjs
 Dev.-DBs-Skills/
 ├── README.md               # Documentação principal, catálogo e guia MCP/CLI
 ├── NOTICE.md               # Créditos, licenças upstream e notas sobre fontes
-├── MANIFEST.sha256         # Hashes SHA-256 de todos os arquivos em skills/ (python check_skills.py --write-manifest)
-├── package.json            # Empacotamento Node ESM (npx -y github:Kitsune-27295/Dev.-DBs-Skills)
-├── .claude-plugin/
-│   └── marketplace.json    # Marketplace do Claude Code: um plugin por categoria + dev-dbs-all
-├── .gitattributes          # Finais LF garantidos para binários e scripts
-├── bin/
-│   └── mcp-server.mjs      # Entrada stdio JSON-RPC 2.0 do servidor MCP
-├── src/
-│   └── mcp-core.mjs        # Catálogo, pesquisa, instalação SHA-256, validação e handlers MCP
-├── test/
-│   └── mcp-server.test.mjs # Testes automatizados do servidor MCP (node --test)
-├── install_skills.py       # Instalador idempotente Python com verificação SHA-256
-├── check_skills.py         # Validador estático de frontmatter, links e referências
-└── skills/                 # As 85 skills, em skills/<categoria>/<nome>/ (instaladas sempre planas: <nome>/)
-    ├── pillars/ (2)
-    │   ├── model-effort-routing/
-    │   └── skill-orchestrator/
-    ├── architecture/ (9)
-    │   ├── architecture-decision-trees-tradeoffs/
-    │   ├── bff-pattern/
-    │   ├── clean-architecture/
-    │   ├── codebase-design/
-    │   ├── defensive-domain-modeling/
-    │   ├── event-driven-architecture/
-    │   ├── microservices-architecture/
-    │   ├── monolith-architecture/
-    │   └── vertical-slice-architecture/
-    ├── components/ (8)
-    │   ├── api-design/
-    │   ├── authn-authz-guard/
-    │   ├── background-worker-job-scheduler/
-    │   ├── caching-strategies/
-    │   ├── feature-flag-toggle-engine/
-    │   ├── repository-unit-of-work/
-    │   ├── transactional-email-engineering/
-    │   └── validator-input-parser/
-    ├── principles/ (4)
-    │   ├── error-handling-problem-details/
-    │   ├── kiss-yagni-aha/
-    │   ├── solid-principles/
-    │   └── ssot-and-dry/
-    ├── cloud-native-ai/ (11)
-    │   ├── agent-memory/
+├── MANIFEST.sha256         # Checksums SHA-256 de todos os arquivos em skills/
+├── package.json            # Metadados npm/MCP e scripts
+├── bin/mcp-server.mjs      # Entrada stdio do servidor MCP
+├── src/mcp-core.mjs        # Implementação MCP (tools, resources, prompts, install)
+├── install_skills.py       # Instalador CLI Python multi-agente
+├── check_skills.py         # Validador estático, redundância e gerador de manifest
+├── test/mcp-server.test.mjs# Suíte de testes do servidor MCP
+└── skills/                 # 62 skills em 7 categorias
+    ├── pillars/ (3)
+    │   ├── automate-me/
+    │   ├── poteto-help/
+    │   └── setup-pstack/
+    ├── architecture/ (3)
+    │   ├── architect/
+    │   ├── blast-radius/
+    │   └── correct/
+    ├── principles/ (24)
+    │   ├── principle-attack-the-premise/
+    │   ├── principle-boundary-discipline/
+    │   ├── principle-build-the-lever/
+    │   ├── principle-encode-lessons-in-structure/
+    │   ├── principle-exhaust-the-design-space/
+    │   ├── principle-experience-first/
+    │   ├── principle-explain-the-number/
+    │   ├── principle-fix-root-causes/
+    │   ├── principle-foundational-thinking/
+    │   ├── principle-guard-the-context-window/
+    │   ├── principle-laziness-protocol/
+    │   ├── principle-make-operations-idempotent/
+    │   ├── principle-migrate-callers-then-delete-legacy-apis/
+    │   ├── principle-minimize-reader-load/
+    │   ├── principle-model-the-domain/
+    │   ├── principle-never-block-on-the-human/
+    │   ├── principle-outcome-oriented-execution/
+    │   ├── principle-prove-it-works/
+    │   ├── principle-redesign-from-first-principles/
+    │   ├── principle-separate-before-serializing-shared-state/
+    │   ├── principle-sequence-verifiable-units/
+    │   ├── principle-subtract-before-you-add/
+    │   ├── principle-test-behavior-not-implementation/
+    │   └── principle-type-system-discipline/
+    ├── cloud-native-ai/ (10)
     │   ├── agent-rules-authoring/
-    │   ├── agentic-rag-architecture/
-    │   ├── context-and-harness-engineering/
-    │   ├── deep-web-research/
-    │   ├── mcp-apps/
-    │   ├── multi-agent-coordination/
+    │   ├── arena/
+    │   ├── ketchup/
+    │   ├── ketchup-video/
+    │   ├── make-bot-ui/
+    │   ├── recall/
+    │   ├── reflect/
     │   ├── skill-creation-workflow/
-    │   ├── text-quality-gate/
-    │   ├── twelve-factor-cloud-native/
-    │   └── zabbix-diagnostics/
-    ├── documentation/ (3)
-    │   ├── arc42-api-contracts-architecture/
-    │   ├── diataxis-documentation-architecture/
-    │   └── obsidian-vault-cli/
-    ├── workflow-mattpocock/ (25)
-    │   ├── ask-matt/
-    │   ├── code-review/
-    │   ├── domain-modeling/
-    │   ├── git-guardrails-claude-code/
-    │   ├── grilling/
-    │   ├── handoff/
-    │   ├── implement/
-    │   ├── improve-codebase-architecture/
-    │   ├── migrate-to-shoehorn/
-    │   ├── prototype/
-    │   ├── retro/
-    │   ├── scaffold-exercises/
-    │   ├── setup-matt-pocock-skills/
-    │   ├── setup-pre-commit/
-    │   ├── setup-ts-deep-modules/
-    │   ├── software-factory/
-    │   ├── tdd/
+    │   ├── swarm/
+    │   └── unslop/
+    ├── documentation/ (2)
     │   ├── teach/
-    │   ├── to-questionnaire/
-    │   ├── to-spec/
-    │   ├── to-tickets/
-    │   ├── triage/
-    │   ├── wait-what/
-    │   ├── wayfinder/
-    │   └── wizard/
-    ├── engineering-security/ (17)
-    │   ├── application-performance/
-    │   ├── artifact-clean-room-playbook/
-    │   ├── ci-test-reliability/
-    │   ├── clean-code-for-agents/
-    │   ├── dependency-supply-chain/
-    │   ├── diagnosing-bugs/
-    │   ├── frontend-design-craft/
-    │   ├── fundamentals-audit/
-    │   ├── git-commits-and-prs/
-    │   ├── integration-tests/
-    │   ├── layered-refactor/
-    │   ├── never-trust-the-client/
-    │   ├── ops-safety/
-    │   ├── playwright-qa-orchestrator/
-    │   ├── receiving-code-review/
-    │   ├── security-audit/
-    │   └── verification-loop/
-    ├── databases/ (2)
-    │   ├── database-audit/
-    │   └── write-integrity-fix/
-    └── database-diagnostics/ (3)
-        ├── postgres-diagnostics/
-        ├── sql-server-diagnostics/
-        └── sqlite-diagnostics/
+    │   └── technical-writing/
+    ├── workflow-mattpocock/ (9)
+    │   ├── bro/
+    │   ├── figure-it-out/
+    │   ├── how/
+    │   ├── in-your-own-words/
+    │   ├── poteto-mode/
+    │   ├── reframe/
+    │   ├── sharpen/
+    │   ├── show-me-your-work/
+    │   └── why/
+    └── engineering-security/ (11)
+        ├── benchmark-checklist/
+        ├── create-formal-verification-skill/
+        ├── create-verification-skill/
+        ├── interrogate/
+        ├── maintain-formal-verification-skill/
+        ├── maintain-verification-skill/
+        ├── no-comments/
+        ├── no-prose/
+        ├── statechart/
+        ├── tdd/
+        └── typescript-best-practices/
 ```
 
 ---

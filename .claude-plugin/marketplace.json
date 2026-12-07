@@ -5,97 +5,73 @@
     "url": "https://github.com/Kitsune-27295"
   },
   "metadata": {
-    "description": "Dev.-DBs-Skills: agent skills for software architecture, engineering fundamentals, security and databases, one plugin per category.",
-    "version": "4.5.0"
+    "description": "Dev.-DBs-Skills: 62 agent skills founded on cursor/plugins/pstack with synthesized rules from ponytail, mattpocock/skills, SpaceXSI, and mined engineering/database audits.",
+    "version": "5.0.0"
   },
   "plugins": [
     {
       "name": "dev-dbs-all",
-      "description": "Every skill of the pack, all categories.",
+      "description": "Every skill of the pack across all 7 active categories (62 skills).",
       "source": "./",
       "strict": false,
       "skills": [
         "./skills/pillars",
         "./skills/architecture",
-        "./skills/components",
         "./skills/principles",
         "./skills/cloud-native-ai",
         "./skills/documentation",
         "./skills/workflow-mattpocock",
-        "./skills/engineering-security",
-        "./skills/databases",
-        "./skills/database-diagnostics"
+        "./skills/engineering-security"
       ]
     },
     {
       "name": "dev-dbs-pillars",
-      "description": "Start-of-task protocol: skill-orchestrator and model-effort-routing.",
+      "description": "Entry, setup and automation: poteto-help, setup-pstack, and automate-me.",
       "source": "./",
       "strict": false,
       "skills": ["./skills/pillars"]
     },
     {
       "name": "dev-dbs-architecture",
-      "description": "Architectural styles and design: hexagonal, clean, layered, modular monolith, microservices, event-driven, CQRS, sagas and more.",
+      "description": "Architecture, blast radius analysis, and course correction: architect, blast-radius, and correct.",
       "source": "./",
       "strict": false,
       "skills": ["./skills/architecture"]
     },
     {
-      "name": "dev-dbs-components",
-      "description": "Software components: routing, gateways, middleware, caching, workers, rate limiting, auth guards, repositories, validators, feature flags, state machines, email.",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/components"]
-    },
-    {
       "name": "dev-dbs-principles",
-      "description": "Fundamental principles in depth: SSOT and DRY, SRP, OCP, dependency inversion, KISS/YAGNI, value objects, error handling.",
+      "description": "24 engineering principles: context window guards, domain modeling, idempotency, deep modules, error handling, simplicity, and decoupling.",
       "source": "./",
       "strict": false,
       "skills": ["./skills/principles"]
     },
     {
       "name": "dev-dbs-cloud-native-ai",
-      "description": "Cloud-native, resilience, evolution and AI agents: 12-factor, circuit breakers, agentic RAG, context and harness engineering, multi-agent coordination, skill creation.",
+      "description": "AI agent workflows, harness authoring, memory, and multi-agent execution: agent-rules-authoring, skill-creation-workflow, swarm, recall, reflect, unslop, and more.",
       "source": "./",
       "strict": false,
       "skills": ["./skills/cloud-native-ai"]
     },
     {
       "name": "dev-dbs-documentation",
-      "description": "Documentation, diagrams and contracts: ADRs, arc42 with OpenAPI/AsyncAPI, C4, Diataxis, Mermaid.",
+      "description": "Teaching and technical documentation: teach and technical-writing.",
       "source": "./",
       "strict": false,
       "skills": ["./skills/documentation"]
     },
     {
       "name": "dev-dbs-workflow-mattpocock",
-      "description": "Engineering workflow from Matt Pocock's MIT pack: grilling, spec, tickets, implement, TDD, triage, handoff and more.",
+      "description": "Deliberate thinking and agent workflow modes: poteto-mode, sharpen, reframe, why, how, figure-it-out, show-me-your-work, in-your-own-words, and bro.",
       "source": "./",
       "strict": false,
       "skills": ["./skills/workflow-mattpocock"]
     },
     {
       "name": "dev-dbs-engineering-security",
-      "description": "Engineering fundamentals and security: audits, code review, testing, performance, dependencies, supply chain, vulnerability triage, threat modeling.",
+      "description": "Verification, formal verification, interrogation, statecharts, TDD, benchmarks, and TypeScript discipline.",
       "source": "./",
       "strict": false,
       "skills": ["./skills/engineering-security"]
-    },
-    {
-      "name": "dev-dbs-databases",
-      "description": "Databases and governance: schema, migrations, query performance, exposure, cost, backups, SQL Server audit.",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/databases"]
-    },
-    {
-      "name": "dev-dbs-database-diagnostics",
-      "description": "Read-only diagnostic query packs for PostgreSQL, SQL Server and SQLite in production.",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/database-diagnostics"]
     }
   ]
 }
