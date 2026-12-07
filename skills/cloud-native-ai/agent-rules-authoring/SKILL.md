@@ -56,7 +56,7 @@ Standalone `AGENTS.md` and `GEMINI.md` files take **no frontmatter**. Modular fi
 - **Per-file cap (`24,000` bytes):** measured *after* expanding `@`-include references; files over the cap are truncated on line boundaries.
 - **Aggregate rules budget (`20,000` tokens):** `always_on` and global rules share `defaultRulesBudget` (separate from the skills/tools budget). Over-budget rules are **demoted from inline text to file-path pointers** for on-demand reading. Built-in plugin rules are exempt.
 - **Deduplication:** Antigravity deduplicates rules by resolved file path, so a rule is injected at most once per turn even if discovered via multiple paths.
-- **Keep rules lean:** state concrete, verifiable constraints (paths, commands, forbidden APIs); cut generic advice the model already knows, and move long workflows into `.agents/skills/`.
+- **Keep rules lean:** state concrete, verifiable constraints (paths, commands, forbidden APIs); cut generic advice the model already knows, and move long workflows into `.agents/skills/`. Before adding or pruning a rule, tool or hook because the model changed, measure accuracy and cost per task first: `context-and-harness-engineering` (`references/harness-change-measurement.md`).
 
 ## 4. Separate advisory rules from `Deny > Ask > Allow` permissions
 

@@ -180,7 +180,7 @@ One idea: <single sentence>.
 
 - [references/skill-spec-and-authoring-rules.md](references/skill-spec-and-authoring-rules.md): the single owner of spec facts, pack-vs-spec table, vendor rules, authoring principles. Read whenever a limit, key or naming rule is in question.
 - [references/creation-workflow-and-degrees-of-freedom.md](references/creation-workflow-and-degrees-of-freedom.md): intent capture, baseline, content placement, freedom calibration, a worked example. Read in steps 1 to 6.
-- [references/skill-admission-and-baseline-first.md](references/skill-admission-and-baseline-first.md): admission questions, contract checklist, RED/GREEN/REFACTOR, off-switch test. Read in step 2 and before retiring an instruction.
+- [references/skill-admission-and-baseline-first.md](references/skill-admission-and-baseline-first.md): admission questions, contract checklist, RED/GREEN/REFACTOR, off-switch test. Read in step 2 and before retiring an instruction. For tools, hooks and prompt blocks (not skills) and for cost per task, see `context-and-harness-engineering` (`references/harness-change-measurement.md`).
 - [references/description-writing-and-trigger-evals.md](references/description-writing-and-trigger-evals.md): description patterns, eval set design, train/validation loop, routing A/B check, output-eval layout. Read in steps 4, 7 and 8.
 - [references/eval-isolation-checklist.md](references/eval-isolation-checklist.md): harness isolation, pinned model, blind judge, release gate, persistence scenarios. Read in step 8 for comparisons.
 - [references/validation-packaging-and-host-paths.md](references/validation-packaging-and-host-paths.md): validators, packaging, install paths and limits per host. Read in steps 6 and 9.
