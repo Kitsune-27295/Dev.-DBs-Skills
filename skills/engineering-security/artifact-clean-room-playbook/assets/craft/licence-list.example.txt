@@ -1,6 +1,0 @@
-# name | SPDX expression | kind (code, font, asset, tool)
-# check with: python -I scripts/craft_licence_allowlist_check.py --file assets/craft/licence-list.example.txt
-example-lib | MIT OR Apache-2.0 | code
-example-font | OFL-1.1 | font
-example-tool | GPL-3.0-only | tool
-example-bad | AGPL-3.0-only | code

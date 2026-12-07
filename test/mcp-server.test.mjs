@@ -10,7 +10,7 @@ import { createMcpHandler } from "../src/mcp-core.mjs";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PACK_ROOT = path.resolve(__dirname, "..");
 
-test("MCP initialize, tools/list, resources/list, and prompts/list expose all 85 skills", async () => {
+test("MCP initialize, tools/list, resources/list, and prompts/list expose all 62 skills", async () => {
   const handle = createMcpHandler(PACK_ROOT);
 
   const init = await handle({
@@ -40,14 +40,14 @@ test("MCP initialize, tools/list, resources/list, and prompts/list expose all 85
   ]);
 
   const listCall = await handle({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "list_skills", arguments: {} } });
-  assert.equal(listCall.result.structuredContent.count, 85);
+  assert.equal(listCall.result.structuredContent.count, 62);
 
   const resourcesRes = await handle({ jsonrpc: "2.0", id: 4, method: "resources/list" });
   assert.equal(resourcesRes.result.resources[0].uri, "skill://index.json");
-  assert.equal(resourcesRes.result.resources.length, 86);
+  assert.equal(resourcesRes.result.resources.length, 63);
 
   const promptsRes = await handle({ jsonrpc: "2.0", id: 5, method: "prompts/list" });
-  assert.equal(promptsRes.result.prompts.length, 85);
+  assert.equal(promptsRes.result.prompts.length, 62);
 });
 
 test("MCP skill consumption tools, resources, prompts, and traversal protection", async () => {
@@ -59,30 +59,30 @@ test("MCP skill consumption tools, resources, prompts, and traversal protection"
     method: "tools/call",
     params: { name: "search_skills", arguments: { query: "hexagonal", limit: 5 } },
   });
-  assert.equal(searchRes.result.structuredContent.matches[0].name, "clean-architecture");
+  assert.equal(searchRes.result.structuredContent.matches[0].name, "architect");
 
   const getRes = await handle({
     jsonrpc: "2.0",
     id: 11,
     method: "tools/call",
-    params: { name: "get_skill", arguments: { name: "grilling" } },
+    params: { name: "get_skill", arguments: { name: "sharpen" } },
   });
-  assert.match(getRes.result.content[0].text, /grilling/);
+  assert.match(getRes.result.content[0].text, /sharpen/);
   assert.doesNotMatch(getRes.result.content[0].text, /disable-model-invocation/);
 
   const readRef = await handle({
     jsonrpc: "2.0",
     id: 12,
     method: "tools/call",
-    params: { name: "read_skill_file", arguments: { name: "to-spec", path: "references/sources.md" } },
+    params: { name: "read_skill_file", arguments: { name: "architect", path: "references/architecture-styles-and-components.md" } },
   });
-  assert.match(readRef.result.content[0].text, /Matt Pocock/);
+  assert.match(readRef.result.content[0].text, /Modular Monolith/);
 
   const traversalRes = await handle({
     jsonrpc: "2.0",
     id: 13,
     method: "tools/call",
-    params: { name: "read_skill_file", arguments: { name: "to-spec", path: "../../package.json" } },
+    params: { name: "read_skill_file", arguments: { name: "architect", path: "../../package.json" } },
   });
   assert.equal(traversalRes.result.isError, true);
   assert.match(traversalRes.result.content[0].text, /Path traversal rejected/);
@@ -94,13 +94,13 @@ test("MCP skill consumption tools, resources, prompts, and traversal protection"
     params: { uri: "skill://index.json" },
   });
   const indexPayload = JSON.parse(resRead.result.contents[0].text);
-  assert.equal(indexPayload.count, 85);
+  assert.equal(indexPayload.count, 62);
 
   const promptRes = await handle({
     jsonrpc: "2.0",
     id: 15,
     method: "prompts/get",
-    params: { name: "to-spec", arguments: { context: "Build billing webhook pipeline" } },
+    params: { name: "poteto-mode", arguments: { context: "Build billing webhook pipeline" } },
   });
   assert.match(promptRes.result.messages[0].content.text, /Build billing webhook pipeline/);
 });
@@ -116,11 +116,11 @@ test("MCP install_skills and check_installed_skills handle dry_run, idempotency,
       method: "tools/call",
       params: {
         name: "install_skills",
-        arguments: { skills: ["to-spec", "grilling"], project_dir: tmpDir, agent: "antigravity", dry_run: true },
+        arguments: { skills: ["poteto-mode", "sharpen"], project_dir: tmpDir, agent: "antigravity", dry_run: true },
       },
     });
-    assert.deepEqual(dryRun.result.structuredContent.installed, ["to-spec", "grilling"]);
-    assert.equal(fs.existsSync(path.join(tmpDir, ".agents", "skills", "to-spec")), false);
+    assert.deepEqual(dryRun.result.structuredContent.installed, ["poteto-mode", "sharpen"]);
+    assert.equal(fs.existsSync(path.join(tmpDir, ".agents", "skills", "poteto-mode")), false);
 
     const firstInstall = await handle({
       jsonrpc: "2.0",
@@ -128,12 +128,12 @@ test("MCP install_skills and check_installed_skills handle dry_run, idempotency,
       method: "tools/call",
       params: {
         name: "install_skills",
-        arguments: { skills: ["to-spec", "grilling"], project_dir: tmpDir, agent: "antigravity" },
+        arguments: { skills: ["poteto-mode", "sharpen"], project_dir: tmpDir, agent: "antigravity" },
       },
     });
     assert.equal(firstInstall.result.structuredContent.ok, true);
-    assert.deepEqual(firstInstall.result.structuredContent.installed, ["to-spec", "grilling"]);
-    assert.ok(fs.existsSync(path.join(tmpDir, ".agents", "skills", "to-spec", "SKILL.md")));
+    assert.deepEqual(firstInstall.result.structuredContent.installed, ["poteto-mode", "sharpen"]);
+    assert.ok(fs.existsSync(path.join(tmpDir, ".agents", "skills", "poteto-mode", "SKILL.md")));
 
     const repeatInstall = await handle({
       jsonrpc: "2.0",
@@ -141,12 +141,12 @@ test("MCP install_skills and check_installed_skills handle dry_run, idempotency,
       method: "tools/call",
       params: {
         name: "install_skills",
-        arguments: { skills: ["to-spec", "grilling"], project_dir: tmpDir, agent: "antigravity" },
+        arguments: { skills: ["poteto-mode", "sharpen"], project_dir: tmpDir, agent: "antigravity" },
       },
     });
-    assert.deepEqual(repeatInstall.result.structuredContent.upToDate, ["to-spec", "grilling"]);
+    assert.deepEqual(repeatInstall.result.structuredContent.upToDate, ["poteto-mode", "sharpen"]);
 
-    const installedFile = path.join(tmpDir, ".agents", "skills", "to-spec", "SKILL.md");
+    const installedFile = path.join(tmpDir, ".agents", "skills", "poteto-mode", "SKILL.md");
     fs.appendFileSync(installedFile, "\n<!-- local edit -->\n", "utf8");
 
     const skippedInstall = await handle({
@@ -155,10 +155,10 @@ test("MCP install_skills and check_installed_skills handle dry_run, idempotency,
       method: "tools/call",
       params: {
         name: "install_skills",
-        arguments: { skills: ["to-spec", "grilling"], project_dir: tmpDir, agent: "antigravity", force: false },
+        arguments: { skills: ["poteto-mode", "sharpen"], project_dir: tmpDir, agent: "antigravity", force: false },
       },
     });
-    assert.deepEqual(skippedInstall.result.structuredContent.skipped, ["to-spec"]);
+    assert.deepEqual(skippedInstall.result.structuredContent.skipped, ["poteto-mode"]);
 
     const forcedInstall = await handle({
       jsonrpc: "2.0",
@@ -166,11 +166,11 @@ test("MCP install_skills and check_installed_skills handle dry_run, idempotency,
       method: "tools/call",
       params: {
         name: "install_skills",
-        arguments: { skills: ["to-spec", "grilling"], project_dir: tmpDir, agent: "antigravity", force: true },
+        arguments: { skills: ["poteto-mode", "sharpen"], project_dir: tmpDir, agent: "antigravity", force: true },
       },
     });
     assert.equal(forcedInstall.result.structuredContent.ok, true);
-    assert.deepEqual(forcedInstall.result.structuredContent.overwritten, ["to-spec"]);
+    assert.deepEqual(forcedInstall.result.structuredContent.overwritten, ["poteto-mode"]);
 
     const checkRes = await handle({
       jsonrpc: "2.0",
@@ -204,7 +204,7 @@ test("MCP install_skills and check_installed_skills handle dry_run, idempotency,
       params: { name: "check_installed_skills", arguments: {} },
     });
     assert.equal(packCheck.result.structuredContent.ok, true);
-    assert.equal(packCheck.result.structuredContent.checkedCount, 85);
+    assert.equal(packCheck.result.structuredContent.checkedCount, 62);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
@@ -249,15 +249,15 @@ test("bin/mcp-server.mjs handles JSON-RPC over real stdio", async () => {
 
 test("Category layout: catalog reports categories, installs are flat, duplicate names are rejected", async () => {
   const { loadCatalog, installSkills, checkSkillsFolder } = await import("../src/mcp-core.mjs");
-  const clean = loadCatalog(PACK_ROOT).find((s) => s.name === "clean-architecture");
-  assert.equal(clean.category, "architecture");
-  assert.equal(clean.path, "skills/architecture/clean-architecture");
+  const arch = loadCatalog(PACK_ROOT).find((s) => s.name === "architect");
+  assert.equal(arch.category, "architecture");
+  assert.equal(arch.path, "skills/architecture/architect");
 
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "dev-dbs-layout-"));
   try {
-    const res = installSkills(PACK_ROOT, { targetDir: tmpDir, skills: ["clean-architecture", "tdd"] });
+    const res = installSkills(PACK_ROOT, { targetDir: tmpDir, skills: ["architect", "tdd"] });
     assert.equal(res.ok, true, res.problems.join("; "));
-    assert.ok(fs.existsSync(path.join(tmpDir, "clean-architecture", "SKILL.md")));
+    assert.ok(fs.existsSync(path.join(tmpDir, "architect", "SKILL.md")));
     assert.ok(fs.existsSync(path.join(tmpDir, "tdd", "SKILL.md")));
     assert.ok(!fs.existsSync(path.join(tmpDir, "architecture")));
 

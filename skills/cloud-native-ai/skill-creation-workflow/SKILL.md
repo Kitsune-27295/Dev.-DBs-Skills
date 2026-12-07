@@ -1,13 +1,13 @@
 ---
 name: skill-creation-workflow
-description: "Owns the lifecycle of an Agent Skill (SKILL.md) and agentskills.io spec facts: capture intent and a baseline, run admission, design the folder, write a trigger-focused description, validate, evaluate triggers and with-skill vs baseline output, package per host, review pack redundancy, and apply client-implementation, runtime, approval and supply-chain rules. Not for context-window curation or harness guides and sensors (use context-and-harness-engineering), instruction-file routing (use skill-orchestrator), model and effort choice (use model-effort-routing) or reviewing a dependency's code (use dependency-supply-chain). Use when asked to create, write, scaffold, test, tune the description of, package, publish, install or port a skill, prune its wording, whether something should be a skill, what the spec allows (name length, frontmatter keys, 500 lines), why an installer skips a skill (YAML), or how to add skills support to an agent or audit third-party skills."
+description: "Owns the lifecycle of an Agent Skill (SKILL.md) and agentskills.io spec facts: capture intent and a baseline, run admission, design the folder, write a trigger-focused description, validate, evaluate triggers and with-skill vs baseline output, package per host, review pack redundancy, and apply client-implementation, runtime, approval and supply-chain rules. Not for context-window curation (`principle-guard-the-context-window`), skill routing (`poteto-help`), or model/budget setup (`setup-pstack`). Use when asked to create, write, scaffold, test, tune the description of, package, publish, install or port a skill, prune its wording, whether something should be a skill, what the spec allows (name length, frontmatter keys, 500 lines), why an installer skips a skill (YAML), or how to add skills support to an agent or audit third-party skills."
 ---
 
 # Skill Creation Workflow
 
 One idea: **a skill is shipped like code: define the behavior it must change, measure it against a no-skill baseline, keep it small, and test its trigger separately from its output.** Every specification number lives in exactly one file, [references/skill-spec-and-authoring-rules.md](references/skill-spec-and-authoring-rules.md); this file gives the order of work and points there. Sources, retrieved statuses and unverified claims: [references/sources.md](references/sources.md).
 
-> **Scope boundary:** routing and instruction files: `skill-orchestrator`. Model and effort choice: `model-effort-routing`. Context-window curation, compaction, cache safety, tool-definition economy, harness guides and sensors, context-stack audits: `context-and-harness-engineering`. Body writing style: `clean-code-for-agents`, `text-quality-gate`. Broader third-party code review: `dependency-supply-chain`, `dependency-supply-chain`.
+> **Scope boundary:** routing and instruction files: `agent-rules-authoring`, `poteto-help`. Model and budget choice: `setup-pstack`. Context-window curation: `principle-guard-the-context-window`. Body writing style: `technical-writing`, `unslop`, `principle-laziness-protocol`. Broader blast-radius and third-party code review: `blast-radius`.
 
 ## Use cases
 
@@ -68,7 +68,7 @@ The description is the only text the host sees before activating, so it carries 
 
 ## 5. Write the body
 
-Lead with the procedure; add only what the agent would get wrong without you; one term per concept; explain why for flexible steps, exact commands for fragile ones; put gotchas in `SKILL.md` where they are read before the mistake. Size: see the spec reference (recommendation) and the pack cap in the shared rules. A router skill states each shared rule once and keeps one short block per mode. Style rules: `clean-code-for-agents`, `text-quality-gate`.
+Lead with the procedure; add only what the agent would get wrong without you; one term per concept; explain why for flexible steps, exact commands for fragile ones; put gotchas in `SKILL.md` where they are read before the mistake. Size: see the spec reference (recommendation) and the pack cap in the shared rules. A router skill states each shared rule once and keeps one short block per mode. Style rules: `principle-laziness-protocol`, `technical-writing`, `unslop`.
 
 ## 6. Validate (structure)
 
@@ -84,7 +84,7 @@ Does the description fire? About 20 realistic prompts, half should-trigger and h
 
 ## 8. Evaluate: output eval
 
-Is the result better? 2 or 3 realistic prompts first; run each **with the skill** and **without it** (or a snapshot of the previous version when improving), each in a fresh context; record tokens and duration; add objective assertions only after seeing the first outputs; grade with quoted evidence; drop assertions that pass in both arms; review a few outputs by hand; fix the cause, not the single example; rerun in a new iteration directory; stop when feedback is empty or gains flatten. Test on every model tier you plan to support (`model-effort-routing`). A comparison that must be trustworthy (isolated harness, pinned model, blind judge, release gate, multi-turn persistence): [references/eval-isolation-checklist.md](references/eval-isolation-checklist.md) (read for any with-skill vs baseline comparison).
+Is the result better? 2 or 3 realistic prompts first; run each **with the skill** and **without it** (or a snapshot of the previous version when improving), each in a fresh context; record tokens and duration; add objective assertions only after seeing the first outputs; grade with quoted evidence; drop assertions that pass in both arms; review a few outputs by hand; fix the cause, not the single example; rerun in a new iteration directory; stop when feedback is empty or gains flatten. Test on every model tier you plan to support (`setup-pstack`). A comparison that must be trustworthy (isolated harness, pinned model, blind judge, release gate, multi-turn persistence): [references/eval-isolation-checklist.md](references/eval-isolation-checklist.md) (read for any with-skill vs baseline comparison).
 
 ## 9. Package, install, record provenance
 
@@ -180,7 +180,7 @@ One idea: <single sentence>.
 
 - [references/skill-spec-and-authoring-rules.md](references/skill-spec-and-authoring-rules.md): the single owner of spec facts, pack-vs-spec table, vendor rules, authoring principles. Read whenever a limit, key or naming rule is in question.
 - [references/creation-workflow-and-degrees-of-freedom.md](references/creation-workflow-and-degrees-of-freedom.md): intent capture, baseline, content placement, freedom calibration, a worked example. Read in steps 1 to 6.
-- [references/skill-admission-and-baseline-first.md](references/skill-admission-and-baseline-first.md): admission questions, contract checklist, RED/GREEN/REFACTOR, off-switch test. Read in step 2 and before retiring an instruction. For tools, hooks and prompt blocks (not skills) and for cost per task, see `context-and-harness-engineering` (`references/harness-change-measurement.md`).
+- [references/skill-admission-and-baseline-first.md](references/skill-admission-and-baseline-first.md): admission questions, contract checklist, RED/GREEN/REFACTOR, off-switch test. Read in step 2 and before retiring an instruction. For tools, hooks and prompt blocks (not skills) and for cost per task, see `principle-guard-the-context-window` and `benchmark-checklist`.
 - [references/description-writing-and-trigger-evals.md](references/description-writing-and-trigger-evals.md): description patterns, eval set design, train/validation loop, routing A/B check, output-eval layout. Read in steps 4, 7 and 8.
 - [references/eval-isolation-checklist.md](references/eval-isolation-checklist.md): harness isolation, pinned model, blind judge, release gate, persistence scenarios. Read in step 8 for comparisons.
 - [references/validation-packaging-and-host-paths.md](references/validation-packaging-and-host-paths.md): validators, packaging, install paths and limits per host. Read in steps 6 and 9.

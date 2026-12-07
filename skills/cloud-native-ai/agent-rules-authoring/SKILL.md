@@ -1,13 +1,13 @@
 ---
 name: agent-rules-authoring
-description: "Creates, audits and keeps lean the instruction files agents read: `CLAUDE.md`, `AGENTS.md` (agents.md format), `GEMINI.md` and `.agents/rules/*.md` or `.claude/rules`. Covers one home per fact between them, nested precedence, Karpathy-style behavior rules merged with project facts, rule triggers and globs, size budgets, and what must be enforced by permissions or hooks instead of prose. Not for creating Agent Skills (`skill-creation-workflow`), choosing which skills apply to a task (`skill-orchestrator`), or model and effort selection (`model-effort-routing`). Use when writing, updating, trimming, splitting or auditing `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` or rule files, adding `AGENTS.md` to a repo or monorepo, fixing a rule that is ignored, or promoting a recurring preference into a rule."
+description: "Creates, audits and keeps lean the instruction files agents read: `CLAUDE.md`, `AGENTS.md` (agents.md format), `GEMINI.md` and `.agents/rules/*.md` or `.claude/rules`. Covers one home per fact between them, nested precedence, Karpathy-style behavior rules merged with project facts, rule triggers and globs, size budgets, and what must be enforced by permissions, hooks, or lints (`correct`, `no-prose`) instead of prose. Not for creating Agent Skills (`skill-creation-workflow`), routing skills (`poteto-help`), or context budgets (`principle-guard-the-context-window`). Use when writing, updating, trimming, splitting or auditing `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` or rule files, adding `AGENTS.md` to a repo or monorepo, fixing a rule that is ignored, or promoting a recurring preference into a rule."
 ---
 
 # Agent Rules Authoring (`CLAUDE.md`, `AGENTS.md`, rules & Multi-IDE)
 
 One idea: **keep passive rules short, properly triggered, and inside the host's byte and token budgets; put hard security boundaries in `Deny`/`Ask` permissions or hooks, and delegate multi-step procedures to `.agents/skills/`.**
 
-> **Scope boundary:** `SKILL.md` authoring and `agentskills.io` spec facts: `skill-creation-workflow`. Skill selection protocol and conflict resolution: `skill-orchestrator`, which also holds the Karpathy template and the version-sensitive `AGENTS.md`/`CLAUDE.md` facts this skill points to. Model/effort routing and 4 KB always-loaded instruction budget: `model-effort-routing`.
+> **Scope boundary:** `SKILL.md` authoring and `agentskills.io` spec facts: `skill-creation-workflow`. Skill routing and budgets: `poteto-help`, `setup-pstack`, `principle-guard-the-context-window`. Auditing redundant prose and enforcing checks instead of prose: `no-prose` and `correct`.
 
 ## 1. Choose the right artifact before writing
 
@@ -24,18 +24,16 @@ One idea: **keep passive rules short, properly triggered, and inside the host's 
 
 **`CLAUDE.md`** holds what only Claude Code needs. Tool-neutral facts live in `AGENTS.md` and `CLAUDE.md` imports it (`@AGENTS.md`) or links it; never hand-edit two copies. Instruction files concatenate rather than override, so remove contradictions instead of relying on order.
 
-**Behavior rules** (Karpathy-style, one line each, merged with the project's facts): think before coding (state assumptions, ask when a wrong guess is costly); simplicity first (only what was asked); surgical changes (touch only what the request needs); goal-driven execution (name the check that proves done; turn a bug into a failing test first). Merge them with project facts and keep the trade-off note: trivial edits skip the ritual. Full text and template: `skill-orchestrator` section 5; do not paste a second copy.
+**Behavior rules** (Karpathy-style, one line each, merged with the project's facts): think before coding (state assumptions, ask when a wrong guess is costly); simplicity first (`principle-laziness-protocol`, only what was asked); surgical changes (touch only what the request needs); goal-driven execution (name the check that proves done; turn a bug into a failing test first via `tdd`). Merge them with project facts and keep the trade-off note: trivial edits skip the ritual.
 
 **Update procedure**
 1. Measure lines and bytes of the file and everything it imports; if over budget, cut before adding.
 2. Check every command and path against the repository; delete what is stale or the model already knows.
 3. Give each fact one home: shared in `AGENTS.md`, tool-specific in `CLAUDE.md`, file-scoped in a rule with a trigger, procedures in a skill.
 4. Resolve conflicts by rewording; project rules win over generic behavior rules.
-5. Move anything a command can check into a hook, permission or CI.
+5. Move anything a command can check into a hook, permission, lint, type, or CI (`correct` for mistake-to-check ratchet & `no-prose` pruning), then delete the duplicate prose.
 6. For each new line name the failure or recurring need it prevents.
 7. Run the project's own instruction checks (budgets, link and rule tests).
-
-Details: `skill-orchestrator` references `agents-md-standard-and-interoperability.md`, `claude-md-official-guidance-and-limits.md` and `karpathy-claude-md-audit-and-update-procedure.md`.
 
 ## 2. Pick the trigger and write valid YAML frontmatter
 
@@ -56,11 +54,11 @@ Standalone `AGENTS.md` and `GEMINI.md` files take **no frontmatter**. Modular fi
 - **Per-file cap (`24,000` bytes):** measured *after* expanding `@`-include references; files over the cap are truncated on line boundaries.
 - **Aggregate rules budget (`20,000` tokens):** `always_on` and global rules share `defaultRulesBudget` (separate from the skills/tools budget). Over-budget rules are **demoted from inline text to file-path pointers** for on-demand reading. Built-in plugin rules are exempt.
 - **Deduplication:** Antigravity deduplicates rules by resolved file path, so a rule is injected at most once per turn even if discovered via multiple paths.
-- **Keep rules lean:** state concrete, verifiable constraints (paths, commands, forbidden APIs); cut generic advice the model already knows, and move long workflows into `.agents/skills/`. Before adding or pruning a rule, tool or hook because the model changed, measure accuracy and cost per task first: `context-and-harness-engineering` (`references/harness-change-measurement.md`).
+- **Keep rules lean:** state concrete, verifiable constraints (paths, commands, forbidden APIs); cut generic advice the model already knows, and move long workflows into `.agents/skills/`. Before adding or pruning a rule, tool or hook because the model changed, measure accuracy and cost per task first (`principle-guard-the-context-window`, `no-prose`).
 
 ## 4. Separate advisory rules from `Deny > Ask > Allow` permissions
 
-Text rules guide judgment; they cannot guarantee a block. A correction becomes a check (or a design change that removes the class) before it becomes a rule: `software-factory` (`references/foundations-before-automation.md`). Enforce security and destructive boundaries in Antigravity permissions, where conflicts resolve strictly as:
+Text rules guide judgment; they cannot guarantee a block. A correction becomes a check (or a design change that removes the class) before it becomes a rule (`correct`, `principle-foundational-thinking`). Enforce security and destructive boundaries in Antigravity permissions, where conflicts resolve strictly as:
 
 `Deny` (highest) > `Ask` (middle) > `Allow` (lowest)
 
@@ -78,7 +76,7 @@ Validate every new or edited rule before shipping:
 1. Frontmatter parses as strict YAML; `trigger` is one of `always_on`, `model_decision`, `glob`, `manual` (no camelCase or typos).
 2. `model_decision` has a non-empty `description`; `glob` has a non-empty `globs` pattern.
 3. Expanded file size is well under `24,000` bytes, and `always_on` rules stay tiny to protect the `20,000`-token shared pool.
-4. No rule is duplicated between `AGENTS.md`, `GEMINI.md`, and `.agents/rules/*.md` (use pointers instead; `ssot-and-dry`).
+4. No rule is duplicated between `AGENTS.md`, `GEMINI.md`, and `.agents/rules/*.md` (use pointers instead; single source of truth).
 5. LF line endings, forward-slash paths, no secrets or machine-specific paths.
 
 ## Gotchas
