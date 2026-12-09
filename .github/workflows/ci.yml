@@ -20,4 +20,4 @@ jobs:
       - name: Strict YAML front matter
         run: python skills/cloud-native-ai/skill-creation-workflow/scripts/check_frontmatter_strict.py skills
       - name: MCP server and installer tests
-        run: node --test test/
+        run: node --test test/*.test.mjs
