@@ -10,7 +10,19 @@ import { createMcpHandler } from "../src/mcp-core.mjs";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PACK_ROOT = path.resolve(__dirname, "..");
 
-test("MCP initialize, tools/list, resources/list, and prompts/list expose all 62 skills", async () => {
+// The catalog size is whatever is on disk: adding or removing a skill needs no edit here.
+function countSkills(dir = path.join(PACK_ROOT, "skills")) {
+  let n = 0;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const child = path.join(dir, entry.name);
+    n += fs.existsSync(path.join(child, "SKILL.md")) ? 1 : countSkills(child);
+  }
+  return n;
+}
+const SKILL_COUNT = countSkills();
+
+test("MCP initialize, tools/list, resources/list, and prompts/list expose every skill", async () => {
   const handle = createMcpHandler(PACK_ROOT);
 
   const init = await handle({
@@ -40,14 +52,14 @@ test("MCP initialize, tools/list, resources/list, and prompts/list expose all 62
   ]);
 
   const listCall = await handle({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "list_skills", arguments: {} } });
-  assert.equal(listCall.result.structuredContent.count, 62);
+  assert.equal(listCall.result.structuredContent.count, SKILL_COUNT);
 
   const resourcesRes = await handle({ jsonrpc: "2.0", id: 4, method: "resources/list" });
   assert.equal(resourcesRes.result.resources[0].uri, "skill://index.json");
-  assert.equal(resourcesRes.result.resources.length, 63);
+  assert.equal(resourcesRes.result.resources.length, SKILL_COUNT + 1);
 
   const promptsRes = await handle({ jsonrpc: "2.0", id: 5, method: "prompts/list" });
-  assert.equal(promptsRes.result.prompts.length, 62);
+  assert.equal(promptsRes.result.prompts.length, SKILL_COUNT);
 });
 
 test("MCP skill consumption tools, resources, prompts, and traversal protection", async () => {
@@ -94,7 +106,7 @@ test("MCP skill consumption tools, resources, prompts, and traversal protection"
     params: { uri: "skill://index.json" },
   });
   const indexPayload = JSON.parse(resRead.result.contents[0].text);
-  assert.equal(indexPayload.count, 62);
+  assert.equal(indexPayload.count, SKILL_COUNT);
 
   const promptRes = await handle({
     jsonrpc: "2.0",
@@ -204,7 +216,7 @@ test("MCP install_skills and check_installed_skills handle dry_run, idempotency,
       params: { name: "check_installed_skills", arguments: {} },
     });
     assert.equal(packCheck.result.structuredContent.ok, true);
-    assert.equal(packCheck.result.structuredContent.checkedCount, 62);
+    assert.equal(packCheck.result.structuredContent.checkedCount, SKILL_COUNT);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

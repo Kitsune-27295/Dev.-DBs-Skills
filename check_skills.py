@@ -3,6 +3,7 @@
 
     python check_skills.py <skills folder>          # e.g. skills, .claude/skills or ~/.claude/skills
     python check_skills.py --write-manifest         # maintainers: rewrite MANIFEST.sha256 from skills/
+    python check_skills.py --write-readme           # maintainers: rewrite the README catalog table from skills/
     python check_skills.py --redundancy [folder]    # repeated paragraphs across skills (first pass of the redundancy review)
 
 Skill folders are found one or two levels deep, so both the pack layout (`skills/<category>/<name>/`) and a flat
@@ -278,11 +279,62 @@ def redundancy(root: pathlib.Path) -> tuple[list[str], list[str]]:
     return failures, findings
 
 
+README_ROW = re.compile(r"^\| (\d+) \| ")
+
+
+def _readme_summary(raw: str) -> str:
+    return raw if len(raw) <= 135 else raw[:132].rstrip() + "..."
+
+
+def readme_expected(root: pathlib.Path) -> list[str]:
+    """The README catalog rows, derived from skills/: category order from the `dev-dbs-all` plugin, skills sorted by name."""
+    labels: dict[str, str] = {}
+    for line in (PACK_DIR / "README.md").read_text(encoding="utf-8").split("\n"):
+        if README_ROW.match(line):
+            cells = [c.strip() for c in line.strip().strip("|").split(" | ")]
+            m = re.search(r"\(skills/([^/]+)/", cells[2])
+            if m:
+                labels.setdefault(m.group(1), cells[1])
+    order: list[str] = []
+    market = json.loads((PACK_DIR / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
+    for plugin in market.get("plugins", []):
+        if plugin.get("name") == "dev-dbs-all":
+            order = [pathlib.PurePosixPath(s).name for s in plugin.get("skills", [])]
+    order += [p.name for p in sorted(root.iterdir()) if p.is_dir() and not (p / "SKILL.md").is_file() and p.name not in order]
+    rows: list[str] = []
+    for category in order:
+        folder = root / category
+        for skill in sorted(p for p in folder.iterdir() if p.is_dir() and (p / "SKILL.md").is_file()) if folder.is_dir() else []:
+            text = (skill / "SKILL.md").read_text(encoding="utf-8")
+            m = re.search(r'^description: "(.*)"$', text, re.M) or re.search(r"^description: (.*)$", text, re.M)
+            rows.append(f"| {len(rows) + 1} | {labels.get(category, category)} | [`{skill.name}`](skills/{category}/{skill.name}/SKILL.md) | {_readme_summary(m.group(1) if m else '')} |")
+    return rows
+
+
+def readme_problems(root: pathlib.Path) -> list[str]:
+    if root.resolve() != (PACK_DIR / "skills").resolve() or not (PACK_DIR / "README.md").is_file():
+        return []
+    current = [l for l in (PACK_DIR / "README.md").read_text(encoding="utf-8").split("\n") if README_ROW.match(l)]
+    return [] if current == readme_expected(root) else ["README.md: the catalog table does not match skills/ (run `python check_skills.py --write-readme`)"]
+
+
+def write_readme() -> int:
+    path = PACK_DIR / "README.md"
+    lines = path.read_text(encoding="utf-8").split("\n")
+    rows = readme_expected(PACK_DIR / "skills")
+    first = next(i for i, l in enumerate(lines) if README_ROW.match(l))
+    rest = [l for l in lines if not README_ROW.match(l)]
+    rest[first:first] = rows
+    path.write_bytes("\n".join(rest).encode("utf-8"))
+    print(f"README.md: {len(rows)} catalog row(s)")
+    return 0
+
+
 def check(root: pathlib.Path) -> list[str]:
     skills, duplicates = skill_folders(root)
     if not skills:
         return [f"{root}: no skill folders (a folder with a SKILL.md) found"]
-    problems = [f"{name}: skill name used by more than one folder" for name in duplicates] + marketplace_problems(root) + manifest_problems(root)
+    problems = [f"{name}: skill name used by more than one folder" for name in duplicates] + marketplace_problems(root) + readme_problems(root) + manifest_problems(root)
     installed = {p.name for p in skills}
     for folder in skills:
         text = (folder / "SKILL.md").read_text(encoding="utf-8")
@@ -326,6 +378,8 @@ def check(root: pathlib.Path) -> list[str]:
 def main(argv: list[str]) -> int:
     if argv == ["--write-manifest"]:
         return write_manifest()
+    if argv == ["--write-readme"]:
+        return write_readme()
     if argv and argv[0] == "--redundancy":
         root = pathlib.Path(argv[1] if len(argv) > 1 else PACK_DIR / "skills").expanduser()
         failures, findings = redundancy(root)

@@ -1,0 +1,23 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Skills are intact (front matter, links, README table, manifest)
+        run: python check_skills.py skills
+      - name: Repeated paragraphs across skills
+        run: python check_skills.py --redundancy skills
+      - name: Strict YAML front matter
+        run: python skills/cloud-native-ai/skill-creation-workflow/scripts/check_frontmatter_strict.py skills
+      - name: MCP server and installer tests
+        run: node --test test/*.test.mjs
