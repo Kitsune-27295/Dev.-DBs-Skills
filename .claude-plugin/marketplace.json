@@ -5,13 +5,13 @@
     "url": "https://github.com/Kitsune-27295"
   },
   "metadata": {
-    "description": "Dev.-DBs-Skills: 62 agent skills founded on cursor/plugins/pstack with synthesized rules from ponytail, mattpocock/skills, SpaceXSI, and mined engineering/database audits.",
+    "description": "Dev.-DBs-Skills: agent skills founded on cursor/plugins/pstack with synthesized rules from ponytail, mattpocock/skills, SpaceXSI, and mined engineering/database audits.",
     "version": "5.0.0"
   },
   "plugins": [
     {
       "name": "dev-dbs-all",
-      "description": "Every skill of the pack across all 7 active categories (62 skills).",
+      "description": "Every skill of the pack across all active categories.",
       "source": "./",
       "strict": false,
       "skills": [
@@ -33,7 +33,7 @@
     },
     {
       "name": "dev-dbs-architecture",
-      "description": "Architecture, blast radius analysis, and course correction: architect, blast-radius, and correct.",
+      "description": "Architecture, blast radius analysis, course correction, and a persistent knowledge map: architect, blast-radius, correct, and knowledge-map.",
       "source": "./",
       "strict": false,
       "skills": ["./skills/architecture"]

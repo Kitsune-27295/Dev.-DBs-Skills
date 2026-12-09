@@ -1,6 +1,6 @@
 # Notice: where these skills come from
 
-This repository distributes **62 self-contained engineering skills** across 7 categories. The current catalog (v5.0) is founded on all 60 skills from `cursor/plugins/pstack` (MIT) plus `agent-rules-authoring` and `skill-creation-workflow`, with ideas and guardrails synthesized from `dietrichgebert/ponytail` (MIT), `mattpocock/skills` (MIT), Lauren Tan / SpaceXSI (`O_zcc6Xl12g`), and the mined prior `main` (`a13b0d2`) catalog documented in sections 1–6 below:
+This repository distributes **self-contained engineering skills** across several categories. The current catalog (v5.0) is founded on all 60 skills from `cursor/plugins/pstack` (MIT) plus `agent-rules-authoring`, `skill-creation-workflow` and the pack-original `knowledge-map`, with ideas and guardrails synthesized from `dietrichgebert/ponytail` (MIT), `mattpocock/skills` (MIT), Lauren Tan / SpaceXSI (`O_zcc6Xl12g`), and the mined prior `main` (`a13b0d2`) catalog documented in sections 1–6 and 8 below:
 
 ## 1. Software Architecture, Design Principles & Documentation Skills (65 skills)
 
@@ -74,7 +74,7 @@ Ledger: every one of the 6,409 file paths of the five repos was accounted for (r
 - **Folded into neighbours:** `pr` into `git-commits-and-prs`, `claude-handoff` into `handoff`, `research` into `deep-web-research`, `writing-for-agents` into `skill-creation-workflow`, `chief-of-staff` into `multi-agent-coordination`, `loop-me` into `grilling`, `perfect-docs` into `diataxis-documentation-architecture`.
 - **Deepened:** `security-audit` (Cloudflare, MIT: references, ten domain companions, validators and schema as scripts), `frontend-design-craft` (Hallmark MIT, Impeccable Apache-2.0, Copyright 2025 Paul Bakaus), `simplification-audit` and `kiss-yagni-aha` (ponytail, MIT), `fundamentals-audit`, `ui-audit`, `context-and-harness-engineering`, `agent-config-migration`, `benchmark-optimization-loop`, `skill-creation-workflow`.
 
-## 7. Current Catalog Consolidation (62 skills: `pstack` foundation + multi-source synthesis)
+## 7. Current Catalog Consolidation (`pstack` foundation + multi-source synthesis)
 
 - **Foundation (60 skills, intact):** All 60 skills from [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack) (MIT License) across `pillars`, `architecture`, `principles`, `cloud-native-ai`, `documentation`, `workflow-mattpocock`, and `engineering-security`.
 - **Companion harness skills (+2 skills):** `agent-rules-authoring` and `skill-creation-workflow` (under `cloud-native-ai/`), kept alongside the 60 `pstack` skills for AGENTS.md/CLAUDE.md authoring and strict frontmatter/packaging validation.
@@ -83,3 +83,14 @@ Ledger: every one of the 6,409 file paths of the five repos was accounted for (r
   - `mattpocock/skills` (MIT): spec-driven interrogation, tracer-bullet vertical slicing, seam-oriented TDD, and fresh-context review integrated into `interrogate`, `sharpen`, `tdd`, `architect`, and `benchmark-checklist`.
   - Lauren Tan / SpaceXSI (`https://www.youtube.com/watch?v=O_zcc6Xl12g`): deliberate agent-workflow modes and verification-first discipline integrated into `poteto-mode`, `create-verification-skill`, and `principle-guard-the-context-window`.
   - Prior `main` (`a13b0d2`) mined audit & database rules (`fundamentals-audit`, `database-audit`, SQL/PostgreSQL/SQLite diagnostics, and ECC clean-room patterns): integrated into `interrogate`, `principle-model-the-domain`, `principle-make-operations-idempotent`, `architect`, `correct`, `poteto-help`, `setup-pstack`, `principle-guard-the-context-window`, `why`, and `benchmark-checklist`.
+
+## 8. 2026-12-09 pack-original skill: `knowledge-map`
+
+`architecture/knowledge-map` is original to this pack and is not a `pstack` clone. Its text and its bundled script (`scripts/`, Python standard library only) were written for this pack and adapt concepts, techniques and designs from the projects below, with credit. A scan found no line of 45 or more characters shared between the skill's code and those projects' source trees. Adapted from:
+
+- `graphify` (`graphifyy` 0.9.127, Apache-2.0, with an MIT file; Copyright (c) 2026 Safi Shamsi): provenance tiers on edges, vocabulary-closed queries, read-coverage and shrink guards, incremental updates, communities.
+- `codegraph` (`@colbymchenry/codegraph` 1.6.7, MIT License, Copyright (c) 2026 Colby Mchenry): answers that include verbatim source, a freshness warning, an `affected` command, a `cycles` command, generated files ranked last.
+- Smart Connections 4.7.2 (custom licence, Copyright (c) 2025 Jobsi, Inc., restricting competing general-purpose Obsidian products): ideas only, namely local-first processing and human pin/hide curation; none of its code or text is used.
+- The maintainer's own `capability-ecosystem` workspace: link resolution, bounded context assembly, query safety gate.
+
+Retrieved statuses, reading limits and the claims deliberately not adopted are in `skills/architecture/knowledge-map/references/sources.md`.
