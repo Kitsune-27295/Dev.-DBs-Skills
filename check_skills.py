@@ -35,6 +35,15 @@ PACK = (
     "vertical-slice-architecture",
     # cloud-native-ai
     "agent-memory",
+    "docx",
+    "pptx",
+    "xlsx",
+    "pdf",
+    "frontend-design",
+    "theme-factory",
+    "gsap-core",
+    "gsap-timeline",
+    "gsap-performance",
     "ai-evals",
     "deliverable-formats",
     "agent-rules-authoring",
@@ -215,7 +224,7 @@ def manifest_problems(root: pathlib.Path) -> list[str]:
     return problems
 
 
-REDUNDANCY_SKIP_FILES = {"sources.md", "trigger-evals.md"}
+REDUNDANCY_SKIP_FILES = {"sources.md", "trigger-evals.md", "UPSTREAM.md"}
 REDUNDANCY_MIN_CHARS = 180
 REDUNDANCY_REPORT = 0.55  # shingle overlap that is worth a reviewer's attention
 REDUNDANCY_FAIL = 0.90  # near-verbatim copy: fails the check

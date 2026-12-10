@@ -16,6 +16,7 @@ Codes:
   W02 the skill spawns or launches a subagent but never says "fresh context" (a harness may fork the parent conversation)
   W03 a reference file over 100 lines has no contents list in its first 15 lines (a partial preview misses the rest)
   W04 a user-reachable dependency written as a bare `/name` slash mention in a step (ambiguous; name the Skill tool)
+A vendored folder (it has an `UPSTREAM.md`) is checked for E01 and E02 only, so upstream text stays byte-identical.
 This is a pre-filter for the common cases; a finding is a question for the author, not a verdict.
 """
 
@@ -54,6 +55,8 @@ def lint(skill_md: pathlib.Path) -> list[tuple[pathlib.Path, int, str, str]]:
         out.append((skill_md, 2, "ERROR", "E01 description contains an XML-looking tag"))
     if any(w in fields.get("name", "") for w in RESERVED):
         out.append((skill_md, 2, "ERROR", "E02 name contains a reserved word (anthropic, claude)"))
+    if (folder / "UPSTREAM.md").is_file():
+        return out
     docs = [skill_md, *sorted(folder.rglob("*.md"))]
     seen = set()
     for md in docs:
@@ -109,13 +112,18 @@ def selftest() -> int:
         (root / "claude-helper" / "references" / "long.md").write_text(long_ref, encoding="utf-8")
         (root / "other").mkdir()
         (root / "other" / "SKILL.md").write_text(good, encoding="utf-8")
+        (root / "vendored" / "references").mkdir(parents=True)
+        (root / "vendored" / "SKILL.md").write_text(good.replace("ok-skill", "vendored") + "[x](../other/SKILL.md)\n", encoding="utf-8")
+        (root / "vendored" / "references" / "long.md").write_text(long_ref, encoding="utf-8")
+        (root / "vendored" / "UPSTREAM.md").write_text("# Upstream\n", encoding="utf-8")
+        vend = [f for p in targets([str(root / "vendored")]) for f in lint(p)]
         clean = [f for p in targets([str(root / "ok-skill")]) for f in lint(p)]
         dirty = {f[3].split()[0] for p in targets([str(root / "claude-helper")]) for f in lint(p)}
     want = {"E01", "E02", "W01", "W02", "W03", "W04"}
-    if clean or dirty != want:
-        print(f"selftest FAILED: good skill gave {[f[3] for f in clean]}; bad skill gave {sorted(dirty)}, wanted {sorted(want)}")
+    if clean or vend or dirty != want:
+        print(f"selftest FAILED: good skill gave {[f[3] for f in clean]}; bad skill gave {sorted(dirty)}, wanted {sorted(want)}; vendored folder gave {[f[3] for f in vend]}")
         return 1
-    print("selftest OK: good skill clean, bad skill raised all six codes")
+    print("selftest OK: good skill clean, bad skill raised all six codes, vendored folder skipped")
     return 0
 
 

@@ -24,6 +24,16 @@ Library names come from general knowledge, not from fetched pages: confirm the c
 
 Fallbacks are snapshots: a static dashboard does not refresh, a generated deck is not an editable shared doc.
 
+### Vendored in this pack, and candidates not vendored
+
+Vendored unmodified (each folder has an `UPSTREAM.md` with source, commit, licence and omissions): from `anthropics/skills` (Apache-2.0) `docx`, `pptx`, `xlsx`, `pdf`, `frontend-design`, `theme-factory`; from `greensock/gsap-skills` (MIT) `gsap-core`, `gsap-timeline`, `gsap-performance`.
+
+Not vendored, with the reason (a survey by `gh` on 2026-12-10; licence lines read from each repo, folder contents only skimmed):
+- `anthropics/skills`: `canvas-design` (bundles about 54 OFL fonts, 5 MB), `web-artifacts-builder` (a binary archive of unverified contents), `slack-gif-creator` (depends on GPL FFmpeg), `brand-guidelines` (Anthropic trademarks), `claude-api` and `academy-guide` (Anthropic-name content), `doc-coauthoring` (no licence file).
+- Remotion (video as React): its library is under a custom Remotion licence, free for individuals, for-profit organizations with up to 3 employees, non-profits and evaluation, and a paid company licence beyond that; it is not open source, so do not vendor its code. Motion Canvas (MIT) is the permissive alternative; no official agent skill for it was found.
+- Community repos with permissive licences that could be adapted after a provenance check: `alirezarezvani/claude-skills` (MIT; design-system and slide folders), `bergside/awesome-design-skills` (MIT; design-system presets), `TerminalSkills/skills` (Apache-2.0; chart skills, provenance unclear). No SQL-backed dashboard skill with a clear permissive licence was found.
+- Avoid: repositories with no licence file, non-commercial (CC BY-NC) or AGPL-licensed ones, and mirrors that copy Anthropic's skills (take the upstream instead).
+
 ## 2. What must not be copied
 
 - Any text that extracts or reconstructs the Claude app's hidden instructions for Doc, Slides, Design, Motion or Dashboard (not published; also against the terms of use).
