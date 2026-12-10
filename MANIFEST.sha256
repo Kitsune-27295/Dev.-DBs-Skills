@@ -37,7 +37,7 @@ c66dbbac350f07685714f6df945ff48e9f37c012cb0d86e0145fbfe569dcc784  skills/cloud-n
 509047ab6aab6e7bd4051037f190d56dde9242bb01651054fd54fb2377e7fe9c  skills/cloud-native-ai/agent-rules-authoring/SKILL.md
 bb35b56d0a237058d1d4d3e7be6b92018cdbd1f09eb7a78756dcc4086b7beb8e  skills/cloud-native-ai/ai-evals/references/components-and-agents.md
 a45f93c0ab2fab485a190e2bdae07c5bae63888c93d2df7c5d5c293e2e841f39  skills/cloud-native-ai/ai-evals/references/error-analysis-and-rubrics.md
-46d331e0f60311d33d1ca45352f87cfbc330ca44e7c38f511e84ba72352f7ec8  skills/cloud-native-ai/ai-evals/references/judges-and-calibration.md
+75e67202e6c6c5e8e7f4c8f6672921352b95e8f43a3c349bae310fc9609e3b43  skills/cloud-native-ai/ai-evals/references/judges-and-calibration.md
 620a6786e2db15b03df7f35a63ccb5f82ab9f99a6a609dca530c6b618aef83fe  skills/cloud-native-ai/ai-evals/references/production-ci-and-improvement.md
 301d9cfd3447cd5347eefcf6a5a29a07a6b6fb424f363bda0bdc1700266610fd  skills/cloud-native-ai/ai-evals/references/sources.md
 46173240b352539c7822490d6c285219e300256e1b78a44207a06f686ab2f75a  skills/cloud-native-ai/ai-evals/references/trigger-evals.md
@@ -64,13 +64,14 @@ b1b47bf086dc06883e2badd0e339bcbddc9a0627623dd9e9944f5c12fc0ef2a2  skills/cloud-n
 b7c2259443fbe728ed62a14a79ece537015edf5ba1583ba251868a995227cbe8  skills/cloud-native-ai/skill-creation-workflow/references/reference-repos-audit-notes.md
 a7691dac8fbcf00279de1ffbcde8bbea39e16d7e78f778d4fa4ffdf347a79157  skills/cloud-native-ai/skill-creation-workflow/references/scripts-for-agents.md
 3dcc287c7532f50b47c1e418ed3aacae00a901f0609b5d673215def71803723a  skills/cloud-native-ai/skill-creation-workflow/references/skill-admission-and-baseline-first.md
+a03beb8e7aac6962ad83f72a98a8a70f164f80e595684dd4dd17805d140cca02  skills/cloud-native-ai/skill-creation-workflow/references/skill-effect-measurement-harness.md
 4e0df8ab82979bdd816028a6c5fe243171ec458120451f4844b56a2b14f258f4  skills/cloud-native-ai/skill-creation-workflow/references/skill-kinds-and-output-contracts.md
 977f4a0438b785f78dc478fa184096ed4e92cd143a2ed069cf36ec33c07f90e9  skills/cloud-native-ai/skill-creation-workflow/references/skill-maintenance-and-lifecycle.md
 8eddc0d78daf15c9f95c1b0a7b9dc619e6236c6c10132311bf0fda593d910da9  skills/cloud-native-ai/skill-creation-workflow/references/skill-review-checklist.md
 2ccb5461b0bf8bb49a126eeefb0cb0eb724bd766e7bb3c4c37fea133754f219b  skills/cloud-native-ai/skill-creation-workflow/references/skill-runtime-providers-and-security.md
 48ffa14dc6e9fbad704c4d1cdca0db6ff10339177485bc39cfa4588a6817fbdf  skills/cloud-native-ai/skill-creation-workflow/references/skill-spec-and-authoring-rules.md
 4bb4875dbff6d10b4f2a990c006041ea50fc439039964950ff086111c6390f98  skills/cloud-native-ai/skill-creation-workflow/references/sources-userlevel-fold.md
-69dec44481420c25846e19722b96dfa4be4fb54f06b957333d5ff279ffb891b0  skills/cloud-native-ai/skill-creation-workflow/references/sources.md
+d9fc7c7bf3ce0d0426c85bfed928061d8c00f7a67ba3c49b68d6fba8fc8e238d  skills/cloud-native-ai/skill-creation-workflow/references/sources.md
 9672363300ae09ec60354f6a49798abf9951d1da55d7f5aab794e20e0d6f1148  skills/cloud-native-ai/skill-creation-workflow/references/stocktake-and-learned-skills.md
 f793bfb78efd8f27fa6b55ca78ceac394c37b1060d8205b60cb23fd0dc533970  skills/cloud-native-ai/skill-creation-workflow/references/strict-frontmatter-check.md
 99bac2f6e1ef8a9e084112758e7e8d9dcf8f4ab7f71d90015515cee6f8901083  skills/cloud-native-ai/skill-creation-workflow/references/trigger-evals.md
@@ -78,7 +79,7 @@ dbae6811c1fecc871fb38980e94189b22b9c51202c4566e8370be0f2d357ee22  skills/cloud-n
 5b92f755ca9609c3372c9623053317ab7b7bf46359a998e0c9f71c2805628fbc  skills/cloud-native-ai/skill-creation-workflow/references/writing-for-agents-pointers-and-pruning.md
 2de5c3d3a927c2b940283dcb19b4f7367c26beec4c7dde515d09ab0b52ca84e7  skills/cloud-native-ai/skill-creation-workflow/scripts/check_frontmatter_strict.py
 7d121754ae16c6a5c8c93c80b94b0d8d935d1c3eb18463c08c15160edc254747  skills/cloud-native-ai/skill-creation-workflow/scripts/check_skill_lint.py
-2c50defb38e90476c5459af442d516382022c35fd41634c9530b26055d12cbe3  skills/cloud-native-ai/skill-creation-workflow/SKILL.md
+757b8a2cb7ea384804d82b3c15ffe01ac5b83ab5c58a82979fcb7c2166030ca9  skills/cloud-native-ai/skill-creation-workflow/SKILL.md
 4148e4e0284ad377f010d26d35443a717ac1472bf83cdbed2a84e1e23fb3f832  skills/cloud-native-ai/swarm/SKILL.md
 b95b6dcdb6c23266c24f849cdc7ba00af77a73ceaf37bb565891fe610c460ae5  skills/cloud-native-ai/unslop/SKILL.md
 58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd  skills/documentation/docx/LICENSE.txt
@@ -186,7 +187,10 @@ ad8e1445c9c08c4ea5df979d9ad46005a1fe3c352f12043968cb66ba0e274db4  skills/documen
 cb7bd782cf89968a4ba3d58a5151db837430db92d19a6f52a906973b77b516ba  skills/engineering-security/create-verification-skill/references/feature-map-example/README.md
 6e87b9e7f2791a7776ba1bb83f371cd285c306c67f19d245cc4dd6ca3015c823  skills/engineering-security/create-verification-skill/references/feature-map-example/search.md
 411335db04627724b5215cb444136b2e0443e02d78de777345943f3d00aa5dda  skills/engineering-security/create-verification-skill/SKILL.md
-3046f95a61f908336b5121d16c2c2e4446c8b50492bcce22cc7e3ed672f2e9be  skills/engineering-security/interrogate/references/fundamentals-and-security-audit.md
+36ab1beb6e9bbcaf27fc663b5d1658b631edf4139abc8e0daeade30120196f1a  skills/engineering-security/interrogate/references/fundamentals-and-security-audit.md
+417a5b8de920fc5a2911e2e48774bea4743a920a8ec5137c106eee981e4f253c  skills/engineering-security/interrogate/references/security-attack-classes.md
+5ecfdb77bf3a04c6a9c8dd32811b323e9348ecaa317234259551bf1bbf0e9bae  skills/engineering-security/interrogate/references/security-audit-eval-notes.md
+66ae9328d911fd36e79fd6b4da830af72753b0a178246de1c74fac87896ec5cc  skills/engineering-security/interrogate/references/security-audit-method.md
 c55fd444c01899d0cea21fb03aa21af873081ed8c17b81a26828155ce56a798a  skills/engineering-security/interrogate/SKILL.md
 0aeaf68044a0b40032537c9438080e6e38e4582549e8518a9cb54969f29f6c92  skills/engineering-security/maintain-formal-verification-skill/SKILL.md
 c75b2d1f622765b57bcb362f6db3dfed913e9f9c553bf217f99a51ef8be458a6  skills/engineering-security/maintain-verification-skill/SKILL.md
