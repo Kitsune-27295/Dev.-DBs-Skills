@@ -23,5 +23,7 @@ jobs:
         run: |
           python skills/cloud-native-ai/skill-creation-workflow/scripts/check_skill_lint.py --selftest
           python skills/cloud-native-ai/skill-creation-workflow/scripts/check_skill_lint.py --strict skills
+      - name: MCP clone sync script (selftest)
+        run: python sync_mcp.py --selftest
       - name: MCP server and installer tests
         run: node --test test/*.test.mjs
