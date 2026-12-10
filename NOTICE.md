@@ -103,3 +103,12 @@ Both are original to this pack and are not `pstack` clones; the `pstack` foundat
 - `cloud-native-ai/deliverable-formats`: a router for Doc, Slides, Design, Motion, Dashboard, Sheet and Whiteboard deliverables, built from public documentation only. No Anthropic skill text and no hidden product instructions were copied; the licences read and the unverified items are listed in `references/fallbacks-and-sources.md`.
 
 Sources, retrieved statuses and reading limits: each skill's `references/sources.md` (ai-evals) and `references/fallbacks-and-sources.md` (deliverable-formats).
+
+## 10. 2026-12-10 vendored upstream skills (unmodified)
+
+Nine skills are copied byte-for-byte into `skills/documentation/` with their own licence files and an `UPSTREAM.md` recording source, commit, licence and what was omitted:
+
+- From [anthropics/skills](https://github.com/anthropics/skills) at commit `c82f95bc` (2026-12-04), Apache License 2.0, copyright holder Anthropic, PBC: `docx`, `pptx`, `xlsx`, `pdf`, `frontend-design`, `theme-factory`. The Apache-2.0 files keep their licence inside this MIT repository; no file was modified. The `scripts/office/schemas/` folder (ISO/IEC 29500, ECMA-376 and Microsoft `.xsd` files, licence not stated upstream) was **not** redistributed. The Anthropic and Claude names and trademarks are not licensed (Apache-2.0 section 6).
+- From [greensock/gsap-skills](https://github.com/greensock/gsap-skills) at commit `aed9cfd` (2026-04-21), MIT License, Copyright (c) 2026 GreenSock: `gsap-core`, `gsap-timeline`, `gsap-performance`. The GSAP library itself is not included and has its own terms.
+
+Folders with unclear terms (fonts, GPL dependencies, trademarks, no licence file) were left out; reasons are in `skills/cloud-native-ai/deliverable-formats/references/fallbacks-and-sources.md`.
