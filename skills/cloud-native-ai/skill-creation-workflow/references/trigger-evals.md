@@ -40,3 +40,8 @@ Added 2026-12-02 (wave 2; not run against a host):
 
 Added 2026-12-03 (`adding-skills-support`; not run against a host):
 - Should trigger: "We are adding Agent Skills support to our internal coding agent. How should we discover `.agents/skills/`, handle malformed YAML, wrap activated skills, and protect them during context compaction?" [skill-creation-workflow]
+
+Added 2026-12-10 (lifecycle and kinds; not run against a host):
+- Should trigger: "Our generated verify skill drifted from the code. How do I re-sync it and decide whether a failing check is drift or a real bug?" [skill-creation-workflow]
+- Should trigger: "Should this be an always-on mode or a one-shot review, and what should the report look like so I can say fix 2 and 5?" [skill-creation-workflow]
+- Near miss: "Review this pull request for bugs and tell me what to fix." [correct or code-review; not this skill]

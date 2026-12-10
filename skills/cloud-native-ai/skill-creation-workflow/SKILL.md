@@ -1,6 +1,6 @@
 ---
 name: skill-creation-workflow
-description: "Owns the lifecycle of an Agent Skill (SKILL.md) and agentskills.io spec facts: capture intent and a baseline, run admission, design the folder, write a trigger-focused description, validate, evaluate triggers and with-skill vs baseline output, package per host, review pack redundancy, and apply client-implementation, runtime, approval and supply-chain rules. Not for context-window curation (`principle-guard-the-context-window`), skill routing (`poteto-help`), or model/budget setup (`setup-pstack`). Use when asked to create, write, scaffold, test, tune the description of, package, publish, install or port a skill, prune its wording, whether something should be a skill, what the spec allows (name length, frontmatter keys, 500 lines), why an installer skips a skill (YAML), or how to add skills support to an agent or audit third-party skills."
+description: "Owns the lifecycle of an Agent Skill (SKILL.md) and agentskills.io spec facts: capture intent and a baseline, run admission, design the folder, write a trigger-focused description, validate, evaluate triggers and with-skill vs baseline output, package per host, review pack redundancy, maintain and retire skills, and apply client-implementation, runtime, approval and supply-chain rules. Not for context-window curation (`principle-guard-the-context-window`), skill routing (`poteto-help`), or model/budget setup (`setup-pstack`). Use when asked to create, write, scaffold, test, tune the description of, package, publish, install or port a skill, prune its wording, keep it in sync with code, retire it, choose its kind or output format, whether something should be a skill, what the spec allows (name length, frontmatter keys, 500 lines), why an installer skips a skill (YAML), or how to add skills support to an agent or audit third-party skills."
 ---
 
 # Skill Creation Workflow
@@ -21,6 +21,8 @@ One idea: **a skill is shipped like code: define the behavior it must change, me
 | "Package / install / port to Codex, Claude.ai, API, Antigravity" | Package (step 9) and the host-paths reference |
 | "Host skills or add skills support to an agent" / "is this third-party skill safe?" | Runtime, client implementation and supply chain (step 10) |
 | "Our skill pack has overlapping rules" | Redundancy review (step 11) |
+| "Keep this skill in sync with the code" / "retire or rename a skill" / "is this lesson worth a skill edit" | Maintain (step 11) and the lifecycle reference |
+| "Mode or one-shot report? What shape should its reply have?" | Kind (step 3) and the kinds reference |
 | "What do the public skills repos contain, can I borrow?" | Reference-repos notes (step 9) |
 | "Review the quality of every skill we have" / "save what we learned as a skill" / "lint this skill for portability" / "which skills should our history suggest" | Stocktake reference (steps 1, 9 and 11) |
 
@@ -43,10 +45,11 @@ Detail and worked example: [references/creation-workflow-and-degrees-of-freedom.
 
 ## 2. Admission check
 
-Answer five questions before writing; stop at the first honest "no": (1) which task fails without it, shown by a baseline; (2) what do existing instructions already cover (extend instead; about 80% coverage means no new skill); (3) can you write three phrases that should fire it and one that should not; (4) is it product-specific (then it belongs in that product's docs or instruction file); (5) what is the resident cost of the description in every session. Pick the kind by who decides: path-scoped standard = rule; request-triggered procedure = skill; isolated work returning a summary = subagent; must fire on a tool event = hook (enforced, not advisory); mechanical constraint a regex or validator enforces = automate it. A rule that already has an owner in the pack becomes a pointer (step 11). Contract checklist (input, loading, delegation, validation), baseline-first RED/GREEN/REFACTOR and the off-switch test after a model upgrade: [references/skill-admission-and-baseline-first.md](references/skill-admission-and-baseline-first.md) (read before adding, reviewing or retiring a skill).
+Answer five questions before writing; stop at the first honest "no": (1) which task fails without it, shown by a baseline; (2) what do existing instructions already cover (extend instead; about 80% coverage means no new skill); (3) can you write three phrases that should fire it and one that should not; (4) is it product-specific (then it belongs in that product's docs or instruction file); (5) what is the resident cost of the description in every session. Pick the kind by who decides (and, for a skill, by invocation: user-invoked or model-invoked, test in [references/library-maintenance-invariants.md](references/library-maintenance-invariants.md) section 3): path-scoped standard = rule; request-triggered procedure = skill; isolated work returning a summary = subagent; must fire on a tool event = hook (enforced, not advisory); mechanical constraint a regex or validator enforces = automate it. A rule that already has an owner in the pack becomes a pointer (step 11). Contract checklist (input, loading, delegation, validation), baseline-first RED/GREEN/REFACTOR and the off-switch test after a model upgrade: [references/skill-admission-and-baseline-first.md](references/skill-admission-and-baseline-first.md) (read before adding, reviewing or retiring a skill).
 
 ## 3. Design
 
+- **Kind first:** procedure, sticky mode, one-shot report or reference; each has different rules (switch-off and hook, "changes nothing" line, output template): [references/skill-kinds-and-output-contracts.md](references/skill-kinds-and-output-contracts.md) (read in steps 2 and 3).
 - **One coherent unit**, like one function: too narrow forces several skills to load for one task; too broad blurs triggering.
 - **Match freedom to fragility.** Open field (many valid paths): state goals and the why. Narrow bridge (fragile, order-critical): exact command, no variations. Calibrate each section on its own.
 - **Provide a default, not a menu**; name the escape hatch.
@@ -68,7 +71,7 @@ The description is the only text the host sees before activating, so it carries 
 
 ## 5. Write the body
 
-Lead with the procedure; add only what the agent would get wrong without you; one term per concept; explain why for flexible steps, exact commands for fragile ones; put gotchas in `SKILL.md` where they are read before the mistake. Size: see the spec reference (recommendation) and the pack cap in the shared rules. A router skill states each shared rule once and keeps one short block per mode. Style rules: `principle-laziness-protocol`, `technical-writing`, `unslop`.
+Lead with the procedure; put the one defining constraint on the first line; give each step a checkable "done when"; add only what the agent would get wrong without you; one term per concept; explain why for flexible steps, exact commands for fragile ones; put gotchas in `SKILL.md` where they are read before the mistake. Size: see the spec reference (recommendation) and the pack cap in the shared rules. A router skill states each shared rule once and keeps one short block per mode. Style rules: `principle-laziness-protocol`, `technical-writing`, `unslop`.
 
 ## 6. Validate (structure)
 
@@ -111,6 +114,8 @@ A skill is instructions plus code, so a malicious one can inject prompts, exfilt
 
 Each rule has one owner. Run the deterministic pass first (`--redundancy`), then a reading pass by cluster; decide per finding `trim-section`, `replace-with-link`, `delete-reference`, `merge-skill-into` or `delete-skill`, preferring the lightest; move unique content into the owner before cutting; fix every inbound link; never edit upstream or licensed text. Protocol, decision record shape and guard: [references/redundancy-review.md](references/redundancy-review.md) (read in steps 2 and 6, or when asked to audit overlap). A quality stocktake of the whole pack (quick vs full mode with a resumable cache, one keep/improve/merge/retire verdict per skill from batched subagents, junk folders excluded) is in [references/stocktake-and-learned-skills.md](references/stocktake-and-learned-skills.md) (read when asked to review every skill, not only overlap).
 
+Keeping a skill true to the code it describes (sync marker, typed outcomes: in sync, updated, bug, blocked), lifecycle states with retirement, the admission filter for session lessons, forced-failure proof and ablation pruning: [references/skill-maintenance-and-lifecycle.md](references/skill-maintenance-and-lifecycle.md) (read in step 11 and when generating a skill someone else will maintain). Advisory lint for what prose cannot stop (reserved words, XML tags, links leaving the skill folder, dispatching without a fresh-context line): `python scripts/check_skill_lint.py skills` (add `--selftest` first; findings are questions, not verdicts).
+
 ## 12. Boundary: skills, MCP and A2A are different things
 
 A **skill** is a folder of instructions and resources an agent loads on demand. **MCP** connects a model host to tools, resources and prompts (an optional extension can serve skills). **A2A** is an agent-to-agent protocol whose "AgentSkill" is a capability on an Agent Card. Same word, different artifact: do not apply this procedure to an A2A AgentSkill, and do not model a skill as an MCP tool.
@@ -146,8 +151,9 @@ One idea: <single sentence>.
 - [ ] Admission check passed; redundancy pass run; no rule duplicated from a neighbor skill (linked instead)
 - [ ] Frontmatter valid per the spec reference; description within the pack cap, imperative, "Not for" before a final "Use when ...", boundary stated
 - [ ] Body under the size cap; links one level deep, each with a "read when" condition
+- [ ] Kind and invocation mode chosen; a report skill has an output template and a "changes nothing" line
 - [ ] Scripts print actionable errors and are labelled run vs read
-- [ ] Local checker passes; optional spec validator run
+- [ ] Local checker and `scripts/check_skill_lint.py` pass; optional spec validator run
 - [ ] Trigger eval run with a held-out validation set; output eval beats the baseline
 - [ ] `references/sources.md` has real statuses, reading limits, claims not adopted, licences
 - [ ] LF endings; no machine paths, hostnames, secrets
@@ -198,5 +204,7 @@ One idea: <single sentence>.
 - [references/harness-skill-bootstrap.md](references/harness-skill-bootstrap.md): read when turning an existing repo or workflow into a skill, handling a canonical folder vs `.agents/skills` wrapper, or forward-testing a new skill.
 - [references/skill-review-checklist.md](references/skill-review-checklist.md): read when reviewing a skill as an execution contract (trace, ownership map, P0 to P2 findings, ten lenses).
 - [references/sources-userlevel-fold.md](references/sources-userlevel-fold.md): read for provenance, coverage maps and trigger evals of the folded user-level skills (harness-skill-creator, skill-review).
+- [references/skill-kinds-and-output-contracts.md](references/skill-kinds-and-output-contracts.md): kind (procedure, sticky mode, one-shot report, reference), switch-off and hook rule, output-contract template, evidence gate, deferral marker, size budgets. Read in steps 2 and 3.
+- [references/skill-maintenance-and-lifecycle.md](references/skill-maintenance-and-lifecycle.md): lifecycle states, generator and maintainer pairing, sync-marker pass, lesson filter, forced-failure proof, ablation pruning, enforcement ladder. Read in step 11.
 - [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss prompts for this skill's description. Read when editing the description.
 - [references/sources.md](references/sources.md): every URL with retrieved status, reading limits and claims not adopted.
