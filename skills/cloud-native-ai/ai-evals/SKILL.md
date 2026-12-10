@@ -73,6 +73,7 @@ Find the pattern in the reviewers' and judges' explanations, state the change as
 
 - Raw agreement looks high when most traces pass; kappa corrects for chance.
 - A judge that says PASS to everything has a perfect TPR and a TNR of zero.
+- A test set with many failures overstates a judge's precision for production: recompute it at the real failure rate (judges reference, section 7).
 - Reusing the traces you tuned the judge on as the test set measures nothing.
 - Metric names are not standard (faithfulness differs between tools): name metrics after your own rubric.
 - Synthetic questions are cleaner and more polite than real ones: steer them with real examples.

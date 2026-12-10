@@ -57,7 +57,11 @@ Need both. A judge that always says PASS has TPR 1 and TNR 0; either number near
 
 To report an honest pass rate on production traffic, correct the observed rate for the judge's errors: `corrected = (observed + TNR - 1) / (TPR + TNR - 1)` (Rogan-Gladen), valid only when TPR + TNR is above 1. Example: observed 0.80, TPR 0.89, TNR 0.87 gives about 0.88. The `bootstrap_corrected_pass_rate` function resamples both the labeled test set and the production verdicts for an interval and reports how many resamples it had to drop.
 
-## 7. Small samples
+## 7. Prevalence and small samples
+
+**Prevalence:** a judge's precision depends on how common the failure really is. A test set built with 25 percent failures overstates precision for production, where the failure may be 2 or 5 percent. Using the same recall and false-positive rate, report the share of flags that are real at your **expected production rate** (positive predictive value = recall x prevalence / (recall x prevalence + false-positive rate x (1 - prevalence))). Example: recall 0.60 and false-positive rate 0.10 give a precision of about 0.11 at 2 percent prevalence and about 0.24 at 5 percent: most flags would be false alarms. Estimate real prevalence from a random sample of labeled production traces.
+
+**Small samples:
 
 With 22 human-failed traces in the test set, catching 20 of them still leaves a wide interval on the true catch rate (with 10 failures and 9 caught it could be anywhere from about 60 to 98 percent). Report an interval (`eval_stats.py rate` gives a Wilson interval for a proportion) and do not tune against a few borderline items.
 
