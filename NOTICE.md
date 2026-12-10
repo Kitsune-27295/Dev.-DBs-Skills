@@ -94,3 +94,12 @@ Ledger: every one of the 6,409 file paths of the five repos was accounted for (r
 - The maintainer's own `capability-ecosystem` workspace: link resolution, bounded context assembly, query safety gate.
 
 Retrieved statuses, reading limits and the claims deliberately not adopted are in `skills/architecture/knowledge-map/references/sources.md`.
+
+## 9. 2026-12-10 pack-original skills: `ai-evals` and `deliverable-formats`
+
+Both are original to this pack and are not `pstack` clones; the `pstack` foundation is untouched.
+
+- `cloud-native-ai/ai-evals`: ideas from the video "AI Evals Full Course" by Marina Wyss (2026-12-08) and from the structure of her companion repository `MarinaWyss/evaluating-ai-systems`, restated in this pack's own words. **That repository has no LICENSE file, so no code or text from it was copied.** `scripts/eval_stats.py` (Python standard library only) was written from textbook formulas (Cohen's kappa, exact McNemar test, Wilson interval, Rogan-Gladen correction, unbiased pass@k) and is verified by its own `--selftest`.
+- `cloud-native-ai/deliverable-formats`: a router for Doc, Slides, Design, Motion, Dashboard, Sheet and Whiteboard deliverables, built from public documentation only. No Anthropic skill text and no hidden product instructions were copied; the licences read and the unverified items are listed in `references/fallbacks-and-sources.md`.
+
+Sources, retrieved statuses and reading limits: each skill's `references/sources.md` (ai-evals) and `references/fallbacks-and-sources.md` (deliverable-formats).

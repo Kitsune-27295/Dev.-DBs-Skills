@@ -1,0 +1,22 @@
+# Trigger Evals: ai-evals
+
+Prompts for the description. Expected skill in brackets. Not run against a host; see the run note at the end.
+
+## Should trigger
+1. "Our support bot keeps making up return policies. How do I find out how often it does that and prove a prompt fix works?" [ai-evals]
+2. "Two of us labeled 20 chatbot answers and agree 90% of the time. Is that good enough to build a judge on?" [ai-evals]
+3. "I wrote an LLM-as-judge prompt for hallucinations. How do I know I can trust its scores?" [ai-evals]
+4. "How should I test the tool calls of our returns agent, not only the final message?" [ai-evals]
+5. "We want evals to block a deploy in CI but the average pass rate hides one failing check." [ai-evals]
+6. "Is it retrieval or the prompt that makes our RAG answer wrong? Which metrics tell me?" [ai-evals]
+
+## Near misses (belong to neighbors)
+1. "Our API p99 latency doubled after the release. Is the benchmark I ran trustworthy?" [benchmark-checklist]
+2. "Does my new skill trigger on the right prompts and beat running without it?" [skill-creation-workflow]
+3. "Which model and effort level should each subagent use?" [setup-pstack]
+4. "Write a failing test first for this off-by-one bug." [tdd]
+5. "Explain why this regression number needs an interval before I report it." [principle-explain-the-number]
+
+## Run note, 2026-12-10
+
+Simulated router, not a host: a haiku-class model saw only the 65 name+description lines, 3 independent runs, the 20 prompts of both new skills shuffled differently in each run, pass threshold 0.5. Result: 12 of 12 should-trigger prompts routed to the expected skill (3/3 each) and 8 of 8 near misses went to their neighbor and not to the new skills (3/3 each). Caveat: the prompts were written by the same author as the descriptions, so the score is likely optimistic; add prompts from real users before relying on it, and rerun when a description changes.
