@@ -158,3 +158,13 @@ Contradictions with the ledger: the ledger listed "multi-host distribution" as i
 ## Later sources (2026-12-02)
 
 Folded user-level skills (harness-skill-creator, skill-review): [sources-userlevel-fold.md](sources-userlevel-fold.md).
+
+## Reference repositories re-read, 2026-12-10
+
+| Source | Retrieved | Contributed | Not adopted |
+|---|---|---|---|
+| `cursor/plugins` `pstack/skills` (58 skills) | cloned 2026-12-10 | sync-marker maintenance pass, typed outcomes, generator and maintainer pairing, lesson filter, enforcement ladder, ablation pruning | Cursor paths, model slugs, hand-kept router tables |
+| `mattpocock/skills` (43 skills, v1.3.2) | cloned 2026-12-10 | lifecycle states, removal with replacement and archived page, observed-failure bar | em-dash ban, brand-specific setup |
+| `dietrichgebert/ponytail` (v5.3.3) | cloned 2026-12-10 | sticky versus one-shot kinds, output contract, evidence gate, `shortcut:` marker, self-testing graders, size budgets | per-host hook sprawl, hard-coded benchmark figures |
+
+Reading limits: subagent reads, not every file of every repo (ponytail `hooks/band/*`, i18n bodies and most test bodies were not read). Licences were not re-checked for reuse; only ideas were taken and rewritten.
