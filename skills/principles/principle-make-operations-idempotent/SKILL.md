@@ -1,6 +1,6 @@
 ---
 name: principle-make-operations-idempotent
-description: "Apply when designing idempotent commands, database transactions, race-condition ladders (unique constraint, atomic conditional UPDATE, row lock), webhook idempotency, or safe destructive-ops consent cards. Not for read-only 7-area DB audits (`principle-model-the-domain`). Use when multi-write actions leave partial data, concurrent requests race, or retries repeat effects."
+description: "Apply when designing idempotent commands, database transactions, race-condition ladders (unique constraint, atomic conditional UPDATE, row lock), webhook idempotency, or safe destructive-ops consent cards. Not for read-only 7-area DB audits (`database-audit`). Use when multi-write actions leave partial data, concurrent requests race, or retries repeat effects."
 ---
 
 # Make Operations Idempotent
