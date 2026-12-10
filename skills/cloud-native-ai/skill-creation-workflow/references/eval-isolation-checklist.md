@@ -18,6 +18,8 @@ Record, per run: exact model id, effort or reasoning setting, host and version, 
 
 ## 3. Blind the judge
 
+When a model acts as the judge, calibrate it against human labels first (true positive and negative rate on a held-out set; method in the `ai-evals` skill, judges reference).
+
 - Relabel conditions with neutral codes (A, B), permuted per case so position carries no signal.
 - Keep a key mapping `case + trial + condition` to its code, stored apart from the judge's inputs.
 - Make the key resumable: append one row per judged item, so an interrupted run continues without re-randomizing.
