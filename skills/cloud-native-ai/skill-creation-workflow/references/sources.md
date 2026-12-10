@@ -179,3 +179,11 @@ Folded user-level skills (harness-skill-creator, skill-review): [sources-userlev
 | `dietrichgebert/ponytail` (v5.3.3) | cloned 2026-12-10 | sticky versus one-shot kinds, output contract, evidence gate, `shortcut:` marker, self-testing graders, size budgets | per-host hook sprawl, hard-coded benchmark figures |
 
 Reading limits: subagent reads, not every file of every repo (ponytail `hooks/band/*`, i18n bodies and most test bodies were not read). Licences were not re-checked for reuse; only ideas were taken and rewritten.
+
+## cloudflare/security-audit-skill, read 2026-12-10
+
+| Source | Retrieved | Contributed | Not adopted |
+|---|---|---|---|
+| `https://github.com/cloudflare/security-audit-skill` (MIT, Copyright 2025-2026 Cloudflare, Inc.), commit `b76cf16` (2026-12-09); `bench/` harness, tests, CI and validators read by a subagent | 2026-12-10 | `references/skill-effect-measurement-harness.md` (control and pinned arms, run identity by hash, anchored variant builds, paired sign test, judge caching, free pre-run checks, schema plus validator, cost gate, copy-not-link install) | The Node tooling, the 451 benchmark cases, the security-specific scoring, and every published number (vendor-reported, not reproduced) |
+
+Reading limits: the 8.8k-line benchmark and the 18k-line skill scripts were read by headers and key functions only; nothing was run.

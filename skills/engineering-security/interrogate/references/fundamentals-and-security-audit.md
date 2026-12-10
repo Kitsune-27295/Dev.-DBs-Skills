@@ -30,4 +30,5 @@ Read-only verification of five SaaS flaw classes (every finding requires `source
 
 - **Threat Modeling (design-time):** Draw DFDs with trust boundaries and map STRIDE mitigations to tests.
 - **Vulnerability Triage:** Adversarially verify CVEs/alerts, separating severity (CVSS/blast radius) from exploitability/priority.
+- **Source-reading security audit or diff review (read when asked to audit a codebase or review a change for vulnerabilities):** procedure, admissibility rules, verdicts and delegation limits are in `security-audit-method.md`; the per-domain attack-class checklists are in `security-attack-classes.md`.
 - **Supply Chain (`dependency-supply-chain`):** Vet untrusted repos/packages/MCP servers for install hooks, outbound calls, and license/CVEs before running.

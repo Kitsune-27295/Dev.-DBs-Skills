@@ -76,4 +76,6 @@ With 22 human-failed traces in the test set, catching 20 of them still leaves a 
 
 ## 9. Cost and versioning
 
+Compare subject models only under one judge model, cache each verdict by a hash of the case, the output, the judge prompt version and the judge model, and run the judge without tools. A large-scale harness for such comparisons (control arm, paired tests, free pre-run checks) is in the `skill-creation-workflow` references.
+
 Start with the most capable model, align it, then try cheaper ones and measure what you lose. Judging usually happens after the fact, so it may use a slower model than the app. Pin the judge model version and prompt version and store both next to every score; if either changes, scores stop being comparable. Name each metric after your own rubric, not after a tool's preset ("faithfulness" differs between tools).

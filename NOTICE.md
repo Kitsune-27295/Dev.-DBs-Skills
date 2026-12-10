@@ -112,3 +112,12 @@ Nine skills are copied byte-for-byte into `skills/documentation/` with their own
 - From [greensock/gsap-skills](https://github.com/greensock/gsap-skills) at commit `aed9cfd` (2026-04-21), MIT License, Copyright (c) 2026 GreenSock: `gsap-core`, `gsap-timeline`, `gsap-performance`. The GSAP library itself is not included and has its own terms.
 
 Folders with unclear terms (fonts, GPL dependencies, trademarks, no licence file) were left out; reasons are in `skills/cloud-native-ai/deliverable-formats/references/fallbacks-and-sources.md`.
+
+## 11. 2026-12-10 security-audit consumption (ideas only)
+
+Ideas from [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) (MIT License, Copyright (c) 2025-2026 Cloudflare, Inc.; commit `b76cf16`) were restated in this pack's own words in three references; no file or text was copied and none of its code or data is bundled:
+
+- `skills/engineering-security/interrogate/references/security-audit-method.md` and `security-attack-classes.md` (the `interrogate` SKILL.md itself is untouched);
+- `skills/cloud-native-ai/skill-creation-workflow/references/skill-effect-measurement-harness.md`.
+
+The authors' cost and detection figures are theirs and are not verified here.
