@@ -1,6 +1,6 @@
 ---
 name: database-audit
-description: "Read-only audit and router for an application's database across seven areas: exposure (open port, leaked key, public tables), backups (untested restore), usage cost (exploding bill), transactions and races, schema constraints (orphans, float money, naive timestamps), migrations and environments (hand-edited prod schema, shared dev and prod) and query performance (slow page, missing index). Rates findings and writes one DB-AUDIT.md naming the first area to fix. Changes nothing; runs nothing against production. Not for the whole-app fundamentals audit, client trust or security review (use `interrogate`), for the race and transaction fixes themselves (use `principle-make-operations-idempotent`) or for deep engine health checks (locks, vacuum, waits; no skill in the pack). Use when someone asks 'is my DB OK', wants an X-ray before launch, must decide which database problem to fix first, or asks about one area (open port, restore test, usage bill, constraints, migrations, slow query)."
+description: "Read-only audit and router for an application's database across seven areas: exposure (open port, leaked key, public tables), backups (untested restore), usage cost (exploding bill), transactions and races, schema constraints (orphans, float money, naive timestamps), migrations and environments (hand-edited prod schema, shared dev and prod) and query performance (slow page, missing index). Rates findings and writes one DB-AUDIT.md naming the first area to fix. Changes nothing; runs nothing against production. Not for the whole-app fundamentals audit, client trust or security review (use `interrogate`), for the race and transaction fixes themselves (use `principle-make-operations-idempotent`) or for deep engine health checks (locks, vacuum, waits, VLFs; use `database-diagnostics`). Use when someone asks 'is my DB OK', wants an X-ray before launch, must decide which database problem to fix first, or asks about one area (open port, restore test, usage bill, constraints, migrations, slow query)."
 ---
 
 # Database audit (router)
@@ -17,7 +17,7 @@ One idea: **irreversible harm first, speed last.** A leak or lost data cannot be
 
 ## 1. Steps
 
-1. **Detect:** engine and host, ORM or query layer, migration tool, where the app connects from, and what the code reads (never print secret values). Done when the stack is stated. Evidence comes from read-only statements the owner runs.
+1. **Detect:** engine and host, ORM or query layer, migration tool, where the app connects from, and what the code reads (never print secret values). Done when the stack is stated. Evidence comes from read-only statements the owner runs; engine scripts for Postgres, SQL Server and SQLite are in `database-diagnostics`.
 2. **Check each area in the run order below**, using its reference as the checklist.
 3. **Rate each finding** high, medium or low with a `file:line` or setting that proves it.
 4. **Write DB-AUDIT.md:** what is correct, findings by risk each with its area, where to start, and the run order. Shape: [audit-order-and-report-shape.md](references/audit-order-and-report-shape.md).
