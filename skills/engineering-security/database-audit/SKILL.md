@@ -1,0 +1,59 @@
+---
+name: database-audit
+description: "Read-only audit and router for an application's database across seven areas: exposure (open port, leaked key, public tables), backups (untested restore), usage cost (exploding bill), transactions and races, schema constraints (orphans, float money, naive timestamps), migrations and environments (hand-edited prod schema, shared dev and prod) and query performance (slow page, missing index). Rates findings and writes one DB-AUDIT.md naming the first area to fix. Changes nothing; runs nothing against production. Not for the whole-app fundamentals audit, client trust or security review (use `interrogate`), for the race and transaction fixes themselves (use `principle-make-operations-idempotent`) or for deep engine health checks (locks, vacuum, waits; no skill in the pack). Use when someone asks 'is my DB OK', wants an X-ray before launch, must decide which database problem to fix first, or asks about one area (open port, restore test, usage bill, constraints, migrations, slow query)."
+---
+
+# Database audit (router)
+
+One idea: **irreversible harm first, speed last.** A leak or lost data cannot be undone, a bill grows silently, correctness comes before speed. This skill inspects, ranks and writes **DB-AUDIT.md**; the area references hold the procedures. The generic safety steps before any fix (branch, plan first, human review of migrations, one change at a time) live in `interrogate` (its `fundamentals-audit-method.md` reference).
+
+## Rules shared by every area (stated once)
+
+- Read-only: no file other than DB-AUDIT.md is created and no query runs against production. Hand over the statement and the owner runs it.
+- Never delete data to make a rule pass; never disable an existing protection to make something work.
+- Each fix is its own change (migration) and waits for the owner's OK; report first, fix second.
+- A part that does not apply (no VPS, no API, no usage billing) is reported **not applicable**, never forced into findings.
+- Lesson statistics (bills, counts of exposed databases, millisecond speed-ups) and incident dates are third-party or the author's claims: cite a source or omit. Provenance and caveats: [sources.md](references/sources.md).
+
+## 1. Steps
+
+1. **Detect:** engine and host, ORM or query layer, migration tool, where the app connects from, and what the code reads (never print secret values). Done when the stack is stated. Evidence comes from read-only statements the owner runs.
+2. **Check each area in the run order below**, using its reference as the checklist.
+3. **Rate each finding** high, medium or low with a `file:line` or setting that proves it.
+4. **Write DB-AUDIT.md:** what is correct, findings by risk each with its area, where to start, and the run order. Shape: [audit-order-and-report-shape.md](references/audit-order-and-report-shape.md).
+
+## 2. Run order and router
+
+Closed doors cannot be reopened, lost data cannot be rebuilt, bills grow silently, speed comes last. Start at the first area with a high-risk finding.
+
+| # | Area, symptom | Why here | Read |
+|---|---|---|---|
+| 1 | exposure: open port, leaked key, strangers read tables, `using (true)` | a leak cannot be undone | [area-exposure.md](references/area-exposure.md) |
+| 2 | backups: "nobody has restored our backup" | safety net for every later fix | [area-backups.md](references/area-backups.md) |
+| 3 | cost: exploding bill, per-read pricing | silent and recurring | [area-cost.md](references/area-cost.md) |
+| 4 | atomicity: double charge, half-saved order, lost update | correctness | record the finding, then `principle-make-operations-idempotent` fixes it |
+| 5 | schema: orphan or duplicate rows, float money, shifted dates | correctness | [area-schema.md](references/area-schema.md) |
+| 6 | migrations: hand-edited prod schema, dev and prod share a database | correctness | [area-migrations.md](references/area-migrations.md) |
+| 7 | query performance: slow page or list, missing index, offset paging | last, once the house is in order | [area-query-performance.md](references/area-query-performance.md) |
+
+"Is my DB OK" or a pre-launch X-ray runs all seven. Area 4 is recorded only: which operation writes more than once, `file:line` evidence, risk. Document stores push consistency into application code; see the engine choice below. The handout behind this order lists areas 4 to 6 as one block; the order here follows the video ([audit-order-and-report-shape.md](references/audit-order-and-report-shape.md)).
+
+## 3. Which database
+
+Default to a relational database, **Postgres**, for anything with money, users, orders or relations: the engine enforces constraints and transactions, which a document store pushes into your code. A **document** store (Firestore, Mongo) fits loosely structured data with simple access patterns; check usage-based pricing in area 3. Say the reason in one sentence and let the owner decide; this skill never migrates data. Reasoning and limits: [database-choice-reasoning.md](references/database-choice-reasoning.md).
+
+## Quick Decision Checklist
+
+- [ ] Read-only, writing only DB-AUDIT.md, no query against production?
+- [ ] Stack stated without printing secrets; inapplicable areas marked not applicable?
+- [ ] Each finding rated with a `file:line` or setting that proves it?
+- [ ] Run order kept: exposure, backups, cost, then correctness, query performance last?
+- [ ] Third-party statistics cited or omitted; each fix waits for the owner's OK; no data migration by this skill?
+
+## Deep references
+
+- [Sources and caveats](references/sources.md) - when you must check which claims were re-verified and which are the lesson's own
+- [Audit order and report shape](references/audit-order-and-report-shape.md) - when you write DB-AUDIT.md or must explain the run order
+- [Choosing a database](references/database-choice-reasoning.md) - when you justify relational vs document vs key-value vs BaaS
+- Area references and their sub-references are linked from the table above and from each area page; read each when you work that area.
+- [Trigger evals](references/trigger-evals.md) - when you tune the description or check whether a request belongs here or to a neighbor
