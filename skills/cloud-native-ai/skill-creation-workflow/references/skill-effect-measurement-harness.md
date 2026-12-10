@@ -29,12 +29,12 @@ Read in step 8 (output eval) and step 9 (packaging) when a skill must be compare
 ## 3. Scoring and judges
 
 - Grade each output against the case truth as full, partial or none, and store a mechanical check (same file, line within a window) beside the model's verdict so the two can be compared. Add a second pass for "saw it but did not report it" versus "did not see it": it separates what the reporting rules cost from what the reading missed. A failed session (refusal, error, timeout, invalid output) counts as a miss.
-- The judge runs without tools, caches its verdict by a hash of truth, output, prompt version and grader model, and a second grader is cross-tabulated for agreement. Compare subject models only under one judge model; a same-family judge gives an upper bound.
+- Judge mechanics (no tools, a verdict cache, one judge model for all subjects) are in the `ai-evals` judges reference, section 9; add a second grader cross-tabulated for agreement, and remember that a same-family judge gives an upper bound.
 - Treat a false-alarm rate as an upper bound when some "false" alarms are real defects: check whether upstream later fixed the flagged thing.
 
 ## 4. Statistics
 
-Report a Wilson interval on every rate, compare arms **paired** on the same cases with an exact sign test on the cases where they differ (the McNemar test in `eval_stats.py`), repeat runs to measure run-to-run noise, and note that about 50 positive cases give an interval of roughly plus or minus 14 points. Many variants on a small set invite chance wins: confirm on the held-out split.
+Statistics follow the `ai-evals` shared rules (`eval_stats.py`: a Wilson interval on every rate, an exact sign test on the paired cases where arms differ). On top of that, repeat runs to measure run-to-run noise, and note that about 50 positive cases give an interval of roughly plus or minus 14 points. Many variants on a small set invite chance wins: confirm on the held-out split.
 
 ## 5. Free checks before any paid run
 

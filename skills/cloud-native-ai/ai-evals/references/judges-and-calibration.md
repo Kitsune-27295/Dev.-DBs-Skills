@@ -61,9 +61,7 @@ To report an honest pass rate on production traffic, correct the observed rate f
 
 **Prevalence:** a judge's precision depends on how common the failure really is. A test set built with 25 percent failures overstates precision for production, where the failure may be 2 or 5 percent. Using the same recall and false-positive rate, report the share of flags that are real at your **expected production rate** (positive predictive value = recall x prevalence / (recall x prevalence + false-positive rate x (1 - prevalence))). Example: recall 0.60 and false-positive rate 0.10 give a precision of about 0.11 at 2 percent prevalence and about 0.24 at 5 percent: most flags would be false alarms. Estimate real prevalence from a random sample of labeled production traces.
 
-**Small samples:
-
-With 22 human-failed traces in the test set, catching 20 of them still leaves a wide interval on the true catch rate (with 10 failures and 9 caught it could be anywhere from about 60 to 98 percent). Report an interval (`eval_stats.py rate` gives a Wilson interval for a proportion) and do not tune against a few borderline items.
+**Small samples:** with 22 human-failed traces in the test set, catching 20 of them still leaves a wide interval on the true catch rate (with 10 failures and 9 caught it could be anywhere from about 60 to 98 percent). Report an interval (`eval_stats.py rate` gives a Wilson interval for a proportion) and do not tune against a few borderline items.
 
 ## 8. Known biases
 
@@ -76,6 +74,6 @@ With 22 human-failed traces in the test set, catching 20 of them still leaves a 
 
 ## 9. Cost and versioning
 
-Compare subject models only under one judge model, cache each verdict by a hash of the case, the output, the judge prompt version and the judge model, and run the judge without tools. A large-scale harness for such comparisons (control arm, paired tests, free pre-run checks) is in the `skill-creation-workflow` references.
+Compare subject models only under one judge model, cache each verdict by a hash of the case, the output, the judge prompt version and the judge model, and run the judge without tools.
 
 Start with the most capable model, align it, then try cheaper ones and measure what you lose. Judging usually happens after the fact, so it may use a slower model than the app. Pin the judge model version and prompt version and store both next to every score; if either changes, scores stop being comparable. Name each metric after your own rubric, not after a tool's preset ("faithfulness" differs between tools).

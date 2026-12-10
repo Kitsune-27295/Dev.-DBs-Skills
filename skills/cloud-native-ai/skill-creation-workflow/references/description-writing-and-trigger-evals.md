@@ -67,4 +67,3 @@ Files the guide names: `timing.json` (`total_tokens`, `duration_ms`; in Claude C
 3. Measure trigger rates on both splits; edit from train failures only.
 4. Select by validation rate; confirm with fresh prompts.
 5. Run the output eval against the baseline; report quality delta and token delta together.
-6. Note in `references/sources.md` that the numbers (20, 60/40, 3 runs, 0.5, 5) are the guide's starting points, not laws.

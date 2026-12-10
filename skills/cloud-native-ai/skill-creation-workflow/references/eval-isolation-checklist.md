@@ -38,10 +38,10 @@ Otherwise ship only if the candidate beats the baseline on the metric the skill 
 
 A behavior meant to hold for a whole session (output style, safety rule, memory discipline) fails late, not on turn one. Test multi-turn scripts: a long task, a topic switch, a user nudge to drop the rule, a context compaction. Judge the last turns as strictly as the first.
 
-## 7. Instrument hygiene
+## 6. Instrument hygiene
 
 Test the grader before the subject: feed it a known-good and a known-bad output (`--selftest`) and run that before any paid run. Add a hidden correctness gate so brevity cannot win by being wrong, pair and interleave arms, and keep dated result files including the negative ones. Source: `ponytail` benchmarks (2026-12-10).
 
-## 6. Trigger evals
+## 7. Trigger evals
 
 Keep the existing `trigger-evals.md` convention for trigger sets; do not create a second file for them.

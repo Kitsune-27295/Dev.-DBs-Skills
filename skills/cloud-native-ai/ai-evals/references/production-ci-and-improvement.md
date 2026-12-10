@@ -41,7 +41,7 @@ Regression checks usually need (nearly) 100 percent; capability checks may start
 4. **Choose both groups of cases:** the failures you target and known-good cases that must not get worse (a change can fix one thing and break another).
 5. **Fix the bar first:** decide what counts as good enough before you look at results (for example close to zero invented policies and no known-good case worse), or you will tweak forever.
 6. **Read the answers that changed** in both groups; a score can say "fixed" while the answer is still wrong for a different reason (a refusal that was right for the wrong reason, with retrieval still missing the policy section).
-7. Report with the significance of a paired test on flipped items (`eval_stats.py mcnemar`) and a Wilson interval; with 25 cases, 4 fixed and 0 broken gives p = 0.125, which is why you aim for about 100.
+7. Report as in the `SKILL.md` shared rules; with 25 cases, 4 fixed and 0 broken gives p = 0.125, which is why you aim for about 100.
 8. Keep the cases. Capability cases become regression cases once they pass. Then go around again: every improvement gives new traces to read.
 
 ## 6. Which layer to change

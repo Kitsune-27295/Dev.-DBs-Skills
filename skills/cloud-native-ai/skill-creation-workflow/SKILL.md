@@ -83,7 +83,7 @@ Commands and caveats: [references/validation-packaging-and-host-paths.md](refere
 
 ## 7. Evaluate: trigger eval
 
-Does the description fire? About 20 realistic prompts, half should-trigger and half near-miss should-not-trigger, a fixed 60/40 train/validation split with both polarities in each, about 3 runs per prompt with a 0.5 pass threshold, edit from train failures only, keep the best validation iteration (often not the last), about five iterations. All numbers are the guide's starting points, not laws. Procedure: the description-and-trigger-evals reference. A simulated selection step with a roster of neighbours, a no-false-activation gate, the host's skill-listing budget (descriptions can degrade to bare names in a large install) and token-budget caps: [references/activation-eval-and-listing-budget.md](references/activation-eval-and-listing-budget.md) (read when a description changes or a pack is large).
+Does the description fire? Set size, split, runs, threshold and the tuning loop are in the description-and-trigger-evals reference (the numbers are the guide's starting points, not laws); use realistic near-miss negatives and a held-out validation set. A simulated selection step with a roster of neighbours, a no-false-activation gate, the host's skill-listing budget (descriptions can degrade to bare names in a large install) and token-budget caps: [references/activation-eval-and-listing-budget.md](references/activation-eval-and-listing-budget.md) (read when a description changes or a pack is large).
 
 ## 8. Evaluate: output eval
 
