@@ -35,6 +35,7 @@ PACK = (
     "vertical-slice-architecture",
     # cloud-native-ai
     "agent-memory",
+    "mermaid-diagram",
     "docx",
     "pptx",
     "xlsx",
