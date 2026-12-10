@@ -41,7 +41,8 @@ Added 2026-12-02 (wave 2; not run against a host):
 Added 2026-12-03 (`adding-skills-support`; not run against a host):
 - Should trigger: "We are adding Agent Skills support to our internal coding agent. How should we discover `.agents/skills/`, handle malformed YAML, wrap activated skills, and protect them during context compaction?" [skill-creation-workflow]
 
-Added 2026-12-10 (lifecycle and kinds; not run against a host):
-- Should trigger: "Our generated verify skill drifted from the code. How do I re-sync it and decide whether a failing check is drift or a real bug?" [skill-creation-workflow]
-- Should trigger: "Should this be an always-on mode or a one-shot review, and what should the report look like so I can say fix 2 and 5?" [skill-creation-workflow]
-- Near miss: "Review this pull request for bugs and tell me what to fix." [correct or code-review; not this skill]
+Added 2026-12-10 (lifecycle and kinds). Scored run, 2026-12-10: a haiku-class router saw only the 63 name+description lines, 3 independent runs per prompt, prompt order varied, pass threshold 0.5. This is a simulated router, not a host.
+- Should trigger: "Should this be an always-on mode or a one-shot review, and what should the report look like so I can say fix 2 and 5?" [skill-creation-workflow]. Result 2/3 (one run chose `sharpen`).
+- Should trigger: "We have a skill for our deploy flow and the code changed twice since. How do I keep the skill from going stale, and when is it time to retire it?" [skill-creation-workflow]. Result 3/3.
+- Near miss: "Review this pull request for bugs and tell me what to fix." [correct or interrogate; not this skill]. Result 0/3 triggered, pass.
+- Boundary pair: "Our generated verify skill drifted from the code. How do I re-sync it and decide whether a failing check is drift or a real bug?" [maintain-verification-skill; not this skill]. Result 3/3 went to `maintain-verification-skill`. First written as should-trigger for this skill; that label was wrong because the neighbor owns exactly this case.
