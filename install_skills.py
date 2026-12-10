@@ -62,7 +62,10 @@ AGENTS: dict[str, tuple[str, Callable[[pathlib.Path], pathlib.Path]]] = {
 
 
 def sha(path: pathlib.Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    data = path.read_bytes()
+    if b"\0" not in data:  # hash the bytes git stores (LF) so a CRLF Windows checkout matches MANIFEST.sha256
+        data = data.replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 def tree_hashes(folder: pathlib.Path) -> dict[str, str]:
