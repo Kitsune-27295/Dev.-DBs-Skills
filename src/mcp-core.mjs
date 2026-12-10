@@ -60,8 +60,11 @@ function listFilesRecursive(dir, baseDir = dir) {
   return results.sort((a, b) => a.localeCompare(b));
 }
 
+// Hash the bytes git stores (LF) so a CRLF Windows checkout matches MANIFEST.sha256; binary files are left alone.
 function sha256File(filePath) {
-  return crypto.createHash("sha256").update(fs.readFileSync(filePath)).digest("hex");
+  let data = fs.readFileSync(filePath);
+  if (!data.includes(0)) data = Buffer.from(data.toString("latin1").replace(/\r\n/g, "\n"), "latin1");
+  return crypto.createHash("sha256").update(data).digest("hex");
 }
 
 function treeHashes(dir) {
