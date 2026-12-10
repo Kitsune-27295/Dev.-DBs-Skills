@@ -125,3 +125,12 @@ The authors' cost and detection figures are theirs and are not verified here.
 ## 12. 2026-12-10 pack-original skill: `mermaid-diagram`
 
 `documentation/mermaid-diagram` was synthesized from three of the repository owner's own skills, with the owner's consent, and checked against the upstream method: the official [Mermaid Chart VS Code extension](https://github.com/Mermaid-Chart/vscode-mermaid-chart) v2.8.4 (MIT License, Copyright (c) 2023 Mermaid Chart; `LICENSE` read on 2026-12-10). Ideas and syntax facts are restated in this pack's own words; nothing of the extension is bundled and its account-bound features are not replicated. Project-specific content of the owner's sources was left out. Details, verification and limits: `skills/documentation/mermaid-diagram/references/sources.md`.
+
+## 13. 2026-12-10 restored skills: `database-audit` and the fundamentals audit
+
+Both were pack-original skills removed in the 60-skill consolidation and are restored from the pack's own history (commit `337776b`, their last full version), with neighbour names re-pointed to current skills:
+
+- `engineering-security/database-audit` is a standalone skill again; its area references are unchanged apart from the re-pointing, and `SKILL.md` no longer repeats the area steps.
+- The fundamentals audit lives as references of `interrogate` (`fundamentals-audit-method.md`, `project-foundations-checklist.md`, `common-failure-scenarios.md`, `fundamentals-sources.md`, `fundamentals-trigger-evals.md`); the `interrogate` SKILL.md is untouched.
+
+Their sources (a course handout and video, the Impeccable project under Apache-2.0, Kleppmann's essay) were restated in the pack's own words; provenance is in the two `sources` files.
