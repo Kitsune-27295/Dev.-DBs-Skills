@@ -7,7 +7,7 @@ description: "Decides whether a Mermaid diagram earns its place beside prose, th
 
 One idea: **draw a small diagram only when it shows a structure faster than the prose beside it, build it from verified facts, and say which check proved it renders.**
 
-> **Scope boundary:** the surrounding prose: `technical-writing`, `unslop`. Charts of data and standalone explorable architecture maps are other tools. A project's own diagram policy (a docs rule) wins over the defaults here.
+> **Scope boundary:** the surrounding prose: `technical-writing`, `unslop`. Charts of data are another tool; standalone pages, dashboards, whiteboards and explorable maps: `deliverable-formats`. A project's own diagram policy (a docs rule) wins over the defaults here.
 
 ## Use cases
 
@@ -83,24 +83,18 @@ The full list (C4, architecture, block, gantt, git graph, mindmap, journey, quad
 
 ## 6. Validate and repair
 
-Run the strongest check available and **say which one ran**:
+Run the strongest check in the validation ladder ([references/source-recipes-and-validation.md](references/source-recipes-and-validation.md), read here and for the repair loop) and **say which one ran**. Nothing is verified until a command has run, and "parsed" and "rendered" are different results: a parse check misses failures that only appear when the diagram is drawn.
 
-1. A real parser or renderer (a Mermaid CLI, the project's linter or preview, the live editor): a non-zero exit or an error message is the result. Nothing is verified until a command has run.
-2. Otherwise the manual checklist in [references/source-recipes-and-validation.md](references/source-recipes-and-validation.md), stated plainly as "not rendered".
-
-A parse check does not catch failures that only appear when the diagram is drawn (the official editor extension's own validator is parse-only), so say "parsed" and "rendered" as two different results.
-
-To repair: reproduce the first reported error, fix the smallest cause (unquoted label, reserved `end`, wrong arrow for the type, unbalanced block, frontmatter not first), validate again, repeat, for at most three attempts; then report the last error and the last version that parsed instead of looping. Do not rewrite the diagram to fix one line. A fenced block renders in Markdown viewers but an HTML page draws nothing unless Mermaid is loaded: check the page, not only the source.
+Repair by fixing the first reported error at its smallest cause and validating again, for at most three attempts; then report the last error and the last version that parsed instead of looping. Do not rewrite the diagram to fix one line. A fenced block renders in Markdown viewers but an HTML page draws nothing unless Mermaid is loaded: check the page, not only the source.
 
 ## 7. Edit without changing meaning
 
-When improving layout or style, keep the diagram type and every node, participant, state, class and edge, plus labels, multiplicity, transition text and message order. Omit something only to fix an obvious duplicate or a syntax error, and say so. Do not merge distinct concepts, split one, or flatten a hierarchy. ER (the highest risk): never change cardinality markers, line style or relationship labels; only direction and spacing may change. Class: keep members, visibility, stereotypes and multiplicity. Flowchart: never rewire an edge. Sequence: never reorder messages. State: keep composite states and separators. Do layout and styling in two separate passes with **disjoint toolsets**: a layout pass changes structure (subgraphs, direction, shapes, edge spans, a layout engine) and touches no class, style or theme; a styling pass changes colour only (theme variables, class roles, link styles) and touches no structure. Compare node and edge counts with the original after each. The extension that popularized this flow enforces preservation by prompt only, so do the count comparison yourself.
+When improving layout or style, keep the diagram type and every node, participant, state, class and edge, plus labels, multiplicity, transition text and message order. Omit something only to fix an obvious duplicate or a syntax error, and say so. Do not merge distinct concepts, split one, or flatten a hierarchy. ER (the highest risk): never change cardinality markers, line style or relationship labels; only direction and spacing may change. Class: keep members, visibility, stereotypes and multiplicity. Flowchart: never rewire an edge. Sequence: never reorder messages. State: keep composite states and separators. Do layout and styling in two separate passes with **disjoint toolsets**: a layout pass changes structure (subgraphs, direction, shapes, edge spans, a layout engine) and touches no class, style or theme; a styling pass changes colour only (theme variables, class roles, link styles) and touches no structure. Compare node and edge counts with the original after each.
 
 ## Gotchas
 
 - A label that starts with a number and a period (`[1. Prologue]`) was reported in the owner's Obsidian projects to fail with an "Unsupported markdown: list" error; the Mermaid 12.4.1 parser accepts it and the render-time behavior was not reproduced here. Where the viewer matters, write `[1.Prologue]`, `[(1) Prologue]` or `[Chapter 1: Prologue]`.
 - Beta keywords change between releases; if a beta type fails, check the renderer version before assuming the syntax is wrong.
-- Obsidian ships an older Mermaid than the live editor: a diagram that renders in a CLI can fail there.
 - `themeVariables` only apply with the `base` theme, and colours must be hex.
 - A semantic-shape or layout-engine option that works in one renderer can be ignored or fail in another.
 
@@ -114,10 +108,7 @@ When improving layout or style, keep the diagram type and every node, participan
 ## Mistakes to Catch
 
 - A diagram that repeats the prose beside it, or carries a fact the prose lacks.
-- Drawing from memory instead of from the code, so a node names something that does not exist.
-- Reporting "valid" after only reading the syntax.
 - Rewriting a whole diagram to fix one parse error, or "improving" one by dropping nodes.
-- Colour as the only difference between two states.
 
 ## Deep references
 

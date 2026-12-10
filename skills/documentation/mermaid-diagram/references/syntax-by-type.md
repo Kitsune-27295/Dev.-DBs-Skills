@@ -105,4 +105,4 @@ flowchart TD
 
 ## 8. Size limits
 
-Stock Mermaid and its CLI default to a text size of 50,000 characters and 500 edges; the official editor extension sets 90,000 characters and 1,000 edges as its own defaults, and its markdown preview falls back to 50,000 when the setting is absent. The viewer reports an oversized diagram with errors like "Maximum text size in diagram exceeded" or "Edge limit exceeded". Stay under them unless the renderer configuration raises them. Past about 30 nodes split by domain into subgraphs or several diagrams; do not ship a hairball. The portable profile in `SKILL.md` is stricter (12 nodes).
+Stock Mermaid and its CLI default to a text size of 50,000 characters and 500 edges; the official editor extension sets 90,000 characters and 1,000 edges as its own defaults, and its markdown preview falls back to 50,000 when the setting is absent. The viewer reports an oversized diagram with errors like "Maximum text size in diagram exceeded" or "Edge limit exceeded". Stay under them unless the renderer configuration raises them. Node limits per profile: `SKILL.md` step 2.

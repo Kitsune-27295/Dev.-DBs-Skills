@@ -10,7 +10,7 @@ Read in steps 4 and 6 of `SKILL.md`: when a diagram is built from code, a schema
 
 ## 1. Recipes by source
 
-Read the actual files first, then map. Every node must trace to a file, a config key or a documented fact.
+Read the actual files first, then map.
 
 | Request | Read | Draw |
 |---|---|---|
@@ -23,7 +23,7 @@ Read the actual files first, then map. Every node must trace to a file, a config
 | Dependencies | lockfiles, manifests | a left-to-right flowchart of direct dependencies; mark risky or outdated ones |
 | Ownership | owners file, history | a flowchart grouping paths by owner |
 
-Mark an inference in a `%%` comment. If a source is missing, say so instead of filling the gap. Grep every table, route, module and job name before keeping it.
+Grep every table, route, module and job name before keeping it.
 
 ## 2. Validation ladder
 
@@ -37,7 +37,7 @@ Run the strongest available check and report which one ran.
    - brackets, quotes and `subgraph`, `alt`, `loop` blocks are balanced and closed;
    - labels with special characters are quoted; no HTML; no id named `end`;
    - arrow syntax fits the type (`-->` in a flowchart, `->>` in a sequence);
-   - no label starts with a number and a period;
+   - no label starts with a number and a period (see the gotcha in `SKILL.md`);
    - every inventoried entity and relationship appears;
    - within the size limit of the profile.
 
@@ -45,13 +45,11 @@ For an HTML page, the fence alone draws nothing: load the Mermaid script and ren
 
 ## 3. Repair loop
 
-Reproduce the parser error, fix the smallest cause, validate again, repeat. The usual suspects: an unquoted label, the reserved `end`, an arrow that does not fit the type, an unbalanced block, frontmatter not first, a beta keyword the renderer does not know, a label read as a Markdown list. A viewer may also report "No diagram type detected" (the first keyword is wrong or frontmatter is not first) or a size or edge limit (see the size limits in the syntax reference). Stop after three attempts.
+Reproduce the parser error, fix the smallest cause, validate again, repeat. The usual suspects: an unquoted label, the reserved `end`, an arrow that does not fit the type, an unbalanced block, frontmatter not first, a beta keyword the renderer does not know. A viewer may also report "No diagram type detected" (the first keyword is wrong or frontmatter is not first) or a size or edge limit (see the size limits in the syntax reference). Stop after three attempts.
 
 ## 4. Two-pass improvement
 
-Improve in two independent passes with disjoint toolsets (layout never touches class, style or theme; styling never touches structure) and review each against the preservation rules in `SKILL.md`. The official extension asks a model for exactly these two variants and forbids the other pass's tools in each:
+Two techniques, applied as separate passes under the rules of `SKILL.md` step 7:
 
 - **Layout:** group related nodes in named subgraphs, use semantic shapes for databases, decisions and terminals, set the direction deliberately, and use a layout engine for dense graphs only where it is available.
 - **Styling:** keep the same flat structure and add class roles or theme variables by domain.
-
-After each pass, compare node and edge counts with the original; they must match.

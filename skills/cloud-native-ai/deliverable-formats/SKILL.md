@@ -7,7 +7,7 @@ description: "Routes a request for a finished deliverable (editable doc, slide d
 
 One idea: **choose the producer by what the host actually has, in this order: a native artifact type, a host document skill, then an open-source fallback; and inspect the rendered result before you hand it over.**
 
-> **Scope boundary:** prose quality: `technical-writing`, `unslop`. A running app or bot UI: `make-bot-ui`. Skill authoring: `skill-creation-workflow`. Evaluating an AI feature: `ai-evals`.
+> **Scope boundary:** prose quality: `technical-writing`, `unslop`. A running app or bot UI: `make-bot-ui`. Skill authoring: `skill-creation-workflow`. Evaluating an AI feature: `ai-evals`. A small diagram inside a doc, spec or README: `mermaid-diagram`.
 
 ## 1. Name the deliverable
 
