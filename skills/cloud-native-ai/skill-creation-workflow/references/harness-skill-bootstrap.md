@@ -1,5 +1,15 @@
 # Bootstrapping the smallest skill from an existing workflow, and forward-testing it
 
+## Contents
+- 1. The job
+- 2. Workflow
+- 3. Pattern extraction from a source chain
+- 4. Minimum shape and when to grow it
+- 5. Canonical folder versus wrapper or mirror
+- 6. Forward test (a fresh model runs the new skill)
+- 7. Validation gates, in order
+- 8. Simplicity test (finish with this)
+
 Read when you turn an existing repository, workflow, evaluation corpus or analysis chain into a skill (the "extract" direction, as opposed to writing one from a blank page), when one skill must live in both a canonical folder and a host-specific wrapper folder, or when you run a fresh model over a just-written skill as a smoke test (a forward test). The general creation procedure, admission gate, trigger evals and validation are owned by `SKILL.md` and its references; this file adds only the extraction patterns, the ownership rule for wrapper folders and the forward-test discipline. The idea set comes from a third-party skill of the same name, restated here in new words (provenance: [sources-userlevel-fold.md](sources-userlevel-fold.md)); the vendor CLI it uses was not run or re-verified.
 
 ## 1. The job
