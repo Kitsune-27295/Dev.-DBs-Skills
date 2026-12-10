@@ -1,5 +1,14 @@
 # Route work through `/poteto-mode`
 
+## Contents
+- What happens to your prompt
+- Say the goal, not the ceremony
+- What goes in a prompt
+- Follow up short
+- Switch tasks with "new task"
+- Give parallel work its own machine
+- Leave it running
+
 `/poteto-mode` is the front door. You give it a goal, it matches one of twenty-two playbooks, copies that playbook's steps into the todo list, and calls the other skills as the steps need them. In this page you learn what a good prompt looks like, and how little of one you actually need.
 
 ![A dispatcher pulls a switch lever to route robots on rail handcars toward lit gates, under a /poteto-mode departure board listing BUG FIX, FEATURE, and INVESTIGATION.](./images/router.jpg)
@@ -25,7 +34,7 @@ flowchart TD
     J --> K
 ```
 
-The diagram shows the common routes. There are also playbooks for hillclimbing a metric, diagnosing runtime symptoms and captured traces, prototypes, visual parity, authoring and evaluating skills, autonomous runs, opening a PR, babysitting a PR or stack to merge-ready, shipping a verified stack, running a PR queue or a stack on autopilot, session pickup, pausing safely, multi-phase plans, and worktree cleanup. The [playbook directory](../../../../../workflow-mattpocock/poteto-mode/playbooks/) has the full set.
+The diagram shows the common routes. There are also playbooks for hillclimbing a metric, diagnosing runtime symptoms and captured traces, prototypes, visual parity, authoring and evaluating skills, autonomous runs, opening a PR, babysitting a PR or stack to merge-ready, shipping a verified stack, running a PR queue or a stack on autopilot, session pickup, pausing safely, multi-phase plans, and worktree cleanup. The playbook directory has the full set.
 
 ## Say the goal, not the ceremony
 
@@ -64,9 +73,9 @@ For a noisy report, such as a long thread or a vague bug, make the restatement t
 /poteto-mode read this thread. restate the underlying issue in your own words, in plain english. don't change any code yet.
 ```
 
-A misreading shows up in the restatement, before any code exists. Correct it there, and it costs you one message instead of one wrong fix. For the restatement alone, with no playbook, run [`/in-your-own-words`](../../../../../workflow-mattpocock/in-your-own-words/SKILL.md). It restates what the agent thinks your goals are and what problem you're trying to solve.
+A misreading shows up in the restatement, before any code exists. Correct it there, and it costs you one message instead of one wrong fix. For the restatement alone, with no playbook, run `/in-your-own-words`. It restates what the agent thinks your goals are and what problem you're trying to solve.
 
-When you're unsure whether a prompt is aimed right, run [`/sharpen`](../../../../../workflow-mattpocock/sharpen/SKILL.md) on it before you send it:
+When you're unsure whether a prompt is aimed right, run `/sharpen` on it before you send it:
 
 ```text
 /sharpen write a migration guide for the v2 config format.
@@ -74,7 +83,7 @@ When you're unsure whether a prompt is aimed right, run [`/sharpen`](../../../..
 
 The agent says what a top professional would do that you didn't ask for, the rawest material they would start from, the methods and tools they would use, and what other than you or the agent would show the result is right. Then it rewrites your prompt to ask for exactly that, deeper but not bigger. The rewrite asks the agent to prototype any choice an experiment can settle and to recommend an option from what it observed, and it leaves product and preference choices to you. It doesn't do the task. Read the rewrite, then send it, for example with `/poteto-mode`.
 
-When you can't name what you're after, run [`/reframe`](../../../../../workflow-mattpocock/reframe/SKILL.md) on your own description and files first:
+When you can't name what you're after, run `/reframe` on your own description and files first:
 
 ```text
 /reframe the settings page saves some fields right away and others only on submit, and people lose edits.
@@ -120,7 +129,7 @@ When the work has to stay local, ask for a worktree up front:
 /poteto-mode new task. branch off <base> in a fresh worktree, then port the parser change there.
 ```
 
-Each task in its own branch and worktree means no agent stomps another's files. Worktrees cost disk and machine resources, so a laptop runs only a handful at once. The [Opening a PR playbook](../../../../../workflow-mattpocock/poteto-mode/playbooks/opening-a-pr.md) already works from a worktree for code changes, so mostly you only say this when a specific base or location matters.
+Each task in its own branch and worktree means no agent stomps another's files. Worktrees cost disk and machine resources, so a laptop runs only a handful at once. The Opening a PR playbook already works from a worktree for code changes, so mostly you only say this when a specific base or location matters.
 
 Worktrees accumulate. When disk gets tight, ask:
 
@@ -128,7 +137,7 @@ Worktrees accumulate. When disk gets tight, ask:
 /poteto-mode what's eating my disk? prune the worktrees that are safe to prune.
 ```
 
-The [Worktree cleanup playbook](../../../../../workflow-mattpocock/poteto-mode/playbooks/worktree-cleanup.md) classifies every worktree by merge state, uncommitted work, and which chats still touch it. It deletes only what that evidence clears and pauses for your call on anything holding uncommitted work.
+The Worktree cleanup playbook classifies every worktree by merge state, uncommitted work, and which chats still touch it. It deletes only what that evidence clears and pauses for your call on anything holding uncommitted work.
 
 ## Leave it running
 
@@ -138,10 +147,10 @@ When you step away, say what done means and go:
 /poteto-mode im stepping away. keep going until the migration check reports zero old callers. log your decisions.
 ```
 
-Work you'll review later routes through [`/figure-it-out`](../../../../../workflow-mattpocock/figure-it-out/SKILL.md), which designs the run's phases and keeps a [`/show-me-your-work`](../../../../../workflow-mattpocock/show-me-your-work/SKILL.md) decision log. [Run work while you sleep](./07-overnight.md) covers the full overnight contract.
+Work you'll review later routes through `/figure-it-out`, which designs the run's phases and keeps a `/show-me-your-work` decision log. [Run work while you sleep](./07-overnight.md) covers the full overnight contract.
 
 **Pitfall:** don't enumerate skills in your prompt ("use /architect, then /arena, then /interrogate..."). The playbook already sequences them, and a hand-written sequence usually reorders or drops steps the playbook would have kept. Name a skill only when you want to override a specific choice.
 
-Read [`poteto-mode`](../../../../../workflow-mattpocock/poteto-mode/SKILL.md) itself for the full routing rules.
+Read `poteto-mode` itself for the full routing rules.
 
 Next: [Understand the code](./03-understand.md).

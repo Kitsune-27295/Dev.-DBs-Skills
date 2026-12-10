@@ -1,5 +1,14 @@
 # Reviewing a skill as an execution contract
 
+## Contents
+- 1. Workflow
+- 2. Ownership map (template)
+- 3. Audit checklist
+- 4. Ten design lenses (recommend one only when it fits the failure)
+- 5. Finding severity and report shape
+- 6. Inspection commands (starting points; adapt)
+- 7. Using the result
+
 Read when asked to review, audit or tighten an existing skill or prompt chain (trigger quality, workflow clarity, duplicated instructions, who owns which template, unreadable output, missing validation) or to decide whether a skill should be edited at all. It gives the trace-and-ownership method, an audit checklist, ten design lenses and a finding format. Admission questions and the short contract table are in [skill-admission-and-baseline-first.md](skill-admission-and-baseline-first.md); overlap between skills is [redundancy-review.md](redundancy-review.md); a whole-pack verdict run is [stocktake-and-learned-skills.md](stocktake-and-learned-skills.md). Spec numbers live only in [skill-spec-and-authoring-rules.md](skill-spec-and-authoring-rules.md). Ideas are restated from a third-party skill (provenance: [sources-userlevel-fold.md](sources-userlevel-fold.md)); the examples are original.
 
 Review the skill as something an agent will **execute**, not as prose: how it enters, what it loads, what it delegates, what artifacts it produces and how it proves them. Report the smallest changes that improve that chain.

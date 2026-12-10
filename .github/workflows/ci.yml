@@ -19,5 +19,9 @@ jobs:
         run: python check_skills.py --redundancy skills
       - name: Strict YAML front matter
         run: python skills/cloud-native-ai/skill-creation-workflow/scripts/check_frontmatter_strict.py skills
+      - name: Skill lint (selftest, then strict)
+        run: |
+          python skills/cloud-native-ai/skill-creation-workflow/scripts/check_skill_lint.py --selftest
+          python skills/cloud-native-ai/skill-creation-workflow/scripts/check_skill_lint.py --strict skills
       - name: MCP server and installer tests
         run: node --test test/*.test.mjs

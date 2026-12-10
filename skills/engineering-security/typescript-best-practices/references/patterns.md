@@ -1,5 +1,21 @@
 # TypeScript patterns
 
+## Contents
+- Branded types
+- Discriminated unions
+- Constructive modeling
+- Simplest total type
+- `unknown` over `any`
+- Schemas before hand-rolled guards
+- No `as` casts
+- Narrowing hierarchy
+- Type guards
+- Exhaustiveness
+- `satisfies` over `as`
+- Boundary validation
+- Schema-derived types
+- Object args
+
 Code examples for each rule in `SKILL.md`. The underlying principles are language-agnostic. See the **type-system-discipline** and **boundary-discipline** principle skills.
 
 ## Branded types

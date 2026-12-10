@@ -1,5 +1,26 @@
 # Recipes and pitfalls
 
+## Contents
+- Understand an unfamiliar subsystem
+- Restate a noisy report before touching code
+- Sharpen a prompt before you send it
+- Prototype before you pick
+- Turn a settled design into a plan
+- Get a second opinion on a design
+- Check independent slices in parallel
+- Review a branch skeptically
+- Fix a bug through a failing test
+- Repro and fix a report with proof
+- Prove a property tests rarely reach
+- Vet a number before you post it
+- Stop correcting the same mistake
+- Ask how without starting the work
+- Keep a run honest while you're away
+- Redirect a drifting run
+- Get the reply in plain words
+- Catch up on a chat you left running
+- The pitfalls
+
 Prompts worth copying, then the mistakes everyone makes once. Swap in your own paths and finish conditions. The recipes are deliberately informal. That's how they get typed in practice, and the skills read intent fine.
 
 ![She tastes a finished dish while robots cook from a recipe box, with pinned cards reading /how, /tdd, and /loop above the counter.](./images/recipes.jpg)
@@ -148,7 +169,7 @@ You rarely need more words. You need the right name, and [the principles page](.
 /bro
 ```
 
-That's the whole prompt. [`/bro`](../../../../../workflow-mattpocock/bro/SKILL.md) restates the last message like one human talking to another, no jargon, shorter. Use it when a reply is technically thorough and you still don't know what it said.
+That's the whole prompt. `/bro` restates the last message like one human talking to another, no jargon, shorter. Use it when a reply is technically thorough and you still don't know what it said.
 
 ## Catch up on a chat you left running
 
@@ -156,9 +177,9 @@ That's the whole prompt. [`/bro`](../../../../../workflow-mattpocock/bro/SKILL.m
 /ketchup
 ```
 
-[`/ketchup`](../../../../../cloud-native-ai/ketchup/SKILL.md) tells you in plain words what changed since your last message, then lists each call waiting on you with its pick, evidence, and risk. It changes nothing while it reports.
+`/ketchup` tells you in plain words what changed since your last message, then lists each call waiting on you with its pick, evidence, and risk. It changes nothing while it reports.
 
-To watch the catch-up instead, run [`/ketchup-video`](../../../../../cloud-native-ai/ketchup-video/SKILL.md). It shows what happened in a short subtitled video of slides, and lists the calls waiting on you as text under it.
+To watch the catch-up instead, run `/ketchup-video`. It shows what happened in a short subtitled video of slides, and lists the calls waiting on you as text under it.
 
 ## The pitfalls
 
@@ -175,7 +196,7 @@ To watch the catch-up instead, run [`/ketchup-video`](../../../../../cloud-nativ
 - **Accepting every review comment.** Bots and humans both file real catches and noise in one list. `/interrogate` keeps only the findings a rerun proves and lists what it dropped and why, and you can override either way.
 - **Treating `auto` as a model slug.** `auto` and `inherit-parent` mean "omit the model field so the subagent inherits the parent chat model." [Setup](./01-setup.md) covers the roles.
 - **Reporting success off a green build.** A build proves it compiles. Ask for the real command, flow, stored value, or profile, and expect the evidence in the reply.
-- **Writing a `SKILL.md` freehand.** Route it through the [Authoring or modifying a skill playbook](../../../../../workflow-mattpocock/poteto-mode/playbooks/authoring-a-skill.md) so validation and review happen.
+- **Writing a `SKILL.md` freehand.** Route it through the Authoring or modifying a skill playbook so validation and review happen.
 
 That's the guide. If you skipped ahead, go back to [setup](./01-setup.md) and run one real task. The habits stick from use, not from reading.
 

@@ -13,7 +13,7 @@ Codes:
   E02 name contains a reserved word (`anthropic`, `claude`)
   W01 a relative link leaves the skill folder (`../other-skill/...`): an operative dependency is "call the Skill tool
       with <name>", and a shared document lives in the skill that owns it
-  W02 the skill dispatches a subagent but never says "fresh context" (a harness may fork the parent conversation)
+  W02 the skill spawns or launches a subagent but never says "fresh context" (a harness may fork the parent conversation)
   W03 a reference file over 100 lines has no contents list in its first 15 lines (a partial preview misses the rest)
   W04 a user-reachable dependency written as a bare `/name` slash mention in a step (ambiguous; name the Skill tool)
 This is a pre-filter for the common cases; a finding is a question for the author, not a verdict.
@@ -29,6 +29,7 @@ import tempfile
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 TAG = re.compile(r"</?[A-Za-z][\w-]*[^<>]*>")
 RESERVED = ("anthropic", "claude")
+DISPATCH = re.compile(r"\b(Spawn|Launch|Dispatch|Fan[- ]?out|Delegate)\b[^.\n]{0,80}\b(sub-?agents?|workers?|runners?)\b")
 SLASH = re.compile(r"(?<![\w/.:`-])/[a-z][a-z0-9]+(?:-[a-z0-9]+)+(?![\w/.-])")
 
 
@@ -79,7 +80,7 @@ def lint(skill_md: pathlib.Path) -> list[tuple[pathlib.Path, int, str, str]]:
             if "contents" not in head and "table of contents" not in head:
                 out.append((md, 1, "WARN", f"W03 {len(lines)} lines and no contents list in the first 15"))
     whole = "\n".join(p.read_text(encoding="utf-8") for p in docs)
-    if re.search(r"sub-?agent", text, re.I) and not re.search(r"fresh[- ]context", whole, re.I):
+    if DISPATCH.search(text) and not re.search(r"fresh[- ](context|sub-?agent)", whole, re.I):
         out.append((skill_md, 1, "WARN", "W02 dispatches a subagent but never says to start it with a fresh context window"))
     return out
 

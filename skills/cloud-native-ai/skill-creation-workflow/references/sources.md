@@ -1,5 +1,16 @@
 # Sources — Skill Creation Workflow
 
+## Contents
+- Re-verification and new official pages, 2026-12-03 (verbatim)
+- Re-verification, 2026-12-01 (specification, best-practices, optimizing-descriptions and evaluating-skills pages: matched)
+- Origin A: skill-creation-workflow (checked 2026-11-27)
+- Origin B: agent-skills-context-engineering, spec / admission / runtime half (re-fetched with WebFetch 2026-11-27; Firecrawl had no credits)
+- ECC merge deltas (2026-12-01, ticket 79)
+- Origin: mattpocock/skills `productivity/writing-for-agents` (merged 2026-12-02)
+- Wave 2: frontmatter, library upkeep, distribution, activation (added 2026-12-02)
+- Later sources (2026-12-02)
+- Reference repositories re-read, 2026-12-10
+
 One file, one section per origin. Retrieved dates are the dates the pages were really fetched.
 
 ## Re-verification and new official pages, 2026-12-03 (verbatim)

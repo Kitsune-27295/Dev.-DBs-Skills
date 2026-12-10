@@ -1,5 +1,17 @@
 # Evidence: how this skill compares with the tools it was derived from
 
+## Contents
+- What was run
+- File localization ("where is X implemented")
+- Structural ("which files import module X")
+- Cost and speed
+- Measured with an agent (see retrieval-and-budget.md)
+- Where it is lower or unproven
+- Optional syntax trees: is installing tree-sitter worth it?
+- Derivation and credit
+- Concept to feature to test (traceability)
+- Honest verdict
+
 Read before claiming that this skill matches, beats or replaces graphify, codegraph or Smart Connections, and before changing retrieval. Every number below was measured on 2026-12-09 on one Windows machine, one run unless a range is shown. Questions and gold files were written from file listings and AST scans, not from any tool's output.
 
 ## What was run
