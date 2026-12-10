@@ -134,3 +134,7 @@ Both were pack-original skills removed in the 60-skill consolidation and are res
 - The fundamentals audit lives as references of `interrogate` (`fundamentals-audit-method.md`, `project-foundations-checklist.md`, `common-failure-scenarios.md`, `fundamentals-sources.md`, `fundamentals-trigger-evals.md`); the `interrogate` SKILL.md is untouched.
 
 Their sources (a course handout and video, the Impeccable project under Apache-2.0, Kleppmann's essay) were restated in the pack's own words; provenance is in the two `sources` files.
+
+## 14. 2026-12-10 restored skill: `database-diagnostics`
+
+`engineering-security/database-diagnostics` merges the three engine skills (`postgres-diagnostics`, `sql-server-diagnostics`, `sqlite-diagnostics`) removed in the 60-skill consolidation, restored from the pack's own history (commit `337776b`). The shared rules are stated once in `SKILL.md`; each engine keeps one guide and its scripts. The per-version script copies were dropped where they differed only by a comment header (only the differing files remain under `pg16/`, `pg18/` and `sql2025/`; `sql2019` needs no folder). The scripts were written from official vendor documentation and the author's own material; third-party tools (First Responder Kit, Ola Hallengren, a third-party skill collection) were read for ideas only and no text was copied. Provenance is in each engine's `sources.md`.

@@ -73,6 +73,7 @@ PACK = (
     "sqlite-diagnostics",
     # databases
     "database-audit",
+    "database-diagnostics",
     "write-integrity-fix",
     # documentation
     "arc42-api-contracts-architecture",
