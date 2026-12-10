@@ -121,3 +121,7 @@ Ideas from [cloudflare/security-audit-skill](https://github.com/cloudflare/secur
 - `skills/cloud-native-ai/skill-creation-workflow/references/skill-effect-measurement-harness.md`.
 
 The authors' cost and detection figures are theirs and are not verified here.
+
+## 12. 2026-12-10 pack-original skill: `mermaid-diagram`
+
+`documentation/mermaid-diagram` was synthesized from three of the repository owner's own skills, with the owner's consent, and checked against the upstream method: the official [Mermaid Chart VS Code extension](https://github.com/Mermaid-Chart/vscode-mermaid-chart) v2.8.4 (MIT License, Copyright (c) 2023 Mermaid Chart; `LICENSE` read on 2026-12-10). Ideas and syntax facts are restated in this pack's own words; nothing of the extension is bundled and its account-bound features are not replicated. Project-specific content of the owner's sources was left out. Details, verification and limits: `skills/documentation/mermaid-diagram/references/sources.md`.
