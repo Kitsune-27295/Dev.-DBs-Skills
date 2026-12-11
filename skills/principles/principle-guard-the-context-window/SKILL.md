@@ -8,4 +8,4 @@ description: "Apply when context is filling up: large outputs, long files, repea
 **Why:** Context overflow degrades reasoning quality, creates compression artifacts, and halts progress.
 
 **Pattern:**
-- **Size phases and cap scope.** Limit files per phase, set turn budgets, account for mechanism costs. Read [references/context-harness-and-rag.md](references/context-harness-and-rag.md) for prefix-cache safety, tool-definition economy, cross-session memory, and agentic RAG/flow patterns.
+- **Size phases and cap scope.** Limit files per phase, set turn budgets, account for mechanism costs.

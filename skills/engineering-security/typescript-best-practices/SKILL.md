@@ -1,6 +1,6 @@
 ---
 name: typescript-best-practices
-description: "TypeScript best practices. Use when reading or editing any .ts or .tsx file."
+description: "TypeScript best practices, plus deep-module package boundaries enforced with dependency-cruiser (entry-point imports only, tests through entry points, no cycles). Use when reading or editing any .ts or .tsx file, or when setting up import boundaries for TypeScript packages."
 ---
 
 # TypeScript best practices

@@ -1,6 +1,6 @@
 ---
 name: reflect
-description: "Mine the active transcript for durable learnings and route each to a concrete edit on an existing skill. Use when the user says reflect."
+description: "Mine the active transcript for durable learnings and route each to a concrete edit on an existing skill, plus an environment retrospective (navigation pointers, missing or unwired checks, coding standards for the reviewer, instruction-file bloat, tool economy, information access). Use when the user says reflect, asks for a retro or retrospective of a session, or asks how to make the next agent run go better."
 ---
 
 # Reflect

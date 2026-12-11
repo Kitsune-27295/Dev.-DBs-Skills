@@ -64,8 +64,6 @@ One document, one mode. Don't mix modes. Split and link instead.
 ## Voice and repo specifics
 
 - Apply the **unslop** skill to every doc this skill touches. That skill owns the slop-pattern catalog: AI vocabulary, filler, hedging, formatting tells.
-- **Drafting workflow (explore vs exploit):** Gather raw material in `fragments` without an outline first; then `shape` paragraph-by-paragraph or sequence `beats` introducing every prerequisite concept before leaning on it.
-- **Library docs target (`perfect-docs`):** Enforce one home per fact, learning-graph ordering, code snippets verified against source/exports, 100% public export coverage, and redirects for moved URLs.
-- PR descriptions and commit messages are writing too. Every layer except Diátaxis applies to them. A PR body is a briefing backed by verification artifacts (`create-verification-skill`, `statechart`) that a reviewer can read in under a minute. Do not paste swarm logs, SHA lists, or metric tables. Link them.
+- PR descriptions and commit messages are writing too. Every layer except Diátaxis applies to them. A PR body is a briefing that a reviewer can read in under a minute. Do not paste swarm logs, SHA lists, or metric tables. Link them.
 - Product UI strings are not documentation. Use your product's copy guidelines for those.
 - Indent code snippets with tabs. Write real paths. Make every count or tree claim true at the commit that lands it, and include the command that regenerates it.

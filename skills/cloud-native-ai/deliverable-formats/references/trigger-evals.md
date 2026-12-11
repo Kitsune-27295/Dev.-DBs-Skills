@@ -26,3 +26,13 @@ Sanity run after vendoring nine upstream skills, 2026-12-10 (one simulated route
 **Admission:** native artifact types, host skills and the vendored document skills already cover most production; this skill passes only as a router with a fallback and inspection rules (the overlap is high, and it should stay small). Three should-trigger phrases and near misses exist above.
 
 **Output eval** (one prompt, fresh context per arm: a 6-slide board deck and a one-page dashboard from a CSV in a terminal agent with no document tool). Both arms planned a render-and-inspect step, stated the export format and refused to invent comparisons (dropped). Only the skill arm: named the chosen producer and why in one line, required a source for every number ("not measured", never zero) and said the dashboard is a static snapshot. Defect found: the skill arm chose the fallback library instead of the vendored `pptx` skill because step 2 mixed the platform's pre-built skills (absent in Claude Code) with this pack's vendored ones; step 2 was reworded. Token cost (subagent totals): 67.1k with the skill against 56.3k without, about 11k more. Single prompt, single run per arm, no blind judge: smoke test only.
+
+## Trigger eval, 2026-12-11 (description updated after the foundation restore)
+
+Method: simulated router, 3 independent runs (fresh context, model haiku), roster of all 77 descriptions, prompts in plain user language, each scored against its expected owner; a neighbour-owned prompt is the boundary pair.
+
+| Prompt | Expected | Result |
+|---|---|---|
+| Build me a slide deck presenting our Q3 roadmap to the board. | `deliverable-formats` | 3/3 (re-run after adding the questionnaire Not-for) |
+
+Limits: one model tier (haiku) only; a simulated router, not the host's real selection; in the first round two runs answered with a skill outside the roster (a locally installed skill of the eval machine), so the re-run told the router to answer only from the roster.

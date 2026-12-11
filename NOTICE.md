@@ -1,6 +1,6 @@
 # Notice: where these skills come from
 
-This repository distributes **self-contained engineering skills** across several categories. The current catalog (v5.0) is founded on all 60 skills from `cursor/plugins/pstack` (MIT) plus `agent-rules-authoring`, `skill-creation-workflow` and the pack-original `knowledge-map`, with ideas and guardrails synthesized from `dietrichgebert/ponytail` (MIT), `mattpocock/skills` (MIT), Lauren Tan / SpaceXSI (`O_zcc6Xl12g`), and the mined prior `main` (`a13b0d2`) catalog documented in sections 1–6 and 8 below:
+This repository distributes **self-contained engineering skills** across several categories. The current catalog (v5.1) is founded on all 60 skills from `cursor/plugins/pstack` (MIT) plus `agent-rules-authoring`, `skill-creation-workflow` and the pack-original `knowledge-map`, with ideas and guardrails synthesized from `dietrichgebert/ponytail` (MIT), `mattpocock/skills` (MIT), Lauren Tan / SpaceXSI (`O_zcc6Xl12g`), and the mined prior `main` (`a13b0d2`) catalog documented in sections 1–6 and 8 below:
 
 ## 1. Software Architecture, Design Principles & Documentation Skills (65 skills)
 
@@ -79,7 +79,7 @@ Ledger: every one of the 6,409 file paths of the five repos was accounted for (r
 - **Foundation (60 skills, intact):** All 60 skills from [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack) (MIT License) across `pillars`, `architecture`, `principles`, `cloud-native-ai`, `documentation`, `workflow-mattpocock`, and `engineering-security`.
 - **Companion harness skills (+2 skills):** `agent-rules-authoring` and `skill-creation-workflow` (under `cloud-native-ai/`), kept alongside the 60 `pstack` skills for AGENTS.md/CLAUDE.md authoring and strict frontmatter/packaging validation.
 - **Sequential absorption & `a13b0d2` mining:**
-  - `dietrichgebert/ponytail` (MIT): laziness-first sizing, shortcut debt ledger, and deletion discipline integrated into `principle-do-not-overcomplicate`, `principle-prefer-simple-solutions`, `correct`, and `poteto-mode`.
+  - `dietrichgebert/ponytail` (MIT): laziness-first sizing, shortcut debt ledger, and deletion discipline integrated into `principle-laziness-protocol`, `principle-subtract-before-you-add`, `no-comments`, `interrogate`, `correct`, and `poteto-mode` (see section 15 for the current per-skill map).
   - `mattpocock/skills` (MIT): spec-driven interrogation, tracer-bullet vertical slicing, seam-oriented TDD, and fresh-context review integrated into `interrogate`, `sharpen`, `tdd`, `architect`, and `benchmark-checklist`.
   - Lauren Tan / SpaceXSI (`https://www.youtube.com/watch?v=O_zcc6Xl12g`): deliberate agent-workflow modes and verification-first discipline integrated into `poteto-mode`, `create-verification-skill`, and `principle-guard-the-context-window`.
   - Prior `main` (`a13b0d2`) mined audit & database rules (`fundamentals-audit`, `database-audit`, SQL/PostgreSQL/SQLite diagnostics, and ECC clean-room patterns): integrated into `interrogate`, `principle-model-the-domain`, `principle-make-operations-idempotent`, `architect`, `correct`, `poteto-help`, `setup-pstack`, `principle-guard-the-context-window`, `why`, and `benchmark-checklist`.
@@ -138,3 +138,36 @@ Their sources (a course handout and video, the Impeccable project under Apache-2
 ## 14. 2026-12-10 restored skill: `database-diagnostics`
 
 `engineering-security/database-diagnostics` merges the three engine skills (`postgres-diagnostics`, `sql-server-diagnostics`, `sqlite-diagnostics`) removed in the 60-skill consolidation, restored from the pack's own history (commit `337776b`). The shared rules are stated once in `SKILL.md`; each engine keeps one guide and its scripts. The per-version script copies were dropped where they differed only by a comment header (only the differing files remain under `pg16/`, `pg18/` and `sql2025/`; `sql2019` needs no folder). The scripts were written from official vendor documentation and the author's own material; third-party tools (First Responder Kit, Ola Hallengren, a third-party skill collection) were read for ideas only and no text was copied. Provenance is in each engine's `sources.md`.
+
+## 15. 2026-12-11 foundation restored intact; per-skill map of the absorbed repositories
+
+The 60 `pstack` skills keep the upstream `SKILL.md` text (`cursor/plugins` main). The only differences are the pack's own `description` line and mechanical link changes the category layout needs: a link to another skill becomes its name in backticks, and `../../docs/...` becomes `references/docs/...`. Everything the pack had written into those bodies moved to a pack-added `references/pack-synthesis.md` in the same skill, so nothing was lost and the core text is again the upstream one. Sections 3 and 6 describe earlier catalogs; the map below is the current home of every upstream skill of the absorbed repositories. Ideas restated in this pack's own words; MIT licences confirmed in each repository's `LICENSE`.
+
+| Upstream skill | Current home |
+|---|---|
+| mattpocock `diagnosing-bugs` | `why` (`references/diagnosing-bugs.md`) |
+| mattpocock `to-spec`, `to-tickets`, `triage`, `wayfinder`, `implement`, `implement-spec`, `setup-matt-pocock-skills`, `prototype`, `handoff`, `claude-handoff` | `poteto-mode` (`references/spec-to-ticket-flow.md`) |
+| mattpocock `codebase-design`, `improve-codebase-architecture` | `architect` (`references/deep-modules-and-architecture-review.md`) |
+| mattpocock `domain-modeling`, `grill-with-docs` | `principle-model-the-domain` (`references/pack-synthesis.md`) |
+| mattpocock `grilling`, `grill-me`, `loop-me`, `to-questionnaire` | `sharpen` (`references/pack-synthesis.md`) |
+| mattpocock `retro` | `reflect` (`references/pack-synthesis.md`) |
+| mattpocock `wait-what` | `bro` (`references/pack-synthesis.md`) |
+| mattpocock `wizard` | `setup-pstack` (`references/pack-synthesis.md`) |
+| mattpocock `setup-ts-deep-modules` | `typescript-best-practices` (`references/pack-synthesis.md`) |
+| mattpocock `git-guardrails-claude-code`, `setup-pre-commit` | `correct` (`references/pack-synthesis.md`) |
+| mattpocock `tdd`, `teach` | `tdd`, `teach` (pstack skills of the same name; pack additions in `tdd/references/pack-synthesis.md`) |
+| mattpocock `software-factory` | `principle-foundational-thinking` (`references/pack-synthesis.md`) |
+| mattpocock `chief-of-staff` | `poteto-mode` (`references/pack-synthesis.md`) |
+| mattpocock `writing-fragments`, `writing-shape`, `writing-beats`, `perfect-docs` | `technical-writing` (`references/pack-synthesis.md`) |
+| mattpocock `writing-for-agents` | `skill-creation-workflow` (`references/writing-for-agents-pointers-and-pruning.md`) |
+| mattpocock `code-review` | `interrogate` (`references/pack-synthesis.md`, two-axis review) |
+| mattpocock `pr` | `technical-writing` (pstack: PR descriptions and commit messages) |
+| mattpocock `research` | `why` (`references/deep-web-research-and-arc42.md`) |
+| mattpocock `ask-matt`, `scaffold-exercises`, `migrate-to-shoehorn` | not adopted: a persona router and tools specific to the author's own courses and library |
+| ponytail `ponytail` | `principle-laziness-protocol` (`references/pack-synthesis.md`) |
+| ponytail `ponytail-review` | `interrogate` (`references/pack-synthesis.md`, six review axes) |
+| ponytail `ponytail-audit` | `interrogate` (`references/repo-quality-audit.md`) |
+| ponytail `ponytail-debt` | `no-comments` (`references/pack-synthesis.md`) |
+| ponytail `ponytail-gain` | `principle-subtract-before-you-add` (`references/pack-synthesis.md`) |
+| ponytail `ponytail-help` | not adopted: a router for the ponytail skills; `poteto-help` routes this pack |
+| cloudflare `security-audit` | `interrogate` references (section 11); vendoring the full upstream skill is an open option, not taken |
