@@ -10,6 +10,10 @@ Pack additions on top of the pstack `technical-writing` foundation; `SKILL.md` k
 
 - One home per fact, pages ordered as a learning graph, every snippet checked against the real exports, every public export documented, and a redirect for every moved URL.
 
+## Co-authoring with the user (anthropics/skills doc-coauthoring; ideas only, own words)
+
+When the facts for a substantial document live in the user's head: gather context, build section by section, then test with a no-context reader. Read `references/doc-coauthoring-workflow.md`. Trigger and output evals for this addition: `references/trigger-evals.md`.
+
 ## Verification artifacts in PRs
 
 A PR body can cite verification artifacts (`create-verification-skill`, `statechart`) instead of describing the proof in prose.

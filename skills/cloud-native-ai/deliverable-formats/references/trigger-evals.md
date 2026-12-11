@@ -21,6 +21,8 @@ Simulated router, not a host: a haiku-class model saw only the 65 name+descripti
 
 Sanity run after vendoring nine upstream skills, 2026-12-10 (one simulated router run over 74 skills, 10 prompts, not a host): deck went to `pptx`, Word to `docx`, PDF form to `pdf`, spreadsheet to `xlsx`, landing page to `frontend-design`, staggered web animation to `gsap-core`, the eval prompt to `ai-evals`; the dashboard, the animated explainer and the "which skill for a mockup, a deck or a video" prompts stayed with `deliverable-formats`. Single run, so treat it as a collision check only.
 
+Sanity run after vendoring `canvas-design`, 2026-12-11 (simulated router, haiku-class, 78 skills, 3 shuffled runs, 7 prompts in plain user language): an artistic A3 poster as PNG and a minimalist art piece as PDF went to `canvas-design` in 3 of 3 runs each; merging PDFs went to `pdf`, a distinctive landing page to `frontend-design`, a sequence diagram to `mermaid-diagram`, and a 10-slide deck with no file format named to `deliverable-formats`, all 3 of 3; `canvas-design` fired on none of the near misses. Not a host run.
+
 ## Admission and output eval, 2026-12-10 (skill-creation-workflow steps 2 and 8)
 
 **Admission:** native artifact types, host skills and the vendored document skills already cover most production; this skill passes only as a router with a fallback and inspection rules (the overlap is high, and it should stay small). Three should-trigger phrases and near misses exist above.

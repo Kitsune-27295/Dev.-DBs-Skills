@@ -44,6 +44,7 @@ PACK = (
     "xlsx",
     "pdf",
     "frontend-design",
+    "canvas-design",
     "theme-factory",
     "gsap-core",
     "gsap-timeline",

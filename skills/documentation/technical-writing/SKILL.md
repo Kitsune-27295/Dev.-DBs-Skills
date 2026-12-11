@@ -1,6 +1,6 @@
 ---
 name: technical-writing
-description: "Layered technical-writing and library-docs standard: Diátaxis 4 forms, Google developer style, STE, Global English, explore/exploit drafting (`fragments -> beats -> shape`), and `perfect-docs` invariants (one home per fact, learning-graph concept ordering, code-verified examples, 100% export coverage, URL redirects). Not for removing AI prose tells (`unslop`). Use when writing or auditing docs, readmes, PRs, or articles."
+description: "Layered technical-writing and library-docs standard: Diátaxis 4 forms, Google developer style, STE, Global English, explore/exploit drafting (`fragments -> beats -> shape`), and `perfect-docs` invariants (one home per fact, learning-graph concept ordering, code-verified examples, 100% export coverage, URL redirects). Not for removing AI prose tells (`unslop`). Use when writing or auditing docs, readmes, PRs, or articles, or when co-authoring a spec, proposal, RFC or decision doc with a user whose context is in their head (guided context gathering, section-by-section drafting, a no-context reader test)."
 ---
 
 # Technical writing
