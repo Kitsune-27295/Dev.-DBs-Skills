@@ -33,3 +33,16 @@ A synthetic 6-file Flask and Postgres repo with ten planted defects (client-set 
 | The assumed load stated up front | partly | yes |
 
 The reference improves the report's shape and actionability, not detection, on a repo this small. Limits: one repo, one model, graded by the change's author.
+
+## Third round, 2026-12-11: "code review" added to the description
+
+3 haiku runs, roster-only answers, after the local `ponytail-*` skills were retired from the eval machine.
+
+| Prompt | Expected | Result |
+|---|---|---|
+| Do a code review of my last commit. | `interrogate` | 3/3 |
+| Review this PR diff and try to break it before I merge. | `interrogate` | 3/3 |
+| Before I touch this small diff, what else could it break outside itself? (boundary) | `blast-radius` | 3/3 |
+| Audit this whole repo for bugs, security holes and what will break under load. I am not reviewing a diff, I just inherited it. | `interrogate` | 3/3 (was 0/3 on haiku while the local skill was installed) |
+
+`search_skills` (keyword search, not the router): "security audit" and "code review" now rank `interrogate` first, pinned by `test/mcp-server.test.mjs`. Limit: substring matching still lets short words such as "pr" or "this" add noise, so a sentence-shaped query like "review this pr" ranks principle skills first.
