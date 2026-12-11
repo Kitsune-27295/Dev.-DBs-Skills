@@ -11,3 +11,25 @@ Method: simulated router, 3 independent runs (fresh context, model haiku), roste
 | Remove the workaround comments from this file before review and turn them into checks. (boundary) | `no-comments` | 3/3 |
 
 Limits: one model tier (haiku) only; a simulated router, not the host's real selection; in the first round two runs answered with a skill outside the roster (a locally installed skill of the eval machine), so the re-run told the router to answer only from the roster.
+
+## Second round, 2026-12-11: two model tiers
+
+Same method, 21 prompts (the 18 above plus a slide deck, a PR review and a branded-ID boundary), roster-only answers, 3 runs on haiku and 3 on sonnet.
+
+| Prompt | Expected | Result |
+|---|---|---|
+| Audit this whole repo for bugs, security holes and what will break under load. I am not reviewing a diff, I just inherited it. | `interrogate` | sonnet 3/3; haiku 0/3, all three named `ponytail-audit`, a local user skill installed on the eval machine and outside the roster (retired from that machine the same day) |
+| Review this PR diff and try to break it before I merge. | `interrogate` | 3/3 haiku, 3/3 sonnet |
+
+## Output eval, 2026-12-11 (`references/repo-quality-audit.md`)
+
+A synthetic 6-file Flask and Postgres repo with ten planted defects (client-set price, live key in source, coupon race, IDOR, N+1 listing, per-process dedupe, dead helper, no real tests, writes never committed, crash on a missing order). Model sonnet, fresh context per arm, read-only. Both arms found all ten, so detection assertions were dropped.
+
+| Assertion | Without | With |
+|---|---|---|
+| Findings numbered across groups so the user can say "fix 2 and 5" | no | yes |
+| Each finding states what happens if it is skipped | no | yes |
+| A verdict naming what to fix first | no | yes |
+| The assumed load stated up front | partly | yes |
+
+The reference improves the report's shape and actionability, not detection, on a repo this small. Limits: one repo, one model, graded by the change's author.

@@ -1,6 +1,6 @@
 ---
 name: principle-model-the-domain
-description: "Model domain language, bounded contexts, GLOSSARY.md / GLOSSARY-MAP.md, ADRs, and invalid-state-proof data structures. Not for single-module interface depth (`architect`) or database audits (exposure, backups, cost, constraints, migrations, slow queries: `database-audit`). Use when modeling stateful domains or naming domain concepts."
+description: "Apply when writing stateful logic, or when code branches a lot, keeps several booleans or flags in sync, grows an if/else chain per feature, or repeats a shape assumption across files: encode the domain in a state machine, typed model, registry or discriminated union, with a canonical vocabulary (GLOSSARY.md or GLOSSARY-MAP.md) and ADRs. Not for single-module interface depth (`architect`), type-level mechanics such as branding or parsing at boundaries (`principle-type-system-discipline`), or database audits (exposure, backups, cost, constraints, migrations, slow queries: `database-audit`). Use when modeling stateful domains, replacing boolean parameters or flag soup, or naming domain concepts."
 ---
 
 # Model the Domain

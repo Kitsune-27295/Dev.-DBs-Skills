@@ -10,3 +10,9 @@ Method: simulated router, 3 independent runs (fresh context, model haiku), roste
 | Turn what you learned in this task into edits to the skill you used. | `reflect` | 3/3 |
 
 Limits: one model tier (haiku) only; a simulated router, not the host's real selection; in the first round two runs answered with a skill outside the roster (a locally installed skill of the eval machine), so the re-run told the router to answer only from the roster.
+
+## Second round, 2026-12-11: two model tiers
+
+Same method, 21 prompts (the 18 above plus a slide deck, a PR review and a branded-ID boundary), roster-only answers, 3 runs on haiku and 3 on sonnet.
+
+Every prompt owned by this skill or used as its boundary pair routed as expected in 3/3 haiku and 3/3 sonnet runs.
