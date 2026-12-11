@@ -46,3 +46,5 @@ The reference improves the report's shape and actionability, not detection, on a
 | Audit this whole repo for bugs, security holes and what will break under load. I am not reviewing a diff, I just inherited it. | `interrogate` | 3/3 (was 0/3 on haiku while the local skill was installed) |
 
 `search_skills` (keyword search, not the router): "security audit" and "code review" now rank `interrogate` first, pinned by `test/mcp-server.test.mjs`. Limit: substring matching still lets short words such as "pr" or "this" add noise, so a sentence-shaped query like "review this pr" ranks principle skills first.
+
+Resolved later the same day: `search_skills` now drops filler words (this, my, the, ...) and matches terms of three letters or fewer as whole words, so "review this pr" ranks `interrogate` first (pinned by `test/mcp-server.test.mjs`).
