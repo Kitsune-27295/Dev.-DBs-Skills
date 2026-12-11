@@ -44,3 +44,15 @@ Same method, 21 prompts (the 18 above plus a slide deck, a PR review and a brand
 | Prompt | Expected | Result |
 |---|---|---|
 | Build me a slide deck presenting our Q3 roadmap to the board. | `deliverable-formats` | 3/3 haiku; sonnet 0/3, all three named the vendored `pptx`, which also claims decks: an accepted overlap with a vendored skill that cannot be edited |
+
+## Third round, 2026-12-11: owner of format-less decks stated in the description
+
+The vendored `pptx` description claims every "deck", "slides" or "presentation" and cannot be edited, so sonnet sent a format-less deck there (0/3). The description now says this skill owns deck, presentation, document and spreadsheet requests that name no file format and hands a named `.pptx`, `.docx`, `.xlsx` or `.pdf` file to the vendored skill. 3 sonnet and 3 haiku runs, roster-only answers.
+
+| Prompt | Expected | Result |
+|---|---|---|
+| Build me a slide deck presenting our Q3 roadmap to the board. | `deliverable-formats` | 6/6 (sonnet was 0/3) |
+| Put together a short presentation explaining our new onboarding flow. | `deliverable-formats` | 6/6 |
+| Make a one-page dashboard from this sales CSV. | `deliverable-formats` | 6/6 |
+| Edit the speaker notes in quarterly-review.pptx and fix the typos on slide 4. (boundary) | `pptx` | 6/6 |
+| Extract all the text and tables from contract.pdf. (boundary) | `pdf` | 6/6 |

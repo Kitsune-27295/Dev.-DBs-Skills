@@ -142,11 +142,29 @@ export function loadCatalog(packRoot) {
 /**
  * Search skills by keyword across name, description, and body content.
  */
+// Filler words carry no topic; dropping them stops sentence-shaped queries from matching everything.
+const STOP_WORDS = new Set(
+  "a an and are as at be by can do for from help how i in is it me my of on or our please should the this to us we what when where which who why with you your".split(" "),
+);
+
+function escapeRegExp(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+// Terms of three letters or fewer ("pr", "tdd", "sql") match whole words only; longer ones also match as a substring.
+function termMatcher(term) {
+  if (term.length > 3) return (text) => text.includes(term);
+  const re = new RegExp(`(^|[^a-z0-9])${escapeRegExp(term)}([^a-z0-9]|$)`);
+  return (text) => re.test(text);
+}
+
 export function searchSkills(packRoot, query, limit = 15) {
-  const terms = String(query || "")
+  const words = String(query || "")
     .toLowerCase()
     .split(/\s+/)
     .filter(Boolean);
+  const meaningful = words.filter((w) => !STOP_WORDS.has(w));
+  const terms = meaningful.length > 0 ? meaningful : words;
   const catalog = loadCatalog(packRoot);
   if (terms.length === 0) return catalog.slice(0, limit);
 
@@ -163,11 +181,12 @@ export function searchSkills(packRoot, query, limit = 15) {
 
     let score = 0;
     for (const term of terms) {
+      const matches = termMatcher(term);
       if (nameLower === term) score += 25;
-      else if (nameLower.includes(term)) score += 10;
-      if (descLower.includes(term)) score += 5;
-      if (bodyLower.includes(term)) score += 2;
-      else if (refsLower.includes(term)) score += 1;
+      else if (matches(nameLower)) score += 10;
+      if (matches(descLower)) score += 5;
+      if (matches(bodyLower)) score += 2;
+      else if (matches(refsLower)) score += 1;
     }
     // A description that states the whole multi-word query as a phrase is a stronger signal than one shared name word.
     if (terms.length > 1 && descLower.includes(terms.join(" "))) score += 15;
@@ -485,7 +504,7 @@ const TOOL_DEFINITIONS = [
     inputSchema: {
       type: "object",
       properties: {
-        query: { type: "string", description: "Search keywords (e.g. 'hexagonal', 'cqrs', 'webhook idempotency', 'postgres locks', 'tdd')." },
+        query: { type: "string", description: "Search keywords (e.g. 'hexagonal', 'security audit', 'webhook idempotency', 'postgres locks', 'tdd')." },
         limit: { type: "integer", minimum: 1, maximum: 1000, default: 10, description: "Maximum number of matching skills to return." },
       },
       required: ["query"],
@@ -498,7 +517,7 @@ const TOOL_DEFINITIONS = [
     inputSchema: {
       type: "object",
       properties: {
-        name: { type: "string", description: "Exact skill folder name (e.g. 'hexagonal-architecture', 'to-spec', 'security-audit')." },
+        name: { type: "string", description: "Exact skill folder name (e.g. 'architect', 'interrogate', 'database-audit')." },
         include_references: { type: "boolean", default: false, description: "When true, inline all bundled files (references, templates, scripts) in addition to SKILL.md." },
       },
       required: ["name"],

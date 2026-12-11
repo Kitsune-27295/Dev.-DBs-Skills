@@ -51,6 +51,13 @@ test("MCP initialize, tools/list, resources/list, and prompts/list expose every 
     "check_installed_skills",
   ]);
 
+  // Every skill name a tool description offers as an example must exist, or agents copying it get an error.
+  const listed = new Set((await handle({ jsonrpc: "2.0", id: 20, method: "tools/call", params: { name: "list_skills", arguments: {} } })).result.structuredContent.skills.map((s) => s.name));
+  const getSkill = toolsRes.result.tools.find((t) => t.name === "get_skill");
+  const examples = [...getSkill.inputSchema.properties.name.description.matchAll(/'([a-z0-9-]+)'/g)].map((m) => m[1]);
+  assert.ok(examples.length > 0);
+  for (const name of examples) assert.ok(listed.has(name), `get_skill example '${name}' is not a skill`);
+
   const listCall = await handle({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "list_skills", arguments: {} } });
   assert.equal(listCall.result.structuredContent.count, SKILL_COUNT);
 
@@ -81,6 +88,15 @@ test("MCP skill consumption tools, resources, prompts, and traversal protection"
     params: { name: "search_skills", arguments: { query: "security audit", limit: 3 } },
   });
   assert.equal(phraseRes.result.structuredContent.matches[0].name, "interrogate");
+
+  // Filler words add no signal, and a short term such as "pr" must match a whole word, not "practice".
+  const sentenceRes = await handle({
+    jsonrpc: "2.0",
+    id: 102,
+    method: "tools/call",
+    params: { name: "search_skills", arguments: { query: "review this pr", limit: 3 } },
+  });
+  assert.equal(sentenceRes.result.structuredContent.matches[0].name, "interrogate");
 
   const getRes = await handle({
     jsonrpc: "2.0",
