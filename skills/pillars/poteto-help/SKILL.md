@@ -161,4 +161,4 @@ For a run that drifts, [`references/prompting.md`](references/prompting.md) has 
 
 ## Reply
 
-Lead with the answer. Give at most one example prompt in a code block, adapted from [`references/recipes.md`](references/recipes.md) when one fits, then the link to that file. Keep it short unless the user asked for the whole map. For start-of-task skill orchestration, size classes, MCP Apps, and Obsidian CLI pointers, read [references/orchestration-and-routing.md](references/orchestration-and-routing.md).
+Lead with the answer. Give at most one example prompt in a code block, adapted from [`references/recipes.md`](references/recipes.md) when one fits, then the link to that file. Keep it short unless the user asked for the whole map.

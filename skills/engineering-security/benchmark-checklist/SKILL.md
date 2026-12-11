@@ -5,7 +5,7 @@ description: "Vet a perf measurement (limiter, tuning, limits, errors, repeatabi
 
 # Benchmark checklist
 
-Use this when you produce a performance number: a PR's before and after, a regression claim, a hillclimb harness, or a library or config choice. Answer each question with evidence from a run, not a guess about the code. For end-to-end application performance triage (Core Web Vitals, USE method, Amdahl's law, N+1/index/payload/bundle order), pair with `principle-model-the-domain` (DB query/index audit) and `correct` (CI perf budget gates).
+Use this when you produce a performance number: a PR's before and after, a regression claim, a hillclimb harness, or a library or config choice. Answer each question with evidence from a run, not a guess about the code.
 
 For a quick ballpark the user asked for, one run is enough. Still check questions 4 and 7, and say that it is one run. Skip the rest unless that run looks wrong. A choice between options is never a ballpark.
 

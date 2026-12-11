@@ -1,11 +1,11 @@
 ---
 name: setup-pstack
-description: "Configure which models pstack uses per role, complexity levels 0-4, subagent model routing, 4 KB always-on budget, and fallback policy. Use when configuring pstack models, choosing subagent tiers/efforts, or managing reasoning budgets."
+description: "Configure which models pstack uses per role, complexity levels 0-4, subagent model routing, 4 KB always-on budget, and fallback policy; bootstrap the repo's issue tracker, triage labels and glossary folders; and write an interactive setup wizard for steps only a human can do (credentials, CI secrets, dashboards). Use when configuring pstack models, choosing subagent tiers/efforts, managing reasoning budgets, setting up a new repo for agents, or scripting manual provisioning steps."
 ---
 
 # Setup pstack
 
-Write `~/.cursor/rules/pstack-models.mdc`, an always-applied rule that sets pstack's model per role. See [references/model-effort-routing.md](references/model-effort-routing.md) for complexity levels 0-4, subagent tier selection, and fallback rules.
+Write `~/.cursor/rules/pstack-models.mdc`, an always-applied rule that sets pstack's model per role.
 
 ## Steps
 

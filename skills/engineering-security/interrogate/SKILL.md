@@ -1,6 +1,6 @@
 ---
 name: interrogate
-description: "Adversarial diff and PR review, plus read-only fundamentals audit (`AUDIT.md`, pre-run safety, fix run order: integration tests -> client trust -> write integrity -> layered refactor), five-class SaaS security audit, threat modeling, CVE triage, and supply-chain vetting. Not for pre-edit blast radius (`blast-radius`). Use when reviewing PRs/diffs, running a fundamentals or security audit, or stress-testing a design."
+description: "Adversarial diff and PR review (including a two-axis standards and spec review), a one-shot whole-repo quality audit, plus read-only fundamentals audit (`AUDIT.md`, pre-run safety, fix run order: integration tests -> client trust -> write integrity -> layered refactor), five-class SaaS security audit (tenant isolation, browser-only permissions, IDOR, exposed keys, XSS), threat modeling, CVE triage, and supply-chain vetting. Not for pre-edit blast radius (`blast-radius`). Use when reviewing PRs/diffs, auditing a whole codebase, running a fundamentals or security audit, or stress-testing a design."
 ---
 
 # Interrogate
@@ -9,7 +9,7 @@ Adversaries try to break a change or a design. A finding survives only when a ru
 
 ## Frame
 
-The scope is what the user names. Otherwise it is the branch diff from its merge base with the base branch, through the working tree. State the intent with the **in-your-own-words** skill, from the user's message, the commits, and the PR description. Ask the user when the intent is unclear. Check the 6 Ponytail axes first: (1) logic & edge cases, (2) safety & trust boundaries, (3) real load & concurrency, (4) risky code tested, (5) speed/N+1, (6) dead/speculative bloat.
+The scope is what the user names. Otherwise it is the branch diff from its merge base with the base branch, through the working tree. State the intent with the **in-your-own-words** skill, from the user's message, the commits, and the PR description. Ask the user when the intent is unclear.
 
 ## Fan out
 
@@ -28,7 +28,3 @@ Skip arena Phases C, D, and E. Adversaries find different failures, so the verdi
 - **Intent**: the restatement.
 - **Findings**: for each verified finding, the command, its output, how it breaks the intent, and the adversaries that found it. Say "no verified findings" when none survive.
 - **Dropped**: for each adversary, the count of dropped findings and why.
-
-## Deep references
-
-- [references/fundamentals-and-security-audit.md](references/fundamentals-and-security-audit.md): consolidated read-only 5-pillar fundamentals audit, 14 project shipping checks, 5-class SaaS security audit, STRIDE threat modeling, and dependency supply-chain vetting. Read when auditing an app pre-launch or triaging security risks.

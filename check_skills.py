@@ -5,10 +5,12 @@
     python check_skills.py --write-manifest         # maintainers: rewrite MANIFEST.sha256 from skills/
     python check_skills.py --write-readme           # maintainers: rewrite the README catalog table from skills/
     python check_skills.py --redundancy [folder]    # repeated paragraphs across skills (first pass of the redundancy review)
+    python check_skills.py --write-foundation-lock  # maintainers: re-pin FOUNDATION.sha256 after a deliberate pstack upstream sync
 
 Skill folders are found one or two levels deep, so both the pack layout (`skills/<category>/<name>/`) and a flat
 installed folder (`<name>/`) work; a skill name must be unique across categories. When the folder is this pack's own
-`skills/`, every category folder must also be listed in `.claude-plugin/marketplace.json` and `MANIFEST.sha256` must match the files on disk.
+`skills/`, every category folder must also be listed in `.claude-plugin/marketplace.json`, `MANIFEST.sha256` must match the files on disk,
+and every pstack foundation `SKILL.md` body must match `FOUNDATION.sha256`.
 For every `<folder>/SKILL.md` it checks: front matter present, `name` equal to the folder name and a valid name,
 a non-empty `description` (at most 1024 characters), for this pack's own skills at most 500 lines, every relative Markdown link resolving inside the skill folder,
 and every mention of another skill of this pack (in backticks) naming a skill that is installed. Exit code 1 on error.
@@ -29,6 +31,7 @@ PACK = (
     "clean-architecture",
     "codebase-design",
     "defensive-domain-modeling",
+    "knowledge-map",
     "event-driven-architecture",
     "microservices-architecture",
     "monolith-architecture",
@@ -226,6 +229,46 @@ def manifest_problems(root: pathlib.Path) -> list[str]:
     return problems
 
 
+FOUNDATION_LOCK = PACK_DIR / "FOUNDATION.sha256"
+
+
+def foundation_body_hash(skill_md: pathlib.Path) -> str:
+    """Hash of a SKILL.md body (after the front matter, LF endings): the description stays the pack's to tune."""
+    text = stored_bytes(skill_md.read_bytes()).decode("utf-8").lstrip("﻿")
+    parts = text.split("---", 2)
+    return hashlib.sha256((parts[2] if text.startswith("---") and len(parts) == 3 else text).encode("utf-8")).hexdigest()
+
+
+def write_foundation_lock() -> int:
+    """Re-pin the bodies of the skills already listed; run only after a deliberate sync with cursor/plugins pstack."""
+    folders = {p.name: p for p in skill_folders(PACK_DIR / "skills")[0]}
+    names = [line.split("  ", 1)[1] for line in FOUNDATION_LOCK.read_text(encoding="utf-8").splitlines() if "  " in line]
+    lines = [f"{foundation_body_hash(folders[n] / 'SKILL.md')}  {n}" for n in names]
+    FOUNDATION_LOCK.write_bytes(("\n".join(lines) + "\n").encode())
+    print(f"FOUNDATION.sha256: {len(lines)} foundation skill(s)")
+    return 0
+
+
+def foundation_problems(root: pathlib.Path) -> list[str]:
+    """For this pack's own skills/: each pstack foundation SKILL.md body must still match FOUNDATION.sha256."""
+    if root.resolve() != (PACK_DIR / "skills").resolve() or not FOUNDATION_LOCK.is_file():
+        return []
+    folders = {p.name: p for p in skill_folders(root)[0]}
+    problems = []
+    for line in FOUNDATION_LOCK.read_text(encoding="utf-8").splitlines():
+        if "  " not in line:
+            continue
+        digest, name = line.split("  ", 1)
+        if name not in folders:
+            problems.append(f"FOUNDATION.sha256: foundation skill `{name}` is missing")
+        elif foundation_body_hash(folders[name] / "SKILL.md") != digest:
+            problems.append(
+                f"{name}/SKILL.md: the pstack foundation body changed; put pack additions in "
+                f"{name}/references/pack-synthesis.md instead (re-pin with --write-foundation-lock only after an upstream sync)"
+            )
+    return problems
+
+
 REDUNDANCY_SKIP_FILES = {"sources.md", "trigger-evals.md", "UPSTREAM.md"}
 REDUNDANCY_MIN_CHARS = 180
 REDUNDANCY_REPORT = 0.55  # shingle overlap that is worth a reviewer's attention
@@ -352,7 +395,7 @@ def check(root: pathlib.Path) -> list[str]:
     skills, duplicates = skill_folders(root)
     if not skills:
         return [f"{root}: no skill folders (a folder with a SKILL.md) found"]
-    problems = [f"{name}: skill name used by more than one folder" for name in duplicates] + marketplace_problems(root) + readme_problems(root) + manifest_problems(root)
+    problems = [f"{name}: skill name used by more than one folder" for name in duplicates] + marketplace_problems(root) + readme_problems(root) + manifest_problems(root) + foundation_problems(root)
     installed = {p.name for p in skills}
     for folder in skills:
         text = (folder / "SKILL.md").read_text(encoding="utf-8")
@@ -398,6 +441,8 @@ def main(argv: list[str]) -> int:
         return write_manifest()
     if argv == ["--write-readme"]:
         return write_readme()
+    if argv == ["--write-foundation-lock"]:
+        return write_foundation_lock()
     if argv and argv[0] == "--redundancy":
         root = pathlib.Path(argv[1] if len(argv) > 1 else PACK_DIR / "skills").expanduser()
         failures, findings = redundancy(root)

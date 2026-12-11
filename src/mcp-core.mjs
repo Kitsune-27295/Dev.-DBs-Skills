@@ -155,6 +155,11 @@ export function searchSkills(packRoot, query, limit = 15) {
     const nameLower = skill.name.toLowerCase();
     const descLower = skill.description.toLowerCase();
     const bodyLower = fs.readFileSync(path.join(packRoot, skill.path, "SKILL.md"), "utf8").toLowerCase();
+    // Foundation SKILL.md bodies stay upstream text; pack additions live in references/, so index those too.
+    const refsLower = skill.files
+      .filter((f) => f.startsWith("references/") && f.endsWith(".md"))
+      .map((f) => fs.readFileSync(path.join(packRoot, skill.path, f), "utf8").toLowerCase())
+      .join("\n");
 
     let score = 0;
     for (const term of terms) {
@@ -162,6 +167,7 @@ export function searchSkills(packRoot, query, limit = 15) {
       else if (nameLower.includes(term)) score += 10;
       if (descLower.includes(term)) score += 5;
       if (bodyLower.includes(term)) score += 2;
+      else if (refsLower.includes(term)) score += 1;
     }
     if (score > 0) scored.push({ ...skill, score });
   }
