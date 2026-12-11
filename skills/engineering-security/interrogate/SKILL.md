@@ -1,6 +1,6 @@
 ---
 name: interrogate
-description: "Adversarial diff and PR review (including a two-axis standards and spec review), a one-shot whole-repo quality audit, plus read-only fundamentals audit (`AUDIT.md`, pre-run safety, fix run order: integration tests -> client trust -> write integrity -> layered refactor), five-class SaaS security audit (tenant isolation, browser-only permissions, IDOR, exposed keys, XSS), threat modeling, CVE triage, and supply-chain vetting. Not for pre-edit blast radius (`blast-radius`). Use when reviewing PRs/diffs, auditing a whole codebase, running a fundamentals or security audit, or stress-testing a design."
+description: "Adversarial code review of a diff or PR (including a two-axis standards and spec review), a one-shot whole-repo quality audit, plus read-only fundamentals audit (`AUDIT.md`, pre-run safety, fix run order: integration tests -> client trust -> write integrity -> layered refactor), five-class SaaS security audit (tenant isolation, browser-only permissions, IDOR, exposed keys, XSS), threat modeling, CVE triage, and supply-chain vetting. Not for pre-edit blast radius (`blast-radius`). Use when asked for a code review, reviewing PRs/diffs, auditing a whole codebase, running a fundamentals or security audit, or stress-testing a design."
 ---
 
 # Interrogate

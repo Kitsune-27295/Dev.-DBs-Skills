@@ -73,6 +73,15 @@ test("MCP skill consumption tools, resources, prompts, and traversal protection"
   });
   assert.equal(searchRes.result.structuredContent.matches[0].name, "architect");
 
+  // A multi-word query that a description states as a phrase must outrank a skill whose name only shares one word.
+  const phraseRes = await handle({
+    jsonrpc: "2.0",
+    id: 101,
+    method: "tools/call",
+    params: { name: "search_skills", arguments: { query: "security audit", limit: 3 } },
+  });
+  assert.equal(phraseRes.result.structuredContent.matches[0].name, "interrogate");
+
   const getRes = await handle({
     jsonrpc: "2.0",
     id: 11,

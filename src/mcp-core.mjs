@@ -169,6 +169,8 @@ export function searchSkills(packRoot, query, limit = 15) {
       if (bodyLower.includes(term)) score += 2;
       else if (refsLower.includes(term)) score += 1;
     }
+    // A description that states the whole multi-word query as a phrase is a stronger signal than one shared name word.
+    if (terms.length > 1 && descLower.includes(terms.join(" "))) score += 15;
     if (score > 0) scored.push({ ...skill, score });
   }
 
