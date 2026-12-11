@@ -24,3 +24,9 @@ One realistic prompt (an intermittent double charge in a Node, Postgres and Stri
 | Stops and asks for an artifact when no loop is possible | no | yes |
 
 The baseline alone grouped real incidents by the time gap between the two charges to tell causes apart; that triage idea is not in the reference. Limits: one prompt, one model, graded by the author of the change.
+
+## Second round, 2026-12-11: two model tiers
+
+Same method, 21 prompts (the 18 above plus a slide deck, a PR review and a branded-ID boundary), roster-only answers, 3 runs on haiku and 3 on sonnet.
+
+Every prompt owned by this skill or used as its boundary pair routed as expected in 3/3 haiku and 3/3 sonnet runs.

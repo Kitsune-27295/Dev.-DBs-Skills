@@ -1,6 +1,6 @@
 ---
 name: principle-type-system-discipline
-description: "Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, exhaust variants, derive from authoritative schemas. Use when invoking principle-type-system-discipline."
+description: "Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, exhaust variants, derive from authoritative schemas. Not for reshaping logic that branches a lot or keeps boolean flags in sync into a domain model (`principle-model-the-domain`). Use when invoking principle-type-system-discipline, choosing types for a signature, or parsing untyped input."
 ---
 
 # Type System Discipline

@@ -11,6 +11,7 @@ Read when the task is a security audit of a codebase, a security review of one c
 - 6. Reviewing a whole codebase
 - 7. Delegation rules
 - 8. Cautions
+- 9. Severity anchors, run profiles, repeat runs and fixes
 
 ## 1. Choose the workflow
 
@@ -83,3 +84,23 @@ An owner-written file (keep it short) with stable ids that are never renumbered:
 - Validators prove format and ledger consistency, not truth; independent verifiers are the same model family and may share blind spots.
 - A generated threat-model draft nobody read must not be treated as owner intent; a Not-wanted line can silence real findings.
 - The method assumes orchestration tooling (planners, gates, merge scripts) that a skill alone does not provide; without it, do a diff review or a single-reader unit review and say what was not covered.
+
+## 9. Severity anchors, run profiles, repeat runs and fixes
+
+**Severity is for confirmed findings only.** A record still waiting on validation is a blocked, source-grounded hypothesis, not a low-confidence vulnerability, and carries no severity; overall severity never exceeds the impact actually demonstrated. Anchors:
+
+- **critical:** an unauthenticated actor gets code execution, the whole data store, or takeover of arbitrary accounts.
+- **high:** an explicit security control is fully defeated with real consequences (authentication bypass, cross-tenant read or write, stored script running for other users, authenticated code execution, an unauthenticated remote stop of a shared service).
+- **medium:** a real boundary violation with a small blast radius, uncommon preconditions or a narrow set of resources.
+- **low:** non-secret internals disclosed, or an effect that needs sustained effort for little gain.
+- **informational:** confirmed but minimal, mostly useful as a step inside a larger finding.
+
+**Run profiles.** Pick one from the request, or propose one from size and stakes, and state it in the report: `quick` (coarse units, one hunter wave and one final critic, one fresh verifier per candidate), `standard` (the default workflow) or `deep` (finer units per subsystem and lifecycle mode, critic waves until clean or converged, separate validation and final verification). A **scoped** run (named paths, one subsystem, one domain, or the diff between two refs) records everything else as out of scope, never as covered. A quick or scoped run presents itself as partial coverage. Profiles change breadth and redundancy, never the evidence bar.
+
+**Repeat runs.** Read compatible earlier ledgers and findings before planning. Carry an earlier confirmed finding only when its relevant source is unchanged, and still send it through current verification; changed source makes it a revalidation unit. Earlier deferred, blocked or unvalidated items become current work, and an earlier rejection suppresses only that unchanged claim, not its unit. An earlier quick or scoped run contributes only what it recorded, never an implied "the rest is fine". With no earlier ledger, say so; no single run exhausts a target.
+
+**Organization context.** Facts the code cannot show (which values the proxies set, which channels carry identity, how tokens and permissions work, how the organization rates defects in shared systems) can live in a context file in the repo, one `## Topic` section each with a `Signals:` line, and each reviewer gets only the topics its code matches. It is guidance like the threat model: the threat model wins where they disagree, and neither changes this method's rules or safety limits.
+
+**Fixes.** For each confirmed finding, name the invariant the code must enforce and the narrowest change that enforces it at the last trusted decision point, with a regression test; prefer that over generic hardening advice. The audit describes fixes and does not edit the target.
+
+Ideas from `cloudflare/security-audit-skill` (MIT License, Copyright (c) 2025-2026 Cloudflare, Inc.; commit `b76cf16`), restated in this pack's own words.

@@ -170,4 +170,4 @@ The 60 `pstack` skills keep the upstream `SKILL.md` text (`cursor/plugins` main)
 | ponytail `ponytail-debt` | `no-comments` (`references/pack-synthesis.md`) |
 | ponytail `ponytail-gain` | `principle-subtract-before-you-add` (`references/pack-synthesis.md`) |
 | ponytail `ponytail-help` | not adopted: a router for the ponytail skills; `poteto-help` routes this pack |
-| cloudflare `security-audit` | `interrogate` references (section 11); vendoring the full upstream skill is an open option, not taken |
+| cloudflare `security-audit` | `interrogate` references (section 11), with severity anchors, run profiles, repeat runs, organization context and fixes added on 2026-12-11 (`security-audit-method.md` section 9). Vendoring the full skill was considered and declined: it would duplicate the folded method in a second owner (about 78,000 words), and its scripts assume orchestration tooling (planners, gates, merge scripts) a skill alone does not provide (`security-audit-method.md` section 8) |
