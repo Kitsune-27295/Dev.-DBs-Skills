@@ -12,7 +12,7 @@ installed folder (`<name>/`) work; a skill name must be unique across categories
 `skills/`, every category folder must also be listed in `.claude-plugin/marketplace.json`, `MANIFEST.sha256` must match the files on disk,
 and every pstack foundation `SKILL.md` body must match `FOUNDATION.sha256`.
 For every `<folder>/SKILL.md` it checks: front matter present, `name` equal to the folder name and a valid name,
-a non-empty `description` (at most 1024 characters), for this pack's own skills at most 500 lines, every relative Markdown link resolving inside the skill folder,
+a non-empty `description` (at most 1024 characters; at most 1000 for this pack's own, non-vendored skills), for this pack's own skills at most 500 lines, every relative Markdown link resolving inside the skill folder,
 and every mention of another skill of this pack (in backticks) naming a skill that is installed. Exit code 1 on error.
 """
 
@@ -141,6 +141,7 @@ LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
 BACKTICK = re.compile(r"`([a-z0-9-]+)`")
 MAX_DESCRIPTION = 1024
 MAX_BODY_LINES = 500  # recommended limit; enforced for this pack's own skills only
+MAX_PACK_DESCRIPTION = 1000  # pack convention (AGENTS.md); not for vendored folders, whose upstream text stays unmodified
 
 
 def front_matter(text: str) -> dict[str, str] | None:
@@ -414,6 +415,12 @@ def check(root: pathlib.Path) -> list[str]:
             problems.append(f"{where}: empty description")
         elif len(description) > MAX_DESCRIPTION:
             problems.append(f"{where}: description is {len(description)} characters (limit {MAX_DESCRIPTION})")
+        elif (
+            root.resolve() == (PACK_DIR / "skills").resolve()
+            and not (folder / "UPSTREAM.md").exists()
+            and len(description) > MAX_PACK_DESCRIPTION
+        ):
+            problems.append(f"{where}: description is {len(description)} characters (pack limit {MAX_PACK_DESCRIPTION})")
         raw_desc = re.search(r"^description:[ \t]*(.*)$", text.lstrip("﻿").split("---", 2)[1], re.M)
         if raw_desc:
             raw = raw_desc.group(1).strip()
