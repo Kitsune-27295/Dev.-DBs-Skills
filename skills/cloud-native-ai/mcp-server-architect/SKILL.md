@@ -1,0 +1,49 @@
+---
+name: mcp-server-architect
+description: "Design, document, implement, containerize, and manage the full CRUD lifecycle of Model Context Protocol (MCP) servers across local stdio, remote Streamable HTTP, and hybrid Docker topologies aligned with the 2026-07-28 MCP specification. Not for general REST API design (use architect) or host skill packaging (use skill-creation-workflow). Use when building, auditing, containerizing, securing, or managing an MCP server fleet."
+---
+
+# MCP Server Architect
+
+One idea: **separate `Tools`, `Resources`, and `Prompts` strictly, enforce zero-trust defaults per transport (`stdio`, `Streamable HTTP`, Docker), and manage the server fleet with deterministic CRUD.**
+
+## 1. Protocol Primitives & Contract Standards
+
+- **Primitive Separation:** Use `Tools` for actions with side effects, `Resources` for read-only context, and `Prompts` for reusable workflows. Never map REST endpoints 1:1 to tools; bound exposed tool count to protect the agent's context window.
+- **Naming & Schemas:** Name tools in `snake_case` as `{service}_{action}_{resource}` with intent-driven descriptions and strict JSON Schemas.
+- **Behavior Annotations:** Declare `readOnlyHint`, `destructiveHint`, `idempotentHint`, and `openWorldHint` on every tool. Enforce pagination and response character limits.
+- **Domain Errors:** Return `isError: true` with actionable recovery instructions for the LLM rather than opaque protocol failures.
+
+## 2. Transport, Auth & Isolation by Topology
+
+| Topology | Transport | Security & Isolation |
+|---|---|---|
+| **Local** | `stdio` | Isolated subprocess, zero network exposure, secrets injected via local env vars only |
+| **Remote / Cloud** | `Streamable HTTP` (`/mcp`) | OAuth 2.1 with PKCE, audience/expiry token validation, per-user isolation, secret vaults |
+| **Hybrid** | Docker (`stdio` or HTTP) | Minimal non-root image, restricted volume mounts, env-gated toolsets, explicit `HEALTHCHECK` |
+
+```mermaid
+flowchart LR
+  H[MCP Host] --> C[MCP Client]
+  C -->|stdio / Streamable HTTP| S[MCP Server]
+  S -->|Least Privilege| A[APIs / Data]
+```
+
+## 3. Fleet CRUD Lifecycle
+
+1. **Create (Provision):** Register declaratively in `mcp.json` or `docker-compose.yml`, validate schemas, and assign minimum scopes.
+2. **Read (Observe):** Inspect `tools/list` and `resources/list`, test interactively with `@modelcontextprotocol/inspector`, and emit structured logs / OpenTelemetry traces.
+3. **Update (Version):** Pin image/package versions, rotate credentials/tokens periodically, and preserve backward-compatible input schemas.
+4. **Delete (Decommission):** Revoke OAuth/PAT tokens immediately, remove orphan containers/volumes, and clean client host configs.
+
+## 4. Required Documentation Deliverable
+
+For any new MCP server, produce Markdown documentation containing: Mermaid architecture diagram, `Tools`/`Resources`/`Prompts` catalog, permission/security matrix, installation guide (local, Docker, remote), and integration test plan. Flag any decision that depends on unstated user constraints.
+
+## Sources & References
+
+- Model Context Protocol Specification (2026-07-28): `https://modelcontextprotocol.io/specification/2026-07-28`
+- MCP Architecture: `https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture`
+- GitHub Remote MCP Security & Scalability: `https://blog.github.com/ai-and-ml/generative-ai/how-to-build-secure-and-scalable-remote-mcp-servers/`
+- Docker MCP Server Best Practices: `https://www.docker.com/blog/mcp-server-best-practices/`
+- Official MCP Repos & Beginner Guide: `https://github.com/modelcontextprotocol`, `https://github.com/microsoft/mcp-for-beginners`, `https://github.com/lirantal/awesome-mcp-best-practices`
