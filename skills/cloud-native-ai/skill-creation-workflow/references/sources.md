@@ -143,7 +143,7 @@ Claims not adopted: that git-history repetition shows a skill is worthwhile (onl
 
 - Source: [mattpocock/skills](https://github.com/mattpocock/skills), path `skills/productivity/writing-for-agents/` (`SKILL.md`, `SKILL-MECHANICS.md`); MIT License, Copyright (c) 2026 Matt Pocock; retrieved 2026-12-02 from an extracted copy of the repository.
 - Taken: context pointers, the two loads, information hierarchy and progressive disclosure, co-location, sprawl, completion criteria, when to split, leading words, negation, pruning (single source of truth, environment as cache, relevance, no-ops) and the skill mechanics (invocation choice, split by invocation, router skills), in `writing-for-agents-pointers-and-pruning.md`, near-verbatim and trimmed.
-- Not adopted: upstream's `disable-model-invocation` key as a recommendation for this pack's skills (named as a host-specific switch only); the instruction-file rules are not restated, they point to `skill-orchestrator` (placement, routing, layering). Upstream's `agents/openai.yaml` not taken.
+- Not adopted: upstream's `disable-model-invocation` key as a recommendation for this pack's skills (named as a host-specific switch only); the instruction-file rules are not restated, they point to `poteto-help` (placement, routing, layering). Upstream's `agents/openai.yaml` not taken.
 - Claims not adopted as fact: the variance and attention claims (premature completion, negation, leading words) are the upstream author's design reasoning, not measured here.
 
 ## Wave 2: frontmatter, library upkeep, distribution, activation (added 2026-12-02)

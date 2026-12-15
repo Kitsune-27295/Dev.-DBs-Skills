@@ -25,116 +25,92 @@ import re
 import sys
 
 PACK = (
-    # architecture
-    "architecture-decision-trees-tradeoffs",
-    "bff-pattern",
-    "clean-architecture",
-    "codebase-design",
-    "defensive-domain-modeling",
+    # architecture (4)
+    "architect",
+    "blast-radius",
+    "correct",
     "knowledge-map",
-    "event-driven-architecture",
-    "microservices-architecture",
-    "monolith-architecture",
-    "vertical-slice-architecture",
-    # cloud-native-ai
-    "agent-memory",
-    "mermaid-diagram",
-    "docx",
-    "pptx",
-    "xlsx",
-    "pdf",
-    "frontend-design",
-    "canvas-design",
-    "theme-factory",
-    "gsap-core",
-    "gsap-timeline",
-    "gsap-performance",
-    "ai-evals",
-    "deliverable-formats",
+    # cloud-native-ai (13)
     "agent-rules-authoring",
-    "agentic-rag-architecture",
-    "context-and-harness-engineering",
-    "deep-web-research",
-    "flow-engineering",
-    "mcp-apps",
-    "multi-agent-coordination",
+    "ai-evals",
+    "arena",
+    "deliverable-formats",
+    "ketchup",
+    "ketchup-video",
+    "make-bot-ui",
+    "mcp-server-architect",
+    "recall",
+    "reflect",
     "skill-creation-workflow",
-    "text-quality-gate",
-    "twelve-factor-cloud-native",
-    "zabbix-diagnostics",
-    # components
-    "api-design",
-    "authn-authz-guard",
-    "background-worker-job-scheduler",
-    "caching-strategies",
-    "feature-flag-toggle-engine",
-    "repository-unit-of-work",
-    "transactional-email-engineering",
-    "validator-input-parser",
-    # database-diagnostics
-    "postgres-diagnostics",
-    "sql-server-diagnostics",
-    "sqlite-diagnostics",
-    # databases
+    "swarm",
+    "unslop",
+    # documentation (13)
+    "canvas-design",
+    "docx",
+    "frontend-design",
+    "gsap-core",
+    "gsap-performance",
+    "gsap-timeline",
+    "mermaid-diagram",
+    "pdf",
+    "pptx",
+    "teach",
+    "technical-writing",
+    "theme-factory",
+    "xlsx",
+    # engineering-security (13)
+    "benchmark-checklist",
+    "create-formal-verification-skill",
+    "create-verification-skill",
     "database-audit",
     "database-diagnostics",
-    "write-integrity-fix",
-    # documentation
-    "arc42-api-contracts-architecture",
-    "diataxis-documentation-architecture",
-    "obsidian-vault-cli",
-    # engineering-security
-    "application-performance",
-    "artifact-clean-room-playbook",
-    "ci-test-reliability",
-    "clean-code-for-agents",
-    "dependency-supply-chain",
-    "diagnosing-bugs",
-    "frontend-design-craft",
-    "fundamentals-audit",
-    "git-commits-and-prs",
-    "integration-tests",
-    "layered-refactor",
-    "never-trust-the-client",
-    "ops-safety",
-    "playwright-qa-orchestrator",
-    "receiving-code-review",
-    "security-audit",
-    "verification-loop",
-    # pillars
-    "model-effort-routing",
-    "skill-orchestrator",
-    # principles
-    "error-handling-problem-details",
-    "kiss-yagni-aha",
-    "solid-principles",
-    "ssot-and-dry",
-    # workflow-mattpocock
-    "ask-matt",
-    "code-review",
-    "domain-modeling",
-    "git-guardrails-claude-code",
-    "grilling",
-    "handoff",
-    "implement",
-    "improve-codebase-architecture",
-    "migrate-to-shoehorn",
-    "prototype",
-    "retro",
-    "scaffold-exercises",
-    "setup-matt-pocock-skills",
-    "setup-pre-commit",
-    "setup-ts-deep-modules",
-    "software-factory",
+    "interrogate",
+    "maintain-formal-verification-skill",
+    "maintain-verification-skill",
+    "no-comments",
+    "no-prose",
+    "statechart",
     "tdd",
-    "teach",
-    "to-questionnaire",
-    "to-spec",
-    "to-tickets",
-    "triage",
-    "wait-what",
-    "wayfinder",
-    "wizard",
+    "typescript-best-practices",
+    # pillars (3)
+    "automate-me",
+    "poteto-help",
+    "setup-pstack",
+    # principles (24)
+    "principle-attack-the-premise",
+    "principle-boundary-discipline",
+    "principle-build-the-lever",
+    "principle-encode-lessons-in-structure",
+    "principle-exhaust-the-design-space",
+    "principle-experience-first",
+    "principle-explain-the-number",
+    "principle-fix-root-causes",
+    "principle-foundational-thinking",
+    "principle-guard-the-context-window",
+    "principle-laziness-protocol",
+    "principle-make-operations-idempotent",
+    "principle-migrate-callers-then-delete-legacy-apis",
+    "principle-minimize-reader-load",
+    "principle-model-the-domain",
+    "principle-never-block-on-the-human",
+    "principle-outcome-oriented-execution",
+    "principle-prove-it-works",
+    "principle-redesign-from-first-principles",
+    "principle-separate-before-serializing-shared-state",
+    "principle-sequence-verifiable-units",
+    "principle-subtract-before-you-add",
+    "principle-test-behavior-not-implementation",
+    "principle-type-system-discipline",
+    # workflow-mattpocock (9)
+    "bro",
+    "figure-it-out",
+    "how",
+    "in-your-own-words",
+    "poteto-mode",
+    "reframe",
+    "sharpen",
+    "show-me-your-work",
+    "why",
 )
 NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
@@ -156,7 +132,11 @@ def front_matter(text: str) -> dict[str, str] | None:
     for line in parts[1].splitlines():
         match = re.match(r"^([A-Za-z_][\w-]*):\s*(.*)$", line)
         if match:
-            fields[match.group(1)] = match.group(2).strip().strip("'\"")
+            val = match.group(1)
+            raw = match.group(2).strip()
+            if (raw.startswith('"') and raw.endswith('"')) or (raw.startswith("'") and raw.endswith("'")):
+                raw = raw[1:-1].replace('\\"', '"')
+            fields[val] = raw
     return fields
 
 
@@ -370,7 +350,8 @@ def readme_expected(root: pathlib.Path) -> list[str]:
         for skill in sorted(p for p in folder.iterdir() if p.is_dir() and (p / "SKILL.md").is_file()) if folder.is_dir() else []:
             text = (skill / "SKILL.md").read_text(encoding="utf-8")
             m = re.search(r'^description: "(.*)"$', text, re.M) or re.search(r"^description: (.*)$", text, re.M)
-            rows.append(f"| {len(rows) + 1} | {labels.get(category, category)} | [`{skill.name}`](skills/{category}/{skill.name}/SKILL.md) | {_readme_summary(m.group(1) if m else '')} |")
+            summary = (m.group(1).replace('\\"', '"') if m else "")
+            rows.append(f"| {len(rows) + 1} | {labels.get(category, category)} | [`{skill.name}`](skills/{category}/{skill.name}/SKILL.md) | {_readme_summary(summary)} |")
     return rows
 
 
@@ -432,11 +413,15 @@ def check(root: pathlib.Path) -> list[str]:
         body_lines = len(text.splitlines())
         if root.resolve() == (PACK_DIR / "skills").resolve() and body_lines > MAX_BODY_LINES:
             problems.append(f"{where}: {body_lines} lines (limit {MAX_BODY_LINES}); move detail to references/")
+        folder_resolved = folder.resolve()
         for md in [folder / "SKILL.md", *sorted(folder.rglob("*.md"))]:
             for target in LINK.findall(md.read_text(encoding="utf-8")):
                 if re.match(r"^[a-z][a-z0-9+.-]*:", target):
                     continue  # a URL
-                if not (md.parent / target).resolve().exists():
+                resolved = (md.parent / target).resolve()
+                if not resolved.is_relative_to(folder_resolved):
+                    problems.append(f"{folder.name}/{md.relative_to(folder).as_posix()}: link `{target}` escapes the skill folder")
+                elif not resolved.exists():
                     problems.append(f"{folder.name}/{md.relative_to(folder).as_posix()}: link `{target}` does not resolve")
         for mention in sorted(set(BACKTICK.findall(text)) & set(PACK) - {folder.name}):
             if mention not in installed:

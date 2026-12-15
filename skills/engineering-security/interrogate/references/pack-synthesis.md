@@ -20,3 +20,15 @@ Report the two axes under separate headings without merging or reranking them: c
 - [fundamentals-and-security-audit.md](fundamentals-and-security-audit.md): the read-only five-pillar fundamentals audit, the shipping checklist, the SaaS security audit and STRIDE. Read it to choose which audit method below to run.
 - [fundamentals-audit-method.md](fundamentals-audit-method.md), [security-audit-method.md](security-audit-method.md) and [security-attack-classes.md](security-attack-classes.md): the methods themselves.
 - [repo-quality-audit.md](repo-quality-audit.md): a one-shot quality audit of a folder, package or whole repo (bugs, risk, scale, missing tests, speed, lean), for when there is no diff to review.
+
+## Additional Guides
+- [`common-failure-scenarios.md`](common-failure-scenarios.md)
+- [`fundamentals-and-security-audit.md`](fundamentals-and-security-audit.md)
+- [`fundamentals-audit-method.md`](fundamentals-audit-method.md)
+- [`fundamentals-sources.md`](fundamentals-sources.md)
+- [`fundamentals-trigger-evals.md`](fundamentals-trigger-evals.md)
+- [`project-foundations-checklist.md`](project-foundations-checklist.md)
+- [`repo-quality-audit.md`](repo-quality-audit.md)
+- [`security-attack-classes.md`](security-attack-classes.md)
+- [`security-audit-eval-notes.md`](security-audit-eval-notes.md)
+- [`security-audit-method.md`](security-audit-method.md)

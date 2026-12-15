@@ -30,11 +30,12 @@ import tempfile
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 TAG = re.compile(r"</?[A-Za-z][\w-]*[^<>]*>")
 RESERVED = ("anthropic", "claude")
-DISPATCH = re.compile(r"\b(Spawn|Launch|Dispatch|Fan[- ]?out|Delegate)\b[^.\n]{0,80}\b(sub-?agents?|workers?|runners?)\b")
+DISPATCH = re.compile(r"\b(Spawn|Launch|Dispatch|Fan[- ]?out|Delegate|Run|Parallelize)\b[^.\n]{0,80}\b(sub-?agents?|workers?|runners?)\b")
 SLASH = re.compile(r"(?<![\w/.:`-])/[a-z][a-z0-9]+(?:-[a-z0-9]+)+(?![\w/.-])")
 
 
 def frontmatter(text: str) -> tuple[dict[str, str], int]:
+    text = text.lstrip("\ufeff")
     m = re.match(r"^---\r?\n(.*?)\r?\n---", text, re.S)
     if not m:
         return {}, 0

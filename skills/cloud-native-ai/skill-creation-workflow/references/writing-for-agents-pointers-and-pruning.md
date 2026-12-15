@@ -2,7 +2,7 @@
 
 Read when writing, splitting or pruning the body or the descriptions of a skill, and when the reader asks why an agent skips, rushes or ignores part of a document. Origin: `productivity/writing-for-agents` and its `SKILL-MECHANICS.md` from mattpocock/skills (MIT; see [sources.md](sources.md)), kept near-verbatim and trimmed. The levers apply to any document an agent consumes (a skill, an always-loaded instruction file, a doc reached by a pointer); the packaging differs, the writing does not, because the agent should take the same _process_ every run rather than produce the same output.
 
-Not repeated here, each has its owner: specification facts, frontmatter keys and size limits live in [skill-spec-and-authoring-rules.md](skill-spec-and-authoring-rules.md); description patterns and trigger tuning in [description-writing-and-trigger-evals.md](description-writing-and-trigger-evals.md); placement and routing of always-loaded instruction files (CLAUDE.md, AGENTS.md, their size and layering) in `skill-orchestrator`; prose-level style in `clean-code-for-agents` and `text-quality-gate`.
+Not repeated here, each has its owner: specification facts, frontmatter keys and size limits live in [skill-spec-and-authoring-rules.md](skill-spec-and-authoring-rules.md); description patterns and trigger tuning in [description-writing-and-trigger-evals.md](description-writing-and-trigger-evals.md); placement and routing of always-loaded instruction files (CLAUDE.md, AGENTS.md, their size and layering) in `poteto-help`; prose-level style in `principle-minimize-reader-load` and `unslop`.
 
 ## Context pointers
 

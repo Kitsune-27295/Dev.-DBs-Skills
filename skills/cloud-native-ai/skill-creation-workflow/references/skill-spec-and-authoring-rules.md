@@ -12,7 +12,7 @@ Sources: https://agentskills.io/specification · https://agentskills.io/home (ve
 - Anti-patterns
 - How an agent should apply this
 
-**This file is the single owner of the agentskills.io specification facts** (field table, limits, layout, progressive-disclosure numbers, `skills-ref`). Every other file in this pack, including `SKILL.md` and its sibling references, points here instead of repeating a number. Host install paths, packaging and per-host limits are in `validation-packaging-and-host-paths.md`; Claude Code-only frontmatter keys are owned by `model-effort-routing` (`references/portable-skill-frontmatter.md`).
+**This file is the single owner of the agentskills.io specification facts** (field table, limits, layout, progressive-disclosure numbers, `skills-ref`). Every other file in this pack, including `SKILL.md` and its sibling references, points here instead of repeating a number. Host install paths, packaging and per-host limits are in `validation-packaging-and-host-paths.md`; Claude Code-only frontmatter keys are owned by `setup-pstack` (`references/model-effort-routing.md`) (`references/portable-skill-frontmatter.md`).
 
 ## Spec: mandatory vs recommended
 The open standard (code Apache-2.0, docs CC-BY-4.0, "originally developed by Anthropic" per the repository page) requires a directory with `SKILL.md`: YAML frontmatter plus a Markdown body.

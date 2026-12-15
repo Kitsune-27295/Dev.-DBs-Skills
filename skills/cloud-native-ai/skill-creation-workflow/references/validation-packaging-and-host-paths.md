@@ -49,4 +49,4 @@ Skills are not MCP tools: MCP is a protocol between a host and servers; the 2026
 3. Confirm the target host's path and network or package limits from its current docs before promising a script works there.
 4. Zip with the skill folder as the single top-level entry for upload hosts.
 5. Tell the user that a zipped skill uploaded to one Claude surface will not appear on the others.
-6. Review third-party skills as code before installing (`dependency-supply-chain`, [skill-runtime-providers-and-security.md](skill-runtime-providers-and-security.md)).
+6. Review third-party skills as code before installing (`interrogate` (`references/fundamentals-and-security-audit.md`), [skill-runtime-providers-and-security.md](skill-runtime-providers-and-security.md)).

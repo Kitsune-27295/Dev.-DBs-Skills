@@ -6,7 +6,7 @@
 - **Event-Driven Architecture (`EDA`) & BFF:** Use transactional outbox + idempotent consumers (`principle-make-operations-idempotent`) for cross-service consistency; use **BFF** when web/mobile clients need tailored aggregation.
 
 ## 2. Component Contracts
-- **REST API & Gateways (`api-design`):** Resource nouns, HTTP semantics (`GET` safe, `PUT`/`DELETE` idempotent, `POST` non-idempotent + idempotency key), RFC 9110 proxy forwarding, cursor pagination, token/leaky-bucket rate limits (`429` + `Retry-After`).
+- **REST API & Gateways (API & gateway design):** Resource nouns, HTTP semantics (`GET` safe, `PUT`/`DELETE` idempotent, `POST` non-idempotent + idempotency key), RFC 9110 proxy forwarding, cursor pagination, token/leaky-bucket rate limits (`429` + `Retry-After`).
 - **Errors (`error-handling-problem-details`):** Return RFC 9457 `application/problem+json` without leaking stack traces or secrets.
-- **AuthN/AuthZ (`authn-authz-guard`) & Validation (`validator-input-parser`):** Parse untrusted input once at boundary into typed DTOs; enforce fail-closed server-side authorization (`principle-boundary-discipline`).
+- **AuthN/AuthZ (AuthN/AuthZ guard (`principle-boundary-discipline`)) & Validation (input boundary validation (`principle-boundary-discipline`)):** Parse untrusted input once at boundary into typed DTOs; enforce fail-closed server-side authorization (`principle-boundary-discipline`).
 - **Caching, Workers, Flags & Email:** Cache invalidation by explicit TTL/key versioning; workers idempotent with dead-letter queues; feature flags with owners & expiry; transactional email via verified SPF/DKIM/DMARC + idempotent dispatch.

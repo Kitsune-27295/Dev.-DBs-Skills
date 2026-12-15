@@ -9,3 +9,7 @@ Make the two sketches radically different and prefer the deep module: a small in
 ## Architecture styles and component contracts
 
 Read [architecture-styles-and-components.md](architecture-styles-and-components.md) when choosing monolith or microservices, Clean, Hexagonal, Vertical-Slice, event-driven or BFF, or when designing an API gateway, RFC 9457 errors, auth guards, caching, DTO validation or background workers.
+
+## Additional Guides
+- [`architecture-styles-and-components.md`](architecture-styles-and-components.md)
+- [`deep-modules-and-architecture-review.md`](deep-modules-and-architecture-review.md)

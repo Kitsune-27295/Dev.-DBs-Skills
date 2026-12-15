@@ -27,3 +27,6 @@ Apply the **type-system-discipline** principle skill first.
 | Structured telemetry | Prefer structured logger diagnostics with enough context to debug from an id. No `console.log` in shipped code. |
 
 Examples: `references/patterns.md`.
+
+## Pack References
+- Read [`references/pack-synthesis.md`](references/pack-synthesis.md) for pack extensions and local guides.

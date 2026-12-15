@@ -11,3 +11,6 @@ Make each package a deep module whose public surface is its root files, and enfo
 - **Steps:** detect the package manager from the lockfile and the packages root (confirm an unusual convention); never overwrite an existing `.dependency-cruiser.*`, merge into it; install `dependency-cruiser` as a dev dependency; write `.dependency-cruiser.cjs` (`.cjs` works in ESM repos) with TypeScript pre-compilation dependencies on and `node_modules` skipped; add a `lint:boundaries` script and fold it into the existing check that runs the typecheck (or tell the user to add it to CI). Do not touch `tsconfig` or add path aliases.
 - **Prove the rules bite (done when):** the check passes; a deliberate deep import added to a test fails with the tests-through-entry-points rule; reverting passes again. If zero modules are cruised, the TypeScript version is not parsed (`npx depcruise --info`).
 - Document the layout and the four rules in a README next to the packages and add a one-line pointer in the repo's agent instruction file (`agent-rules-authoring`).
+
+## Additional Guides
+- [`patterns.md`](patterns.md)

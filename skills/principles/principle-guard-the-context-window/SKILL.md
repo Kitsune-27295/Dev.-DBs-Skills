@@ -9,3 +9,6 @@ description: "Apply when context is filling up: large outputs, long files, repea
 
 **Pattern:**
 - **Size phases and cap scope.** Limit files per phase, set turn budgets, account for mechanism costs.
+
+## Pack References
+- Read [`references/pack-synthesis.md`](references/pack-synthesis.md) for pack extensions and local guides.

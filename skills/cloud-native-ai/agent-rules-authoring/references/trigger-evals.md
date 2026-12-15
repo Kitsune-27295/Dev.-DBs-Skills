@@ -13,8 +13,8 @@ Added 2026-12-03 (not yet run against a host). Expected skill in brackets.
 
 ## Near misses (belong to neighbors)
 1. "Scaffold a new Agent Skill `SKILL.md` with bundled scripts and run trigger evals for its description." [`skill-creation-workflow`]
-2. "Which skills should apply to this task, and in what order?" [`skill-orchestrator`]
-3. "Choose which model tier and reasoning effort each subagent should use for this refactor." [`model-effort-routing`]
+2. "Which skills should apply to this task, and in what order?" [`poteto-help`]
+3. "Choose which model tier and reasoning effort each subagent should use for this refactor." [`setup-pstack`]
 4. "Our agent's context window fills up during long multi-file refactors; design compaction and prompt caching." [`context-and-harness-engineering`]
 5. "Set up Husky pre-commit hooks with Prettier and typecheck." [`setup-pre-commit`]
-6. "Review this third-party npm package for supply-chain risks before installing it." [`dependency-supply-chain`]
+6. "Review this third-party npm package for supply-chain risks before installing it." [`interrogate`]

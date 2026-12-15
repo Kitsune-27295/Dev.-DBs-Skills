@@ -9,12 +9,12 @@ Catálogo unificado de **Agent Skills** portáteis ([`agentskills.io`](https://a
 Reúne num único pacote verificável **skills autocontidas** — fundadas integralmente nas 60 skills de `cursor/plugins/pstack` (MIT) mais `agent-rules-authoring`, `skill-creation-workflow` e `knowledge-map` (skill original do pacote), enriquecidas com regras sintetizadas de `dietrichgebert/ponytail` (MIT), `mattpocock/skills` (MIT), Lauren Tan / SpaceXSI e auditorias mineradas de engenharia e bancos de dados:
 
 - **Skills Pilares (3):** `poteto-help` (índice e roteamento do catálogo), `setup-pstack` (bootstrap de projeto, tracker e `GLOSSARY.md`/`docs/adr/`) e `automate-me` (automação recorrente).
-- **Arquitetura & Design (3):** `architect` (arquitetura, DDD, fronteiras, schema e trade-offs), `blast-radius` (análise de impacto) e `correct` (correção de rumo e remoção de código morto).
-- **Princípios de Engenharia (24):** 24 princípios focados (`principle-*`), incluindo guarda de janela de contexto, modelagem de domínio, operações idempotentes, módulos profundos, simplicidade (`do-not-overcomplicate`, `prefer-simple-solutions`), desacoplamento e tratamento de erros.
-- **Cloud-Native, Agentes & Harness (10):** `agent-rules-authoring`, `skill-creation-workflow`, `swarm`, `recall`, `reflect`, `arena`, `ketchup`, `ketchup-video`, `make-bot-ui` e `unslop`.
-- **Documentação & Ensino (2):** `teach` e `technical-writing`.
-- **Workflow & Modos de Pensamento (9):** `poteto-mode`, `sharpen`, `reframe`, `why`, `how`, `figure-it-out`, `show-me-your-work`, `in-your-own-words` e `bro`.
-- **Verificação, TDD & Segurança (11):** `interrogate` (entrevista de spec, invariantes e segurança/SQL), `tdd`, `benchmark-checklist`, `statechart`, `create-verification-skill`, `maintain-verification-skill`, `create-formal-verification-skill`, `maintain-formal-verification-skill`, `typescript-best-practices`, `no-comments` e `no-prose`.
+- **Arquitetura & Design (4):** `architect` (arquitetura, DDD, fronteiras, schema e trade-offs), `blast-radius` (análise de impacto), `correct` (correção de rumo e remoção de código morto) e `knowledge-map` (grafo determinístico de código e vaults Markdown).
+- **Princípios de Engenharia (24):** 24 princípios focados (`principle-*`), incluindo guarda de janela de contexto, modelagem de domínio, operações idempotentes, módulos profundos, simplicidade, desacoplamento e tratamento de erros.
+- **Cloud-Native, Agentes & Harness (13):** `agent-rules-authoring`, `ai-evals`, `arena`, `deliverable-formats`, `ketchup`, `ketchup-video`, `make-bot-ui`, `mcp-server-architect`, `recall`, `reflect`, `skill-creation-workflow`, `swarm` e `unslop`.
+- **Documentação, Visual & Artefatos (13):** `canvas-design`, `docx`, `frontend-design`, `gsap-core`, `gsap-performance`, `gsap-timeline`, `mermaid-diagram`, `pdf`, `pptx`, `teach`, `technical-writing`, `theme-factory` e `xlsx`.
+- **Workflow & Modos de Pensamento (9):** `bro`, `figure-it-out`, `how`, `in-your-own-words`, `poteto-mode`, `reframe`, `sharpen`, `show-me-your-work` e `why`.
+- **Verificação, Bancos, TDD & Segurança (13):** `benchmark-checklist`, `create-formal-verification-skill`, `create-verification-skill`, `database-audit`, `database-diagnostics`, `interrogate`, `maintain-formal-verification-skill`, `maintain-verification-skill`, `no-comments`, `no-prose`, `statechart`, `tdd` e `typescript-best-practices`.
 
 ## Por que usar este repositório
 
@@ -144,7 +144,7 @@ Implementado em [src/mcp-core.mjs](src/mcp-core.mjs) e exposto em [bin/mcp-serve
 
 | # | Categoria | Skill | Resumo |
 |---:|---|---|---|
-| 1 | Skills Pilares | [`automate-me`](skills/pillars/automate-me/SKILL.md) | Use when asked for \"automate me\", \"create/update/refresh my -mode skill\", \"turn/capture my preferences or working style into a... |
+| 1 | Skills Pilares | [`automate-me`](skills/pillars/automate-me/SKILL.md) | Draft or revise a personal `-mode` skill via skill authoring and `unslop`, optionally pulling fresh evidence from recent transcripts... |
 | 2 | Skills Pilares | [`poteto-help`](skills/pillars/poteto-help/SKILL.md) | Guides users through pstack setup, /poteto-mode, start-of-task skill selection (max 3 skills, process -> implementation -> review, p... |
 | 3 | Skills Pilares | [`setup-pstack`](skills/pillars/setup-pstack/SKILL.md) | Configure which models pstack uses per role, complexity levels 0-4, subagent model routing, 4 KB always-on budget, and fallback poli... |
 | 4 | Arquitetura & Design | [`architect`](skills/architecture/architect/SKILL.md) | Sketch types, signatures, and module seams before code using Matt Pocock deep-module vocabulary (Module, Interface, Implementation,... |
@@ -182,46 +182,47 @@ Implementado em [src/mcp-core.mjs](src/mcp-core.mjs) e exposto em [bin/mcp-serve
 | 36 | Cloud-Native, Agentes & Harness | [`ketchup`](skills/cloud-native-ai/ketchup/SKILL.md) | Catch the user up on what changed in this chat since their last message, in plain words and small visuals. List every item waiting o... |
 | 37 | Cloud-Native, Agentes & Harness | [`ketchup-video`](skills/cloud-native-ai/ketchup-video/SKILL.md) | Catch the user up like /ketchup, with a short subtitled video of slides for what happened and the waiting calls as text under it. Us... |
 | 38 | Cloud-Native, Agentes & Harness | [`make-bot-ui`](skills/cloud-native-ai/make-bot-ui/SKILL.md) | Use when building a custom UI (page, dashboard, buttons) that should wake a Grok Bot over a webhook, when the user must provide a we... |
-| 39 | Cloud-Native, Agentes & Harness | [`recall`](skills/cloud-native-ai/recall/SKILL.md) | Reconstruct working context from chat history, live state, dated chief-of-staff wiki logs, and shared records; or compact in-flight... |
-| 40 | Cloud-Native, Agentes & Harness | [`reflect`](skills/cloud-native-ai/reflect/SKILL.md) | Mine the active transcript for durable learnings and route each to a concrete edit on an existing skill, plus an environment retrosp... |
-| 41 | Cloud-Native, Agentes & Harness | [`skill-creation-workflow`](skills/cloud-native-ai/skill-creation-workflow/SKILL.md) | Owns the lifecycle of an Agent Skill (SKILL.md) and agentskills.io spec facts: capture intent and a baseline, run admission, design... |
-| 42 | Cloud-Native, Agentes & Harness | [`swarm`](skills/cloud-native-ai/swarm/SKILL.md) | Fan out N parallel workers, drain them, and return one report. Use when asked for /swarm, 'swarm this', or parallel coverage, races,... |
-| 43 | Cloud-Native, Agentes & Harness | [`unslop`](skills/cloud-native-ai/unslop/SKILL.md) | Cut AI tells from any writing. Use when invoking unslop. |
-| 44 | Documentação & Ensino | [`canvas-design`](skills/documentation/canvas-design/SKILL.md) | Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to crea... |
-| 45 | Documentação & Ensino | [`docx`](skills/documentation/docx/SKILL.md) | Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx fi... |
-| 46 | Documentação & Ensino | [`frontend-design`](skills/documentation/frontend-design/SKILL.md) | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic directio... |
-| 47 | Documentação & Ensino | [`gsap-core`](skills/documentation/gsap-core/SKILL.md) | Official GSAP skill for the core API — gsap.to(), from(), fromTo(), easing, duration, stagger, defaults, gsap.matchMedia() (responsi... |
-| 48 | Documentação & Ensino | [`gsap-performance`](skills/documentation/gsap-performance/SKILL.md) | Official GSAP skill for performance — prefer transforms, avoid layout thrashing, will-change, batching. Use when optimizing GSAP ani... |
-| 49 | Documentação & Ensino | [`gsap-timeline`](skills/documentation/gsap-timeline/SKILL.md) | Official GSAP skill for timelines — gsap.timeline(), position parameter, nesting, playback. Use when sequencing animations, choreogr... |
-| 50 | Documentação & Ensino | [`mermaid-diagram`](skills/documentation/mermaid-diagram/SKILL.md) | Decides whether a Mermaid diagram earns its place beside prose, then drafts, validates, repairs and edits syntax-correct diagrams (f... |
-| 51 | Documentação & Ensino | [`pdf`](skills/documentation/pdf/SKILL.md) | Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, com... |
-| 52 | Documentação & Ensino | [`pptx`](skills/documentation/pptx/SKILL.md) | Use this skill any time a .pptx or .potx file is involved in any way — as input, output, or both. This includes: creating slide deck... |
-| 53 | Documentação & Ensino | [`teach`](skills/documentation/teach/SKILL.md) | Explain a body of work plainly so a person actually understands it. Runs the `how` and `why` skills and weaves what they find into o... |
-| 54 | Documentação & Ensino | [`technical-writing`](skills/documentation/technical-writing/SKILL.md) | Layered technical-writing and library-docs standard: Diátaxis 4 forms, Google developer style, STE, Global English, explore/exploit... |
-| 55 | Documentação & Ensino | [`theme-factory`](skills/documentation/theme-factory/SKILL.md) | Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 p... |
-| 56 | Documentação & Ensino | [`xlsx`](skills/documentation/xlsx/SKILL.md) | Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read,... |
-| 57 | Workflow & Modos de Pensamento | [`bro`](skills/workflow-mattpocock/bro/SKILL.md) | Restate the last message in plain human language, with no jargon: context first, short literal sentences, the project's glossary ter... |
-| 58 | Workflow & Modos de Pensamento | [`figure-it-out`](skills/workflow-mattpocock/figure-it-out/SKILL.md) | Design an auditable playbook when no narrower one fits: a large migration, an ambitious multi-part change, or work a human reviews a... |
-| 59 | Workflow & Modos de Pensamento | [`how`](skills/workflow-mattpocock/how/SKILL.md) | Use when asked for \"how does X work\", code walkthroughs before changing something, and placement / ownership / layering questions... |
-| 60 | Workflow & Modos de Pensamento | [`in-your-own-words`](skills/workflow-mattpocock/in-your-own-words/SKILL.md) | Restate in your own words what you think the user's goals are and what problem they're trying to solve. Use when asked for /in-your-... |
-| 61 | Workflow & Modos de Pensamento | [`poteto-mode`](skills/workflow-mattpocock/poteto-mode/SKILL.md) | poteto's rigorous execution mode (`pstack` 22 playbooks + Matt Pocock `to-spec -> to-tickets -> implement -> triage -> retro` lifecy... |
-| 62 | Workflow & Modos de Pensamento | [`reframe`](skills/workflow-mattpocock/reframe/SKILL.md) | Teach the expert words for what the operator is building, borrow words from neighboring fields that solved the same problem, then re... |
-| 63 | Workflow & Modos de Pensamento | [`sharpen`](skills/workflow-mattpocock/sharpen/SKILL.md) | Make a task deeper and resolve design-tree decisions through relentless frontier grilling (including human-in-the-loop workflow loop... |
-| 64 | Workflow & Modos de Pensamento | [`show-me-your-work`](skills/workflow-mattpocock/show-me-your-work/SKILL.md) | Keep a reviewable decision trail for long-running or unattended work: a TSV log with one row per decision (what, why, evidence, resu... |
-| 65 | Workflow & Modos de Pensamento | [`why`](skills/workflow-mattpocock/why/SKILL.md) | Investigate design rationale, regressions, postmortems, hard bugs or primary-source technical questions (commit/PR archaeology, prim... |
-| 66 | Verificação, TDD & Segurança | [`benchmark-checklist`](skills/engineering-security/benchmark-checklist/SKILL.md) | Vet a perf measurement (limiter, tuning, limits, errors, repeatability, relevance, and whether the work happened) before you report... |
-| 67 | Verificação, TDD & Segurança | [`create-formal-verification-skill`](skills/engineering-security/create-formal-verification-skill/SKILL.md) | Generate a project-local skill that formally verifies the code where a bug costs the most and tests reach the least, in any language... |
-| 68 | Verificação, TDD & Segurança | [`create-verification-skill`](skills/engineering-security/create-verification-skill/SKILL.md) | Generate a project-local verification skill that drives your app the way a user does — any language, framework, or platform. Use whe... |
-| 69 | Verificação, TDD & Segurança | [`database-audit`](skills/engineering-security/database-audit/SKILL.md) | Read-only audit and router for an application's database across seven areas: exposure (open port, leaked key, public tables), backup... |
-| 70 | Verificação, TDD & Segurança | [`database-diagnostics`](skills/engineering-security/database-diagnostics/SKILL.md) | Read-only health check of one database engine with ready SELECT scripts: PostgreSQL 16 to 18 (31 scripts: locks, bloat, wraparound,... |
-| 71 | Verificação, TDD & Segurança | [`interrogate`](skills/engineering-security/interrogate/SKILL.md) | Adversarial code review of a diff or PR (including a two-axis standards and spec review), a one-shot whole-repo quality audit, plus... |
-| 72 | Verificação, TDD & Segurança | [`maintain-formal-verification-skill`](skills/engineering-security/maintain-formal-verification-skill/SKILL.md) | Bring a project's formal verification back in line with the code after the code changes: find the commits that touched verified code... |
-| 73 | Verificação, TDD & Segurança | [`maintain-verification-skill`](skills/engineering-security/maintain-verification-skill/SKILL.md) | Periodic pass that keeps a project's verification skill and feature map honest: parallel source readers per feature, one live sessio... |
-| 74 | Verificação, TDD & Segurança | [`no-comments`](skills/engineering-security/no-comments/SKILL.md) | Strip workaround/excuse comments with Comment Sicko, ban inline justification comments (SpaceXSI), encode claimed constraints as lin... |
-| 75 | Verificação, TDD & Segurança | [`no-prose`](skills/engineering-security/no-prose/SKILL.md) | Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by bli... |
-| 76 | Verificação, TDD & Segurança | [`statechart`](skills/engineering-security/statechart/SKILL.md) | Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid. Report shortest bug paths for TLA+, and plain-English lemma gr... |
-| 77 | Verificação, TDD & Segurança | [`tdd`](skills/engineering-security/tdd/SKILL.md) | Test-driven bug fixing and vertical-slice integration tests: write one failing behavioral test first against a real non-production d... |
-| 78 | Verificação, TDD & Segurança | [`typescript-best-practices`](skills/engineering-security/typescript-best-practices/SKILL.md) | TypeScript best practices, plus deep-module package boundaries enforced with dependency-cruiser (entry-point imports only, tests thr... |
+| 39 | Cloud-Native, Agentes & Harness | [`mcp-server-architect`](skills/cloud-native-ai/mcp-server-architect/SKILL.md) | Design, document, implement, containerize, and manage the full CRUD lifecycle of Model Context Protocol (MCP) servers across local s... |
+| 40 | Cloud-Native, Agentes & Harness | [`recall`](skills/cloud-native-ai/recall/SKILL.md) | Reconstruct working context from chat history, live state, dated chief-of-staff wiki logs, and shared records; or compact in-flight... |
+| 41 | Cloud-Native, Agentes & Harness | [`reflect`](skills/cloud-native-ai/reflect/SKILL.md) | Mine the active transcript for durable learnings and route each to a concrete edit on an existing skill, plus an environment retrosp... |
+| 42 | Cloud-Native, Agentes & Harness | [`skill-creation-workflow`](skills/cloud-native-ai/skill-creation-workflow/SKILL.md) | Owns the lifecycle of an Agent Skill (SKILL.md) and agentskills.io spec facts: capture intent and a baseline, run admission, design... |
+| 43 | Cloud-Native, Agentes & Harness | [`swarm`](skills/cloud-native-ai/swarm/SKILL.md) | Fan out N parallel workers, drain them, and return one report. Use when asked for /swarm, 'swarm this', or parallel coverage, races,... |
+| 44 | Cloud-Native, Agentes & Harness | [`unslop`](skills/cloud-native-ai/unslop/SKILL.md) | Cut AI tells from any writing while preserving meaning and intended tone. Not for stripping code comments (`no-comments`) or structu... |
+| 45 | Documentação & Ensino | [`canvas-design`](skills/documentation/canvas-design/SKILL.md) | Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to crea... |
+| 46 | Documentação & Ensino | [`docx`](skills/documentation/docx/SKILL.md) | Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx fi... |
+| 47 | Documentação & Ensino | [`frontend-design`](skills/documentation/frontend-design/SKILL.md) | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic directio... |
+| 48 | Documentação & Ensino | [`gsap-core`](skills/documentation/gsap-core/SKILL.md) | Official GSAP skill for the core API — gsap.to(), from(), fromTo(), easing, duration, stagger, defaults, gsap.matchMedia() (responsi... |
+| 49 | Documentação & Ensino | [`gsap-performance`](skills/documentation/gsap-performance/SKILL.md) | Official GSAP skill for performance — prefer transforms, avoid layout thrashing, will-change, batching. Use when optimizing GSAP ani... |
+| 50 | Documentação & Ensino | [`gsap-timeline`](skills/documentation/gsap-timeline/SKILL.md) | Official GSAP skill for timelines — gsap.timeline(), position parameter, nesting, playback. Use when sequencing animations, choreogr... |
+| 51 | Documentação & Ensino | [`mermaid-diagram`](skills/documentation/mermaid-diagram/SKILL.md) | Decides whether a Mermaid diagram earns its place beside prose, then drafts, validates, repairs and edits syntax-correct diagrams (f... |
+| 52 | Documentação & Ensino | [`pdf`](skills/documentation/pdf/SKILL.md) | Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, com... |
+| 53 | Documentação & Ensino | [`pptx`](skills/documentation/pptx/SKILL.md) | Use this skill any time a .pptx or .potx file is involved in any way — as input, output, or both. This includes: creating slide deck... |
+| 54 | Documentação & Ensino | [`teach`](skills/documentation/teach/SKILL.md) | Explain a body of work plainly so a person actually understands it. Runs the `how` and `why` skills and weaves what they find into o... |
+| 55 | Documentação & Ensino | [`technical-writing`](skills/documentation/technical-writing/SKILL.md) | Layered technical-writing and library-docs standard: Diátaxis 4 forms, Google developer style, STE, Global English, explore/exploit... |
+| 56 | Documentação & Ensino | [`theme-factory`](skills/documentation/theme-factory/SKILL.md) | Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 p... |
+| 57 | Documentação & Ensino | [`xlsx`](skills/documentation/xlsx/SKILL.md) | Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read,... |
+| 58 | Workflow & Modos de Pensamento | [`bro`](skills/workflow-mattpocock/bro/SKILL.md) | Restate the last message in plain human language, with no jargon: context first, short literal sentences, the project's glossary ter... |
+| 59 | Workflow & Modos de Pensamento | [`figure-it-out`](skills/workflow-mattpocock/figure-it-out/SKILL.md) | Design an auditable playbook when no narrower one fits: a large migration, an ambitious multi-part change, or work a human reviews a... |
+| 60 | Workflow & Modos de Pensamento | [`how`](skills/workflow-mattpocock/how/SKILL.md) | Explain subsystem architecture, runtime flow, onboarding mental models, and placement/ownership/layering questions ("where should th... |
+| 61 | Workflow & Modos de Pensamento | [`in-your-own-words`](skills/workflow-mattpocock/in-your-own-words/SKILL.md) | Restate in your own words what you think the user's goals are and what problem they're trying to solve. Use when asked for /in-your-... |
+| 62 | Workflow & Modos de Pensamento | [`poteto-mode`](skills/workflow-mattpocock/poteto-mode/SKILL.md) | poteto's rigorous execution mode (`pstack` 22 playbooks + Matt Pocock `to-spec -> to-tickets -> implement -> triage -> retro` lifecy... |
+| 63 | Workflow & Modos de Pensamento | [`reframe`](skills/workflow-mattpocock/reframe/SKILL.md) | Teach the expert words for what the operator is building, borrow words from neighboring fields that solved the same problem, then re... |
+| 64 | Workflow & Modos de Pensamento | [`sharpen`](skills/workflow-mattpocock/sharpen/SKILL.md) | Make a task deeper and resolve design-tree decisions through relentless frontier grilling (including human-in-the-loop workflow loop... |
+| 65 | Workflow & Modos de Pensamento | [`show-me-your-work`](skills/workflow-mattpocock/show-me-your-work/SKILL.md) | Keep a reviewable decision trail for long-running or unattended work: a TSV log with one row per decision (what, why, evidence, resu... |
+| 66 | Workflow & Modos de Pensamento | [`why`](skills/workflow-mattpocock/why/SKILL.md) | Investigate design rationale, regressions, postmortems, hard bugs or primary-source technical questions (commit/PR archaeology, prim... |
+| 67 | Verificação, TDD & Segurança | [`benchmark-checklist`](skills/engineering-security/benchmark-checklist/SKILL.md) | Vet a perf measurement (limiter, tuning, limits, errors, repeatability, relevance, and whether the work happened) before you report... |
+| 68 | Verificação, TDD & Segurança | [`create-formal-verification-skill`](skills/engineering-security/create-formal-verification-skill/SKILL.md) | Generate a project-local skill that formally verifies the code where a bug costs the most and tests reach the least, in any language... |
+| 69 | Verificação, TDD & Segurança | [`create-verification-skill`](skills/engineering-security/create-verification-skill/SKILL.md) | Generate a project-local verification skill that drives your app the way a user does — any language, framework, or platform. Use whe... |
+| 70 | Verificação, TDD & Segurança | [`database-audit`](skills/engineering-security/database-audit/SKILL.md) | Read-only audit and router for an application's database across seven areas: exposure (open port, leaked key, public tables), backup... |
+| 71 | Verificação, TDD & Segurança | [`database-diagnostics`](skills/engineering-security/database-diagnostics/SKILL.md) | Read-only health check of one database engine with ready SELECT scripts: PostgreSQL 16 to 18 (31 scripts: locks, bloat, wraparound,... |
+| 72 | Verificação, TDD & Segurança | [`interrogate`](skills/engineering-security/interrogate/SKILL.md) | Adversarial code review of a diff or PR (including a two-axis standards and spec review), a one-shot whole-repo quality audit, plus... |
+| 73 | Verificação, TDD & Segurança | [`maintain-formal-verification-skill`](skills/engineering-security/maintain-formal-verification-skill/SKILL.md) | Bring a project's formal verification back in line with the code after the code changes: find the commits that touched verified code... |
+| 74 | Verificação, TDD & Segurança | [`maintain-verification-skill`](skills/engineering-security/maintain-verification-skill/SKILL.md) | Periodic pass that keeps a project's verification skill and feature map honest: parallel source readers per feature, one live sessio... |
+| 75 | Verificação, TDD & Segurança | [`no-comments`](skills/engineering-security/no-comments/SKILL.md) | Strip workaround/excuse comments with Comment Sicko, ban inline justification comments (SpaceXSI), encode claimed constraints as lin... |
+| 76 | Verificação, TDD & Segurança | [`no-prose`](skills/engineering-security/no-prose/SKILL.md) | Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by bli... |
+| 77 | Verificação, TDD & Segurança | [`statechart`](skills/engineering-security/statechart/SKILL.md) | Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid. Report shortest bug paths for TLA+, and plain-English lemma gr... |
+| 78 | Verificação, TDD & Segurança | [`tdd`](skills/engineering-security/tdd/SKILL.md) | Test-driven bug fixing and vertical-slice integration tests: write one failing behavioral test first against a real non-production d... |
+| 79 | Verificação, TDD & Segurança | [`typescript-best-practices`](skills/engineering-security/typescript-best-practices/SKILL.md) | TypeScript best practices, plus deep-module package boundaries enforced with dependency-cruiser (entry-point imports only, tests thr... |
 
 ## Validação e Testes
 
@@ -260,49 +261,41 @@ Dev.-DBs-Skills/
     │   ├── automate-me/
     │   ├── poteto-help/
     │   └── setup-pstack/
-    ├── architecture/ (3)
+    ├── architecture/ (4)
     │   ├── architect/
     │   ├── blast-radius/
-    │   └── correct/
+    │   ├── correct/
+    │   └── knowledge-map/
     ├── principles/ (24)
-    │   ├── principle-attack-the-premise/
-    │   ├── principle-boundary-discipline/
-    │   ├── principle-build-the-lever/
-    │   ├── principle-encode-lessons-in-structure/
-    │   ├── principle-exhaust-the-design-space/
-    │   ├── principle-experience-first/
-    │   ├── principle-explain-the-number/
-    │   ├── principle-fix-root-causes/
-    │   ├── principle-foundational-thinking/
-    │   ├── principle-guard-the-context-window/
-    │   ├── principle-laziness-protocol/
-    │   ├── principle-make-operations-idempotent/
-    │   ├── principle-migrate-callers-then-delete-legacy-apis/
-    │   ├── principle-minimize-reader-load/
-    │   ├── principle-model-the-domain/
-    │   ├── principle-never-block-on-the-human/
-    │   ├── principle-outcome-oriented-execution/
-    │   ├── principle-prove-it-works/
-    │   ├── principle-redesign-from-first-principles/
-    │   ├── principle-separate-before-serializing-shared-state/
-    │   ├── principle-sequence-verifiable-units/
-    │   ├── principle-subtract-before-you-add/
-    │   ├── principle-test-behavior-not-implementation/
-    │   └── principle-type-system-discipline/
-    ├── cloud-native-ai/ (10)
+    │   └── principle-*/
+    ├── cloud-native-ai/ (13)
     │   ├── agent-rules-authoring/
+    │   ├── ai-evals/
     │   ├── arena/
+    │   ├── deliverable-formats/
     │   ├── ketchup/
     │   ├── ketchup-video/
     │   ├── make-bot-ui/
+    │   ├── mcp-server-architect/
     │   ├── recall/
     │   ├── reflect/
     │   ├── skill-creation-workflow/
     │   ├── swarm/
     │   └── unslop/
-    ├── documentation/ (2)
+    ├── documentation/ (13)
+    │   ├── canvas-design/
+    │   ├── docx/
+    │   ├── frontend-design/
+    │   ├── gsap-core/
+    │   ├── gsap-performance/
+    │   ├── gsap-timeline/
+    │   ├── mermaid-diagram/
+    │   ├── pdf/
+    │   ├── pptx/
     │   ├── teach/
-    │   └── technical-writing/
+    │   ├── technical-writing/
+    │   ├── theme-factory/
+    │   └── xlsx/
     ├── workflow-mattpocock/ (9)
     │   ├── bro/
     │   ├── figure-it-out/
@@ -313,10 +306,12 @@ Dev.-DBs-Skills/
     │   ├── sharpen/
     │   ├── show-me-your-work/
     │   └── why/
-    └── engineering-security/ (11)
+    └── engineering-security/ (13)
         ├── benchmark-checklist/
         ├── create-formal-verification-skill/
         ├── create-verification-skill/
+        ├── database-audit/
+        ├── database-diagnostics/
         ├── interrogate/
         ├── maintain-formal-verification-skill/
         ├── maintain-verification-skill/

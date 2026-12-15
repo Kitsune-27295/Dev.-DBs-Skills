@@ -1,6 +1,6 @@
 # Docs page per skill: authoring template
 
-Read when a library gives each promoted skill a human-facing page (published docs, a wiki), when creating, renaming or re-syncing one, or when reviewing such a page. Source: the maintenance guide of a curated public skill library (`.agents/writing-docs.md`, MIT; see `sources.md`), restated in original words. For splitting documentation by reader need (tutorial, how-to, reference, explanation) use `diataxis-documentation-architecture`; this file is only the one-page-per-skill pattern. The site-specific rules are marked **(site)**.
+Read when a library gives each promoted skill a human-facing page (published docs, a wiki), when creating, renaming or re-syncing one, or when reviewing such a page. Source: the maintenance guide of a curated public skill library (`.agents/writing-docs.md`, MIT; see `sources.md`), restated in original words. For splitting documentation by reader need (tutorial, how-to, reference, explanation) use `technical-writing`; this file is only the one-page-per-skill pattern. The site-specific rules are marked **(site)**.
 
 ## Purpose
 

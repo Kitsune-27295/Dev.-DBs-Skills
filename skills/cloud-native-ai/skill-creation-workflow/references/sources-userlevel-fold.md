@@ -13,7 +13,7 @@ Read when you need the provenance, licence status or "where did it go" proof for
 | Treatment | Local copies read as untrusted data. Ideas, rules and decision tables **restated in new words**; examples replaced by original ones; no verbatim passage reproduced, so the MIT notice is not required and is acknowledged here as provenance |
 | Not verified | The `qodercli` command forms and the `quick_validate.py` helper were not run. The skill-review lens names come from that source; the original examples cited other public skill packs (the lens ideas overlap with `obra/superpowers`, MIT, already credited in `skill-admission-and-baseline-first.md`) and were not carried over |
 | Where it went | `references/harness-skill-bootstrap.md` and `references/skill-review-checklist.md` |
-| Not taken | Machine tier frontmatter (`model`, `effort`) and the line naming subagent model tiers (local tier policy; the pack's `model-effort-routing` owns model choice); the brand-specific host names in the descriptions |
+| Not taken | Machine tier frontmatter (`model`, `effort`) and the line naming subagent model tiers (local tier policy; the pack's `setup-pstack` (`references/model-effort-routing.md`) owns model choice); the brand-specific host names in the descriptions |
 
 ## 2. Coverage map: `harness-skill-creator`
 
@@ -53,7 +53,7 @@ Read when you need the provenance, licence status or "where did it go" proof for
 |---|---|
 | Opening: review as an execution contract, report the smallest changes | `skill-review-checklist.md` intro |
 | Workflow 1 to 6 (resolve, read repo rules, trace chain and ownership map, audit, patch smallest owning files, lightest real gate) | section 1 |
-| Subagent paragraph: evaluation surface or research only, lead owns, raw artifacts not the answer | section 1 "Delegation". Dropped: the concrete model names (local tier policy), replaced by a pointer to `model-effort-routing` |
+| Subagent paragraph: evaluation surface or research only, lead owns, raw artifacts not the answer | section 1 "Delegation". Dropped: the concrete model names (local tier policy), replaced by a pointer to `setup-pstack` (`references/model-effort-routing.md`) |
 | Review lens links (checklist, patterns, commands) | sections 3, 4, 6 |
 | Finding severity P0, P1, P2 | section 5 |
 | Report shape (title, File line, Why, Evidence, Fix, Validation), open questions, changed files, user language | section 5 |
@@ -88,5 +88,5 @@ Should trigger (`skill-creation-workflow`):
 
 Near miss:
 - "Review this pull request's diff for bugs." Expected: `code-review` (a code review, not a skill review).
-- "Which of our always-loaded instruction files should move into a skill?" Expected: `context-and-harness-engineering` (or `skill-orchestrator`).
+- "Which of our always-loaded instruction files should move into a skill?" Expected: `context-and-harness-engineering` (or `poteto-help`).
 - "Does our skill beat having no skill? Run a blind comparison." Expected: this skill's evaluation steps and [eval-isolation-checklist.md](eval-isolation-checklist.md), not the review checklist.

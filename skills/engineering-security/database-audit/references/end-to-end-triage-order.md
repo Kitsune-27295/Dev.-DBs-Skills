@@ -14,7 +14,7 @@ Ask: is it one slow thing, or many fast things? They have opposite fixes. One sl
 | 2 | Many fast queries (N+1) | same view sorted by `calls`; count queries per request in the log | one `JOIN` or `= ANY($1)`; see `rls-bulk-writes-and-upserts.md` |
 | 3 | Index under row-level security | plan run as the application role, policy column leading in the index | policy column indexed, row-local policy |
 | 4 | Payload | response size, unbounded lists | paginate (`pagination-and-index-design.md`), return only the fields the screen needs |
-| 5 | Cache | what is cached, for how long, under which key | tune freshness to the data's rate of change; a shared cache key must include the tenant or the response can leak across tenants (`caching-strategies`) |
+| 5 | Cache | what is cached, for how long, under which key | tune freshness to the data's rate of change; a shared cache key must include the tenant or the response can leak across tenants (caching strategies) |
 | 6 | Browser | bundle size, re-render count, the field metrics in the web.dev vitals guidance: Largest Contentful Paint (good at 2.5 s or less), Interaction to Next Paint (200 ms or less) and Cumulative Layout Shift (0.1 or less), read at the 75th percentile; that page was last updated 2024-10-31, so check current thresholds | lazy-load, split, memoize derived values |
 
 Independent calls made one after another on the server side are a fast-things problem too: run them in parallel. The statements view only helps if the module is preloaded and query ids are on. Count queries, do not guess: N+1 is invisible when you profile a single request and obvious when you count.

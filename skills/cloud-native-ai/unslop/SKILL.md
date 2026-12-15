@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: "Cut AI tells from any writing. Use when invoking unslop."
+description: "Cut AI tells from any writing while preserving meaning and intended tone. Not for stripping code comments (`no-comments`) or structuring full technical docs (`technical-writing`). Use when editing prose or invoking unslop."
 ---
 
 # Unslop

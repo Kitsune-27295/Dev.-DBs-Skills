@@ -12,3 +12,6 @@ Reach for a state machine instead of scattered booleans or phase checks, a typed
 Do not force it. Keep boring code when the shape is clear, local, and unlikely to grow, and distrust an abstraction that adds indirection without removing branches or invalid states.
 
 The sign that you skipped this: a feature that grows an if/else chain by one more branch, or a second boolean that must stay in sync with the first.
+
+## Pack References
+- Read [`references/pack-synthesis.md`](references/pack-synthesis.md) for pack extensions and local guides.

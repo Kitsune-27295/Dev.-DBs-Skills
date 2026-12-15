@@ -121,15 +121,26 @@ def main(argv: list[str]) -> int:
         installed += 1
     if not args.dry_run:
         manifest = PACK_DIR / "MANIFEST.sha256"
-        prefixes = {skill.relative_to(PACK_DIR).as_posix() + "/": skill.name for skill in skills if skill.name not in skipped}
-        for line in manifest.read_text(encoding="utf-8").splitlines() if manifest.is_file() else []:
-            digest, _, name = line.partition("  ")
-            prefix = next((p for p in prefixes if name.startswith(p)), None)
-            if prefix is None:
+        manifest_map: dict[str, str] = {}
+        if manifest.is_file():
+            for line in manifest.read_text(encoding="utf-8").splitlines():
+                if "  " in line:
+                    digest, _, name = line.partition("  ")
+                    manifest_map[name] = digest
+        else:
+            problems.append("MANIFEST.sha256 missing; cannot verify installed files")
+        for skill in skills:
+            if skill.name in skipped:
                 continue
-            copy = target / prefixes[prefix] / name[len(prefix):]
-            if copy.is_file() and sha(copy) != digest:
-                problems.append(f"{name}: differs from the pack after copying")
+            prefix = skill.relative_to(PACK_DIR).as_posix() + "/"
+            dest = target / skill.name
+            for copied in sorted(p for p in dest.rglob("*") if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc"):
+                rel = prefix + copied.relative_to(dest).as_posix()
+                expected = manifest_map.get(rel)
+                if expected is None:
+                    problems.append(f"{rel}: missing from MANIFEST.sha256")
+                elif sha(copied) != expected:
+                    problems.append(f"{rel}: differs from the pack after copying")
     for line in problems:
         print(f"  [FAIL] {line}")
     print(f"{'DRY RUN' if args.dry_run else 'OK' if not problems else 'FAILED'}: {installed} skill(s) installed into {target}")

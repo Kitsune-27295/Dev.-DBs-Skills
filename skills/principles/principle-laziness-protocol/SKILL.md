@@ -7,3 +7,6 @@ description: "Apply Ponytail lazy-senior-dev discipline and Reuse-First Ladder: 
 
 - **Consolidate decisions.** Do not repeat the same choice in several places. Put it behind one source of truth and pass the result as a simple flag.
 - **Minimize the diff.** Make the smallest change that solves the problem. Fewer lines beat "elegant" boilerplate.
+
+## Pack References
+- Read [`references/pack-synthesis.md`](references/pack-synthesis.md) for pack extensions and local guides.

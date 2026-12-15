@@ -91,5 +91,5 @@ Anthropic's article and overview and Microsoft's page agree: a skill is instruct
 - Design skills for three disclosure tiers: `SKILL.md` as the routing layer, bulk in resources.
 - For multi-tenant hosting, call out cache-key isolation and dedup order (first registration wins) explicitly.
 - Default to read-only auto-approval plus gated script execution; never recommend the demo subprocess runner for production.
-- Before using a third-party skill, audit scripts, dependencies and outbound URLs and report findings (`dependency-supply-chain` owns the broader review).
+- Before using a third-party skill, audit scripts, dependencies and outbound URLs and report findings (`interrogate` (`references/fundamentals-and-security-audit.md`) owns the broader review).
 - Prefer a deterministic bundled script over model-generated code for sorting, parsing and extraction.

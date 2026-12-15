@@ -2,6 +2,10 @@
 
 Pack additions on top of the pstack `no-comments` foundation; `SKILL.md` keeps the core rule. Sources: `NOTICE.md`.
 
+## Multi-host subagent & context rule
+
+Start every subagent with a fresh context window so the reviewer never inherits author bias. In Antigravity, Claude Code, or Codex, map `Task` / `comment-sicko` to a read-only or scoped subagent per `poteto-help/references/docs/harness/` (never edit application code during the comment pass).
+
 ## Constraint comments: lints that name the fix (Lauren Tan, SpaceXSI talk)
 
 When a constraint is encoded as a lint, make its error message name the root-cause fix. Banning almost all comments removes the place where an agent writes an escape-hatch justification for a quick fix.

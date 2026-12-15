@@ -42,9 +42,9 @@ Installing changes nothing until the user invokes a skill. Only `/setup-pstack` 
 
 If cost is the worry, say where the tokens go and how to spend fewer. pstack spends extra tokens on subagents and review panels. Rerun `/setup-pstack` and pick a smaller budget or cheaper models. A role set to `auto` or `inherit-parent` runs on the chat's model, which saves tokens when the chat runs on Auto or a cheaper model. A shorter panel list runs fewer subagents, one for each entry. Save `/poteto-mode` for work that needs rigor.
 
-pstack is built for Cursor, and it also installs in Claude Code with `/plugin marketplace add cursor/plugins`, then `/plugin install pstack@cursor-plugins`. There, each command takes a `pstack:` prefix, such as `/pstack:poteto-mode`. The [Claude Code adapter](references/docs/harness/claude-code.md) maps the Cursor names, and a step that needs a Cursor-only feature, such as Bugbot or Automations, is skipped with a one-line note.
+pstack is built for Cursor, and also ships multi-host harness adapters for [Claude Code](references/docs/harness/claude-code.md), [Antigravity IDE](references/docs/harness/antigravity.md), and [Codex CLI](references/docs/harness/codex.md). Those guides map Cursor tool names (`Task`, `AskQuestion`), model slugs, and paths; a step that needs a Cursor-only feature (such as Bugbot or Automations) is skipped with a one-line note.
 
-Other tools can read the skills, because they use the Agent Skills format. But most workflow skills, including `/poteto-mode`, `/how`, and `/teach`, spawn Cursor subagents, some with per-role models, and Custom Modes and `/loop` are Cursor features, so those parts may not work there.
+Other tools can read the skills cleanly via the `dev-dbs-skills` MCP server or the Agent Skills format. Workflow skills such as `/poteto-mode`, `/how`, and `/teach` adapt subagent dispatch using the matching harness adapter above.
 
 ## Start a task with `/poteto-mode`
 
@@ -98,6 +98,25 @@ The default answer is `/poteto-mode`, which runs most of the others when its ste
 | Turn what a finished task taught into skill edits | `/reflect` |
 | Stop agents from repeating the same mistakes in this repo | `/correct` |
 | Audit agent-facing prose, replace enforceable rules with code and checks, and prune the rest by blinded ablation | `/no-prose` |
+| Design or audit MCP servers (Tools/Resources/Prompts, OAuth 2.1, stdio/Streamable HTTP, Docker) | `/mcp-server-architect` |
+| Author or tune `AGENTS.md`, `CLAUDE.md`, `.claude/rules/`, or harness governance | `/agent-rules-authoring` |
+| Create, audit, measure, or refactor Agent Skills with trigger evals and lint scripts | `/skill-creation-workflow` |
+| Build or query a deterministic AST/wikilink knowledge graph for a codebase or Markdown vault | `/knowledge-map` |
+| Run statistical AI eval comparisons, calibration, or LLM-as-judge checks | `/ai-evals` |
+| Audit a database (exposure, backups, usage bill, constraints, migrations, slow queries) | `/database-audit` |
+| Diagnose PostgreSQL, SQL Server, or SQLite locks, bloat, waits, or integrity issues | `/database-diagnostics` |
+| Choose deliverable document formats (`.docx`, `.pdf`, `.pptx`, `.xlsx`) or hand off visuals | `/deliverable-formats` |
+| Create, edit, redline, or validate Word documents (`.docx`/`.dotx`) | `/docx` |
+| Create, read, merge, or form-fill PDF files | `/pdf` |
+| Create, edit, inspect, or validate PowerPoint decks (`.pptx`/`.potx`) | `/pptx` |
+| Create, edit, audit, or recalculate Excel workbooks (`.xlsx`) | `/xlsx` |
+| Draw syntax-validated Mermaid diagrams beside technical prose | `/mermaid-diagram` |
+| Build distinctive visual UIs and frontend interfaces | `/frontend-design` |
+| Create visual art compositions in `.png` and `.pdf` | `/canvas-design` |
+| Apply preset visual themes and color/font palettes to slides, docs, or HTML | `/theme-factory` |
+| Animate DOM/SVG with GSAP core tweens, easing, and responsive matchMedia | `/gsap-core` |
+| Sequence multi-step GSAP timelines and playback controls | `/gsap-timeline` |
+| Optimize GSAP animation transforms and GPU compositing performance | `/gsap-performance` |
 | Build a page whose buttons wake a Grok Bot over a webhook | `/make-bot-ui` |
 | Find their way around pstack | `/poteto-help` |
 
@@ -162,3 +181,6 @@ For a run that drifts, [`references/prompting.md`](references/prompting.md) has 
 ## Reply
 
 Lead with the answer. Give at most one example prompt in a code block, adapted from [`references/recipes.md`](references/recipes.md) when one fits, then the link to that file. Keep it short unless the user asked for the whole map.
+
+## Pack References
+- Read [`references/pack-synthesis.md`](references/pack-synthesis.md) for pack extensions and local guides.

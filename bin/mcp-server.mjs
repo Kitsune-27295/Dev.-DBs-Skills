@@ -3,18 +3,19 @@ import fs from "node:fs";
 import path from "node:path";
 import readline from "node:readline";
 import { fileURLToPath } from "node:url";
-import { createMcpHandler } from "../src/mcp-core.mjs";
+import { createMcpHandler, loadCatalog } from "../src/mcp-core.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PACK_ROOT = path.resolve(__dirname, "..");
 
 if (process.argv.includes("--help") || process.argv.includes("-h")) {
+  const skillCount = loadCatalog(PACK_ROOT).length;
   process.stderr.write(
     "Dev.-DBs-Skills MCP server (stdio JSON-RPC 2.0)\n" +
       "Usage: dev-dbs-skills-mcp\n" +
       "Tools: list_skills, search_skills, get_skill, read_skill_file, install_skills, check_installed_skills\n" +
       "Resources: skill://index.json, skill://<name>/<path>\n" +
-      "Prompts: all 133 pack skills exposed as MCP prompts\n",
+      `Prompts: all ${skillCount} pack skills exposed as MCP prompts\n`,
   );
   process.exit(0);
 }

@@ -19,3 +19,6 @@ Never put an automated outer loop (a "software factory") over code that still pr
 ## CI reliability
 
 For CI test isolation, atomic port and temp-dir allocation, and regression ledgers, read [ci-reliability-and-isolation.md](ci-reliability-and-isolation.md).
+
+## Additional Guides
+- [`ci-reliability-and-isolation.md`](ci-reliability-and-isolation.md)

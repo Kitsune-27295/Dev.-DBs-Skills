@@ -14,7 +14,7 @@ A baseline is only a baseline if nothing else teaches the agent the behavior.
 
 ## 2. Pin and record the model
 
-Record, per run: exact model id, effort or reasoning setting, host and version, date. Do not compare runs that differ in any of them. Repeat on each tier you plan to support (`model-effort-routing`).
+Record, per run: exact model id, effort or reasoning setting, host and version, date. Do not compare runs that differ in any of them. Repeat on each tier you plan to support (`setup-pstack` (`references/model-effort-routing.md`)).
 
 ## 3. Blind the judge
 

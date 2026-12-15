@@ -22,7 +22,7 @@ Review the skill as something an agent will **execute**, not as prose: how it en
 5. **If edits were requested,** patch only the smallest owning files. Keep ad-hoc helpers, smoke scripts and local experiments out of `SKILL.md` unless the skill must use them durably.
 6. **Validate with the lightest real gate:** the structure checker, repo tests, plugin validation or a bounded agent smoke run; name every gate you could not run.
 
-**Delegation.** Subagents are an evaluation surface (an independent read of the skill) or broad research (gathering), never decoration. The lead agent owns the review, the final calibration and every file edit. Give a subagent raw artifacts and a task-local scope, not the answer you expect. Choose model and effort per call with `model-effort-routing`.
+**Delegation.** Subagents are an evaluation surface (an independent read of the skill) or broad research (gathering), never decoration. The lead agent owns the review, the final calibration and every file edit. Give a subagent raw artifacts and a task-local scope, not the answer you expect. Choose model and effort per call with `setup-pstack` (`references/model-effort-routing.md`).
 
 ## 2. Ownership map (template)
 

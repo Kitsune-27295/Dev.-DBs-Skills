@@ -17,3 +17,6 @@ When the facts for a substantial document live in the user's head: gather contex
 ## Verification artifacts in PRs
 
 A PR body can cite verification artifacts (`create-verification-skill`, `statechart`) instead of describing the proof in prose.
+
+## Additional Guides
+- [`doc-coauthoring-workflow.md`](doc-coauthoring-workflow.md)

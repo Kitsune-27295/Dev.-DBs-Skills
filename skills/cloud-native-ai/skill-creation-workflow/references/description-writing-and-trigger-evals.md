@@ -32,7 +32,7 @@ The pack's 1,000 is a deliberate margin inside the 1,024 spec cap, not a vendor 
 - User intent over implementation: describe what the person wants, including phrasings that do not name the domain.
 - Slightly pushy: list contexts explicitly.
 - Concise: a few sentences; it is paid for on every turn across all skills.
-- Third person, exclusion clause naming the neighbor skill, and collision handling: `skill-description-and-trigger-design` in `skill-orchestrator` (description as routing condition).
+- Third person, exclusion clause naming the neighbor skill, and collision handling: `skill-description-and-trigger-design` in `poteto-help` (description as routing condition).
 
 Before: `description: Process CSV files.`
 After (own example): `description: Analyze tabular data files (CSV, TSV, spreadsheets): summary stats, derived columns, charts, cleaning. Not for database loading or formula editing in a workbook. Use when the user has a data file and wants to explore or visualize it, even if they never say "CSV".`

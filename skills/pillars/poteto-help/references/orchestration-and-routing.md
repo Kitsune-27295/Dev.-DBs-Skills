@@ -6,4 +6,4 @@
 4. **Size classes & gates:** `trivial` (act + check), `small` (1-line plan + act + verify), `standard` (clarify/plan/implement/review), `large` (written plan + per-unit checks + commit/plan human gates).
 5. **Advisory vs Enforced:** Instruction files are advisory; permissions, hooks, types, and CI (`correct`) are deterministic.
 
-Also check `mcp-apps` (MCP UI sidecar/tool rendering) and `obsidian-vault-cli` (`obsidian` CLI vault operations) when working with MCP UIs or Obsidian vaults.
+Also check `mcp-server-architect` (MCP servers, tools/resources/prompts, OAuth/stdio/HTTP lifecycle) and `knowledge-map` (vault & codebase knowledge graph / CLI operations) when working with MCP servers or Obsidian/codebase vaults.

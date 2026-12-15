@@ -3,11 +3,12 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-const SUPPORTED_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
+const SUPPORTED_PROTOCOL_VERSIONS = ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const SKILL_NAME_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const MD_LINK_RE = /\]\(([^)#\s]+)(?:#[^)]*)?\)/g;
 const BACKTICK_RE = /`([a-z0-9-]+)`/g;
 const MAX_DESCRIPTION_LEN = 1024;
+const BINARY_EXTS = new Set([".jpg", ".jpeg", ".png", ".gif", ".webp", ".ico", ".pdf", ".zip", ".pyc", ".exe", ".dll", ".so", ".bin"]);
 
 /**
  * Parse top-level YAML frontmatter key/value pairs from a SKILL.md string.
@@ -32,7 +33,7 @@ export function parseFrontmatter(text) {
       currentKey &&
       (rawLine.startsWith("  ") ||
         rawLine.startsWith("\t") ||
-        (fields[currentKey].startsWith('"') && !fields[currentKey].endsWith('"')))
+        (fields[currentKey].startsWith('"') && !/(?<!\\)"$/.test(fields[currentKey])))
     ) {
       fields[currentKey] = `${fields[currentKey]} ${rawLine.trim()}`.trim();
     }
@@ -40,7 +41,9 @@ export function parseFrontmatter(text) {
 
   for (const key of Object.keys(fields)) {
     const val = fields[key];
-    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+    if (val.startsWith('"') && val.endsWith('"')) {
+      fields[key] = val.slice(1, -1).replace(/\\"/g, '"');
+    } else if (val.startsWith("'") && val.endsWith("'")) {
       fields[key] = val.slice(1, -1);
     }
   }
@@ -50,6 +53,7 @@ export function parseFrontmatter(text) {
 function listFilesRecursive(dir, baseDir = dir) {
   const results = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === "__pycache__" || entry.name.endsWith(".pyc")) continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       results.push(...listFilesRecursive(full, baseDir));
@@ -144,7 +148,7 @@ export function loadCatalog(packRoot) {
  */
 // Filler words carry no topic; dropping them stops sentence-shaped queries from matching everything.
 const STOP_WORDS = new Set(
-  "a an and are as at be by can do for from help how i in is it me my of on or our please should the this to us we what when where which who why with you your".split(" "),
+  "a an and are as at be by can do for from how i in is it me my of on or our please should the this to us we what when where which who why with you your".split(" "),
 );
 
 function escapeRegExp(text) {
@@ -175,7 +179,7 @@ export function searchSkills(packRoot, query, limit = 15) {
     const bodyLower = fs.readFileSync(path.join(packRoot, skill.path, "SKILL.md"), "utf8").toLowerCase();
     // Foundation SKILL.md bodies stay upstream text; pack additions live in references/, so index those too.
     const refsLower = skill.files
-      .filter((f) => f.startsWith("references/") && f.endsWith(".md"))
+      .filter((f) => f !== "SKILL.md" && f.endsWith(".md"))
       .map((f) => fs.readFileSync(path.join(packRoot, skill.path, f), "utf8").toLowerCase())
       .join("\n");
 
@@ -206,16 +210,29 @@ function assertSafeSkillFile(packRoot, name, relPath) {
   if (!found) {
     throw new Error(`Skill not found: ${name}`);
   }
-  const skillDir = path.resolve(found.dir);
+  const skillDir = fs.realpathSync(path.resolve(found.dir));
   const normalizedRel = String(relPath || "SKILL.md").replace(/\\/g, "/");
-  const resolved = path.resolve(skillDir, normalizedRel);
-  if (resolved !== skillDir && !resolved.startsWith(skillDir + path.sep)) {
+  const resolvedCandidate = path.resolve(skillDir, normalizedRel);
+  if (resolvedCandidate !== skillDir && !resolvedCandidate.startsWith(skillDir + path.sep)) {
     throw new Error(`Path traversal rejected: ${relPath}`);
   }
-  if (!fs.existsSync(resolved) || !fs.statSync(resolved).isFile()) {
+  if (!fs.existsSync(resolvedCandidate) || !fs.statSync(resolvedCandidate).isFile()) {
     throw new Error(`File not found in skill ${name}: ${normalizedRel}`);
   }
+  const resolved = fs.realpathSync(resolvedCandidate);
+  if (resolved !== skillDir && !resolved.startsWith(skillDir + path.sep)) {
+    throw new Error(`Symlink traversal rejected: ${relPath}`);
+  }
   return { skillDir, resolved, relPath: normalizedRel };
+}
+
+function readSafeSkillText(resolved, relPath) {
+  const ext = path.extname(relPath).toLowerCase();
+  const buf = fs.readFileSync(resolved);
+  if (BINARY_EXTS.has(ext) || buf.includes(0)) {
+    return `[Binary file omitted from text context: ${relPath} (${buf.length} bytes)]`;
+  }
+  return buf.toString("utf8");
 }
 
 /**
@@ -223,9 +240,13 @@ function assertSafeSkillFile(packRoot, name, relPath) {
  */
 export function getSkill(packRoot, name, { includeReferences = false } = {}) {
   const { skillDir, resolved } = assertSafeSkillFile(packRoot, name, "SKILL.md");
-  const content = fs.readFileSync(resolved, "utf8");
+  let content = fs.readFileSync(resolved, "utf8");
   const files = listFilesRecursive(skillDir);
   const frontmatter = parseFrontmatter(content) || {};
+
+  if (!includeReferences && files.includes("references/pack-synthesis.md")) {
+    content = `${content.trimEnd()}\n\n## Pack Synthesis Extension\n- Read \`references/pack-synthesis.md\` via \`read_skill_file\` for pack-specific rules.\n`;
+  }
 
   const result = {
     name,
@@ -239,7 +260,7 @@ export function getSkill(packRoot, name, { includeReferences = false } = {}) {
     result.attachments = {};
     for (const rel of files) {
       if (rel === "SKILL.md") continue;
-      result.attachments[rel] = fs.readFileSync(path.join(skillDir, rel), "utf8");
+      result.attachments[rel] = readSafeSkillText(path.join(skillDir, rel), rel);
     }
   }
   return result;
@@ -254,7 +275,7 @@ export function readSkillFile(packRoot, name, relPath) {
     name,
     path: normalizedRel,
     uri: `skill://${name}/${normalizedRel}`,
-    content: fs.readFileSync(resolved, "utf8"),
+    content: readSafeSkillText(resolved, normalizedRel),
   };
 }
 
@@ -384,16 +405,23 @@ export function installSkills(packRoot, { targetDir, scope = "project", agent = 
 
   const problems = [];
   if (!dryRun) {
-    const selectedSet = new Set(selectedNames);
-    const relDirs = selectedNames
-      .filter((name) => !skippedSet.has(name))
-      .map((name) => [name, path.relative(packRoot, folders.get(name).dir).split(path.sep).join("/") + "/"]);
-    for (const { digest, rel } of loadManifest(packRoot)) {
-      const hit = relDirs.find(([, prefix]) => rel.startsWith(prefix));
-      if (!hit || !selectedSet.has(hit[0])) continue;
-      const copyPath = path.join(target, hit[0], rel.slice(hit[1].length));
-      if (!fs.existsSync(copyPath) || sha256File(copyPath) !== digest) {
-        problems.push(`${rel}: SHA-256 verification failed after copying`);
+    const manifestMap = new Map(loadManifest(packRoot).map((e) => [e.rel, e.digest]));
+    if (manifestMap.size === 0) {
+      problems.push("MANIFEST.sha256 missing or empty; cannot verify installed files");
+    } else {
+      for (const name of selectedNames) {
+        if (skippedSet.has(name)) continue;
+        const srcPrefix = path.relative(packRoot, folders.get(name).dir).split(path.sep).join("/") + "/";
+        const destDir = path.join(target, name);
+        for (const rel of listFilesRecursive(destDir)) {
+          const manifestRel = `${srcPrefix}${rel}`;
+          const expectedDigest = manifestMap.get(manifestRel);
+          if (!expectedDigest) {
+            problems.push(`${manifestRel}: missing from MANIFEST.sha256`);
+          } else if (sha256File(path.join(destDir, rel)) !== expectedDigest) {
+            problems.push(`${manifestRel}: SHA-256 verification failed after copying`);
+          }
+        }
       }
     }
   }
@@ -490,10 +518,12 @@ const TOOL_DEFINITIONS = [
   {
     name: "list_skills",
     description: "List all skills available in the Dev.-DBs-Skills pack with lightweight metadata (name, description, skill:// URI, and bundled file paths). Supports optional keyword filtering.",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     inputSchema: {
       type: "object",
       properties: {
         query: { type: "string", description: "Optional keyword filter against skill name and description." },
+        cursor: { type: "string", description: "Optional pagination cursor." },
       },
       additionalProperties: false,
     },
@@ -501,6 +531,7 @@ const TOOL_DEFINITIONS = [
   {
     name: "search_skills",
     description: "Search across all Dev.-DBs-Skills by topic, architecture pattern, database engine, security issue, or workflow keyword.",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     inputSchema: {
       type: "object",
       properties: {
@@ -514,6 +545,7 @@ const TOOL_DEFINITIONS = [
   {
     name: "get_skill",
     description: "Load the full SKILL.md instructions for a named skill, plus its list of bundled reference/script files. Use include_references=true only when you also need all supplementary files inline.",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     inputSchema: {
       type: "object",
       properties: {
@@ -527,6 +559,7 @@ const TOOL_DEFINITIONS = [
   {
     name: "read_skill_file",
     description: "Read a specific supplementary file inside a skill folder (such as references/sources.md, templates, or SQL diagnostic scripts).",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     inputSchema: {
       type: "object",
       properties: {
@@ -540,6 +573,7 @@ const TOOL_DEFINITIONS = [
   {
     name: "install_skills",
     description: "Install one, several, or all Dev.-DBs-Skills into a project or user skills directory (Claude Code, Antigravity, Codex, Cursor, GitHub Copilot, Devin, DeepSeek Harness, Gemini CLI, Grok Build, Hermes, Kiro, OpenCode, Qoder, Rovo Dev, Mistral Vibe, .agents/skills, or a custom target path) with SHA-256 verification against MANIFEST.sha256.",
+    annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     inputSchema: {
       type: "object",
       properties: {
@@ -585,6 +619,7 @@ const TOOL_DEFINITIONS = [
   {
     name: "check_installed_skills",
     description: "Validate frontmatter, relative Markdown links, and cross-skill references in an installed skills folder (or in this pack's skills/ folder when target_dir is omitted).",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     inputSchema: {
       type: "object",
       properties: {
@@ -609,6 +644,67 @@ function jsonRpcResult(id, result) {
 function jsonRpcError(id, code, message, data) {
   const error = data === undefined ? { code, message } : { code, message, data };
   return { jsonrpc: "2.0", id, error };
+}
+
+function validateToolArgs(toolDef, rawArgs) {
+  if (rawArgs !== undefined && (typeof rawArgs !== "object" || rawArgs === null || Array.isArray(rawArgs))) {
+    throw new Error(`Invalid arguments for ${toolDef.name}: expected object`);
+  }
+  const args = rawArgs || {};
+  const schema = toolDef.inputSchema || {};
+  const props = schema.properties || {};
+  for (const req of schema.required || []) {
+    if (args[req] === undefined || args[req] === null || (typeof args[req] === "string" && !args[req].trim())) {
+      throw new Error(`Missing required argument '${req}' for ${toolDef.name}`);
+    }
+  }
+  if (schema.additionalProperties === false) {
+    for (const key of Object.keys(args)) {
+      if (!Object.hasOwn(props, key)) {
+        throw new Error(`Unexpected argument '${key}' for ${toolDef.name}`);
+      }
+    }
+  }
+  for (const [key, val] of Object.entries(args)) {
+    if (val === undefined) continue;
+    const spec = props[key];
+    if (spec.type === "string" && typeof val !== "string") {
+      throw new Error(`Argument '${key}' must be a string`);
+    }
+    if (spec.type === "boolean" && typeof val !== "boolean") {
+      throw new Error(`Argument '${key}' must be a boolean`);
+    }
+    if (spec.type === "integer") {
+      if (!Number.isInteger(val)) throw new Error(`Argument '${key}' must be an integer`);
+      if (spec.minimum !== undefined && val < spec.minimum) throw new Error(`Argument '${key}' must be >= ${spec.minimum}`);
+      if (spec.maximum !== undefined && val > spec.maximum) throw new Error(`Argument '${key}' must be <= ${spec.maximum}`);
+    }
+    if (spec.type === "array") {
+      if (!Array.isArray(val) || val.some((item) => typeof item !== "string")) {
+        throw new Error(`Argument '${key}' must be an array of strings`);
+      }
+    }
+    if (spec.enum && !spec.enum.includes(val)) {
+      if (key === "agent") {
+        throw new Error(`Unknown agent: ${val} (supported: ${spec.enum.join(", ")})`);
+      }
+      throw new Error(`Argument '${key}' must be one of: ${spec.enum.join(", ")}`);
+    }
+  }
+  return args;
+}
+
+function paginateItems(items, cursor, pageSize = 50) {
+  if (cursor === undefined || cursor === null || cursor === "") {
+    return { items, nextCursor: undefined };
+  }
+  const offset = Number.parseInt(String(cursor), 10);
+  if (!Number.isInteger(offset) || offset < 0) {
+    throw new Error(`Invalid pagination cursor: ${cursor}`);
+  }
+  const slice = items.slice(offset, offset + pageSize);
+  const next = offset + slice.length < items.length ? String(offset + slice.length) : undefined;
+  return { items: slice, nextCursor: next };
 }
 
 function toolSuccess(payload, textOverride) {
@@ -704,8 +800,12 @@ export function createMcpHandler(packRoot) {
 
         case "tools/call": {
           const toolName = params?.name;
-          const args = params?.arguments || {};
+          const toolDef = TOOL_DEFINITIONS.find((t) => t.name === toolName);
+          if (!toolDef) {
+            return jsonRpcError(id, -32602, `Unknown tool: ${toolName}`);
+          }
           try {
+            const args = validateToolArgs(toolDef, params?.arguments);
             switch (toolName) {
               case "list_skills": {
                 const catalog = loadCatalog(packRoot);
@@ -713,7 +813,11 @@ export function createMcpHandler(packRoot) {
                 const filtered = q
                   ? catalog.filter((s) => s.name.toLowerCase().includes(q) || s.description.toLowerCase().includes(q))
                   : catalog;
-                return jsonRpcResult(id, toolSuccess({ count: filtered.length, skills: filtered }));
+                const { items, nextCursor } = paginateItems(filtered, args.cursor);
+                return jsonRpcResult(
+                  id,
+                  toolSuccess({ count: items.length, total: filtered.length, ...(nextCursor ? { nextCursor } : {}), skills: items }),
+                );
               }
               case "search_skills": {
                 const matches = searchSkills(packRoot, args.query, args.limit ?? 10);
@@ -721,7 +825,7 @@ export function createMcpHandler(packRoot) {
               }
               case "get_skill": {
                 const skill = getSkill(packRoot, args.name, {
-                  includeReferences: Boolean(args.include_references),
+                  includeReferences: args.include_references === true,
                 });
                 return jsonRpcResult(id, toolSuccess(skill, skill.content));
               }
@@ -736,8 +840,8 @@ export function createMcpHandler(packRoot) {
                   agent: args.agent,
                   projectDir: args.project_dir,
                   targetDir: args.target_dir,
-                  force: Boolean(args.force),
-                  dryRun: Boolean(args.dry_run),
+                  force: args.force === true,
+                  dryRun: args.dry_run === true,
                 });
                 return jsonRpcResult(id, toolSuccess(summary));
               }
@@ -757,7 +861,7 @@ export function createMcpHandler(packRoot) {
 
         case "resources/list": {
           const catalog = loadCatalog(packRoot);
-          const resources = [
+          const allResources = [
             {
               uri: "skill://index.json",
               name: "skills-index",
@@ -772,7 +876,8 @@ export function createMcpHandler(packRoot) {
               mimeType: "text/markdown",
             })),
           ];
-          return jsonRpcResult(id, { resources });
+          const { items: resources, nextCursor } = paginateItems(allResources, params?.cursor);
+          return jsonRpcResult(id, nextCursor ? { resources, nextCursor } : { resources });
         }
 
         case "resources/templates/list":
@@ -819,7 +924,7 @@ export function createMcpHandler(packRoot) {
 
         case "prompts/list": {
           const catalog = loadCatalog(packRoot);
-          const prompts = catalog.map((s) => ({
+          const allPrompts = catalog.map((s) => ({
             name: s.name,
             description: s.description,
             arguments: [
@@ -830,7 +935,8 @@ export function createMcpHandler(packRoot) {
               },
             ],
           }));
-          return jsonRpcResult(id, { prompts });
+          const { items: prompts, nextCursor } = paginateItems(allPrompts, params?.cursor);
+          return jsonRpcResult(id, nextCursor ? { prompts, nextCursor } : { prompts });
         }
 
         case "prompts/get": {

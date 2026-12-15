@@ -642,13 +642,19 @@ class BaseSchemaValidator:
         )
 
         if is_valid is None:
-            return None, set()  
+            return None, set()
         elif is_valid:
-            return True, set()  
+            return True, set()
+
+        assert current_errors is not None
+        if any(e.startswith("XSD schema missing") for e in current_errors):
+            if verbose:
+                for error in sorted(current_errors):
+                    print(f"FAILED - {error}")
+            return False, current_errors
 
         original_errors = self._get_original_file_errors(xml_file)
 
-        assert current_errors is not None
         new_errors = current_errors - original_errors
 
         new_errors = {
@@ -791,7 +797,9 @@ class BaseSchemaValidator:
     def _validate_single_file_xsd(self, xml_file, base_path, schema_path=None):
         schema_path = schema_path or self._get_schema_path(xml_file)
         if not schema_path:
-            return None, None  
+            return None, None
+        if not Path(schema_path).is_file():
+            return False, {f"XSD schema missing ({schema_path}); cannot run XSD validation"}
 
         try:
             schema = _load_schema(str(schema_path))

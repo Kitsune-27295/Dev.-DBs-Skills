@@ -33,7 +33,7 @@ Use Antigravity permissions (not Markdown prose) whenever an action must be bloc
 
 ## 4. Multi-IDE Interoperability Map
 
-Keep shared repo-wide instructions in one canonical file (`AGENTS.md`) and use tool-specific folders only for scoped deltas (`skill-orchestrator` owns `CLAUDE.md` governance; `skill-creation-workflow` owns `.agents/skills/`):
+Keep shared repo-wide instructions in one canonical file (`AGENTS.md`) and use tool-specific folders only for scoped deltas (`poteto-help` owns `CLAUDE.md` governance; `skill-creation-workflow` owns `.agents/skills/`):
 
 | Concept | Antigravity IDE | Claude Code | Cursor |
 |---|---|---|---|

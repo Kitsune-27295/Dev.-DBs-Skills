@@ -30,7 +30,7 @@ Review a skill as an execution contract, tracing how an agent enters, loads, del
 |---|---|
 | **Input** | Does the description say what it does and when, in third person, with task keywords? Are required inputs and assumptions (installed tools, network) stated? |
 | **Loading** | Is the body the workflow only, with variants one hop away in named references? Is it under the line limit? (limits: [skill-spec-and-authoring-rules.md](skill-spec-and-authoring-rules.md)) |
-| **Delegation** | Is each subagent justified by scope or context isolation, with model and effort chosen per call (`model-effort-routing`)? Does the lead own the final result? |
+| **Delegation** | Is each subagent justified by scope or context isolation, with model and effort chosen per call (`setup-pstack` (`references/model-effort-routing.md`))? Does the lead own the final result? |
 | **Validation** | Is there a check on the same surface the skill claims (script, test, rubric)? Is a missing check reported as unverified? |
 
 Findings rank: invalid or missing resources (an agent can follow and fail) first; wasted context or duplicated ownership next; style last.

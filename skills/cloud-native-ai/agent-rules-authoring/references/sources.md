@@ -8,7 +8,7 @@ Verified 2026-12-03.
 | `https://antigravity.google/docs/rules/` & `https://www.antigravityskills.org/antigravity-rules` | Grounded web search 2026-12-03 | Four `snake_case` triggers (`always_on`, `model_decision` + `description`, `glob` + `globs`, `manual`), silent-skip behavior on invalid trigger spelling or missing companion fields, CLI unavailability of `manual` rules |
 | `https://antigravity.google/docs/permissions/` | Grounded web search 2026-12-03 | Strict permission precedence `Deny > Ask > Allow`, including `Ask` wildcard outranking narrower `Allow` entries |
 | `https://agentskills.io/home` | Read verbatim 2026-12-03 | Separation between passive rules and modular on-demand Agent Skills (`SKILL.md`, `scripts/`, `references/`, `assets/`) |
-| Pack owners (`skill-orchestrator`, `context-and-harness-engineering`) | Cross-referenced locally 2026-12-03 | Deterministic enforcement vs advisory prose, `.claude/rules/` (`paths:`) via `skill-orchestrator`, `.cursor/rules/*.mdc` mapping via `context-and-harness-engineering` |
+| Pack owners (`poteto-help`, `context-and-harness-engineering`) | Cross-referenced locally 2026-12-03 | Deterministic enforcement vs advisory prose, `.claude/rules/` (`paths:`) via `poteto-help`, `.cursor/rules/*.mdc` mapping via `context-and-harness-engineering` |
 
 | `https://agents.md/` and `#examples` | Read 2026-12-04 (HTTP 200) | Purpose, no required fields, suggested sections, nearest-file precedence, relation to README, shape of the example file |
 | `https://github.com/multica-ai/andrej-karpathy-skills` (`CLAUDE.md`) | Read 2026-12-04 (HTTP 200) | Four behavior principles, trade-off note, in own wording |

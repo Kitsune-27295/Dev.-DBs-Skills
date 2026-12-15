@@ -1,6 +1,6 @@
 ---
 name: how
-description: "Use when asked for \"how does X work\", code walkthroughs before changing something, and placement / ownership / layering questions (\"where should this live\", \"which package owns this\", \"is this the right layer\"). Explains subsystem architecture, runtime flow, onboarding mental models. Use why for motivation."
+description: "Explain subsystem architecture, runtime flow, onboarding mental models, and placement/ownership/layering questions (\"where should this live\", \"which package owns this\", \"is this the right layer\"). Not for design rationale or postmortems (`why`) or structured learning narratives (`teach`). Use when asked \"how does X work\" or doing code walkthroughs before editing."
 ---
 
 # How
@@ -18,3 +18,6 @@ Spawn one Task subagent with `subagent_type: generalPurpose` and `readonly: true
 ## 2. Present
 
 Present the subagent's output. Light edits for clarity or context from the conversation are fine. Do not substantially rewrite it.
+
+## Pack References
+- Read [`references/pack-synthesis.md`](references/pack-synthesis.md) for pack extensions and local guides.

@@ -26,7 +26,7 @@ FOR UPDATE SKIP LOCKED;
 COMMIT;
 ```
 
-Cautions from the page: the clause cannot be combined with `GROUP BY`, `DISTINCT`, aggregates or `UNION`; with `LIMIT` the locking stops once enough rows are returned; `ORDER BY` with locking under READ COMMITTED can return rows out of order if the sort column changes while waiting. Keep the claiming transaction short, and see `background-worker-job-scheduler` for queue design.
+Cautions from the page: the clause cannot be combined with `GROUP BY`, `DISTINCT`, aggregates or `UNION`; with `LIMIT` the locking stops once enough rows are returned; `ORDER BY` with locking under READ COMMITTED can return rows out of order if the sort column changes while waiting. Keep the claiming transaction short, and see worker queue design (`SKIP LOCKED`) for queue design.
 
 ## Advisory locks
 

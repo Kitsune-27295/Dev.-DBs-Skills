@@ -9,3 +9,6 @@ Keep a `GLOSSARY.md` for one bounded context, or a `GLOSSARY-MAP.md` when there 
 ## Database audits
 
 `database-audit` owns the database audit; read [database-audit-and-diagnostics.md](database-audit-and-diagnostics.md) only for the engine diagnostic list.
+
+## Additional Guides
+- [`database-audit-and-diagnostics.md`](database-audit-and-diagnostics.md)

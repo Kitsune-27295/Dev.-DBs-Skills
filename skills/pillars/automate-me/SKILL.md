@@ -1,6 +1,6 @@
 ---
 name: automate-me
-description: "Use when asked for \"automate me\", \"create/update/refresh my -mode skill\", \"turn/capture my preferences or working style into a skill\", or wanting agents to follow how the user works. Drafts or revises a personal -mode skill via create-skill + unslop, optionally pulling fresh evidence from recent transcripts."
+description: "Draft or revise a personal `-mode` skill via skill authoring and `unslop`, optionally pulling fresh evidence from recent transcripts (adapter notes for Antigravity, Claude Code, Codex, and Cursor live in `poteto-help`). Not for repo-wide agent rules (`agent-rules-authoring`). Use when asked for \"automate me\", \"create/update/refresh my -mode skill\", or capturing working conventions into a personal skill."
 ---
 
 # Automate me
@@ -101,3 +101,5 @@ Run a description-optimization loop only if the skill's trigger accuracy turns o
 - User wants a task-specific skill (not working conventions): `create-skill` alone, no mining required.
 - User wants to capture one narrow workflow (e.g. "how I write commit messages"). That's a regular skill, not a mode skill.
 
+## Pack References
+- Read [`references/pack-synthesis.md`](references/pack-synthesis.md) for pack extensions and local guides.

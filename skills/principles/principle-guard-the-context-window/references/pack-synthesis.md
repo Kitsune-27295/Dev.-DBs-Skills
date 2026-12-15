@@ -5,3 +5,6 @@ Pack additions on top of the pstack `principle-guard-the-context-window` foundat
 ## Harness and retrieval
 
 For prefix-cache safety, tool-definition economy, cross-session memory and agentic RAG or flow patterns, read [context-harness-and-rag.md](context-harness-and-rag.md).
+
+## Additional Guides
+- [`context-harness-and-rag.md`](context-harness-and-rag.md)

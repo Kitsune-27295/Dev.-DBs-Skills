@@ -2,9 +2,15 @@ name: ci
 on:
   push:
   pull_request:
+permissions:
+  contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,6 +29,9 @@ jobs:
         run: |
           python skills/cloud-native-ai/skill-creation-workflow/scripts/check_skill_lint.py --selftest
           python skills/cloud-native-ai/skill-creation-workflow/scripts/check_skill_lint.py --strict skills
+      - name: Bundled script selftests
+        run: |
+          python skills/cloud-native-ai/ai-evals/scripts/eval_stats.py --selftest
       - name: MCP clone sync script (selftest)
         run: python sync_mcp.py --selftest
       - name: MCP server and installer tests

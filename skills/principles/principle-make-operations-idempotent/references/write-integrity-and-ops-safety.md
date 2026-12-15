@@ -1,6 +1,6 @@
 # Write-Integrity Fix & Ops Safety (Consolidated from `a13b0d2`)
 
-## 1. Write-Integrity Fix Ladder (`write-integrity-fix`)
+## 1. Write-Integrity Fix Ladder (`principle-make-operations-idempotent`)
 
 Make the **database**, not application memory, enforce that writes happen completely, once, and only if allowed:
 
@@ -9,7 +9,7 @@ Make the **database**, not application memory, enforce that writes happen comple
 3. **Block B — Concurrency / Races (simultaneous requests competing for a limited resource):** Escalate in order: (a) `UNIQUE` constraint, (b) atomic conditional `UPDATE ... WHERE stock >= qty`, (c) explicit row lock (`SELECT ... FOR UPDATE`). Reject in-memory or expiring cache locks.
 4. **Block C — Idempotency (retries, double-clicks, duplicate webhooks):** Verify webhook signatures on the raw request body; record `event_id` in a `processed_events` table with a `UNIQUE` key inside the same transaction as the state write; pass idempotency keys to external payment/API calls.
 
-## 2. Operations Safety (`ops-safety`)
+## 2. Operations Safety (`principle-make-operations-idempotent`)
 
 Before destructive or irreversible operations (production migrations, drops, force pushes, key rotation, bulk deletes):
 - Present a concise go/no-go consent card naming exact target, blast radius, rollback path, and verification command.
