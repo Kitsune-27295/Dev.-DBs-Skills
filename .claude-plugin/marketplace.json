@@ -5,73 +5,120 @@
     "url": "https://github.com/Kitsune-27295"
   },
   "metadata": {
-    "description": "Dev.-DBs-Skills: agent skills founded on cursor/plugins/pstack with synthesized rules from ponytail, mattpocock/skills, SpaceXSI, and mined engineering/database audits.",
-    "version": "5.1.0"
+    "description": "Dev.-DBs-Skills: modular scoped agent skill catalog (01-dev and NN-* domain scopes) with dedicated per-scope MCP servers.",
+    "version": "6.0.0"
   },
   "plugins": [
     {
       "name": "dev-dbs-all",
-      "description": "Every skill of the pack across all active categories.",
+      "description": "Every skill of the pack across all numbered scopes and categories.",
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/pillars",
-        "./skills/architecture",
-        "./skills/principles",
-        "./skills/cloud-native-ai",
-        "./skills/documentation",
-        "./skills/workflow-mattpocock",
-        "./skills/engineering-security"
+        "./skills/01-dev/pillars",
+        "./skills/01-dev/architecture",
+        "./skills/01-dev/principles",
+        "./skills/01-dev/cloud-native-ai",
+        "./skills/01-dev/documentation",
+        "./skills/01-dev/workflow-mattpocock",
+        "./skills/01-dev/engineering-security",
+        "./skills/02-media-and-video",
+        "./skills/03-game-dev",
+        "./skills/04-cad-and-3d",
+        "./skills/05-product-and-ops"
       ]
+    },
+    {
+      "name": "dev-dbs-01-dev",
+      "description": "Scope 01-dev: software architecture, engineering principles, backend/APIs, database audits, TDD, security, CI hardening, cloud-native AI harnesses, and technical docs.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/01-dev/pillars",
+        "./skills/01-dev/architecture",
+        "./skills/01-dev/principles",
+        "./skills/01-dev/cloud-native-ai",
+        "./skills/01-dev/documentation",
+        "./skills/01-dev/workflow-mattpocock",
+        "./skills/01-dev/engineering-security"
+      ]
+    },
+    {
+      "name": "dev-dbs-02-media-and-video",
+      "description": "Scope 02-media-and-video: FFmpeg pipelines, SVG character animation, design-led motion graphics, and raster image workflows.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/02-media-and-video"]
+    },
+    {
+      "name": "dev-dbs-03-game-dev",
+      "description": "Scope 03-game-dev: Phaser 4 sprite sheet and atlas frame animations.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/03-game-dev"]
+    },
+    {
+      "name": "dev-dbs-04-cad-and-3d",
+      "description": "Scope 04-cad-and-3d: parametric FreeCAD Python scripting, BRep geometry, Sketcher, and FeaturePython automation.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/04-cad-and-3d"]
+    },
+    {
+      "name": "dev-dbs-05-product-and-ops",
+      "description": "Scope 05-product-and-ops: zero-loss brain-dump capture, structured meeting minutes, launch planning, and store release notes.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/05-product-and-ops"]
     },
     {
       "name": "dev-dbs-pillars",
       "description": "Entry, setup and automation: poteto-help, setup-pstack, and automate-me.",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/pillars"]
+      "skills": ["./skills/01-dev/pillars"]
     },
     {
       "name": "dev-dbs-architecture",
-      "description": "Architecture, blast radius analysis, course correction, and a persistent knowledge map: architect, blast-radius, correct, and knowledge-map.",
+      "description": "Architecture, backend/API engineering, blast radius analysis, course correction, and a persistent knowledge map.",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/architecture"]
+      "skills": ["./skills/01-dev/architecture"]
     },
     {
       "name": "dev-dbs-principles",
       "description": "24 engineering principles: context window guards, domain modeling, idempotency, deep modules, error handling, simplicity, and decoupling.",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/principles"]
+      "skills": ["./skills/01-dev/principles"]
     },
     {
       "name": "dev-dbs-cloud-native-ai",
-      "description": "AI agent workflows, harness authoring, memory, and multi-agent execution: agent-rules-authoring, skill-creation-workflow, swarm, recall, reflect, unslop, and more.",
+      "description": "AI agent workflows, harness authoring, memory, and multi-agent execution.",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/cloud-native-ai"]
+      "skills": ["./skills/01-dev/cloud-native-ai"]
     },
     {
       "name": "dev-dbs-documentation",
-      "description": "Teaching and technical documentation: teach and technical-writing.",
+      "description": "Teaching, visual design systems, documents, GSAP web animations, system diagramming, and technical documentation.",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/documentation"]
+      "skills": ["./skills/01-dev/documentation"]
     },
     {
       "name": "dev-dbs-workflow-mattpocock",
-      "description": "Deliberate thinking and agent workflow modes: poteto-mode, sharpen, reframe, why, how, figure-it-out, show-me-your-work, in-your-own-words, and bro.",
+      "description": "Deliberate thinking, Git/PR branch delivery, and agent workflow modes.",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/workflow-mattpocock"]
+      "skills": ["./skills/01-dev/workflow-mattpocock"]
     },
     {
       "name": "dev-dbs-engineering-security",
-      "description": "Verification, formal verification, interrogation, statecharts, TDD, benchmarks, and TypeScript discipline.",
+      "description": "Verification, formal verification, interrogation, statecharts, TDD, CI hardening, TypeScript, Rust, .NET, and Spring Boot discipline.",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/engineering-security"]
+      "skills": ["./skills/01-dev/engineering-security"]
     }
   ]
 }

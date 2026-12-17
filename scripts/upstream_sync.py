@@ -378,7 +378,7 @@ def verify_foundation(repo_root: pathlib.Path, strict_upstream: bool = False) ->
             continue
         up_body = _body(up_md.read_text(encoding="utf-8"))
         pack_without_synth = re.sub(
-            r"\n+## Pack References\n- Read \[`references/pack-synthesis\.md`\]\(references/pack-synthesis\.md\)[^\n]*\n?",
+            r"\n+## Pack References\n(?:- [^\n]+\n?)+",
             "",
             pack_body,
         ).strip()
@@ -386,9 +386,11 @@ def verify_foundation(repo_root: pathlib.Path, strict_upstream: bool = False) ->
         if pack_without_synth == up_norm:
             identical_raw += 1
         elif hashlib.sha256(up_body.encode("utf-8")).hexdigest() != expected_hash:
-            # Strip markdown backtick/link diffs if only intra-pack skill link formatting differs
-            up_links_to_backticks = re.sub(r"\[([a-z0-9-]+)\]\(\.\./\1/SKILL\.md\)", r"`\1`", up_norm)
-            if pack_without_synth == up_links_to_backticks:
+            # Strip markdown backtick/link diffs if only intra-pack skill/playbook link formatting differs
+            up_links_to_backticks = re.sub(r"\[`(/[^`]+)`\]\(\.\./[^/]+/SKILL\.md\)", r"`\1`", up_norm)
+            up_links_to_backticks = re.sub(r"\[([a-z0-9-]+)\]\(\.\./\1/SKILL\.md\)", r"`\1`", up_links_to_backticks)
+            up_links_to_plain = re.sub(r"\[([^\]]+)\]\(\.\./[^)]+\.md\)", r"\1", up_links_to_backticks)
+            if pack_without_synth == up_links_to_backticks or pack_without_synth == up_links_to_plain:
                 mechanically_adapted += 1
             else:
                 upstream_changed.append(name)

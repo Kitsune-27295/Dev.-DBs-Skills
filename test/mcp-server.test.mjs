@@ -284,11 +284,12 @@ test("bin/mcp-server.mjs handles JSON-RPC over real stdio", async () => {
   assert.equal(lines[2].error.code, -32601);
 });
 
-test("Category layout: catalog reports categories, installs are flat, duplicate names are rejected", async () => {
+test("Category and scope layout: catalog reports scope/category, installs are flat, duplicate names are rejected", async () => {
   const { loadCatalog, installSkills, checkSkillsFolder } = await import("../src/mcp-core.mjs");
   const arch = loadCatalog(PACK_ROOT).find((s) => s.name === "architect");
+  assert.equal(arch.scope, "01-dev");
   assert.equal(arch.category, "architecture");
-  assert.equal(arch.path, "skills/architecture/architect");
+  assert.equal(arch.path, "skills/01-dev/architecture/architect");
 
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "dev-dbs-layout-"));
   try {
@@ -305,4 +306,52 @@ test("Category layout: catalog reports categories, installs are flat, duplicate 
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+test("Sub-MCP isolation: scoped handler exposes only its numbered scope and rejects cross-scope reads", async () => {
+  const { listScopes } = await import("../src/mcp-core.mjs");
+  const scopes = listScopes(PACK_ROOT);
+  assert.ok(scopes.some((s) => s.scope === "01-dev"));
+  assert.ok(scopes.some((s) => s.scope === "02-media-and-video"));
+
+  const devHandle = createMcpHandler(PACK_ROOT, { scope: "01-dev" });
+  const devInit = await devHandle({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-03-26" } });
+  assert.equal(devInit.result.serverInfo.name, "dev-dbs-skills-01-dev");
+
+  const devList = await devHandle({ jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "list_skills", arguments: {} } });
+  assert.ok(devList.result.structuredContent.skills.every((s) => s.scope === "01-dev"));
+
+  const mediaHandle = createMcpHandler(PACK_ROOT, { scope: "02-media-and-video" });
+  const mediaInit = await mediaHandle({ jsonrpc: "2.0", id: 3, method: "initialize", params: { protocolVersion: "2025-03-26" } });
+  assert.equal(mediaInit.result.serverInfo.name, "dev-dbs-skills-02-media-and-video");
+
+  const crossGet = await mediaHandle({
+    jsonrpc: "2.0",
+    id: 4,
+    method: "tools/call",
+    params: { name: "get_skill", arguments: { name: "architect" } },
+  });
+  assert.equal(crossGet.result.isError, true);
+  assert.match(crossGet.result.content[0].text, /Skill not found in scope '02-media-and-video': architect/);
+});
+
+test("bin/mcp-01-dev.mjs runs scoped stdio sub-MCP", async () => {
+  const child = spawn(process.execPath, [path.join(PACK_ROOT, "bin", "mcp-01-dev.mjs")], {
+    cwd: PACK_ROOT,
+    stdio: ["pipe", "pipe", "pipe"],
+  });
+  let stdout = "";
+  let stderr = "";
+  child.stdout.on("data", (chunk) => {
+    stdout += chunk.toString("utf8");
+  });
+  child.stderr.on("data", (chunk) => {
+    stderr += chunk.toString("utf8");
+  });
+  child.stdin.write(`${JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-03-26" } })}\n`);
+  child.stdin.end();
+  const exitCode = await new Promise((resolve) => child.on("close", resolve));
+  assert.equal(exitCode, 0, `stderr: ${stderr}`);
+  const [initRes] = stdout.trim().split(/\r?\n/).map((l) => JSON.parse(l));
+  assert.equal(initRes.result.serverInfo.name, "dev-dbs-skills-01-dev");
 });

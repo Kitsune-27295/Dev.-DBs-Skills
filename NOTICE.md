@@ -154,21 +154,22 @@ The 60 `pstack` skills keep the upstream `SKILL.md` text (`cursor/plugins` main)
 | mattpocock `wait-what` | `bro` (`references/pack-synthesis.md`) |
 | mattpocock `wizard` | `setup-pstack` (`references/pack-synthesis.md`) |
 | mattpocock `setup-ts-deep-modules` | `typescript-best-practices` (`references/pack-synthesis.md`) |
-| mattpocock `git-guardrails-claude-code`, `setup-pre-commit` | `correct` (`references/pack-synthesis.md`) |
-| mattpocock `tdd`, `teach` | `tdd`, `teach` (pstack skills of the same name; pack additions in `tdd/references/pack-synthesis.md`) |
+| mattpocock `git-guardrails-claude-code`, `retro` (pre-commit rule) | `correct` (`references/pack-synthesis.md`) |
+| mattpocock `tdd` | `tdd` (`references/pack-synthesis.md` adds real-boundary, pre-agreed seams, anti-tautology & mock-drift rules) |
+| mattpocock `teach` (personal HTML curriculum) | not adopted: `documentation/teach` is `pstack`'s code-explainer (`how` + `why`), kept distinct to avoid collision |
 | mattpocock `software-factory` | `principle-foundational-thinking` (`references/pack-synthesis.md`) |
-| mattpocock `chief-of-staff` | `poteto-mode` (`references/pack-synthesis.md`) |
-| mattpocock `writing-fragments`, `writing-shape`, `writing-beats`, `perfect-docs` | `technical-writing` (`references/pack-synthesis.md`) |
+| mattpocock `ea` (formerly `chief-of-staff`) | `poteto-mode` (`references/pack-synthesis.md`) |
+| mattpocock `writing-fragments`, `writing-shape`, `writing-beats`, `perfect-docs`, `pr` | `technical-writing` (`references/pack-synthesis.md`) |
 | mattpocock `writing-for-agents` | `skill-creation-workflow` (`references/writing-for-agents-pointers-and-pruning.md`) |
 | mattpocock `code-review` | `interrogate` (`references/pack-synthesis.md`, two-axis review) |
-| mattpocock `pr` | `technical-writing` (pstack: PR descriptions and commit messages) |
-| mattpocock `research` | `why` (`references/deep-web-research-and-arc42.md`) |
+| mattpocock `research` | `why` (`references/pack-synthesis.md`) |
 | mattpocock `ask-matt`, `scaffold-exercises`, `migrate-to-shoehorn` | not adopted: a persona router and tools specific to the author's own courses and library |
 | ponytail `ponytail` | `principle-laziness-protocol` (`references/pack-synthesis.md`) |
-| ponytail `ponytail-review` | `interrogate` (`references/pack-synthesis.md`, six review axes) |
-| ponytail `ponytail-audit` | `interrogate` (`references/repo-quality-audit.md`) |
+| ponytail `ponytail-review` | `interrogate` (`references/pack-synthesis.md`, six review axes + boundary probing + `shortcut:` exemption) |
+| ponytail `ponytail-audit` | `interrogate` (`references/repo-quality-audit.md`) & `principle-subtract-before-you-add` (`references/pack-synthesis.md`, consumer-evidence deletion) |
 | ponytail `ponytail-debt` | `no-comments` (`references/pack-synthesis.md`) |
-| ponytail `ponytail-gain` | `principle-subtract-before-you-add` (`references/pack-synthesis.md`) |
+| ponytail `ponytail-gain` | `principle-subtract-before-you-add` (`references/pack-synthesis.md`, honesty boundary on savings claims) |
+| ponytail `ponytail-task-to-pr` | `git-branch-and-pull-requests` (`references/pr-review-loop.md`) |
 | ponytail `ponytail-help` | not adopted: a router for the ponytail skills; `poteto-help` routes this pack |
 | cloudflare `security-audit` | `interrogate` references (section 11), with severity anchors, run profiles, repeat runs, organization context and fixes added on 2026-12-11 (`security-audit-method.md` section 9). Vendoring the full skill was considered and declined: it would duplicate the folded method in a second owner (about 78,000 words), and its scripts assume orchestration tooling (planners, gates, merge scripts) a skill alone does not provide (`security-audit-method.md` section 8) |
 | anthropics/skills `doc-coauthoring` | `technical-writing` (`references/doc-coauthoring-workflow.md`), ideas only in own words: the upstream folder has no LICENSE file (read 2026-12-11, commit `c82f95bc`), and the repository README calls only "many" of its skills Apache-2.0 |
@@ -184,5 +185,32 @@ The 60 `pstack` skills keep the upstream `SKILL.md` text (`cursor/plugins` main)
 
 ## 16. Upstream Reference Mirrors & Unlicensed Local Backup
 
-- Verified MIT skill trees from `cursor/plugins` (`pstack/skills`), `DietrichGebert/ponytail`, and `mattpocock/skills` are mirrored with their `LICENSE` files and pinned commit SHAs under `upstream/` (`upstream/upstream.lock.json`), kept isolated from `skills/` and validated by `scripts/upstream_sync.py` (`--check-lock`, `verify-foundation`, `--selftest`).
-- `MarinaWyss/evaluating-ai-systems` still carries no `LICENSE` file (`null`), so its files are **excluded** from the public repository and backed up locally inside git-ignored `.upstream-local/` (`python scripts/upstream_sync.py sync --include-local`) and privately at `Kitsune-27295/evaluating-ai-systems-mirror` (`private: true`); clean-room theoretical syntheses live in `skills/cloud-native-ai/ai-evals/references/`.
+- Verified MIT skill trees from `cursor/plugins` (`pstack/skills`, 60 skills), `DietrichGebert/ponytail` (7 skills), and `mattpocock/skills` (39 skills in current pinned mirror) are mirrored with their `LICENSE` files and pinned commit SHAs under `upstream/` (`upstream/upstream.lock.json`), kept isolated from `skills/` and validated by `scripts/upstream_sync.py` (`--check-lock`, `verify-foundation`, `--selftest`).
+- `MarinaWyss/evaluating-ai-systems` still carries no `LICENSE` file (`null`), so its files are **excluded** from the public repository and backed up locally inside git-ignored `.upstream-local/` (`python scripts/upstream_sync.py sync --include-local`) and privately at `Kitsune-27295/evaluating-ai-systems-mirror` (`private: true`); clean-room theoretical syntheses live in `skills/01-dev/cloud-native-ai/ai-evals/references/`.
+
+## 17. Scoped Reorganization (`01-dev` + `NN-*`), Sub-MCP Fleet & 57-Skill Consolidation
+
+All 83 existing development skills remain preserved under `skills/01-dev/`, while non-development scopes (`02-media-and-video`, `03-game-dev`, `04-cad-and-3d`, `05-product-and-ops`) sit at top level inside `skills/` and are served independently by parameterized sub-MCP entrypoints (`bin/mcp-server.mjs --scope <NN-...>` and `bin/mcp-<NN-...>.mjs`).
+
+The 57 reviewed skills were processed sequentially via `skill-creation-workflow` (clean-room own wording, no external unverified script assumptions or broken links):
+
+| Submitted Skill(s) | Disposition in `Dev.-DBs-Skills` |
+|---|---|
+| `senior-backend`, `backend-development`, `api-scaffold`, `senior-fullstack`, `django-python`, `replica-architect` | Synthesized clean-room into `01-dev/architecture/backend-and-api-engineering` |
+| `migrate-to-rust` (methodology) + `rust-best-practices` | Generalized migration method created as `01-dev/architecture/codebase-migration-protocol`; Rust idioms & LLVM PGO placed in `01-dev/engineering-security/rust-best-practices` |
+| `remotion-docs` (official-docs lookup methodology) | Generalized clean-room into `01-dev/documentation/official-docs-research` (plus `.md`/search notes for `motion-graphics`) |
+| `archify`, `draw-io-diagram-generator` | Synthesized clean-room into `01-dev/documentation/diagramming-systems` |
+| `dotnet-best-practices`, `mvvm-toolkit` | Synthesized clean-room into `01-dev/engineering-security/dotnet-csharp-patterns` |
+| `java-springboot` | Rebuilt clean-room as `01-dev/engineering-security/spring-boot-java` |
+| `github-actions-hardening`, `github-actions` | Synthesized clean-room into `01-dev/engineering-security/github-actions-security-and-ci` |
+| `github`, `git-commit`, `prepare-pr`, `finishing-a-development-branch` | Synthesized clean-room into `01-dev/workflow-mattpocock/git-branch-and-pull-requests` |
+| `clean-architecture`, `improve-codebase-architecture`, `common-architecture-audit`, `architecture-designer` | Folded non-overlapping structural/NFR checks into `01-dev/architecture/architect/references/pack-synthesis.md` |
+| `hunt-captcha-bypass` (defensive server checks only), `requesting-code-review`, `understand-diff`, `the-judge`, `code-review-and-quality`, `open-code-review` | Offensive CAPTCHA bypass rejected per safety guardrails; defensive server checks & consolidated PR review gates folded into `01-dev/engineering-security/interrogate` (`references/security-attack-classes.md`, `references/pack-synthesis.md`) |
+| `code-documentation`, `acquire-codebase-knowledge`, `github-deep-research` | Folded repo onboarding & API reference checklist (`[TODO]`/`[ASK USER]`) into `01-dev/documentation/technical-writing/references/codebase-and-api-docs.md` |
+| `brainstorming`, `writing-plans`, `egm-draft`, `kiro-spec-driven`, `code-to-prd` | Folded critique-first stress-testing, EARS `WHEN/SHALL`, and route/mock inventory gates into `01-dev/workflow-mattpocock/sharpen/references/pack-synthesis.md` |
+| `agy-delegate`, `automation-builder`, `web-design-reviewer` | Folded into `poteto-help` (`antigravity.md`), `automate-me` (`pack-synthesis.md`), and `ui-design-system` (`visual-verification-checklist.md`) |
+| `ffmpeg`, `svg-character-animation`, `motion-graphics`, `image`, `imagegen` | Rebuilt clean-room under `02-media-and-video/` (`ffmpeg`, `svg-character-animation`, `motion-graphics`, `raster-image-workflows`) |
+| `animations` (`phaser`) | Rebuilt clean-room under `03-game-dev/phaser-animations` |
+| `freecad-scripts` | Rebuilt clean-room under `04-cad-and-3d/freecad-python-scripting` |
+| `capture`, `meeting-minutes`, `founder-plan`, `launch-strategy`, `common-store-changelog` | Rebuilt clean-room under `05-product-and-ops/` (`brain-dump-capture`, `meeting-minutes`, `product-launch-and-store-notes`) |
+| `youtube-full`, `supermemory`, `google-ads-api-mcp-setup`, `reverse-engineer-anything` | Not admitted to pack: first three are single-vendor proprietary API/MCP setup guides failing portable admission criteria; `reverse-engineer-anything` is already served externally by the dedicated `rea` plugin/MCP ecosystem |

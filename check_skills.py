@@ -7,10 +7,11 @@
     python check_skills.py --redundancy [folder]    # repeated paragraphs across skills (first pass of the redundancy review)
     python check_skills.py --write-foundation-lock  # maintainers: re-pin FOUNDATION.sha256 after a deliberate pstack upstream sync
 
-Skill folders are found one or two levels deep, so both the pack layout (`skills/<category>/<name>/`) and a flat
-installed folder (`<name>/`) work; a skill name must be unique across categories. When the folder is this pack's own
-`skills/`, every category folder must also be listed in `.claude-plugin/marketplace.json`, `MANIFEST.sha256` must match the files on disk,
-and every pstack foundation `SKILL.md` body must match `FOUNDATION.sha256`.
+Skill folders are found one to three levels deep, so the scoped layout (`skills/<NN-scope>/<category>/<name>/` or `skills/<NN-scope>/<name>/`),
+the legacy category layout (`skills/<category>/<name>/`), and a flat installed folder (`<name>/`) work; a skill name
+must be unique across scopes and categories. When the folder is this pack's own `skills/`, every leaf category/scope
+folder must be listed in `.claude-plugin/marketplace.json`, every `NN-*` scope must have a `dev-dbs-<scope>` plugin,
+`MANIFEST.sha256` must match the files on disk, and every pstack foundation `SKILL.md` body must match `FOUNDATION.sha256`.
 For every `<folder>/SKILL.md` it checks: front matter present, `name` equal to the folder name and a valid name,
 a non-empty `description` (at most 1024 characters; at most 1000 for this pack's own, non-vendored skills), for this pack's own skills at most 500 lines, every relative Markdown link resolving inside the skill folder,
 and every mention of another skill of this pack (in backticks) naming a skill that is installed. Exit code 1 on error.
@@ -25,9 +26,11 @@ import re
 import sys
 
 PACK = (
-    # architecture (4)
+    # architecture (6)
     "architect",
+    "backend-and-api-engineering",
     "blast-radius",
+    "codebase-migration-protocol",
     "correct",
     "knowledge-map",
     # cloud-native-ai (14)
@@ -45,8 +48,9 @@ PACK = (
     "skill-creation-workflow",
     "swarm",
     "unslop",
-    # documentation (15)
+    # documentation (17)
     "canvas-design",
+    "diagramming-systems",
     "docx",
     "frontend-design",
     "gsap-core",
@@ -54,6 +58,7 @@ PACK = (
     "gsap-plugins",
     "gsap-timeline",
     "mermaid-diagram",
+    "official-docs-research",
     "pdf",
     "pptx",
     "teach",
@@ -61,18 +66,22 @@ PACK = (
     "theme-factory",
     "ui-design-system",
     "xlsx",
-    # engineering-security (14)
+    # engineering-security (18)
     "benchmark-checklist",
     "create-formal-verification-skill",
     "create-verification-skill",
     "database-audit",
     "database-diagnostics",
+    "dotnet-csharp-patterns",
+    "github-actions-security-and-ci",
     "interrogate",
     "maintain-formal-verification-skill",
     "maintain-verification-skill",
     "no-comments",
     "no-prose",
     "react-nextjs-performance",
+    "rust-best-practices",
+    "spring-boot-java",
     "statechart",
     "tdd",
     "typescript-best-practices",
@@ -105,9 +114,10 @@ PACK = (
     "principle-subtract-before-you-add",
     "principle-test-behavior-not-implementation",
     "principle-type-system-discipline",
-    # workflow-mattpocock (9)
+    # workflow-mattpocock (10)
     "bro",
     "figure-it-out",
+    "git-branch-and-pull-requests",
     "how",
     "in-your-own-words",
     "poteto-mode",
@@ -115,6 +125,19 @@ PACK = (
     "sharpen",
     "show-me-your-work",
     "why",
+    # 02-media-and-video (4)
+    "ffmpeg",
+    "motion-graphics",
+    "raster-image-workflows",
+    "svg-character-animation",
+    # 03-game-dev (1)
+    "phaser-animations",
+    # 04-cad-and-3d (1)
+    "freecad-python-scripting",
+    # 05-product-and-ops (3)
+    "brain-dump-capture",
+    "meeting-minutes",
+    "product-launch-and-store-notes",
 )
 NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
@@ -147,21 +170,23 @@ def front_matter(text: str) -> dict[str, str] | None:
 PACK_DIR = pathlib.Path(__file__).resolve().parent
 
 
-def skill_folders(root: pathlib.Path) -> tuple[list[pathlib.Path], list[str]]:
-    """Skill folders one or two levels below root (a folder with SKILL.md is not searched further), and repeated names."""
+def skill_folders(root: pathlib.Path, scopes: set[str] | None = None) -> tuple[list[pathlib.Path], list[str]]:
+    """Skill folders one to three levels below root, plus duplicate names across scopes/categories."""
     found: list[pathlib.Path] = []
     seen: set[str] = set()
     duplicates: list[str] = []
 
     def visit(folder: pathlib.Path, depth: int) -> None:
         for child in sorted(p for p in folder.iterdir() if p.is_dir()):
+            if depth == 1 and scopes is not None and child.name not in scopes:
+                continue
             if (child / "SKILL.md").is_file():
                 if child.name in seen:
                     duplicates.append(child.name)
                 else:
                     seen.add(child.name)
                     found.append(child)
-            elif depth < 2:
+            elif depth < 3:
                 visit(child, depth + 1)
 
     if root.is_dir():
@@ -170,13 +195,26 @@ def skill_folders(root: pathlib.Path) -> tuple[list[pathlib.Path], list[str]]:
 
 
 def marketplace_problems(root: pathlib.Path) -> list[str]:
-    """Every category folder of the pack must be a plugin source in .claude-plugin/marketplace.json."""
+    """Every skill-bearing folder in skills/ must be listed in marketplace.json, and each NN-* scope must have a plugin."""
     market = PACK_DIR / ".claude-plugin" / "marketplace.json"
     if root.resolve() != (PACK_DIR / "skills").resolve() or not market.is_file():
         return []
-    listed = {s for plugin in json.loads(market.read_text(encoding="utf-8")).get("plugins", []) for s in plugin.get("skills", [])}
-    categories = sorted(p.name for p in root.iterdir() if p.is_dir() and not (p / "SKILL.md").is_file())
-    return [f"marketplace.json: category `{c}` is not listed as ./skills/{c}" for c in categories if f"./skills/{c}" not in listed]
+    plugins = json.loads(market.read_text(encoding="utf-8")).get("plugins", [])
+    listed = {s for plugin in plugins for s in plugin.get("skills", [])}
+    plugin_names = {plugin.get("name", "") for plugin in plugins}
+    skills, _ = skill_folders(root)
+    leaf_rels = sorted({f"./{s.resolve().parent.relative_to(PACK_DIR).as_posix()}" for s in skills})
+    problems = [
+        f"marketplace.json: category/scope `{rel}` is not listed in any plugin"
+        for rel in leaf_rels
+        if rel not in listed
+    ]
+    top_scopes = sorted(p.name for p in root.iterdir() if p.is_dir() and re.match(r"^\d{2}-", p.name))
+    for scope in top_scopes:
+        expected_plugin = f"dev-dbs-{scope}"
+        if expected_plugin not in plugin_names:
+            problems.append(f"marketplace.json: numbered scope `{scope}` has no `{expected_plugin}` plugin")
+    return problems
 
 
 def stored_bytes(data: bytes) -> bytes:
@@ -334,28 +372,34 @@ def _readme_summary(raw: str) -> str:
 
 
 def readme_expected(root: pathlib.Path) -> list[str]:
-    """The README catalog rows, derived from skills/: category order from the `dev-dbs-all` plugin, skills sorted by name."""
+    """The README catalog rows, derived from skills/: ordered by dev-dbs-all plugin directories, skills sorted by name."""
     labels: dict[str, str] = {}
     for line in (PACK_DIR / "README.md").read_text(encoding="utf-8").split("\n"):
         if README_ROW.match(line):
             cells = [c.strip() for c in line.strip().strip("|").split(" | ")]
-            m = re.search(r"\(skills/([^/]+)/", cells[2])
+            m = re.search(r"\((skills/[^)]+)/[^/]+/SKILL\.md\)", cells[2])
             if m:
                 labels.setdefault(m.group(1), cells[1])
+    skills, _ = skill_folders(root)
+    by_parent: dict[str, list[pathlib.Path]] = {}
+    for skill in skills:
+        rel_parent = skill.resolve().parent.relative_to(PACK_DIR).as_posix()
+        by_parent.setdefault(rel_parent, []).append(skill)
     order: list[str] = []
     market = json.loads((PACK_DIR / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
     for plugin in market.get("plugins", []):
         if plugin.get("name") == "dev-dbs-all":
-            order = [pathlib.PurePosixPath(s).name for s in plugin.get("skills", [])]
-    order += [p.name for p in sorted(root.iterdir()) if p.is_dir() and not (p / "SKILL.md").is_file() and p.name not in order]
+            order = [s.removeprefix("./") for s in plugin.get("skills", [])]
+    order += [k for k in sorted(by_parent) if k not in order]
     rows: list[str] = []
-    for category in order:
-        folder = root / category
-        for skill in sorted(p for p in folder.iterdir() if p.is_dir() and (p / "SKILL.md").is_file()) if folder.is_dir() else []:
+    for rel_parent in order:
+        for skill in sorted(by_parent.get(rel_parent, []), key=lambda p: p.name):
             text = (skill / "SKILL.md").read_text(encoding="utf-8")
             m = re.search(r'^description: "(.*)"$', text, re.M) or re.search(r"^description: (.*)$", text, re.M)
             summary = (m.group(1).replace('\\"', '"') if m else "")
-            rows.append(f"| {len(rows) + 1} | {labels.get(category, category)} | [`{skill.name}`](skills/{category}/{skill.name}/SKILL.md) | {_readme_summary(summary)} |")
+            legacy_parent = rel_parent.replace("skills/01-dev/", "skills/", 1)
+            label = labels.get(rel_parent, labels.get(legacy_parent, pathlib.PurePosixPath(rel_parent).name))
+            rows.append(f"| {len(rows) + 1} | {label} | [`{skill.name}`]({rel_parent}/{skill.name}/SKILL.md) | {_readme_summary(summary)} |")
     return rows
 
 

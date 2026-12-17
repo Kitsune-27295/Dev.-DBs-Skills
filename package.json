@@ -1,11 +1,16 @@
 {
   "name": "dev-dbs-skills",
-  "version": "5.1.0",
-  "description": "MCP server and portable skill pack of consolidated software architecture, engineering workflow, security, and database skills.",
+  "version": "6.0.0",
+  "description": "Scoped MCP server fleet and portable skill pack spanning core software engineering (01-dev) plus media/video, game-dev, CAD, and product/ops domains.",
   "type": "module",
   "bin": {
     "dev-dbs-skills": "./bin/mcp-server.mjs",
-    "dev-dbs-skills-mcp": "./bin/mcp-server.mjs"
+    "dev-dbs-skills-mcp": "./bin/mcp-server.mjs",
+    "dev-dbs-skills-01-dev": "./bin/mcp-01-dev.mjs",
+    "dev-dbs-skills-02-media-and-video": "./bin/mcp-02-media-and-video.mjs",
+    "dev-dbs-skills-03-game-dev": "./bin/mcp-03-game-dev.mjs",
+    "dev-dbs-skills-04-cad-and-3d": "./bin/mcp-04-cad-and-3d.mjs",
+    "dev-dbs-skills-05-product-and-ops": "./bin/mcp-05-product-and-ops.mjs"
   },
   "scripts": {
     "start": "node ./bin/mcp-server.mjs",

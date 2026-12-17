@@ -25,16 +25,16 @@ jobs:
       - name: Repeated paragraphs across skills
         run: python check_skills.py --redundancy skills
       - name: Strict YAML front matter
-        run: python skills/cloud-native-ai/skill-creation-workflow/scripts/check_frontmatter_strict.py skills
+        run: python skills/01-dev/cloud-native-ai/skill-creation-workflow/scripts/check_frontmatter_strict.py skills
       - name: Skill lint (selftest, then strict)
         run: |
-          python skills/cloud-native-ai/skill-creation-workflow/scripts/check_skill_lint.py --selftest
-          python skills/cloud-native-ai/skill-creation-workflow/scripts/check_skill_lint.py --strict skills
+          python skills/01-dev/cloud-native-ai/skill-creation-workflow/scripts/check_skill_lint.py --selftest
+          python skills/01-dev/cloud-native-ai/skill-creation-workflow/scripts/check_skill_lint.py --strict skills
       - name: Bundled script selftests
         run: |
-          python skills/cloud-native-ai/ai-evals/scripts/eval_stats.py --selftest
-          python skills/cloud-native-ai/docker-and-podman/scripts/container_lint.py --selftest
-          python skills/documentation/ui-design-system/scripts/design_tokens.py --selftest
+          python skills/01-dev/cloud-native-ai/ai-evals/scripts/eval_stats.py --selftest
+          python skills/01-dev/cloud-native-ai/docker-and-podman/scripts/container_lint.py --selftest
+          python skills/01-dev/documentation/ui-design-system/scripts/design_tokens.py --selftest
       - name: MCP clone sync script (selftest)
         run: python sync_mcp.py --selftest
       - name: Upstream mirror lock and foundation parity

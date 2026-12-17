@@ -79,6 +79,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     where.add_argument("--user", action="store_true", help="install into ~/.claude/skills (or the --agent folder)")
     where.add_argument("--target", metavar="PATH", help="install into this skills folder (--agent is ignored)")
     parser.add_argument("--agent", choices=sorted(AGENTS), default="claude", help="host whose skills folder --project/--user use")
+    parser.add_argument("--scope", action="append", metavar="SCOPE", help="only install skills from numbered scope folder(s), e.g. 01-dev")
     parser.add_argument("--dry-run", action="store_true", help="show what would happen, change nothing")
     parser.add_argument("--force", action="store_true", help="overwrite a skill that exists and differs")
     return parser.parse_args(argv)
@@ -102,7 +103,11 @@ def main(argv: list[str]) -> int:
     problems: list[str] = []
     skipped: set[str] = set()
     installed = 0
-    skills = skill_folders(SOURCE)[0]
+    scopes = set(args.scope) if args.scope else None
+    skills = skill_folders(SOURCE, scopes=scopes)[0]
+    if scopes and not skills:
+        print(f"FAILED: no skills matched --scope {', '.join(sorted(scopes))}")
+        return 1
     for skill in skills:
         dest = target / skill.name
         if dest.exists() and tree_hashes(dest) == tree_hashes(skill):

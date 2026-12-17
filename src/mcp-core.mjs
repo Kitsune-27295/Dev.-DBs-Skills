@@ -87,53 +87,100 @@ function mapsEqual(a, b) {
   return true;
 }
 
+const SCOPE_DIR_RE = /^\d{2}-/;
+
 /**
- * Find every skill folder (a folder holding SKILL.md) one or two levels below `root`, so both the
- * pack's category layout (`skills/<category>/<name>/`) and a flat installed folder (`<name>/`) work.
- * A folder that holds SKILL.md is a skill and is not searched further. Returns entries sorted by name
- * plus the names found more than once (skill names must be unique across categories).
+ * List numbered scope directories (`01-dev`, `02-...`) under `<packRoot>/skills`.
  */
-export function findSkillFolders(root) {
+export function listScopes(packRoot) {
+  const skillsRoot = path.join(packRoot, "skills");
+  if (!fs.existsSync(skillsRoot) || !fs.statSync(skillsRoot).isDirectory()) return [];
+  const scopes = [];
+  for (const entry of fs.readdirSync(skillsRoot, { withFileTypes: true })) {
+    if (!entry.isDirectory() || !SCOPE_DIR_RE.test(entry.name)) continue;
+    const { entries } = findSkillFolders(path.join(skillsRoot, entry.name));
+    const categories = [...new Set(entries.map((e) => e.category).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+    scopes.push({ scope: entry.name, count: entries.length, categories });
+  }
+  return scopes.sort((a, b) => a.scope.localeCompare(b.scope));
+}
+
+/**
+ * Normalize an explicit scope filter (`"all"`, `"01-dev"`, `"01-dev,02-media-and-video"`, or array).
+ * Returns `null` when unfiltered, or a sorted unique array of validated scope directory names.
+ */
+export function normalizeScopes(packRoot, scopeOption) {
+  if (scopeOption === undefined || scopeOption === null || scopeOption === "" || scopeOption === "all") {
+    return null;
+  }
+  const rawList = Array.isArray(scopeOption) ? scopeOption : String(scopeOption).split(",");
+  const requested = [...new Set(rawList.map((s) => s.trim()).filter(Boolean))];
+  if (requested.length === 0 || requested.includes("all")) return null;
+  const available = new Set(listScopes(packRoot).map((s) => s.scope));
+  for (const scopeName of requested) {
+    if (!available.has(scopeName)) {
+      throw new Error(
+        `Unknown scope: ${scopeName} (available: ${available.size ? [...available].join(", ") : "none"})`,
+      );
+    }
+  }
+  return requested.sort((a, b) => a.localeCompare(b));
+}
+
+/**
+ * Find every skill folder (a folder holding SKILL.md) up to three levels below `root`, supporting
+ * `skills/<NN-scope>/<category>/<name>/`, `skills/<NN-scope>/<name>/`, `skills/<category>/<name>/`,
+ * and flat `<name>/`. Returns entries sorted by name plus duplicate names across scopes/categories.
+ */
+export function findSkillFolders(root, { scopes = null } = {}) {
   const entries = [];
   const duplicates = [];
   const seen = new Set();
+  const scopeSet = scopes ? new Set(scopes) : null;
   if (!fs.existsSync(root) || !fs.statSync(root).isDirectory()) return { entries, duplicates };
-  const visit = (dir, depth) => {
+  const visit = (dir, depth, topDir) => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       if (!entry.isDirectory()) continue;
+      if (depth === 1 && scopeSet && !scopeSet.has(entry.name)) continue;
       const full = path.join(dir, entry.name);
+      const activeTop = depth === 1 ? entry.name : topDir;
       if (fs.existsSync(path.join(full, "SKILL.md"))) {
         if (seen.has(entry.name)) duplicates.push(entry.name);
         else {
           seen.add(entry.name);
-          entries.push({ name: entry.name, dir: full, category: depth === 2 ? path.basename(dir) : null });
+          const scope = activeTop && SCOPE_DIR_RE.test(activeTop) && depth >= 2 ? activeTop : null;
+          const category = depth >= 2 ? path.basename(dir) : null;
+          entries.push({ name: entry.name, dir: full, scope, category });
         }
-      } else if (depth < 2) {
-        visit(full, depth + 1);
+      } else if (depth < 3) {
+        visit(full, depth + 1, activeTop);
       }
     }
   };
-  visit(root, 1);
+  visit(root, 1, null);
   entries.sort((a, b) => a.name.localeCompare(b.name));
   return { entries, duplicates };
 }
 
-function skillFolderMap(packRoot) {
-  return new Map(findSkillFolders(path.join(packRoot, "skills")).entries.map((e) => [e.name, e]));
+function skillFolderMap(packRoot, options = {}) {
+  const scopes = options.scopes ? normalizeScopes(packRoot, options.scopes) : null;
+  return new Map(findSkillFolders(path.join(packRoot, "skills"), { scopes }).entries.map((e) => [e.name, e]));
 }
 
 /**
- * Load lightweight skill metadata for every skill under `<packRoot>/skills`.
+ * Load lightweight skill metadata for every skill under `<packRoot>/skills` (optionally scoped).
  */
-export function loadCatalog(packRoot) {
+export function loadCatalog(packRoot, { scope, scopes } = {}) {
+  const activeScopes = normalizeScopes(packRoot, scopes ?? scope);
   const skillsDir = path.join(packRoot, "skills");
   const skills = [];
-  for (const { name, dir, category } of findSkillFolders(skillsDir).entries) {
+  for (const { name, dir, scope: itemScope, category } of findSkillFolders(skillsDir, { scopes: activeScopes }).entries) {
     const raw = fs.readFileSync(path.join(dir, "SKILL.md"), "utf8");
     const fm = parseFrontmatter(raw) || {};
     skills.push({
       name: fm.name || name,
       description: fm.description || "",
+      ...(itemScope ? { scope: itemScope } : {}),
       category,
       path: path.relative(packRoot, dir).split(path.sep).join("/"),
       uri: `skill://${name}/SKILL.md`,
@@ -162,24 +209,25 @@ function termMatcher(term) {
   return (text) => re.test(text);
 }
 
-export function searchSkills(packRoot, query, limit = 15) {
+export function searchSkills(packRoot, query, limit = 15, { scope, scopes } = {}) {
   const words = String(query || "")
     .toLowerCase()
     .split(/\s+/)
     .filter(Boolean);
   const meaningful = words.filter((w) => !STOP_WORDS.has(w));
   const terms = meaningful.length > 0 ? meaningful : words;
-  const catalog = loadCatalog(packRoot);
+  const catalog = loadCatalog(packRoot, { scope, scopes });
   if (terms.length === 0) return catalog.slice(0, limit);
 
   const scored = [];
   for (const skill of catalog) {
     const nameLower = skill.name.toLowerCase();
     const descLower = skill.description.toLowerCase();
+    const positiveDescLower = descLower.replace(/\bnot for\b[^.]*\./g, " ");
     const bodyLower = fs.readFileSync(path.join(packRoot, skill.path, "SKILL.md"), "utf8").toLowerCase();
     // Foundation SKILL.md bodies stay upstream text; pack additions live in references/, so index those too.
     const refsLower = skill.files
-      .filter((f) => f !== "SKILL.md" && f.endsWith(".md"))
+      .filter((f) => f !== "SKILL.md" && f !== "references/trigger-evals.md" && f.endsWith(".md"))
       .map((f) => fs.readFileSync(path.join(packRoot, skill.path, f), "utf8").toLowerCase())
       .join("\n");
 
@@ -188,12 +236,12 @@ export function searchSkills(packRoot, query, limit = 15) {
       const matches = termMatcher(term);
       if (nameLower === term) score += 25;
       else if (matches(nameLower)) score += 10;
-      if (matches(descLower)) score += 5;
+      if (matches(positiveDescLower)) score += 5;
       if (matches(bodyLower)) score += 2;
       else if (matches(refsLower)) score += 1;
     }
     // A description that states the whole multi-word query as a phrase is a stronger signal than one shared name word.
-    if (terms.length > 1 && descLower.includes(terms.join(" "))) score += 15;
+    if (terms.length > 1 && positiveDescLower.includes(terms.join(" "))) score += 15;
     if (score > 0) scored.push({ ...skill, score });
   }
 
@@ -202,13 +250,14 @@ export function searchSkills(packRoot, query, limit = 15) {
     .slice(0, limit);
 }
 
-function assertSafeSkillFile(packRoot, name, relPath) {
+function assertSafeSkillFile(packRoot, name, relPath, { scopes } = {}) {
   if (!SKILL_NAME_RE.test(String(name || ""))) {
     throw new Error(`Invalid skill name: ${name}`);
   }
-  const found = skillFolderMap(packRoot).get(name);
+  const found = skillFolderMap(packRoot, { scopes }).get(name);
   if (!found) {
-    throw new Error(`Skill not found: ${name}`);
+    const scopeHint = scopes ? ` in scope '${scopes.join(", ")}'` : "";
+    throw new Error(`Skill not found${scopeHint}: ${name}`);
   }
   const skillDir = fs.realpathSync(path.resolve(found.dir));
   const normalizedRel = String(relPath || "SKILL.md").replace(/\\/g, "/");
@@ -238,8 +287,9 @@ function readSafeSkillText(resolved, relPath) {
 /**
  * Read a skill's SKILL.md and optionally its supplementary markdown/sql files.
  */
-export function getSkill(packRoot, name, { includeReferences = false } = {}) {
-  const { skillDir, resolved } = assertSafeSkillFile(packRoot, name, "SKILL.md");
+export function getSkill(packRoot, name, { includeReferences = false, scope, scopes } = {}) {
+  const activeScopes = normalizeScopes(packRoot, scopes ?? scope);
+  const { skillDir, resolved } = assertSafeSkillFile(packRoot, name, "SKILL.md", { scopes: activeScopes });
   let content = fs.readFileSync(resolved, "utf8");
   const files = listFilesRecursive(skillDir);
   const frontmatter = parseFrontmatter(content) || {};
@@ -269,8 +319,9 @@ export function getSkill(packRoot, name, { includeReferences = false } = {}) {
 /**
  * Read a single relative file inside a skill folder.
  */
-export function readSkillFile(packRoot, name, relPath) {
-  const { resolved, relPath: normalizedRel } = assertSafeSkillFile(packRoot, name, relPath);
+export function readSkillFile(packRoot, name, relPath, { scope, scopes } = {}) {
+  const activeScopes = normalizeScopes(packRoot, scopes ?? scope);
+  const { resolved, relPath: normalizedRel } = assertSafeSkillFile(packRoot, name, relPath, { scopes: activeScopes });
   return {
     name,
     path: normalizedRel,
@@ -352,15 +403,19 @@ function loadManifest(packRoot) {
  * Idempotently install selected (or all) skills into the resolved target folder,
  * matching install_skills.py semantics and verifying copies against MANIFEST.sha256.
  */
-export function installSkills(packRoot, { targetDir, scope = "project", agent = "claude", projectDir, skills, force = false, dryRun = false } = {}) {
+export function installSkills(
+  packRoot,
+  { targetDir, scope = "project", agent = "claude", projectDir, skills, force = false, dryRun = false, scopeFilter, scopes } = {},
+) {
+  const activeScopes = normalizeScopes(packRoot, scopes ?? scopeFilter);
   const sourceRoot = path.join(packRoot, "skills");
   if (!fs.existsSync(sourceRoot)) {
     throw new Error(`Pack skills directory not found: ${sourceRoot}`);
   }
 
-  const catalog = loadCatalog(packRoot);
+  const catalog = loadCatalog(packRoot, { scopes: activeScopes });
   const catalogNames = new Set(catalog.map((s) => s.name));
-  const folders = skillFolderMap(packRoot);
+  const folders = skillFolderMap(packRoot, { scopes: activeScopes });
   const requestedAll = !skills || skills.length === 0 || (skills.length === 1 && skills[0] === "*");
   const selectedNames = requestedAll ? catalog.map((s) => s.name) : [...new Set(skills)];
 
@@ -442,14 +497,15 @@ export function installSkills(packRoot, { targetDir, scope = "project", agent = 
 /**
  * Validate frontmatter, relative Markdown links, and cross-skill references inside a skills directory.
  */
-export function checkSkillsFolder(packRoot, targetDir, { strictCrossRefs } = {}) {
+export function checkSkillsFolder(packRoot, targetDir, { strictCrossRefs, scope, scopes } = {}) {
+  const activeScopes = normalizeScopes(packRoot, scopes ?? scope);
   const root = targetDir ? path.resolve(targetDir) : path.join(packRoot, "skills");
   if (!fs.existsSync(root) || !fs.statSync(root).isDirectory()) {
     return { ok: false, root, checkedCount: 0, problems: [`${root}: directory not found`], warnings: [] };
   }
 
   const packNames = new Set(loadCatalog(packRoot).map((s) => s.name));
-  const { entries: found, duplicates } = findSkillFolders(root);
+  const { entries: found, duplicates } = findSkillFolders(root, { scopes: targetDir ? null : activeScopes });
   const folders = found.map((e) => e.name);
   const folderDir = new Map(found.map((e) => [e.name, e.dir]));
 
@@ -457,7 +513,7 @@ export function checkSkillsFolder(packRoot, targetDir, { strictCrossRefs } = {})
     return { ok: false, root, checkedCount: 0, problems: [`${root}: no skill folders with SKILL.md found`], warnings: [] };
   }
 
-  const enforceCrossRefs = strictCrossRefs ?? (!targetDir || folders.length >= packNames.size);
+  const enforceCrossRefs = strictCrossRefs ?? (!targetDir && !activeScopes ? true : folders.length >= packNames.size);
   const installedSet = new Set(folders);
   const problems = duplicates.map((name) => `${name}: skill name used by more than one folder`);
   const warnings = [];
@@ -747,7 +803,10 @@ function parseSkillUri(uri) {
  * Create a JSON-RPC 2.0 MCP message handler bound to `<packRoot>`.
  * Returns `null` for notifications (messages without an `id`).
  */
-export function createMcpHandler(packRoot) {
+export function createMcpHandler(packRoot, { scope = "all" } = {}) {
+  const activeScopes = normalizeScopes(packRoot, scope);
+  const scopeLabel = activeScopes ? activeScopes.join(",") : "all";
+  const serverName = activeScopes ? `dev-dbs-skills-${activeScopes.join("+")}` : "dev-dbs-skills";
   const packageJsonPath = path.join(packRoot, "package.json");
   const version = fs.existsSync(packageJsonPath)
     ? JSON.parse(fs.readFileSync(packageJsonPath, "utf8")).version || "1.0.0"
@@ -784,11 +843,11 @@ export function createMcpHandler(packRoot) {
               prompts: { listChanged: true },
             },
             serverInfo: {
-              name: "dev-dbs-skills",
+              name: serverName,
               version,
             },
             instructions:
-              `Expose and install the ${loadCatalog(packRoot).length} Dev.-DBs-Skills agent skills. Call list_skills or search_skills to discover relevant skills, get_skill / skill:// resources to load instructions on demand, and install_skills to copy skills locally into a project or user skills directory.`,
+              `Expose and install the ${loadCatalog(packRoot, { scopes: activeScopes }).length} Dev.-DBs-Skills agent skills (scope: ${scopeLabel}). Call list_skills or search_skills to discover relevant skills, get_skill / skill:// resources to load instructions on demand, and install_skills to copy skills locally into a project or user skills directory.`,
           });
         }
 
@@ -808,7 +867,7 @@ export function createMcpHandler(packRoot) {
             const args = validateToolArgs(toolDef, params?.arguments);
             switch (toolName) {
               case "list_skills": {
-                const catalog = loadCatalog(packRoot);
+                const catalog = loadCatalog(packRoot, { scopes: activeScopes });
                 const q = args.query ? String(args.query).toLowerCase() : "";
                 const filtered = q
                   ? catalog.filter((s) => s.name.toLowerCase().includes(q) || s.description.toLowerCase().includes(q))
@@ -816,21 +875,22 @@ export function createMcpHandler(packRoot) {
                 const { items, nextCursor } = paginateItems(filtered, args.cursor);
                 return jsonRpcResult(
                   id,
-                  toolSuccess({ count: items.length, total: filtered.length, ...(nextCursor ? { nextCursor } : {}), skills: items }),
+                  toolSuccess({ count: items.length, total: filtered.length, scope: scopeLabel, ...(nextCursor ? { nextCursor } : {}), skills: items }),
                 );
               }
               case "search_skills": {
-                const matches = searchSkills(packRoot, args.query, args.limit ?? 10);
-                return jsonRpcResult(id, toolSuccess({ query: args.query, count: matches.length, matches }));
+                const matches = searchSkills(packRoot, args.query, args.limit ?? 10, { scopes: activeScopes });
+                return jsonRpcResult(id, toolSuccess({ query: args.query, scope: scopeLabel, count: matches.length, matches }));
               }
               case "get_skill": {
                 const skill = getSkill(packRoot, args.name, {
                   includeReferences: args.include_references === true,
+                  scopes: activeScopes,
                 });
                 return jsonRpcResult(id, toolSuccess(skill, skill.content));
               }
               case "read_skill_file": {
-                const file = readSkillFile(packRoot, args.name, args.path);
+                const file = readSkillFile(packRoot, args.name, args.path, { scopes: activeScopes });
                 return jsonRpcResult(id, toolSuccess(file, file.content));
               }
               case "install_skills": {
@@ -842,12 +902,14 @@ export function createMcpHandler(packRoot) {
                   targetDir: args.target_dir,
                   force: args.force === true,
                   dryRun: args.dry_run === true,
+                  scopes: activeScopes,
                 });
                 return jsonRpcResult(id, toolSuccess(summary));
               }
               case "check_installed_skills": {
                 const report = checkSkillsFolder(packRoot, args.target_dir, {
                   strictCrossRefs: args.strict_cross_refs,
+                  scopes: activeScopes,
                 });
                 return jsonRpcResult(id, toolSuccess(report));
               }
@@ -860,13 +922,13 @@ export function createMcpHandler(packRoot) {
         }
 
         case "resources/list": {
-          const catalog = loadCatalog(packRoot);
+          const catalog = loadCatalog(packRoot, { scopes: activeScopes });
           const allResources = [
             {
               uri: "skill://index.json",
               name: "skills-index",
-              title: `Dev.-DBs-Skills Index (${catalog.length} skills)`,
-              description: "Machine-readable JSON index of all skills and their bundled files.",
+              title: `Dev.-DBs-Skills Index (${catalog.length} skills, scope: ${scopeLabel})`,
+              description: "Machine-readable JSON index of active-scope skills and their bundled files.",
               mimeType: "application/json",
             },
             ...catalog.map((s) => ({
@@ -897,18 +959,18 @@ export function createMcpHandler(packRoot) {
           try {
             const parsed = parseSkillUri(uri);
             if (parsed.index) {
-              const catalog = loadCatalog(packRoot);
+              const catalog = loadCatalog(packRoot, { scopes: activeScopes });
               return jsonRpcResult(id, {
                 contents: [
                   {
                     uri: "skill://index.json",
                     mimeType: "application/json",
-                    text: JSON.stringify({ count: catalog.length, skills: catalog }, null, 2),
+                    text: JSON.stringify({ scope: scopeLabel, count: catalog.length, skills: catalog }, null, 2),
                   },
                 ],
               });
             }
-            const file = readSkillFile(packRoot, parsed.name, parsed.filePath);
+            const file = readSkillFile(packRoot, parsed.name, parsed.filePath, { scopes: activeScopes });
             const mimeType = file.path.endsWith(".json")
               ? "application/json"
               : file.path.endsWith(".sql")
@@ -923,7 +985,7 @@ export function createMcpHandler(packRoot) {
         }
 
         case "prompts/list": {
-          const catalog = loadCatalog(packRoot);
+          const catalog = loadCatalog(packRoot, { scopes: activeScopes });
           const allPrompts = catalog.map((s) => ({
             name: s.name,
             description: s.description,
@@ -943,7 +1005,7 @@ export function createMcpHandler(packRoot) {
           const name = params?.name;
           const contextArg = params?.arguments?.context;
           try {
-            const skill = getSkill(packRoot, name, { includeReferences: false });
+            const skill = getSkill(packRoot, name, { includeReferences: false, scopes: activeScopes });
             const textParts = [skill.content.trim()];
             if (skill.files.length > 1) {
               const extras = skill.files.filter((f) => f !== "SKILL.md").map((f) => `- \`skill://${name}/${f}\``).join("\n");
