@@ -1,0 +1,56 @@
+name: sync-upstream
+on:
+  schedule:
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sync MIT upstream mirrors cleanly
+        run: |
+          python scripts/upstream_sync.py --selftest
+          python scripts/upstream_sync.py sync --public-only
+          python scripts/upstream_sync.py --check-lock
+      - name: Check foundation parity
+        id: parity
+        run: |
+          python scripts/upstream_sync.py verify-foundation > parity_report.json
+          cat parity_report.json
+      - name: Open or update sync PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain upstream/)" ]; then
+            echo "Upstream mirrors already match latest HEAD."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B chore/sync-upstream
+          git add -- upstream/
+          git commit -m "chore(upstream): sync MIT skill mirrors and lockfile"
+          git push --force-with-lease origin chore/sync-upstream
+          if ! gh pr view chore/sync-upstream >/dev/null 2>&1; then
+            {
+              echo "## Automated Upstream Mirror Sync"
+              echo ""
+              echo "Refreshes MIT-licensed upstream snapshots under \`upstream/\` and runs \`verify-foundation\` parity diagnostics."
+              echo ""
+              echo '```json'
+              cat parity_report.json
+              echo '```'
+            } > pr_body.md
+            gh pr create \
+              --base main \
+              --head chore/sync-upstream \
+              --title "chore(upstream): sync MIT skill mirrors" \
+              --body-file pr_body.md
+          fi
