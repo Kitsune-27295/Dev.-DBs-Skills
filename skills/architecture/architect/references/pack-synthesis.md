@@ -10,6 +10,11 @@ Make the two sketches radically different and prefer the deep module: a small in
 
 Read [architecture-styles-and-components.md](architecture-styles-and-components.md) when choosing monolith or microservices, Clean, Hexagonal, Vertical-Slice, event-driven or BFF, or when designing an API gateway, RFC 9457 errors, auth guards, caching, DTO validation or background workers.
 
+## Clean code and everyday readability
+
+Read [clean-code-and-readability.md](clean-code-and-readability.md) when shaping function cohesion, intention-revealing naming, Command-Query Separation, guard-clause control flow, or readable tests without creating shallow wrapper fragmentation (`principle-minimize-reader-load`).
+
 ## Additional Guides
 - [`architecture-styles-and-components.md`](architecture-styles-and-components.md)
+- [`clean-code-and-readability.md`](clean-code-and-readability.md)
 - [`deep-modules-and-architecture-review.md`](deep-modules-and-architecture-review.md)

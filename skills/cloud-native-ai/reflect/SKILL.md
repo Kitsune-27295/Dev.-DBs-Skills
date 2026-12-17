@@ -1,6 +1,6 @@
 ---
 name: reflect
-description: "Mine the active transcript for durable learnings and route each to a concrete edit on an existing skill, plus an environment retrospective (navigation pointers, missing or unwired checks, coding standards for the reviewer, instruction-file bloat, tool economy, information access). Use when the user says reflect, asks for a retro or retrospective of a session, or asks how to make the next agent run go better."
+description: "Mine the active transcript for durable learnings and route each to a concrete edit on an existing skill, audit and prune project auto-memory (MEMORY.md and topic files), graduate recurring patterns into CLAUDE.md/AGENTS.md/scoped rules or extracted skills, record error lessons, and run an environment retrospective. Not for editing instruction files alone (use agent-rules-authoring). Use when the user says reflect, asks for a retro, asks what you learned or saved, wants to audit memory health, or wants to promote lessons into permanent rules."
 ---
 
 # Reflect
