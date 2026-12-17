@@ -213,4 +213,10 @@ The 57 reviewed skills were processed sequentially via `skill-creation-workflow`
 | `animations` (`phaser`) | Rebuilt clean-room under `03-game-dev/phaser-animations` |
 | `freecad-scripts` | Rebuilt clean-room under `04-cad-and-3d/freecad-python-scripting` |
 | `capture`, `meeting-minutes`, `founder-plan`, `launch-strategy`, `common-store-changelog` | Rebuilt clean-room under `05-product-and-ops/` (`brain-dump-capture`, `meeting-minutes`, `product-launch-and-store-notes`) |
+
+## 18. Centralized Ecosystem Skills (`01-dev/workspace-ecosystems`, `06-second-brain`, `07-narrative-vault`)
+
+- **Workspace & Ecosystem Ops (`01-dev/workspace-ecosystems`):** migrated `package-authoring`, `verify-cap`, and `workspace-ops` from `Novo` (`capability-ecosystem`) plus `component-authoring`, `ecosystem-ops`, and `verify-nv` from `narrative-vault-ecosystem` (`meta` profile).
+- **Second Brain & Shared Vault Workflows (`06-second-brain`):** migrated `json-canvas`, `obsidian-bases`, `obsidian-markdown`, `second-brain-harness`, `verify-sb`, and `weak-signal-synthesizer` from `Second_Brain-Template-Framework`, and unified `document-architect`, `source-ingest`, and `web-research-agent` across `Second_Brain-Template-Framework` and `narrative-vault-ecosystem`.
+- **Narrative Vault (`07-narrative-vault`):** migrated all 19 narrative/storytelling skills from `narrative-vault-ecosystem` (`vault` profile) so all three consumer repositories seed their `.agents/skills/` and `.claude/skills/` directly from `Dev.-DBs-Skills`.
 | `youtube-full`, `supermemory`, `google-ads-api-mcp-setup`, `reverse-engineer-anything` | Not admitted to pack: first three are single-vendor proprietary API/MCP setup guides failing portable admission criteria; `reverse-engineer-anything` is already served externally by the dedicated `rea` plugin/MCP ecosystem |

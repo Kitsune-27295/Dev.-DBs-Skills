@@ -22,10 +22,13 @@
         "./skills/01-dev/documentation",
         "./skills/01-dev/workflow-mattpocock",
         "./skills/01-dev/engineering-security",
+        "./skills/01-dev/workspace-ecosystems",
         "./skills/02-media-and-video",
         "./skills/03-game-dev",
         "./skills/04-cad-and-3d",
-        "./skills/05-product-and-ops"
+        "./skills/05-product-and-ops",
+        "./skills/06-second-brain",
+        "./skills/07-narrative-vault"
       ]
     },
     {
@@ -40,7 +43,8 @@
         "./skills/01-dev/cloud-native-ai",
         "./skills/01-dev/documentation",
         "./skills/01-dev/workflow-mattpocock",
-        "./skills/01-dev/engineering-security"
+        "./skills/01-dev/engineering-security",
+        "./skills/01-dev/workspace-ecosystems"
       ]
     },
     {
@@ -70,6 +74,20 @@
       "source": "./",
       "strict": false,
       "skills": ["./skills/05-product-and-ops"]
+    },
+    {
+      "name": "dev-dbs-06-second-brain",
+      "description": "Scope 06-second-brain: Obsidian Markdown/Bases/JSON Canvas, source ingestion, web research, document architecture, weak-signal synthesis, and Second Brain harness/verify.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/06-second-brain"]
+    },
+    {
+      "name": "dev-dbs-07-narrative-vault",
+      "description": "Scope 07-narrative-vault: canon queries, chapter workflows, story arcs, scene drafting, character psychology, reader simulation, and narrative audits.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/07-narrative-vault"]
     },
     {
       "name": "dev-dbs-pillars",
