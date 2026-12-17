@@ -44,6 +44,7 @@ class SourceSpec:
     dest_rel: str
     paths: tuple[str, ...]
     license_rel: str | None
+    private_mirror_slug: str | None = None
 
 
 DEFAULT_SOURCES: tuple[SourceSpec, ...] = (
@@ -82,6 +83,7 @@ DEFAULT_SOURCES: tuple[SourceSpec, ...] = (
         dest_rel=".upstream-local/evaluating-ai-systems",
         paths=(".",),
         license_rel=None,
+        private_mirror_slug="Kitsune-27295/evaluating-ai-systems-mirror",
     ),
 )
 
@@ -186,7 +188,8 @@ def _copy_selected(src_root: pathlib.Path, dest: pathlib.Path, paths: tuple[str,
 
 
 def _clone_upstream(spec: SourceSpec, stage_dir: pathlib.Path) -> tuple[str, str]:
-    cmd = ["git", "clone", "--depth", "1", "--branch", spec.ref]
+    # Pin LF line endings inside staging clones so Windows checkouts match .gitattributes (`* text=auto eol=lf`).
+    cmd = ["git", "clone", "-c", "core.autocrlf=false", "-c", "core.eol=lf", "--depth", "1", "--branch", spec.ref]
     need_sparse = spec.paths != (".",)
     if need_sparse:
         cmd.extend(["--filter=blob:none", "--sparse"])
@@ -209,10 +212,40 @@ def _clone_upstream(spec: SourceSpec, stage_dir: pathlib.Path) -> tuple[str, str
     return sha, date
 
 
+def _assert_private_mirror_meta(meta: dict[str, Any], source_id: str, slug: str) -> None:
+    if meta.get("private") is not True:
+        raise PermissionError(
+            f"Refusing to push unlicensed source '{source_id}' to non-private repo '{slug}'"
+        )
+
+
+def _sync_private_mirror(spec: SourceSpec, stage_bare: pathlib.Path) -> None:
+    if not spec.private_mirror_slug:
+        return
+    meta_raw = subprocess.run(
+        ["gh", "api", f"repos/{spec.private_mirror_slug}", "--jq", "{private: .private}"],
+        capture_output=True,
+        text=True,
+    )
+    if meta_raw.returncode != 0:
+        raise RuntimeError(f"Cannot inspect private mirror '{spec.private_mirror_slug}': {meta_raw.stderr.strip()}")
+    meta = json.loads(meta_raw.stdout)
+    _assert_private_mirror_meta(meta, spec.source_id, spec.private_mirror_slug)
+    r_clone = subprocess.run(["git", "clone", "--bare", spec.url, str(stage_bare)], capture_output=True, text=True)
+    if r_clone.returncode != 0:
+        raise RuntimeError(f"git clone --bare failed for {spec.url}: {(r_clone.stderr or r_clone.stdout).strip()}")
+    target_url = f"https://github.com/{spec.private_mirror_slug}.git"
+    for push_flag in ("--all", "--tags"):
+        r_push = subprocess.run(["git", "-C", str(stage_bare), "push", push_flag, target_url], capture_output=True, text=True)
+        if r_push.returncode != 0:
+            raise RuntimeError(f"git push {push_flag} failed for {target_url}: {(r_push.stderr or r_push.stdout).strip()}")
+
+
 def sync_sources(
     repo_root: pathlib.Path,
     sources: tuple[SourceSpec, ...] = DEFAULT_SOURCES,
     include_local: bool = False,
+    mirror_private: bool = False,
 ) -> dict[str, Any]:
     existing: dict[str, Any] = {}
     lock_path = repo_root / "upstream" / "upstream.lock.json"
@@ -246,7 +279,12 @@ def sync_sources(
                 entry["file_count"] = count
                 entry["tree_sha256"] = tree_sha256
             else:
-                entry["local_note"] = "Stored only inside git-ignored .upstream-local/; omitted from public tree_sha256"
+                if mirror_private and spec.private_mirror_slug:
+                    _sync_private_mirror(spec, tmp_root / f"{spec.source_id}-bare.git")
+                    entry["private_mirror"] = spec.private_mirror_slug
+                elif spec.private_mirror_slug:
+                    entry["private_mirror"] = spec.private_mirror_slug
+                entry["local_note"] = "Stored only inside git-ignored .upstream-local/ (and optional private GitHub mirror); omitted from public tree_sha256"
             results[spec.source_id] = entry
 
     lock_data = {
@@ -423,6 +461,14 @@ def selftest() -> int:
         (root / "skills" / "arch" / "demo" / "SKILL.md").write_text(skill_text + "DRIFT\n", encoding="utf-8")
         drift_issues, _ = verify_foundation(root)
         assert any("drifted" in msg for msg in drift_issues)
+
+        try:
+            _assert_private_mirror_meta({"private": False}, "bad-eval", "org/public-repo")
+        except PermissionError:
+            pass
+        else:
+            raise AssertionError("Expected PermissionError for non-private mirror target")
+        _assert_private_mirror_meta({"private": True}, "good-eval", "org/private-repo")
     print("upstream_sync --selftest: OK")
     return 0
 
@@ -436,6 +482,7 @@ def main(argv: list[str]) -> int:
     sync_p = sub.add_parser("sync", help="Fetch latest upstream commits into upstream/ (and optional .upstream-local/)")
     sync_p.add_argument("--public-only", action="store_true", default=True, help="Sync MIT sources into upstream/ (default)")
     sync_p.add_argument("--include-local", action="store_true", help="Also sync local-only-no-license repos into .upstream-local/")
+    sync_p.add_argument("--mirror-private", action="store_true", help="With --include-local, mirror local-only repos to configured private GitHub mirror")
 
     vf_p = sub.add_parser("verify-foundation", help="Check local skills/ against FOUNDATION.sha256 and upstream mirrors")
     vf_p.add_argument("--strict-upstream", action="store_true", help="Exit 1 if upstream pstack skill text differs from pinned pack body")
@@ -450,7 +497,7 @@ def main(argv: list[str]) -> int:
         print("OK: upstream lock matches disk" if not probs else f"FAILED: {len(probs)} issue(s)")
         return 1 if probs else 0
     if args.cmd == "sync":
-        data = sync_sources(REPO_ROOT, include_local=bool(args.include_local))
+        data = sync_sources(REPO_ROOT, include_local=bool(args.include_local), mirror_private=bool(args.mirror_private))
         print(json.dumps({k: {"commit": v["commit"], "dest": v["dest"], "distribution": v["distribution"]} for k, v in data["sources"].items()}, indent=2))
         return 0
     if args.cmd == "verify-foundation":
