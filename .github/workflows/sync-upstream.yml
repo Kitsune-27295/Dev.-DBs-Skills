@@ -1,32 +1,53 @@
 name: sync-upstream
 on:
   schedule:
-    - cron: "0 8 * * 1"
+    - cron: "0 */6 * * *"
   workflow_dispatch:
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: true
 permissions:
   contents: write
   pull-requests: write
 jobs:
   sync:
     runs-on: ubuntu-latest
+    env:
+      HAS_PAT: ${{ secrets.UPSTREAM_SYNC_TOKEN != '' }}
+      EFFECTIVE_TOKEN: ${{ secrets.UPSTREAM_SYNC_TOKEN || github.token }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          token: ${{ env.EFFECTIVE_TOKEN }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Sync MIT upstream mirrors cleanly
+      - name: Configure git credentials when PAT is provided
+        env:
+          GH_TOKEN: ${{ env.EFFECTIVE_TOKEN }}
+        run: |
+          if [ "$HAS_PAT" = "true" ]; then
+            gh auth setup-git
+          fi
+      - name: Sync MIT upstream mirrors (plus private mirror when PAT is configured)
+        env:
+          GH_TOKEN: ${{ env.EFFECTIVE_TOKEN }}
         run: |
           python scripts/upstream_sync.py --selftest
-          python scripts/upstream_sync.py sync --public-only
+          if [ "$HAS_PAT" = "true" ]; then
+            python scripts/upstream_sync.py sync --include-local --mirror-private
+          else
+            echo "UPSTREAM_SYNC_TOKEN not configured: syncing public MIT mirrors only (skipping private mirror)."
+            python scripts/upstream_sync.py sync --public-only
+          fi
           python scripts/upstream_sync.py --check-lock
       - name: Check foundation parity
-        id: parity
         run: |
           python scripts/upstream_sync.py verify-foundation > parity_report.json
           cat parity_report.json
-      - name: Open or update sync PR
+      - name: Open or update sync PR and enable auto-merge
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ env.EFFECTIVE_TOKEN }}
         run: |
           if [ -z "$(git status --porcelain upstream/)" ]; then
             echo "Upstream mirrors already match latest HEAD."
@@ -54,3 +75,5 @@ jobs:
               --title "chore(upstream): sync MIT skill mirrors" \
               --body-file pr_body.md
           fi
+          PR_NUM="$(gh pr view chore/sync-upstream --json number --jq .number)"
+          gh pr merge "$PR_NUM" --auto --squash --delete-branch || echo "Auto-merge pending repo setting or CI trigger token."
