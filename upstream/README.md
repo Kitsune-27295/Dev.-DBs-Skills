@@ -24,5 +24,5 @@ python scripts/upstream_sync.py verify-foundation                       # compar
 
 ## Autonomous GitHub Actions sync (`sync-upstream.yml`)
 
-- Runs every 6 hours (`cron: "0 */6 * * *"`) and manually via `workflow_dispatch` on `ubuntu-latest` (unlimited minutes on public repositories).
+- Runs daily (every 24h, `cron: "0 8 * * *"`) and manually via `workflow_dispatch` on `ubuntu-latest` (unlimited minutes on public repositories).
 - Add a repository secret named `UPSTREAM_SYNC_TOKEN` (a Fine-Grained PAT with **Contents: Read & Write** and **Pull requests: Read & Write** on `Dev.-DBs-Skills`, plus **Contents: Read & Write** on private `evaluating-ai-systems-mirror`) so automated PRs trigger `ci.yml`, auto-squash-merge into `main` on green `verify`, and keep the private backup mirror synced automatically. Without `UPSTREAM_SYNC_TOKEN`, the workflow falls back gracefully to refreshing `upstream/` via `GITHUB_TOKEN`.
