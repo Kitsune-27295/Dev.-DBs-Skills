@@ -1,9 +1,9 @@
 # Trigger evals for `character-psychology-profiler`
 
 ## Should trigger
-1. "Use character-psychology-profiler to run its primary workflow in this repository."
-2. "Apply character-psychology-profiler checklist and constraints to this task."
+1. "Build a deep psychological profile, defense-mechanism map, and evidence ledger for Character X."
+2. "Validate a character profile markdown file with scripts/check_profile.py."
 
 ## Should NOT trigger (near-miss)
-1. "Create or refactor a generic Agent Skill SKILL.md." -> `skill-creation-workflow`
-2. "Review code diff for security bugs and edge cases." -> `interrogate`
+1. "Synthesize an anime visual prompt pair for Character X." -> `anime-image-prompt-synthesis`
+2. "Query simple canon facts about Character X." -> `canon-query`

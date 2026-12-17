@@ -1,9 +1,9 @@
 # Trigger evals for `story-coauthor`
 
 ## Should trigger
-1. "Use story-coauthor to run its primary workflow in this repository."
-2. "Apply story-coauthor checklist and constraints to this task."
+1. "Co-author the next story beat interactively with the writer, proposing branching choices grounded in canon."
+2. "Brainstorm and co-write Chapter 7 direction turn by turn."
 
 ## Should NOT trigger (near-miss)
-1. "Create or refactor a generic Agent Skill SKILL.md." -> `skill-creation-workflow`
-2. "Review code diff for security bugs and edge cases." -> `interrogate`
+1. "Run an adversarial critique finding the weakest link in a finished draft." -> `story-critique`
+2. "Compile a static reference dossier." -> `dossier-compile`

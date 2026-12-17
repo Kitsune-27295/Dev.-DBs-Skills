@@ -5,7 +5,9 @@ import { createMcpHandler, listScopes, loadCatalog, normalizeScopes } from "../s
 
 function parseCliArgs(argv, envScope) {
   let scope = envScope || "all";
+  let explicitScope = false;
   let showHelp = false;
+  let showVersion = false;
   let showScopes = false;
   let printConfig = false;
 
@@ -13,6 +15,8 @@ function parseCliArgs(argv, envScope) {
     const arg = argv[i];
     if (arg === "--help" || arg === "-h") {
       showHelp = true;
+    } else if (arg === "--version" || arg === "-v") {
+      showVersion = true;
     } else if (arg === "--list-scopes") {
       showScopes = true;
     } else if (arg === "--print-mcp-config") {
@@ -22,15 +26,21 @@ function parseCliArgs(argv, envScope) {
         throw new Error(`Missing value after ${arg}`);
       }
       scope = argv[++i];
+      explicitScope = true;
+      if (!scope.trim()) throw new Error(`Empty value after ${arg}`);
     } else if (arg.startsWith("--scope=")) {
       scope = arg.slice("--scope=".length);
+      explicitScope = true;
+      if (!scope.trim()) throw new Error("Empty value for --scope=");
     } else if (arg.startsWith("--scopes=")) {
       scope = arg.slice("--scopes=".length);
+      explicitScope = true;
+      if (!scope.trim()) throw new Error("Empty value for --scopes=");
     } else {
       throw new Error(`Unknown CLI argument: ${arg}`);
     }
   }
-  return { scope, showHelp, showScopes, printConfig };
+  return { scope, explicitScope, showHelp, showVersion, showScopes, printConfig };
 }
 
 export function runMcpCli(packRoot, defaultScope = "all") {
@@ -38,17 +48,28 @@ export function runMcpCli(packRoot, defaultScope = "all") {
   try {
     const envScope = defaultScope !== "all" ? defaultScope : process.env.DEV_DBS_MCP_SCOPE;
     parsed = parseCliArgs(process.argv.slice(2), envScope);
-    if (defaultScope !== "all" && parsed.scope === "all") {
+    if (defaultScope !== "all") {
+      if (parsed.explicitScope && parsed.scope !== defaultScope) {
+        throw new Error(`Dedicated ${defaultScope} server does not accept --scope=${parsed.scope}`);
+      }
       parsed.scope = defaultScope;
     }
   } catch (err) {
     process.stderr.write(`${err instanceof Error ? err.message : String(err)}\n`);
-    process.exit(2);
+    process.exitCode = 2;
+    return;
+  }
+
+  if (parsed.showVersion) {
+    const pkgPath = path.join(packRoot, "package.json");
+    const ver = fs.existsSync(pkgPath) ? JSON.parse(fs.readFileSync(pkgPath, "utf8")).version : "unknown";
+    process.stdout.write(`dev-dbs-skills ${ver}\n`);
+    return;
   }
 
   if (parsed.showScopes) {
     process.stdout.write(`${JSON.stringify({ scopes: listScopes(packRoot) }, null, 2)}\n`);
-    process.exit(0);
+    return;
   }
 
   let activeScopes;
@@ -56,7 +77,8 @@ export function runMcpCli(packRoot, defaultScope = "all") {
     activeScopes = normalizeScopes(packRoot, parsed.scope);
   } catch (err) {
     process.stderr.write(`${err instanceof Error ? err.message : String(err)}\n`);
-    process.exit(2);
+    process.exitCode = 2;
+    return;
   }
 
   const scopeLabel = activeScopes ? activeScopes.join(",") : "all";
@@ -74,26 +96,33 @@ export function runMcpCli(packRoot, defaultScope = "all") {
             : [path.join(packRoot, "bin", "mcp-server.mjs")],
         };
     process.stdout.write(`${JSON.stringify({ mcpServers: { [serverKey]: entry } }, null, 2)}\n`);
-    process.exit(0);
+    return;
   }
 
   if (parsed.showHelp) {
+    const allScopes = listScopes(packRoot);
     const skillCount = loadCatalog(packRoot, { scopes: activeScopes }).length;
-    const scopes = listScopes(packRoot).map((s) => `${s.scope} (${s.count})`).join(", ");
-    process.stderr.write(
+    const scopes = allScopes.map((s) => `${s.scope} (${s.count})`).join(", ");
+    process.stdout.write(
       "Dev.-DBs-Skills MCP server (stdio JSON-RPC 2.0)\n" +
-        "Usage: dev-dbs-skills [--scope <NN-scope[,NN-scope]|all>] [--list-scopes] [--print-mcp-config]\n" +
+        "Usage: dev-dbs-skills [--scope <NN-scope[,NN-scope]|all>] [--list-scopes] [--print-mcp-config] [--version] [--help]\n" +
+        "Env:   DEV_DBS_MCP_SCOPE=<NN-scope[,NN-scope]|all>\n" +
         `Active scope: ${scopeLabel} (${skillCount} skills)\n` +
         `Available scopes: ${scopes || "none"}\n` +
         "Tools: list_skills, search_skills, get_skill, read_skill_file, install_skills, check_installed_skills\n" +
         "Resources: skill://index.json, skill://<name>/<path>\n" +
         `Prompts: ${skillCount} active skills exposed as MCP prompts\n`,
     );
-    process.exit(0);
+    return;
   }
 
   const handleMessage = createMcpHandler(packRoot, { scope: parsed.scope });
   let watcherStarted = false;
+  let watchTimer = null;
+  const watchers = [];
+
+  process.stdout.on("error", () => {});
+  process.stdin.on("error", () => {});
 
   function startSkillsWatcher() {
     if (watcherStarted) return;
@@ -101,8 +130,8 @@ export function runMcpCli(packRoot, defaultScope = "all") {
     const watchTargets = activeScopes
       ? activeScopes.map((s) => path.join(packRoot, "skills", s))
       : [path.join(packRoot, "skills")];
-    let timer = null;
     const notifyChanged = () => {
+      if (process.stdout.writableEnded || process.stdout.destroyed) return;
       for (const method of ["notifications/resources/list_changed", "notifications/prompts/list_changed"]) {
         process.stdout.write(`${JSON.stringify({ jsonrpc: "2.0", method })}\n`);
       }
@@ -111,10 +140,11 @@ export function runMcpCli(packRoot, defaultScope = "all") {
       if (!fs.existsSync(dir)) continue;
       try {
         const watcher = fs.watch(dir, { recursive: true, persistent: false }, () => {
-          clearTimeout(timer);
-          timer = setTimeout(notifyChanged, 750);
+          clearTimeout(watchTimer);
+          watchTimer = setTimeout(notifyChanged, 750);
         });
         watcher.on("error", () => {});
+        watchers.push(watcher);
       } catch {
         // Recursive watching is not available everywhere; tool calls still read fresh data from disk.
       }
@@ -153,6 +183,16 @@ export function runMcpCli(packRoot, defaultScope = "all") {
   });
 
   rl.on("close", () => {
-    pending.then(() => process.exit(0));
+    clearTimeout(watchTimer);
+    for (const w of watchers) {
+      try {
+        w.close();
+      } catch {
+        // ignore close errors
+      }
+    }
+    pending.then(() => {
+      process.exitCode = process.exitCode ?? 0;
+    });
   });
 }

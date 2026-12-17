@@ -1,9 +1,9 @@
 # Trigger evals for `anime-image-prompt-synthesis`
 
 ## Should trigger
-1. "Use anime-image-prompt-synthesis to run its primary workflow in this repository."
-2. "Apply anime-image-prompt-synthesis checklist and constraints to this task."
+1. "Synthesize a dual-prompt anime character visual sheet (master prompt + negative prompt) from vault canon."
+2. "Check visual prompt pair consistency with check_prompt_pair.py."
 
 ## Should NOT trigger (near-miss)
-1. "Create or refactor a generic Agent Skill SKILL.md." -> `skill-creation-workflow`
-2. "Review code diff for security bugs and edge cases." -> `interrogate`
+1. "Profile a character's psychological arc and trauma timeline." -> `character-psychology-profiler`
+2. "Generate an OG banner or UI mockup raster image." -> `raster-image-workflows`

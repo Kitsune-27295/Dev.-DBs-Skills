@@ -25,144 +25,53 @@ import pathlib
 import re
 import sys
 
-PACK = (
-    # architecture (6)
-    "architect",
-    "backend-and-api-engineering",
-    "blast-radius",
-    "codebase-migration-protocol",
-    "correct",
-    "knowledge-map",
-    # cloud-native-ai (14)
-    "agent-rules-authoring",
-    "ai-evals",
-    "arena",
-    "deliverable-formats",
-    "docker-and-podman",
-    "ketchup",
-    "ketchup-video",
-    "make-bot-ui",
-    "mcp-server-architect",
-    "recall",
-    "reflect",
-    "skill-creation-workflow",
-    "swarm",
-    "unslop",
-    # documentation (17)
-    "canvas-design",
-    "diagramming-systems",
-    "docx",
-    "frontend-design",
-    "gsap-core",
-    "gsap-performance",
-    "gsap-plugins",
-    "gsap-timeline",
-    "mermaid-diagram",
-    "official-docs-research",
-    "pdf",
-    "pptx",
-    "teach",
-    "technical-writing",
-    "theme-factory",
-    "ui-design-system",
-    "xlsx",
-    # engineering-security (18)
-    "benchmark-checklist",
-    "create-formal-verification-skill",
-    "create-verification-skill",
-    "database-audit",
-    "database-diagnostics",
-    "dotnet-csharp-patterns",
-    "github-actions-security-and-ci",
-    "interrogate",
-    "maintain-formal-verification-skill",
-    "maintain-verification-skill",
-    "no-comments",
-    "no-prose",
-    "react-nextjs-performance",
-    "rust-best-practices",
-    "spring-boot-java",
-    "statechart",
-    "tdd",
-    "typescript-best-practices",
-    # pillars (3)
-    "automate-me",
-    "poteto-help",
-    "setup-pstack",
-    # principles (24)
-    "principle-attack-the-premise",
-    "principle-boundary-discipline",
-    "principle-build-the-lever",
-    "principle-encode-lessons-in-structure",
-    "principle-exhaust-the-design-space",
-    "principle-experience-first",
-    "principle-explain-the-number",
-    "principle-fix-root-causes",
-    "principle-foundational-thinking",
-    "principle-guard-the-context-window",
-    "principle-laziness-protocol",
-    "principle-make-operations-idempotent",
-    "principle-migrate-callers-then-delete-legacy-apis",
-    "principle-minimize-reader-load",
-    "principle-model-the-domain",
-    "principle-never-block-on-the-human",
-    "principle-outcome-oriented-execution",
-    "principle-prove-it-works",
-    "principle-redesign-from-first-principles",
-    "principle-separate-before-serializing-shared-state",
-    "principle-sequence-verifiable-units",
-    "principle-subtract-before-you-add",
-    "principle-test-behavior-not-implementation",
-    "principle-type-system-discipline",
-    # workflow-mattpocock (10)
-    "bro",
-    "figure-it-out",
-    "git-branch-and-pull-requests",
-    "how",
-    "in-your-own-words",
-    "poteto-mode",
-    "reframe",
-    "sharpen",
-    "show-me-your-work",
-    "why",
-    # 02-media-and-video (4)
-    "ffmpeg",
-    "motion-graphics",
-    "raster-image-workflows",
-    "svg-character-animation",
-    # 03-game-dev (1)
-    "phaser-animations",
-    # 04-cad-and-3d (1)
-    "freecad-python-scripting",
-    # 05-product-and-ops (3)
-    "brain-dump-capture",
-    "meeting-minutes",
-    "product-launch-and-store-notes",
-)
 NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
 BACKTICK = re.compile(r"`([a-z0-9-]+)`")
+FRONTMATTER_CLOSE = re.compile(r"\r?\n---(?=\r?\n|$)")
 MAX_DESCRIPTION = 1024
 MAX_BODY_LINES = 500  # recommended limit; enforced for this pack's own skills only
 MAX_PACK_DESCRIPTION = 1000  # pack convention (AGENTS.md); not for vendored folders, whose upstream text stays unmodified
 
+DEFAULT_README_LABELS = {
+    "skills/01-dev/workspace-ecosystems": "Ecossistemas & Workspace",
+    "skills/02-media-and-video": "Mídia & Vídeo",
+    "skills/03-game-dev": "Desenvolvimento de Jogos",
+    "skills/04-cad-and-3d": "CAD & Modelagem 3D",
+    "skills/05-product-and-ops": "Produto & Operações",
+    "skills/06-second-brain": "Second Brain & Vaults",
+    "skills/07-narrative-vault": "Narrativa & Ficção",
+}
+
+
+def _split_frontmatter(text: str) -> tuple[str, str] | None:
+    clean = text.lstrip("\ufeff")
+    if not re.match(r"^---\r?\n", clean):
+        return None
+    rest = re.sub(r"^---\r?\n", "", clean, count=1)
+    m = FRONTMATTER_CLOSE.search(rest)
+    if not m:
+        return None
+    body = rest[m.end() :].lstrip("\r\n")
+    return rest[: m.start()], body
+
 
 def front_matter(text: str) -> dict[str, str] | None:
     """Top-level `key: value` pairs of the leading `---` block (nested keys are ignored on purpose)."""
-    text = text.lstrip("\ufeff")
-    if not text.startswith("---"):
+    split = _split_frontmatter(text)
+    if split is None:
         return None
-    parts = text.split("---", 2)
-    if len(parts) < 3:
-        return None
+    fm_block, _ = split
     fields: dict[str, str] = {}
-    for line in parts[1].splitlines():
+    for line in fm_block.splitlines():
         match = re.match(r"^([A-Za-z_][\w-]*):\s*(.*)$", line)
         if match:
             val = match.group(1)
             raw = match.group(2).strip()
-            if (raw.startswith('"') and raw.endswith('"')) or (raw.startswith("'") and raw.endswith("'")):
+            if raw.startswith('"') and raw.endswith('"'):
                 raw = raw[1:-1].replace('\\"', '"')
+            elif raw.startswith("'") and raw.endswith("'"):
+                raw = raw[1:-1].replace("''", "'")
             fields[val] = raw
     return fields
 
@@ -194,7 +103,7 @@ def skill_folders(root: pathlib.Path, scopes: set[str] | None = None) -> tuple[l
     return sorted(found, key=lambda p: p.name), duplicates
 
 
-def marketplace_problems(root: pathlib.Path) -> list[str]:
+def marketplace_problems(root: pathlib.Path, skills: list[pathlib.Path] | None = None) -> list[str]:
     """Every skill-bearing folder in skills/ must be listed in marketplace.json, and each NN-* scope must have a plugin."""
     market = PACK_DIR / ".claude-plugin" / "marketplace.json"
     if root.resolve() != (PACK_DIR / "skills").resolve() or not market.is_file():
@@ -202,8 +111,15 @@ def marketplace_problems(root: pathlib.Path) -> list[str]:
     plugins = json.loads(market.read_text(encoding="utf-8")).get("plugins", [])
     listed = {s for plugin in plugins for s in plugin.get("skills", [])}
     plugin_names = {plugin.get("name", "") for plugin in plugins}
-    skills, _ = skill_folders(root)
-    leaf_rels = sorted({f"./{s.resolve().parent.relative_to(PACK_DIR).as_posix()}" for s in skills})
+    if skills is None:
+        skills, _ = skill_folders(root)
+    leaf_rels = sorted(
+        {
+            f"./{s.resolve().parent.relative_to(PACK_DIR).as_posix()}"
+            for s in skills
+            if s.resolve().parent.is_relative_to(PACK_DIR)
+        }
+    )
     problems = [
         f"marketplace.json: category/scope `{rel}` is not listed in any plugin"
         for rel in leaf_rels
@@ -258,26 +174,33 @@ FOUNDATION_LOCK = PACK_DIR / "FOUNDATION.sha256"
 
 def foundation_body_hash(skill_md: pathlib.Path) -> str:
     """Hash of a SKILL.md body (after the front matter, LF endings): the description stays the pack's to tune."""
-    text = stored_bytes(skill_md.read_bytes()).decode("utf-8").lstrip("﻿")
-    parts = text.split("---", 2)
-    return hashlib.sha256((parts[2] if text.startswith("---") and len(parts) == 3 else text).encode("utf-8")).hexdigest()
+    text = stored_bytes(skill_md.read_bytes()).decode("utf-8").lstrip("\ufeff")
+    m = re.match(r"^---\r?\n.*?\r?\n---(?=\r?\n|$)", text, re.S)
+    body = text[m.end() :] if m else text
+    return hashlib.sha256(body.encode("utf-8")).hexdigest()
 
 
 def write_foundation_lock() -> int:
     """Re-pin the bodies of the skills already listed; run only after a deliberate sync with cursor/plugins pstack."""
     folders = {p.name: p for p in skill_folders(PACK_DIR / "skills")[0]}
     names = [line.split("  ", 1)[1] for line in FOUNDATION_LOCK.read_text(encoding="utf-8").splitlines() if "  " in line]
+    missing = [n for n in names if n not in folders]
+    if missing:
+        print(f"FAILED: FOUNDATION.sha256 lists missing skill(s): {', '.join(missing)}")
+        return 1
     lines = [f"{foundation_body_hash(folders[n] / 'SKILL.md')}  {n}" for n in names]
     FOUNDATION_LOCK.write_bytes(("\n".join(lines) + "\n").encode())
     print(f"FOUNDATION.sha256: {len(lines)} foundation skill(s)")
     return 0
 
 
-def foundation_problems(root: pathlib.Path) -> list[str]:
+def foundation_problems(root: pathlib.Path, skills: list[pathlib.Path] | None = None) -> list[str]:
     """For this pack's own skills/: each pstack foundation SKILL.md body must still match FOUNDATION.sha256."""
     if root.resolve() != (PACK_DIR / "skills").resolve() or not FOUNDATION_LOCK.is_file():
         return []
-    folders = {p.name: p for p in skill_folders(root)[0]}
+    if skills is None:
+        skills, _ = skill_folders(root)
+    folders = {p.name: p for p in skills}
     problems = []
     for line in FOUNDATION_LOCK.read_text(encoding="utf-8").splitlines():
         if "  " not in line:
@@ -371,16 +294,17 @@ def _readme_summary(raw: str) -> str:
     return raw if len(raw) <= 135 else raw[:132].rstrip() + "..."
 
 
-def readme_expected(root: pathlib.Path) -> list[str]:
+def readme_expected(root: pathlib.Path, skills: list[pathlib.Path] | None = None) -> list[str]:
     """The README catalog rows, derived from skills/: ordered by dev-dbs-all plugin directories, skills sorted by name."""
-    labels: dict[str, str] = {}
+    labels: dict[str, str] = dict(DEFAULT_README_LABELS)
     for line in (PACK_DIR / "README.md").read_text(encoding="utf-8").split("\n"):
         if README_ROW.match(line):
             cells = [c.strip() for c in line.strip().strip("|").split(" | ")]
             m = re.search(r"\((skills/[^)]+)/[^/]+/SKILL\.md\)", cells[2])
             if m:
                 labels.setdefault(m.group(1), cells[1])
-    skills, _ = skill_folders(root)
+    if skills is None:
+        skills, _ = skill_folders(root)
     by_parent: dict[str, list[pathlib.Path]] = {}
     for skill in skills:
         rel_parent = skill.resolve().parent.relative_to(PACK_DIR).as_posix()
@@ -395,26 +319,29 @@ def readme_expected(root: pathlib.Path) -> list[str]:
     for rel_parent in order:
         for skill in sorted(by_parent.get(rel_parent, []), key=lambda p: p.name):
             text = (skill / "SKILL.md").read_text(encoding="utf-8")
-            m = re.search(r'^description: "(.*)"$', text, re.M) or re.search(r"^description: (.*)$", text, re.M)
-            summary = (m.group(1).replace('\\"', '"') if m else "")
+            fm = front_matter(text) or {}
+            summary = fm.get("description", "")
             legacy_parent = rel_parent.replace("skills/01-dev/", "skills/", 1)
-            label = labels.get(rel_parent, labels.get(legacy_parent, pathlib.PurePosixPath(rel_parent).name))
+            label = DEFAULT_README_LABELS.get(rel_parent) or labels.get(rel_parent, labels.get(legacy_parent, pathlib.PurePosixPath(rel_parent).name))
             rows.append(f"| {len(rows) + 1} | {label} | [`{skill.name}`]({rel_parent}/{skill.name}/SKILL.md) | {_readme_summary(summary)} |")
     return rows
 
 
-def readme_problems(root: pathlib.Path) -> list[str]:
+def readme_problems(root: pathlib.Path, skills: list[pathlib.Path] | None = None) -> list[str]:
     if root.resolve() != (PACK_DIR / "skills").resolve() or not (PACK_DIR / "README.md").is_file():
         return []
     current = [l for l in (PACK_DIR / "README.md").read_text(encoding="utf-8").split("\n") if README_ROW.match(l)]
-    return [] if current == readme_expected(root) else ["README.md: the catalog table does not match skills/ (run `python check_skills.py --write-readme`)"]
+    return [] if current == readme_expected(root, skills) else ["README.md: the catalog table does not match skills/ (run `python check_skills.py --write-readme`)"]
 
 
 def write_readme() -> int:
     path = PACK_DIR / "README.md"
     lines = path.read_text(encoding="utf-8").split("\n")
     rows = readme_expected(PACK_DIR / "skills")
-    first = next(i for i, l in enumerate(lines) if README_ROW.match(l))
+    first = next((i for i, l in enumerate(lines) if README_ROW.match(l)), None)
+    if first is None:
+        print("FAILED: README.md has no existing catalog table rows to replace")
+        return 1
     rest = [l for l in lines if not README_ROW.match(l)]
     rest[first:first] = rows
     path.write_bytes("\n".join(rest).encode("utf-8"))
@@ -422,12 +349,25 @@ def write_readme() -> int:
     return 0
 
 
-def check(root: pathlib.Path) -> list[str]:
+def check(root: pathlib.Path) -> tuple[list[str], int]:
     skills, duplicates = skill_folders(root)
     if not skills:
-        return [f"{root}: no skill folders (a folder with a SKILL.md) found"]
-    problems = [f"{name}: skill name used by more than one folder" for name in duplicates] + marketplace_problems(root) + readme_problems(root) + manifest_problems(root) + foundation_problems(root)
+        return [f"{root}: no skill folders (a folder with a SKILL.md) found"], 0
+    problems = (
+        [f"{name}: skill name used by more than one folder" for name in duplicates]
+        + marketplace_problems(root, skills)
+        + readme_problems(root, skills)
+        + manifest_problems(root)
+        + foundation_problems(root, skills)
+    )
     installed = {p.name for p in skills}
+    pack_skills_root = PACK_DIR / "skills"
+    if root.resolve() == pack_skills_root.resolve():
+        pack_names = installed
+    elif pack_skills_root.is_dir():
+        pack_names = {p.name for p in skill_folders(pack_skills_root)[0]}
+    else:
+        pack_names = set()
     for folder in skills:
         text = (folder / "SKILL.md").read_text(encoding="utf-8")
         fields = front_matter(text)
@@ -462,7 +402,7 @@ def check(root: pathlib.Path) -> list[str]:
         if root.resolve() == (PACK_DIR / "skills").resolve() and body_lines > MAX_BODY_LINES:
             problems.append(f"{where}: {body_lines} lines (limit {MAX_BODY_LINES}); move detail to references/")
         folder_resolved = folder.resolve()
-        for md in [folder / "SKILL.md", *sorted(folder.rglob("*.md"))]:
+        for md in sorted(folder.rglob("*.md")):
             for target in LINK.findall(md.read_text(encoding="utf-8")):
                 if re.match(r"^[a-z][a-z0-9+.-]*:", target):
                     continue  # a URL
@@ -471,10 +411,10 @@ def check(root: pathlib.Path) -> list[str]:
                     problems.append(f"{folder.name}/{md.relative_to(folder).as_posix()}: link `{target}` escapes the skill folder")
                 elif not resolved.exists():
                     problems.append(f"{folder.name}/{md.relative_to(folder).as_posix()}: link `{target}` does not resolve")
-        for mention in sorted(set(BACKTICK.findall(text)) & set(PACK) - {folder.name}):
+        for mention in sorted(set(BACKTICK.findall(text)) & pack_names - {folder.name}):
             if mention not in installed:
                 problems.append(f"{where}: refers to `{mention}`, which is not installed here")
-    return problems
+    return problems, len(skills)
 
 
 def main(argv: list[str]) -> int:
@@ -497,10 +437,9 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 2
     root = pathlib.Path(argv[0]).expanduser()
-    problems = check(root)
+    problems, count = check(root)
     for line in problems:
         print(f"  [FAIL] {line}")
-    count = len(skill_folders(root)[0])
     print(f"{'OK' if not problems else 'FAILED'}: {count} skill(s) checked in {root}")
     return 1 if problems else 0
 

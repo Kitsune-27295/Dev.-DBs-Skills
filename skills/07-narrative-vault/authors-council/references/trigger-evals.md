@@ -1,9 +1,9 @@
 # Trigger evals for `authors-council`
 
 ## Should trigger
-1. "Use authors-council to run its primary workflow in this repository."
-2. "Apply authors-council checklist and constraints to this task."
+1. "Convene the multi-perspective Authors Council to stress-test this plot twist and worldbuilding rule."
+2. "Evaluate magic-system consistency and pacing trade-offs before drafting the arc."
 
 ## Should NOT trigger (near-miss)
-1. "Create or refactor a generic Agent Skill SKILL.md." -> `skill-creation-workflow`
-2. "Review code diff for security bugs and edge cases." -> `interrogate`
+1. "Critique a finished chapter draft with the 8-lens checklist." -> `story-critique`
+2. "Arbitrate a direct canon contradiction between two sources." -> `conflict-arbitration`

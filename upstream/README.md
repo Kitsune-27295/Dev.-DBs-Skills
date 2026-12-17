@@ -8,7 +8,7 @@ Read-only mirror of the open-source MIT upstream skill repositories referenced i
   - [`pstack/`](pstack/) — `cursor/plugins` (`pstack/skills`, `pstack/LICENSE`, `pstack/README.md`; MIT)
   - [`ponytail/`](ponytail/) — `dietrichgebert/ponytail` (`skills/`, `benchmarks/`, `docs/`, `scripts/`, `LICENSE`, `README.md`; MIT)
   - [`mattpocock-skills/`](mattpocock-skills/) — `mattpocock/skills` (`skills/`, `LICENSE`, `README.md`, `SCOPE.md`; MIT)
-- **`.upstream-local/` (git-ignored, never committed publicly):** local offline backup of `MarinaWyss/evaluating-ai-systems`, because that repository carries **no `LICENSE` file** (`all rights reserved`) and cannot be redistributed in this public MIT repository. A private cloud backup is also maintained at `Kitsune-27295/evaluating-ai-systems-mirror` (`private: true`), while clean-room theoretical notes live in [`skills/cloud-native-ai/ai-evals/references/`](../skills/cloud-native-ai/ai-evals/references/).
+- **`.upstream-local/` (git-ignored, never committed publicly):** local offline backup of `MarinaWyss/evaluating-ai-systems`, because that repository carries **no `LICENSE` file** (`all rights reserved`) and cannot be redistributed in this public MIT repository. A private cloud backup is also maintained at `Kitsune-27295/evaluating-ai-systems-mirror` (`private: true`), while clean-room theoretical notes live in [`skills/01-dev/cloud-native-ai/ai-evals/references/`](../skills/01-dev/cloud-native-ai/ai-evals/references/).
 - This folder is isolated from [`skills/`](../skills/), [`MANIFEST.sha256`](../MANIFEST.sha256), [`FOUNDATION.sha256`](../FOUNDATION.sha256), [`package.json`](../package.json) `files`, and the MCP server.
 
 ## Commands (run)

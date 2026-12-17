@@ -1,9 +1,9 @@
 # Trigger evals for `reader-sim`
 
 ## Should trigger
-1. "Use reader-sim to run its primary workflow in this repository."
-2. "Apply reader-sim checklist and constraints to this task."
+1. "Simulate a blind first-time reader walking through Chapter 4 paragraph by paragraph."
+2. "Flag where an uninitiated reader gets confused, bored, or predicts the twist too early."
 
 ## Should NOT trigger (near-miss)
-1. "Create or refactor a generic Agent Skill SKILL.md." -> `skill-creation-workflow`
-2. "Review code diff for security bugs and edge cases." -> `interrogate`
+1. "Run an 8-lens craft critique on the chapter." -> `story-critique`
+2. "Execute a 3-scale revision pass." -> `revision-pass`

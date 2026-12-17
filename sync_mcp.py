@@ -21,25 +21,43 @@ import tempfile
 
 
 def git(repo: pathlib.Path, *args: str) -> subprocess.CompletedProcess:
-    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True)
+    return subprocess.run(
+        ["git", "-C", str(repo), *args],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
 
 
 def sync(repo: pathlib.Path, check: bool = True) -> tuple[bool, str]:
     if not (repo / ".git").exists():
         return False, f"{repo} is not a git clone"
-    dirty = git(repo, "status", "--porcelain").stdout.strip()
+    st = git(repo, "status", "--porcelain")
+    if st.returncode:
+        return False, f"git status failed: {(st.stderr or st.stdout).strip()}"
+    dirty = st.stdout.strip()
     if dirty:
         return False, f"{repo} has local changes; commit or discard them first:\n{dirty}"
     for step in (("fetch", "--prune", "origin"), ("merge", "--ff-only", "origin/main")):
         r = git(repo, *step)
         if r.returncode:
             return False, f"git {' '.join(step)} failed: {(r.stderr or r.stdout).strip()}"
-    head = git(repo, "log", "--oneline", "-1").stdout.strip()
+    log_res = git(repo, "log", "--oneline", "-1")
+    head = log_res.stdout.strip() if log_res.returncode == 0 else "(unknown)"
     count = sum(1 for _ in (repo / "skills").rglob("SKILL.md")) if (repo / "skills").is_dir() else 0
     if check and (repo / "check_skills.py").is_file():
-        r = subprocess.run([sys.executable, "check_skills.py", "skills"], cwd=repo, capture_output=True, text=True)
+        r = subprocess.run(
+            [sys.executable, "check_skills.py", "skills"],
+            cwd=repo,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
         if r.returncode:
-            return False, f"check_skills.py failed in {repo}:\n{r.stdout[-600:]}"
+            combined = (r.stderr or "") + (r.stdout or "")
+            return False, f"check_skills.py failed in {repo}:\n{combined[-600:]}"
     return True, f"{repo} at {head}; {count} skill(s)"
 
 

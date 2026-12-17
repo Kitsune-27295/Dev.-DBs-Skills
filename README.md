@@ -6,9 +6,9 @@ Catálogo unificado de **Agent Skills** portáteis ([`agentskills.io`](https://a
 
 ## O que este projeto faz
 
-Catálogo modular de **101 Agent Skills** organizadas em **escopos numerados** (`skills/01-dev/` + escopos especializados `skills/02-`..`05-`), permitindo carregar via MCP ou instalar **apenas o sub-MCP do escopo necessário** ao projeto:
+Catálogo modular de **135 Agent Skills** organizadas em **7 escopos numerados** (`skills/01-dev/` + escopos especializados `skills/02-`..`07-`), permitindo carregar via MCP ou instalar **apenas o sub-MCP do escopo necessário** ao projeto:
 
-- **`01-dev/` (92 skills — Engenharia de Software):** preserva integralmente todas as 83 skills originais (60 de `cursor/plugins/pstack` + `agent-rules-authoring`, `ai-evals`, `deliverable-formats`, `docker-and-podman`, `gsap-plugins`, `knowledge-map`, `mcp-server-architect`, `react-nextjs-performance`, `skill-creation-workflow`, `ui-design-system`) mais 9 skills novas (`backend-and-api-engineering`, `codebase-migration-protocol`, `official-docs-research`, `diagramming-systems`, `git-branch-and-pull-requests`, `rust-best-practices`, `dotnet-csharp-patterns`, `spring-boot-java`, `github-actions-security-and-ci`) em 7 subcategorias:
+- **`01-dev/` (98 skills — Engenharia de Software):** preserva integralmente todas as 83 skills originais (60 de `cursor/plugins/pstack` + pack-original/vendored), 9 skills de engenharia adicionadas na expansão inicial e 6 skills de ecossistemas/workspaces (`workspace-ecosystems`), em 8 subcategorias:
   - **Pilares (3):** `automate-me`, `poteto-help`, `setup-pstack`.
   - **Arquitetura & Migração (6):** `architect`, `backend-and-api-engineering`, `blast-radius`, `codebase-migration-protocol`, `correct`, `knowledge-map`.
   - **Princípios de Engenharia (24):** `principle-*`.
@@ -16,10 +16,13 @@ Catálogo modular de **101 Agent Skills** organizadas em **escopos numerados** (
   - **Documentação, Pesquisa Oficial & Visual (17):** `canvas-design`, `diagramming-systems`, `docx`, `frontend-design`, `gsap-core`, `gsap-performance`, `gsap-plugins`, `gsap-timeline`, `mermaid-diagram`, `official-docs-research`, `pdf`, `pptx`, `teach`, `technical-writing`, `theme-factory`, `ui-design-system`, `xlsx`.
   - **Workflow, Git & Modos de Pensamento (10):** `bro`, `figure-it-out`, `git-branch-and-pull-requests`, `how`, `in-your-own-words`, `poteto-mode`, `reframe`, `sharpen`, `show-me-your-work`, `why`.
   - **Verificação, Bancos, Stacks & Segurança (18):** `benchmark-checklist`, `create-formal-verification-skill`, `create-verification-skill`, `database-audit`, `database-diagnostics`, `dotnet-csharp-patterns`, `github-actions-security-and-ci`, `interrogate`, `maintain-formal-verification-skill`, `maintain-verification-skill`, `no-comments`, `no-prose`, `react-nextjs-performance`, `rust-best-practices`, `spring-boot-java`, `statechart`, `tdd`, `typescript-best-practices`.
+  - **Ecossistemas & Workspaces (6):** `component-authoring`, `ecosystem-ops`, `package-authoring`, `verify-cap`, `verify-nv`, `workspace-ops`.
 - **`02-media-and-video/` (4 skills):** `ffmpeg`, `motion-graphics`, `raster-image-workflows`, `svg-character-animation`.
 - **`03-game-dev/` (1 skill):** `phaser-animations`.
 - **`04-cad-and-3d/` (1 skill):** `freecad-python-scripting`.
 - **`05-product-and-ops/` (3 skills):** `brain-dump-capture`, `meeting-minutes`, `product-launch-and-store-notes`.
+- **`06-second-brain/` (9 skills):** `document-architect`, `json-canvas`, `obsidian-bases`, `obsidian-markdown`, `second-brain-harness`, `source-ingest`, `verify-sb`, `weak-signal-synthesizer`, `web-research-agent`.
+- **`07-narrative-vault/` (19 skills):** `anime-image-prompt-synthesis`, `authors-council`, `canon-query`, `chapter-workflow`, `character-psychology-profiler`, `conflict-arbitration`, `dossier-compile`, `fact-placement`, `foreshadowing-audit`, `lore-brain-dump`, `narrative-architecture-audit`, `prose-revision`, `reader-sim`, `revision-pass`, `scene-drafting`, `story-arc`, `story-coauthor`, `story-critique`, `tone-and-voice-audit`.
 
 ## Por que usar este repositório
 
@@ -81,8 +84,9 @@ codex mcp add dev-dbs-skills -- npx -y github:Kitsune-27295/Dev.-DBs-Skills
 node bin/mcp-server.mjs --list-scopes
 node bin/mcp-server.mjs --scope 01-dev --print-mcp-config
 
-# Ativar apenas um sub-MCP dedicado (01-dev, 02-media-and-video, 03-game-dev, 04-cad-and-3d, 05-product-and-ops):
+# Ativar apenas um sub-MCP dedicado (01-dev .. 07-narrative-vault):
 node bin/mcp-01-dev.mjs
+node bin/mcp-06-second-brain.mjs
 node bin/mcp-server.mjs --scope 01-dev,02-media-and-video
 ```
 
@@ -149,7 +153,7 @@ O repositório é também um *marketplace* do Claude Code ([.claude-plugin/marke
 
 ## Como o Servidor MCP Funciona
 
-Implementado em [src/mcp-core.mjs](src/mcp-core.mjs) e exposto em [bin/mcp-server.mjs](bin/mcp-server.mjs) (compatível com MCP `2024-11-05`, `2025-03-26` e `2025-06-18`):
+Implementado em [src/mcp-core.mjs](src/mcp-core.mjs) e exposto em [bin/mcp-server.mjs](bin/mcp-server.mjs) (compatível com MCP `2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25` e `2026-07-28`):
 
 | Superfície MCP | Identificadores | O que faz |
 |---|---|---|
@@ -256,49 +260,49 @@ Implementado em [src/mcp-core.mjs](src/mcp-core.mjs) e exposto em [bin/mcp-serve
 | 90 | Verificação, TDD & Segurança | [`statechart`](skills/01-dev/engineering-security/statechart/SKILL.md) | Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid. Report shortest bug paths for TLA+, and plain-English lemma gr... |
 | 91 | Verificação, TDD & Segurança | [`tdd`](skills/01-dev/engineering-security/tdd/SKILL.md) | Test-driven bug fixing and vertical-slice integration tests: write one failing behavioral test first against a real non-production d... |
 | 92 | Verificação, TDD & Segurança | [`typescript-best-practices`](skills/01-dev/engineering-security/typescript-best-practices/SKILL.md) | TypeScript best practices, plus deep-module package boundaries enforced with dependency-cruiser (entry-point imports only, tests thr... |
-| 93 | workspace-ecosystems | [`component-authoring`](skills/01-dev/workspace-ecosystems/component-authoring/SKILL.md) | Add or refactor code, schemas, templates, or harness assets across the 4 Component Repos without creating role overlap. Not for oper... |
-| 94 | workspace-ecosystems | [`ecosystem-ops`](skills/01-dev/workspace-ecosystems/ecosystem-ops/SKILL.md) | Operate narrative-vault-ecosystem pipelines (validate-map, sync-repos, verify-all, provision-vault) and assembly tests. Not for edit... |
-| 95 | workspace-ecosystems | [`package-authoring`](skills/01-dev/workspace-ecosystems/package-authoring/SKILL.md) | Authoring and refactoring modules inside `packages/cap-*` while preserving the L0-L3 DAG, inward dependency policy, explicit config... |
-| 96 | workspace-ecosystems | [`verify-cap`](skills/01-dev/workspace-ecosystems/verify-cap/SKILL.md) | Project-local verification skill and feature map for capability-ecosystem (Novo): runs doctor checks, drives real CLI/ingest/DAG gat... |
-| 97 | workspace-ecosystems | [`verify-nv`](skills/01-dev/workspace-ecosystems/verify-nv/SKILL.md) | Project-local verification skill and feature map for narrative-vault-ecosystem: runs doctor checks, drives `eco run verify-all` and... |
-| 98 | workspace-ecosystems | [`workspace-ops`](skills/01-dev/workspace-ecosystems/workspace-ops/SKILL.md) | Running workspace-wide verification (`scripts/verify.py`), `ruff`, `ty check`, `pytest`, preparing diff-grounded PR/commit summaries... |
-| 99 | 02-media-and-video | [`ffmpeg`](skills/02-media-and-video/ffmpeg/SKILL.md) | Process, transcode, resize, trim, sync, extract audio from, or concatenate video and audio files reliably with FFmpeg: apply web/Rem... |
-| 100 | 02-media-and-video | [`motion-graphics`](skills/02-media-and-video/motion-graphics/SKILL.md) | Plan and build short, design-led, non-narrated motion graphics where motion carries the message (kinetic typography, hero stat count... |
-| 101 | 02-media-and-video | [`raster-image-workflows`](skills/02-media-and-video/raster-image-workflows/SKILL.md) | Decide when to generate or edit raster bitmap images vs code/SVG assets, craft specific photographic or illustrative prompts, enforc... |
-| 102 | 02-media-and-video | [`svg-character-animation`](skills/02-media-and-video/svg-character-animation/SKILL.md) | Animate layered SVG character rigs cleanly in browsers, GSAP timelines, CSS transforms, or frame-driven video engines (Remotion): pr... |
-| 103 | 03-game-dev | [`phaser-animations`](skills/03-game-dev/phaser-animations/SKILL.md) | Implement and debug frame animations in Phaser 4: register global animations safely in this.anims (guarding duplicates across Scene... |
-| 104 | 04-cad-and-3d | [`freecad-python-scripting`](skills/04-cad-and-3d/freecad-python-scripting/SKILL.md) | Write parametric FreeCAD Python scripts, macros, FeaturePython objects, and headless geometry pipelines cleanly: separate headless A... |
-| 105 | 05-product-and-ops | [`brain-dump-capture`](skills/05-product-and-ops/brain-dump-capture/SKILL.md) | Transform a messy, unstructured brain dump of mixed ideas, tasks, plans, and fragments into a structured actionable view with zero i... |
-| 106 | 05-product-and-ops | [`meeting-minutes`](skills/05-product-and-ops/meeting-minutes/SKILL.md) | Transform meeting transcripts, recordings, or rough notes from short internal meetings (<= 60 min) into concise, actionable minutes:... |
-| 107 | 05-product-and-ops | [`product-launch-and-store-notes`](skills/05-product-and-ops/product-launch-and-store-notes/SKILL.md) | Plan product launches, verify computed business-plan viability, and write user-facing App Store (<= 4,000 chars) and Google Play (<=... |
-| 108 | 06-second-brain | [`document-architect`](skills/06-second-brain/document-architect/SKILL.md) | Architect, structure, edit, and verify high-craft documents across Markdown, Word (.docx), PDF, and compiled manuscripts from Second... |
-| 109 | 06-second-brain | [`json-canvas`](skills/06-second-brain/json-canvas/SKILL.md) | Creates, edits, and validates JSON Canvas 1.0 files (.canvas, used by Obsidian): text, file, link, and group nodes, directed edges,... |
-| 110 | 06-second-brain | [`obsidian-bases`](skills/06-second-brain/obsidian-bases/SKILL.md) | Creates, edits, and fixes Obsidian Bases (.base files and inline base code blocks): filters, computed formulas, prefixed properties... |
-| 111 | 06-second-brain | [`obsidian-markdown`](skills/06-second-brain/obsidian-markdown/SKILL.md) | Authors, refactors, and fixes Obsidian Flavored Markdown notes: wikilinks, block references, embeds, callouts, YAML properties (fron... |
-| 112 | 06-second-brain | [`second-brain-harness`](skills/06-second-brain/second-brain-harness/SKILL.md) | Operates the local Second Brain vault via its sb CLI and fail-closed MCP servers: checks status, searches notes, assembles cited con... |
-| 113 | 06-second-brain | [`source-ingest`](skills/06-second-brain/source-ingest/SKILL.md) | Convert local documents (PDF, DOCX, XLSX/XLS, PPTX, HTML, manuscript ZIP) and repository archives into inbox Markdown via native `ca... |
-| 114 | 06-second-brain | [`verify-sb`](skills/06-second-brain/verify-sb/SKILL.md) | Project-local verification skill and feature map for Second_Brain-Template-Framework: runs doctor checks, drives `sb status`, `sb --... |
-| 115 | 06-second-brain | [`weak-signal-synthesizer`](skills/06-second-brain/weak-signal-synthesizer/SKILL.md) | Identify emerging cross-domain trends and 3–6 month projections by connecting disparate signals across `00_Inbox/`, `03_Sources/`, a... |
-| 116 | 06-second-brain | [`web-research-agent`](skills/06-second-brain/web-research-agent/SKILL.md) | Perform targeted web research, capture public URLs via native SSRF-pinned `cap-ingest` (`sb clip` or `nv clip`) into inbox Markdown,... |
-| 117 | 07-narrative-vault | [`anime-image-prompt-synthesis`](skills/07-narrative-vault/anime-image-prompt-synthesis/SKILL.md) | Writes ONE set of three separate prompts for original anime characters and key visuals, never variants: a Master prompt (what the im... |
-| 118 | 07-narrative-vault | [`authors-council`](skills/07-narrative-vault/authors-council/SKILL.md) | Convene a seven-author editorial roundtable (J.K. Rowling, Negi Haruba, Rikito Nakamura, Ichiei Ishibumi, Ken Akamatsu, Kentaro Yabu... |
-| 119 | 07-narrative-vault | [`canon-query`](skills/07-narrative-vault/canon-query/SKILL.md) | Query story canon, characters, and worldbuilding without fanon bleed using nv search, nv context, and nv ask. Not for editing chapte... |
-| 120 | 07-narrative-vault | [`chapter-workflow`](skills/07-narrative-vault/chapter-workflow/SKILL.md) | Validate chapters, CCF v1.1 character/world schemas, wikilink moves, and lore consistency via nv CLI. Not for canon research queries... |
-| 121 | 07-narrative-vault | [`character-psychology-profiler`](skills/07-narrative-vault/character-psychology-profiler/SKILL.md) | Builds and documents the psychology of fictional characters (canon characters, characters only mentioned in canon, and original char... |
-| 122 | 07-narrative-vault | [`conflict-arbitration`](skills/07-narrative-vault/conflict-arbitration/SKILL.md) | Formal protocol for arbitrating canon collisions, source contradictions, and Point of Divergence (POD) branchings. Not for routine c... |
-| 123 | 07-narrative-vault | [`dossier-compile`](skills/07-narrative-vault/dossier-compile/SKILL.md) | Compile frozen canon sources into subject-specific canonical baselines in 15_Canon/. Not for character psychology profiling (use cha... |
-| 124 | 07-narrative-vault | [`fact-placement`](skills/07-narrative-vault/fact-placement/SKILL.md) | Decide where a story fact lives and whether it earns a note: pick the one zone that owns it, carry its provenance, give a rule its s... |
-| 125 | 07-narrative-vault | [`foreshadowing-audit`](skills/07-narrative-vault/foreshadowing-audit/SKILL.md) | Track clues, setups, red herrings, and payoffs across serialized chapters and arcs to prevent orphaned Chekhov promises. Not for lin... |
-| 126 | 07-narrative-vault | [`lore-brain-dump`](skills/07-narrative-vault/lore-brain-dump/SKILL.md) | Triage unstructured author brain dumps of plot hooks, character arcs, worldbuilding fragments, and timeline ideas into zero-loss nar... |
-| 127 | 07-narrative-vault | [`narrative-architecture-audit`](skills/07-narrative-vault/narrative-architecture-audit/SKILL.md) | Review-only structural audit of a manuscript chapter or arc across promises, causal chain, character change, information flow, and s... |
-| 128 | 07-narrative-vault | [`prose-revision`](skills/07-narrative-vault/prose-revision/SKILL.md) | Revise existing chapter or scene prose at line level without moving a fact: gate it, build a do-not-touch list, diagnose rhythm, AI-... |
-| 129 | 07-narrative-vault | [`reader-sim`](skills/07-narrative-vault/reader-sim/SKILL.md) | Simulate a first-time reader of a draft chapter paragraph by paragraph, reporting attention, curiosity, confusion, and trust. Not fo... |
-| 130 | 07-narrative-vault | [`revision-pass`](skills/07-narrative-vault/revision-pass/SKILL.md) | Plan and execute a structured 3-scale revision (structure, scene, line) with defect list first and author approval second. Not for i... |
-| 131 | 07-narrative-vault | [`scene-drafting`](skills/07-narrative-vault/scene-drafting/SKILL.md) | Draft a new chapter or scene from the vault's canon: scope the word band, read the bible and timeline, search canon without fanon bl... |
-| 132 | 07-narrative-vault | [`story-arc`](skills/07-narrative-vault/story-arc/SKILL.md) | Structure and track narrative arcs and plot threads in 40_Timeline/Arcs/ using but-therefore causality and dramatic spine. Not for i... |
-| 133 | 07-narrative-vault | [`story-coauthor`](skills/07-narrative-vault/story-coauthor/SKILL.md) | Co-author long-form fiction across seven narrative layers (structure, theme, character arc, worldbuilding, story bible, scene brief,... |
-| 134 | 07-narrative-vault | [`story-critique`](skills/07-narrative-vault/story-critique/SKILL.md) | Critique a chapter, scene or outline through eight single-purpose lenses, with deterministic gates first and an exact quote behind e... |
-| 135 | 07-narrative-vault | [`tone-and-voice-audit`](skills/07-narrative-vault/tone-and-voice-audit/SKILL.md) | Audit manuscript chapters against character voice guides, negative thematic boundaries, sensory texture, and formality registers. No... |
+| 93 | Ecossistemas & Workspace | [`component-authoring`](skills/01-dev/workspace-ecosystems/component-authoring/SKILL.md) | Add or refactor code, schemas, templates, or harness assets across the 4 Component Repos without creating role overlap. Not for oper... |
+| 94 | Ecossistemas & Workspace | [`ecosystem-ops`](skills/01-dev/workspace-ecosystems/ecosystem-ops/SKILL.md) | Operate narrative-vault-ecosystem pipelines (validate-map, sync-repos, verify-all, provision-vault) and assembly tests. Not for edit... |
+| 95 | Ecossistemas & Workspace | [`package-authoring`](skills/01-dev/workspace-ecosystems/package-authoring/SKILL.md) | Authoring and refactoring modules inside `packages/cap-*` while preserving the L0-L3 DAG, inward dependency policy, explicit config... |
+| 96 | Ecossistemas & Workspace | [`verify-cap`](skills/01-dev/workspace-ecosystems/verify-cap/SKILL.md) | Project-local verification skill and feature map for capability-ecosystem (Novo): runs doctor checks, drives real CLI/ingest/DAG gat... |
+| 97 | Ecossistemas & Workspace | [`verify-nv`](skills/01-dev/workspace-ecosystems/verify-nv/SKILL.md) | Project-local verification skill and feature map for narrative-vault-ecosystem: runs doctor checks, drives `eco run verify-all` and... |
+| 98 | Ecossistemas & Workspace | [`workspace-ops`](skills/01-dev/workspace-ecosystems/workspace-ops/SKILL.md) | Running workspace-wide verification (`scripts/verify.py`), `ruff`, `ty check`, `pytest`, preparing diff-grounded PR/commit summaries... |
+| 99 | Mídia & Vídeo | [`ffmpeg`](skills/02-media-and-video/ffmpeg/SKILL.md) | Process, transcode, resize, trim, sync, extract audio from, or concatenate video and audio files reliably with FFmpeg: apply web/Rem... |
+| 100 | Mídia & Vídeo | [`motion-graphics`](skills/02-media-and-video/motion-graphics/SKILL.md) | Plan and build short, design-led, non-narrated motion graphics where motion carries the message (kinetic typography, hero stat count... |
+| 101 | Mídia & Vídeo | [`raster-image-workflows`](skills/02-media-and-video/raster-image-workflows/SKILL.md) | Decide when to generate or edit raster bitmap images vs code/SVG assets, craft specific photographic or illustrative prompts, enforc... |
+| 102 | Mídia & Vídeo | [`svg-character-animation`](skills/02-media-and-video/svg-character-animation/SKILL.md) | Animate layered SVG character rigs cleanly in browsers, GSAP timelines, CSS transforms, or frame-driven video engines (Remotion): pr... |
+| 103 | Desenvolvimento de Jogos | [`phaser-animations`](skills/03-game-dev/phaser-animations/SKILL.md) | Implement and debug frame animations in Phaser 4: register global animations safely in this.anims (guarding duplicates across Scene... |
+| 104 | CAD & Modelagem 3D | [`freecad-python-scripting`](skills/04-cad-and-3d/freecad-python-scripting/SKILL.md) | Write parametric FreeCAD Python scripts, macros, FeaturePython objects, and headless geometry pipelines cleanly: separate headless A... |
+| 105 | Produto & Operações | [`brain-dump-capture`](skills/05-product-and-ops/brain-dump-capture/SKILL.md) | Transform a messy, unstructured brain dump of mixed ideas, tasks, plans, and fragments into a structured actionable view with zero i... |
+| 106 | Produto & Operações | [`meeting-minutes`](skills/05-product-and-ops/meeting-minutes/SKILL.md) | Transform meeting transcripts, recordings, or rough notes from short internal meetings (<= 60 min) into concise, actionable minutes:... |
+| 107 | Produto & Operações | [`product-launch-and-store-notes`](skills/05-product-and-ops/product-launch-and-store-notes/SKILL.md) | Plan product launches, verify computed business-plan viability, and write user-facing App Store (<= 4,000 chars) and Google Play (<=... |
+| 108 | Second Brain & Vaults | [`document-architect`](skills/06-second-brain/document-architect/SKILL.md) | Architect, structure, edit, and verify high-craft documents across Markdown, Word (.docx), PDF, and compiled manuscripts from Second... |
+| 109 | Second Brain & Vaults | [`json-canvas`](skills/06-second-brain/json-canvas/SKILL.md) | Creates, edits, and validates JSON Canvas 1.0 files (.canvas, used by Obsidian): text, file, link, and group nodes, directed edges,... |
+| 110 | Second Brain & Vaults | [`obsidian-bases`](skills/06-second-brain/obsidian-bases/SKILL.md) | Creates, edits, and fixes Obsidian Bases (.base files and inline base code blocks): filters, computed formulas, prefixed properties... |
+| 111 | Second Brain & Vaults | [`obsidian-markdown`](skills/06-second-brain/obsidian-markdown/SKILL.md) | Authors, refactors, and fixes Obsidian Flavored Markdown notes: wikilinks, block references, embeds, callouts, YAML properties (fron... |
+| 112 | Second Brain & Vaults | [`second-brain-harness`](skills/06-second-brain/second-brain-harness/SKILL.md) | Operates the local Second Brain vault via its sb CLI and fail-closed MCP servers: checks status, searches notes, assembles cited con... |
+| 113 | Second Brain & Vaults | [`source-ingest`](skills/06-second-brain/source-ingest/SKILL.md) | Convert local documents (PDF, DOCX, XLSX/XLS, PPTX, HTML, manuscript ZIP) and repository archives into inbox Markdown via native `ca... |
+| 114 | Second Brain & Vaults | [`verify-sb`](skills/06-second-brain/verify-sb/SKILL.md) | Project-local verification skill and feature map for Second_Brain-Template-Framework: runs doctor checks, drives `sb status`, `sb --... |
+| 115 | Second Brain & Vaults | [`weak-signal-synthesizer`](skills/06-second-brain/weak-signal-synthesizer/SKILL.md) | Identify emerging cross-domain trends and 3–6 month projections by connecting disparate signals across `00_Inbox/`, `03_Sources/`, a... |
+| 116 | Second Brain & Vaults | [`web-research-agent`](skills/06-second-brain/web-research-agent/SKILL.md) | Perform targeted web research, capture public URLs via native SSRF-pinned `cap-ingest` (`sb clip` or `nv clip`) into inbox Markdown,... |
+| 117 | Narrativa & Ficção | [`anime-image-prompt-synthesis`](skills/07-narrative-vault/anime-image-prompt-synthesis/SKILL.md) | Writes ONE set of three separate prompts for original anime characters and key visuals, never variants: a Master prompt (what the im... |
+| 118 | Narrativa & Ficção | [`authors-council`](skills/07-narrative-vault/authors-council/SKILL.md) | Convene a seven-author editorial roundtable (J.K. Rowling, Negi Haruba, Rikito Nakamura, Ichiei Ishibumi, Ken Akamatsu, Kentaro Yabu... |
+| 119 | Narrativa & Ficção | [`canon-query`](skills/07-narrative-vault/canon-query/SKILL.md) | Query story canon, characters, and worldbuilding without fanon bleed using nv search, nv context, and nv ask. Not for editing chapte... |
+| 120 | Narrativa & Ficção | [`chapter-workflow`](skills/07-narrative-vault/chapter-workflow/SKILL.md) | Validate chapters, CCF v1.1 character/world schemas, wikilink moves, and lore consistency via nv CLI. Not for canon research queries... |
+| 121 | Narrativa & Ficção | [`character-psychology-profiler`](skills/07-narrative-vault/character-psychology-profiler/SKILL.md) | Builds and documents the psychology of fictional characters (canon characters, characters only mentioned in canon, and original char... |
+| 122 | Narrativa & Ficção | [`conflict-arbitration`](skills/07-narrative-vault/conflict-arbitration/SKILL.md) | Formal protocol for arbitrating canon collisions, source contradictions, and Point of Divergence (POD) branchings. Not for routine c... |
+| 123 | Narrativa & Ficção | [`dossier-compile`](skills/07-narrative-vault/dossier-compile/SKILL.md) | Compile frozen canon sources into subject-specific canonical baselines in 15_Canon/. Not for character psychology profiling (use cha... |
+| 124 | Narrativa & Ficção | [`fact-placement`](skills/07-narrative-vault/fact-placement/SKILL.md) | Decide where a story fact lives and whether it earns a note: pick the one zone that owns it, carry its provenance, give a rule its s... |
+| 125 | Narrativa & Ficção | [`foreshadowing-audit`](skills/07-narrative-vault/foreshadowing-audit/SKILL.md) | Track clues, setups, red herrings, and payoffs across serialized chapters and arcs to prevent orphaned Chekhov promises. Not for lin... |
+| 126 | Narrativa & Ficção | [`lore-brain-dump`](skills/07-narrative-vault/lore-brain-dump/SKILL.md) | Triage unstructured author brain dumps of plot hooks, character arcs, worldbuilding fragments, and timeline ideas into zero-loss nar... |
+| 127 | Narrativa & Ficção | [`narrative-architecture-audit`](skills/07-narrative-vault/narrative-architecture-audit/SKILL.md) | Review-only structural audit of a manuscript chapter or arc across promises, causal chain, character change, information flow, and s... |
+| 128 | Narrativa & Ficção | [`prose-revision`](skills/07-narrative-vault/prose-revision/SKILL.md) | Revise existing chapter or scene prose at line level without moving a fact: gate it, build a do-not-touch list, diagnose rhythm, AI-... |
+| 129 | Narrativa & Ficção | [`reader-sim`](skills/07-narrative-vault/reader-sim/SKILL.md) | Simulate a first-time reader of a draft chapter paragraph by paragraph, reporting attention, curiosity, confusion, and trust. Not fo... |
+| 130 | Narrativa & Ficção | [`revision-pass`](skills/07-narrative-vault/revision-pass/SKILL.md) | Plan and execute a structured 3-scale revision (structure, scene, line) with defect list first and author approval second. Not for i... |
+| 131 | Narrativa & Ficção | [`scene-drafting`](skills/07-narrative-vault/scene-drafting/SKILL.md) | Draft a new chapter or scene from the vault's canon: scope the word band, read the bible and timeline, search canon without fanon bl... |
+| 132 | Narrativa & Ficção | [`story-arc`](skills/07-narrative-vault/story-arc/SKILL.md) | Structure and track narrative arcs and plot threads in 40_Timeline/Arcs/ using but-therefore causality and dramatic spine. Not for i... |
+| 133 | Narrativa & Ficção | [`story-coauthor`](skills/07-narrative-vault/story-coauthor/SKILL.md) | Co-author long-form fiction across seven narrative layers (structure, theme, character arc, worldbuilding, story bible, scene brief,... |
+| 134 | Narrativa & Ficção | [`story-critique`](skills/07-narrative-vault/story-critique/SKILL.md) | Critique a chapter, scene or outline through eight single-purpose lenses, with deterministic gates first and an exact quote behind e... |
+| 135 | Narrativa & Ficção | [`tone-and-voice-audit`](skills/07-narrative-vault/tone-and-voice-audit/SKILL.md) | Audit manuscript chapters against character voice guides, negative thematic boundaries, sensory texture, and formality registers. No... |
 
 ## Validação e Testes
 
@@ -311,11 +315,11 @@ python check_skills.py skills
 # 2. Redundância: parágrafos repetidos entre skills (cópia quase literal falha; o resto vai para revisão)
 python check_skills.py --redundancy
 
-# 3. Executar a suíte de testes do servidor MCP (handshake, tools, resources, prompts, SHA-256, stdio)
-node --test test/mcp-server.test.mjs
+# 3. Executar a suíte de testes do servidor MCP e do instalador (handshake, tools, resources, prompts, SHA-256, stdio)
+node --test test/*.test.mjs
 ```
 
-> Em Windows PowerShell com política restrita para scripts `.ps1`, use `node --test test/mcp-server.test.mjs`, `npm.cmd test` ou `npx.cmd -y github:Kitsune-27295/Dev.-DBs-Skills`.
+> Em Windows PowerShell com política restrita para scripts `.ps1`, use `node --test test/*.test.mjs`, `npm.cmd test` ou `npx.cmd -y github:Kitsune-27295/Dev.-DBs-Skills`.
 
 ---
 
@@ -323,10 +327,12 @@ node --test test/mcp-server.test.mjs
 
 ```text
 Dev.-DBs-Skills/
+├── AGENTS.md               # Regras de manutenção, lint e fluxo para agentes
 ├── README.md               # Documentação principal, catálogo e guia MCP/CLI
 ├── NOTICE.md               # Créditos, licenças upstream e notas sobre fontes
 ├── MANIFEST.sha256         # Checksums SHA-256 de todos os arquivos em skills/
-├── package.json            # Metadados npm/MCP e scripts
+├── FOUNDATION.sha256       # Hashes dos corpos foundation pstack (60 skills)
+├── package.json            # Metadados npm/MCP, bins por escopo e scripts
 ├── bin/
 │   ├── mcp-runner.mjs               # Núcleo CLI compartilhado dos servidores MCP
 │   ├── mcp-server.mjs               # Entrada completa (--scope <NN-scope|all>)
@@ -334,19 +340,24 @@ Dev.-DBs-Skills/
 │   ├── mcp-02-media-and-video.mjs   # Sub-MCP escopo 02-media-and-video
 │   ├── mcp-03-game-dev.mjs          # Sub-MCP escopo 03-game-dev
 │   ├── mcp-04-cad-and-3d.mjs        # Sub-MCP escopo 04-cad-and-3d
-│   └── mcp-05-product-and-ops.mjs   # Sub-MCP escopo 05-product-and-ops
+│   ├── mcp-05-product-and-ops.mjs   # Sub-MCP escopo 05-product-and-ops
+│   ├── mcp-06-second-brain.mjs      # Sub-MCP escopo 06-second-brain
+│   └── mcp-07-narrative-vault.mjs   # Sub-MCP escopo 07-narrative-vault
 ├── src/mcp-core.mjs                 # Implementação MCP parametrizada por escopo
 ├── install_skills.py                # Instalador CLI Python (--scope, --agent)
 ├── check_skills.py                  # Validador estático, redundância e manifesto
+├── sync_mcp.py                      # Sync fast-forward do clone MCP instalado
 ├── scripts/                         # Sync e checagem de drift dos espelhos MIT
 ├── upstream/                        # Espelhos MIT (pstack, ponytail, mattpocock-skills)
 ├── test/                            # Suíte de testes MCP e parity de alvos
 └── skills/                          # Escopos numerados (01-dev + NN-*)
-    ├── 01-dev/ (92 skills em 7 subcategorias)
+    ├── 01-dev/ (98 skills em 8 subcategorias)
     ├── 02-media-and-video/ (4 skills)
     ├── 03-game-dev/ (1 skill)
     ├── 04-cad-and-3d/ (1 skill)
-    └── 05-product-and-ops/ (3 skills)
+    ├── 05-product-and-ops/ (3 skills)
+    ├── 06-second-brain/ (9 skills)
+    └── 07-narrative-vault/ (19 skills)
 ```
 
 ---

@@ -1,9 +1,9 @@
 # Trigger evals for `component-authoring`
 
 ## Should trigger
-1. "Use component-authoring to run its primary workflow in this repository."
-2. "Apply component-authoring checklist and constraints to this task."
+1. "Add a new nv-* domain package to narrative-vault-ecosystem respecting the 5-layer hexagonal DAG."
+2. "Register a new component module in ecosystem.map.yaml and verify lint-imports boundaries."
 
 ## Should NOT trigger (near-miss)
-1. "Create or refactor a generic Agent Skill SKILL.md." -> `skill-creation-workflow`
-2. "Review code diff for security bugs and edge cases." -> `interrogate`
+1. "Run the full narrative-vault verification suite across all packages." -> `verify-nv`
+2. "Create a new package inside capability-ecosystem (Novo)." -> `package-authoring`

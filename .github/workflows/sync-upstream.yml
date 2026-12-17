@@ -6,12 +6,15 @@ on:
 concurrency:
   group: sync-upstream
   cancel-in-progress: true
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 jobs:
   sync:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     env:
       HAS_PAT: ${{ secrets.UPSTREAM_SYNC_TOKEN != '' }}
       EFFECTIVE_TOKEN: ${{ secrets.UPSTREAM_SYNC_TOKEN || github.token }}

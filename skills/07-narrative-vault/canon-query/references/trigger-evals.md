@@ -1,9 +1,9 @@
 # Trigger evals for `canon-query`
 
 ## Should trigger
-1. "Use canon-query to run its primary workflow in this repository."
-2. "Apply canon-query checklist and constraints to this task."
+1. "Query the Narrative Vault canon for character abilities, timeline dates, and divergence rules."
+2. "Verify whether fact X is established in 15_Canon/ or overridden in 20_Divergence/."
 
 ## Should NOT trigger (near-miss)
-1. "Create or refactor a generic Agent Skill SKILL.md." -> `skill-creation-workflow`
-2. "Review code diff for security bugs and edge cases." -> `interrogate`
+1. "Research real-world historical armor online via nv clip." -> `web-research-agent`
+2. "Compile a unified character dossier note." -> `dossier-compile`

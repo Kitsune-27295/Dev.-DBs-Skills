@@ -9,6 +9,6 @@ One idea: **connect patterns appearing across 3+ independent sources (`00_Inbox/
 
 ## 1. Synthesis Protocol
 
-1. **Query Across Domains:** Run `99_System\sb.cmd search` across `00_Inbox/`, `03_Sources/`, and `02_Wiki/` to surface disparate notes (academic, GitHub, industry, regulatory).
+1. **Query Across Domains:** Run `sb_search` (MCP) or `sb search` across `00_Inbox/`, `03_Sources/`, and `02_Wiki/` to surface disparate notes (academic, GitHub, industry, regulatory).
 2. **Cross-Connect:** Identify signals corroborated by 3+ independent sources; separate observed facts from inference and speculation.
 3. **Output:** Write synthesis into `02_Wiki/` or `04_Memory/` with: signal description, cited `[[source-id]]` links, connection analysis, 3–6 month projection, confidence (`H/M/L`), and concrete next step. Run `sb audit` afterward.

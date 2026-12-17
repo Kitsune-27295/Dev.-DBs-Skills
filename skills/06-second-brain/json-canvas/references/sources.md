@@ -4,7 +4,7 @@ Read for provenance, attribution and what was not verified. Written 2026-11-30.
 
 ## Attribution
 
-This skill is a clean-room rewrite in new wording. The idea and the scope (which canvas fields and pitfalls an agent needs) come from the `json-canvas` skill in [`obsidianmd/obsidian-skills`](https://github.com/obsidianmd/obsidian-skills) (plugin `obsidian` 1.2.3), MIT License, Copyright (c) 2026 Steph Ango (@kepano). The upstream licence text is kept in `../../OBSIDIAN-SKILLS-LICENSE.md` and the notice in `../../THIRD_PARTY_NOTICES.md`. The examples are new, written for this skill.
+This skill is a clean-room rewrite in new wording. The idea and the scope (which canvas fields and pitfalls an agent needs) come from the `json-canvas` skill in [`obsidianmd/obsidian-skills`](https://github.com/obsidianmd/obsidian-skills) (plugin `obsidian` 1.2.3), MIT License, Copyright (c) 2026 Steph Ango (@kepano). The examples are new, written for this skill.
 
 ## What the facts rest on
 

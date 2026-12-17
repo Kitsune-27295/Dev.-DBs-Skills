@@ -1,9 +1,9 @@
 # Trigger evals for `verify-cap`
 
 ## Should trigger
-1. "Use verify-cap to run its primary workflow in this repository."
-2. "Apply verify-cap checklist and constraints to this task."
+1. "Run full Novo verification (ruff, ty, DAG, purity, pytest) via scripts/verify.py."
+2. "Audit Novo feature coverage against verify-cap/features/README.md before release."
 
 ## Should NOT trigger (near-miss)
-1. "Create or refactor a generic Agent Skill SKILL.md." -> `skill-creation-workflow`
-2. "Review code diff for security bugs and edge cases." -> `interrogate`
+1. "Create a new cap-* package in Novo." -> `package-authoring`
+2. "Verify Second Brain 99_System tests and vault audit." -> `verify-sb`

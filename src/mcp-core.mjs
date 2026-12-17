@@ -16,11 +16,12 @@ const BINARY_EXTS = new Set([".jpg", ".jpeg", ".png", ".gif", ".webp", ".ico", "
  */
 export function parseFrontmatter(text) {
   const clean = text.replace(/^\uFEFF/, "");
-  if (!clean.startsWith("---")) return null;
-  const firstEnd = clean.indexOf("\n---", 3);
-  if (firstEnd === -1) return null;
+  if (!/^---\r?\n/.test(clean)) return null;
+  const rest = clean.replace(/^---\r?\n/, "");
+  const closeMatch = rest.match(/\r?\n---(?=\r?\n|$)/);
+  if (!closeMatch || closeMatch.index === undefined) return null;
 
-  const block = clean.slice(3, firstEnd).replace(/^\r?\n/, "");
+  const block = rest.slice(0, closeMatch.index);
   const fields = {};
   let currentKey = null;
 
@@ -28,7 +29,8 @@ export function parseFrontmatter(text) {
     const match = rawLine.match(/^([A-Za-z_][\w-]*):\s*(.*)$/);
     if (match) {
       currentKey = match[1];
-      fields[currentKey] = match[2].trim();
+      const v = match[2].trim();
+      fields[currentKey] = v === ">" || v === "|" || v === ">-" || v === "|-" ? "" : v;
     } else if (
       currentKey &&
       (rawLine.startsWith("  ") ||
@@ -44,7 +46,7 @@ export function parseFrontmatter(text) {
     if (val.startsWith('"') && val.endsWith('"')) {
       fields[key] = val.slice(1, -1).replace(/\\"/g, '"');
     } else if (val.startsWith("'") && val.endsWith("'")) {
-      fields[key] = val.slice(1, -1);
+      fields[key] = val.slice(1, -1).replace(/''/g, "'");
     }
   }
   return fields;
@@ -162,32 +164,84 @@ export function findSkillFolders(root, { scopes = null } = {}) {
   return { entries, duplicates };
 }
 
-function skillFolderMap(packRoot, options = {}) {
-  const scopes = options.scopes ? normalizeScopes(packRoot, options.scopes) : null;
-  return new Map(findSkillFolders(path.join(packRoot, "skills"), { scopes }).entries.map((e) => [e.name, e]));
+function realpathNative(p) {
+  return typeof fs.realpathSync.native === "function" ? fs.realpathSync.native(p) : fs.realpathSync(p);
 }
 
-/**
- * Load lightweight skill metadata for every skill under `<packRoot>/skills` (optionally scoped).
- */
-export function loadCatalog(packRoot, { scope, scopes } = {}) {
-  const activeScopes = normalizeScopes(packRoot, scopes ?? scope);
+function isInsideDir(parentDir, candidatePath, { allowSame = false } = {}) {
+  const rel = path.relative(parentDir, candidatePath);
+  if (rel === "") return allowSame;
+  if (rel === ".." || rel.startsWith(`..${path.sep}`) || path.isAbsolute(rel)) return false;
+  return true;
+}
+
+const SCOPE_INDEX_CACHE = new Map();
+
+function skillsTreeStamp(packRoot, activeScopes) {
   const skillsDir = path.join(packRoot, "skills");
-  const skills = [];
-  for (const { name, dir, scope: itemScope, category } of findSkillFolders(skillsDir, { scopes: activeScopes }).entries) {
+  if (!fs.existsSync(skillsDir)) return "0";
+  const targets = activeScopes ? activeScopes.map((s) => path.join(skillsDir, s)) : [skillsDir];
+  return targets
+    .map((dir) => {
+      try {
+        return `${dir}:${fs.statSync(dir).mtimeMs}`;
+      } catch {
+        return `${dir}:0`;
+      }
+    })
+    .join("|");
+}
+
+function getScopeIndex(packRoot, { scope, scopes } = {}) {
+  const activeScopes = normalizeScopes(packRoot, scopes ?? scope);
+  const cacheKey = `${path.resolve(packRoot)}::${activeScopes ? activeScopes.join(",") : "*"}`;
+  const stamp = skillsTreeStamp(packRoot, activeScopes);
+  const cached = SCOPE_INDEX_CACHE.get(cacheKey);
+  if (cached && cached.stamp === stamp) {
+    return cached;
+  }
+
+  const skillsDir = path.join(packRoot, "skills");
+  const { entries } = findSkillFolders(skillsDir, { scopes: activeScopes });
+  const folderMap = new Map(entries.map((e) => [e.name, e]));
+  const catalog = [];
+  const searchDocs = new Map();
+
+  for (const { name, dir, scope: itemScope, category } of entries) {
     const raw = fs.readFileSync(path.join(dir, "SKILL.md"), "utf8");
     const fm = parseFrontmatter(raw) || {};
-    skills.push({
+    const files = listFilesRecursive(dir);
+    const skillObj = {
       name: fm.name || name,
       description: fm.description || "",
       ...(itemScope ? { scope: itemScope } : {}),
       category,
       path: path.relative(packRoot, dir).split(path.sep).join("/"),
       uri: `skill://${name}/SKILL.md`,
-      files: listFilesRecursive(dir),
+      files,
+    };
+    catalog.push(skillObj);
+
+    const descLower = skillObj.description.toLowerCase();
+    const refsLower = files
+      .filter((f) => f !== "SKILL.md" && f !== "references/trigger-evals.md" && f.endsWith(".md"))
+      .map((f) => fs.readFileSync(path.join(dir, f), "utf8").toLowerCase())
+      .join("\n");
+    searchDocs.set(name, {
+      nameLower: skillObj.name.toLowerCase(),
+      positiveDescLower: descLower.replace(/\bnot for\b[^.]*\./g, " "),
+      bodyLower: raw.toLowerCase(),
+      refsLower,
     });
   }
-  return skills.sort((a, b) => a.name.localeCompare(b.name));
+  catalog.sort((a, b) => a.name.localeCompare(b.name));
+  const entry = { stamp, activeScopes, catalog, folderMap, searchDocs };
+  SCOPE_INDEX_CACHE.set(cacheKey, entry);
+  return entry;
+}
+
+export function loadCatalog(packRoot, { scope, scopes } = {}) {
+  return getScopeIndex(packRoot, { scope, scopes }).catalog;
 }
 
 /**
@@ -209,39 +263,33 @@ function termMatcher(term) {
   return (text) => re.test(text);
 }
 
-export function searchSkills(packRoot, query, limit = 15, { scope, scopes } = {}) {
+export function searchSkills(packRoot, query, limit = 15, { scope, scopes, category } = {}) {
   const words = String(query || "")
     .toLowerCase()
     .split(/\s+/)
     .filter(Boolean);
   const meaningful = words.filter((w) => !STOP_WORDS.has(w));
   const terms = meaningful.length > 0 ? meaningful : words;
-  const catalog = loadCatalog(packRoot, { scope, scopes });
-  if (terms.length === 0) return catalog.slice(0, limit);
+  const { catalog, searchDocs } = getScopeIndex(packRoot, { scope, scopes });
+  const candidates = category ? catalog.filter((s) => s.category === category) : catalog;
+  if (terms.length === 0) return candidates.slice(0, limit);
 
+  const matchers = terms.map((term) => ({ term, matches: termMatcher(term) }));
+  const phrase = terms.length > 1 ? terms.join(" ") : null;
   const scored = [];
-  for (const skill of catalog) {
-    const nameLower = skill.name.toLowerCase();
-    const descLower = skill.description.toLowerCase();
-    const positiveDescLower = descLower.replace(/\bnot for\b[^.]*\./g, " ");
-    const bodyLower = fs.readFileSync(path.join(packRoot, skill.path, "SKILL.md"), "utf8").toLowerCase();
-    // Foundation SKILL.md bodies stay upstream text; pack additions live in references/, so index those too.
-    const refsLower = skill.files
-      .filter((f) => f !== "SKILL.md" && f !== "references/trigger-evals.md" && f.endsWith(".md"))
-      .map((f) => fs.readFileSync(path.join(packRoot, skill.path, f), "utf8").toLowerCase())
-      .join("\n");
 
+  for (const skill of candidates) {
+    const doc = searchDocs.get(skill.name);
     let score = 0;
-    for (const term of terms) {
-      const matches = termMatcher(term);
-      if (nameLower === term) score += 25;
-      else if (matches(nameLower)) score += 10;
-      if (matches(positiveDescLower)) score += 5;
-      if (matches(bodyLower)) score += 2;
-      else if (matches(refsLower)) score += 1;
+    for (const { term, matches } of matchers) {
+      if (doc.nameLower === term) score += 25;
+      else if (matches(doc.nameLower)) score += 10;
+      if (matches(doc.positiveDescLower)) score += 5;
+      if (matches(doc.bodyLower)) score += 2;
+      else if (matches(doc.refsLower)) score += 1;
     }
     // A description that states the whole multi-word query as a phrase is a stronger signal than one shared name word.
-    if (terms.length > 1 && positiveDescLower.includes(terms.join(" "))) score += 15;
+    if (phrase && doc.positiveDescLower.includes(phrase)) score += 15;
     if (score > 0) scored.push({ ...skill, score });
   }
 
@@ -254,22 +302,22 @@ function assertSafeSkillFile(packRoot, name, relPath, { scopes } = {}) {
   if (!SKILL_NAME_RE.test(String(name || ""))) {
     throw new Error(`Invalid skill name: ${name}`);
   }
-  const found = skillFolderMap(packRoot, { scopes }).get(name);
+  const found = getScopeIndex(packRoot, { scopes }).folderMap.get(name);
   if (!found) {
     const scopeHint = scopes ? ` in scope '${scopes.join(", ")}'` : "";
     throw new Error(`Skill not found${scopeHint}: ${name}`);
   }
-  const skillDir = fs.realpathSync(path.resolve(found.dir));
+  const skillDir = realpathNative(path.resolve(found.dir));
   const normalizedRel = String(relPath || "SKILL.md").replace(/\\/g, "/");
   const resolvedCandidate = path.resolve(skillDir, normalizedRel);
-  if (resolvedCandidate !== skillDir && !resolvedCandidate.startsWith(skillDir + path.sep)) {
+  if (!isInsideDir(skillDir, resolvedCandidate)) {
     throw new Error(`Path traversal rejected: ${relPath}`);
   }
   if (!fs.existsSync(resolvedCandidate) || !fs.statSync(resolvedCandidate).isFile()) {
     throw new Error(`File not found in skill ${name}: ${normalizedRel}`);
   }
-  const resolved = fs.realpathSync(resolvedCandidate);
-  if (resolved !== skillDir && !resolved.startsWith(skillDir + path.sep)) {
+  const resolved = realpathNative(resolvedCandidate);
+  if (!isInsideDir(skillDir, resolved)) {
     throw new Error(`Symlink traversal rejected: ${relPath}`);
   }
   return { skillDir, resolved, relPath: normalizedRel };
@@ -310,7 +358,8 @@ export function getSkill(packRoot, name, { includeReferences = false, scope, sco
     result.attachments = {};
     for (const rel of files) {
       if (rel === "SKILL.md") continue;
-      result.attachments[rel] = readSafeSkillText(path.join(skillDir, rel), rel);
+      const safe = assertSafeSkillFile(packRoot, name, rel, { scopes: activeScopes });
+      result.attachments[rel] = readSafeSkillText(safe.resolved, safe.relPath);
     }
   }
   return result;
@@ -333,7 +382,7 @@ export function readSkillFile(packRoot, name, relPath, { scope, scopes } = {}) {
 /**
  * Skills folder of each supported host: `project` is relative to the project directory, `user(home)` gives the
  * user-level folder. Only paths confirmed in the vendor's own docs are listed; the evidence per host is in
- * skills/cloud-native-ai/agent-config-migration/references/harness-install-matrix.md. install_skills.py keeps the
+ * skills/01-dev/pillars/poteto-help/references/docs/harness/. install_skills.py keeps the same table.
  * same table (AGENTS in that file); the parity test in test/install-targets.test.mjs fails when they drift.
  */
 export const INSTALL_HOSTS = Object.freeze({
@@ -413,9 +462,8 @@ export function installSkills(
     throw new Error(`Pack skills directory not found: ${sourceRoot}`);
   }
 
-  const catalog = loadCatalog(packRoot, { scopes: activeScopes });
+  const { catalog, folderMap: folders } = getScopeIndex(packRoot, { scopes: activeScopes });
   const catalogNames = new Set(catalog.map((s) => s.name));
-  const folders = skillFolderMap(packRoot, { scopes: activeScopes });
   const requestedAll = !skills || skills.length === 0 || (skills.length === 1 && skills[0] === "*");
   const selectedNames = requestedAll ? catalog.map((s) => s.name) : [...new Set(skills)];
 
@@ -436,9 +484,15 @@ export function installSkills(
     // Installs are always flat (`<target>/<name>/`): hosts discover skills one level deep.
     const src = folders.get(name).dir;
     const dest = path.join(target, name);
-    const exists = fs.existsSync(dest);
+    let destStat = null;
+    try {
+      destStat = fs.lstatSync(dest);
+    } catch {
+      destStat = null;
+    }
+    const exists = destStat !== null;
 
-    if (exists && mapsEqual(treeHashes(dest), treeHashes(src))) {
+    if (exists && destStat.isDirectory() && mapsEqual(treeHashes(dest), treeHashes(src))) {
       upToDate.push(name);
       continue;
     }
@@ -454,7 +508,10 @@ export function installSkills(
     if (!dryRun) {
       fs.mkdirSync(target, { recursive: true });
       if (exists) fs.rmSync(dest, { recursive: true, force: true });
-      fs.cpSync(src, dest, { recursive: true });
+      fs.cpSync(src, dest, {
+        recursive: true,
+        filter: (srcPath) => path.basename(srcPath) !== "__pycache__" && !srcPath.endsWith(".pyc"),
+      });
     }
   }
 
@@ -541,15 +598,24 @@ export function checkSkillsFolder(packRoot, targetDir, { strictCrossRefs, scope,
       problems.push(`${where}: description is ${fm.description.length} chars (limit ${MAX_DESCRIPTION_LEN})`);
     }
 
+    const folderReal = realpathNative(folderPath);
     for (const rel of listFilesRecursive(folderPath).filter((f) => f.endsWith(".md"))) {
-      const mdPath = path.join(folderPath, rel);
+      const mdPath = realpathNative(path.join(folderPath, rel));
       const mdText = fs.readFileSync(mdPath, "utf8");
       for (const match of mdText.matchAll(MD_LINK_RE)) {
         const target = match[1];
         if (/^[a-z][a-z0-9+.-]*:/i.test(target)) continue;
         const resolved = path.resolve(path.dirname(mdPath), target);
+        if (!isInsideDir(folderReal, resolved, { allowSame: true })) {
+          problems.push(`${name}/${rel}: link "${target}" escapes the skill folder`);
+          continue;
+        }
         if (!fs.existsSync(resolved)) {
           problems.push(`${name}/${rel}: link "${target}" does not resolve`);
+          continue;
+        }
+        if (!isInsideDir(folderReal, realpathNative(resolved), { allowSame: true })) {
+          problems.push(`${name}/${rel}: link "${target}" escapes the skill folder via symlink`);
         }
       }
     }
@@ -579,6 +645,8 @@ const TOOL_DEFINITIONS = [
       type: "object",
       properties: {
         query: { type: "string", description: "Optional keyword filter against skill name and description." },
+        scope: { type: "string", description: "Optional numbered scope filter (e.g. '01-dev', '06-second-brain')." },
+        category: { type: "string", description: "Optional category filter within 01-dev (e.g. 'architecture')." },
         cursor: { type: "string", description: "Optional pagination cursor." },
       },
       additionalProperties: false,
@@ -592,6 +660,8 @@ const TOOL_DEFINITIONS = [
       type: "object",
       properties: {
         query: { type: "string", description: "Search keywords (e.g. 'hexagonal', 'security audit', 'webhook idempotency', 'postgres locks', 'tdd')." },
+        scope: { type: "string", description: "Optional numbered scope filter (e.g. '01-dev', '07-narrative-vault')." },
+        category: { type: "string", description: "Optional category filter within 01-dev (e.g. 'architecture')." },
         limit: { type: "integer", minimum: 1, maximum: 1000, default: 10, description: "Maximum number of matching skills to return." },
       },
       required: ["query"],
@@ -754,10 +824,11 @@ function paginateItems(items, cursor, pageSize = 50) {
   if (cursor === undefined || cursor === null || cursor === "") {
     return { items, nextCursor: undefined };
   }
-  const offset = Number.parseInt(String(cursor), 10);
-  if (!Number.isInteger(offset) || offset < 0) {
+  const raw = String(cursor).trim();
+  if (!/^\d+$/.test(raw)) {
     throw new Error(`Invalid pagination cursor: ${cursor}`);
   }
+  const offset = Number.parseInt(raw, 10);
   const slice = items.slice(offset, offset + pageSize);
   const next = offset + slice.length < items.length ? String(offset + slice.length) : undefined;
   return { items: slice, nextCursor: next };
@@ -818,13 +889,13 @@ export function createMcpHandler(packRoot, { scope = "all" } = {}) {
     }
 
     const { id, method, params } = msg;
-    const isNotification = id === undefined || id === null;
+    const isNotification = !Object.hasOwn(msg, "id") || id === undefined;
 
     if (typeof method !== "string") {
       return isNotification ? null : jsonRpcError(id, -32600, "Invalid Request: missing method");
     }
 
-    if (method === "notifications/initialized" || method.startsWith("notifications/")) {
+    if (isNotification || method === "notifications/initialized" || method.startsWith("notifications/")) {
       return null;
     }
 
@@ -867,11 +938,20 @@ export function createMcpHandler(packRoot, { scope = "all" } = {}) {
             const args = validateToolArgs(toolDef, params?.arguments);
             switch (toolName) {
               case "list_skills": {
-                const catalog = loadCatalog(packRoot, { scopes: activeScopes });
+                const effectiveScope = args.scope ? normalizeScopes(packRoot, args.scope) : activeScopes;
+                if (activeScopes && args.scope) {
+                  for (const reqScope of effectiveScope || []) {
+                    if (!activeScopes.includes(reqScope)) {
+                      throw new Error(`Scope '${reqScope}' is outside active server scope '${scopeLabel}'`);
+                    }
+                  }
+                }
+                const catalog = loadCatalog(packRoot, { scopes: effectiveScope });
                 const q = args.query ? String(args.query).toLowerCase() : "";
-                const filtered = q
-                  ? catalog.filter((s) => s.name.toLowerCase().includes(q) || s.description.toLowerCase().includes(q))
-                  : catalog;
+                let filtered = args.category ? catalog.filter((s) => s.category === args.category) : catalog;
+                if (q) {
+                  filtered = filtered.filter((s) => s.name.toLowerCase().includes(q) || s.description.toLowerCase().includes(q));
+                }
                 const { items, nextCursor } = paginateItems(filtered, args.cursor);
                 return jsonRpcResult(
                   id,
@@ -879,7 +959,18 @@ export function createMcpHandler(packRoot, { scope = "all" } = {}) {
                 );
               }
               case "search_skills": {
-                const matches = searchSkills(packRoot, args.query, args.limit ?? 10, { scopes: activeScopes });
+                const effectiveScope = args.scope ? normalizeScopes(packRoot, args.scope) : activeScopes;
+                if (activeScopes && args.scope) {
+                  for (const reqScope of effectiveScope || []) {
+                    if (!activeScopes.includes(reqScope)) {
+                      throw new Error(`Scope '${reqScope}' is outside active server scope '${scopeLabel}'`);
+                    }
+                  }
+                }
+                const matches = searchSkills(packRoot, args.query, args.limit ?? 10, {
+                  scopes: effectiveScope,
+                  category: args.category,
+                });
                 return jsonRpcResult(id, toolSuccess({ query: args.query, scope: scopeLabel, count: matches.length, matches }));
               }
               case "get_skill": {

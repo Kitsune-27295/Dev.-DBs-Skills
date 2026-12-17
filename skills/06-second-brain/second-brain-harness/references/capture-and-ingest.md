@@ -20,7 +20,7 @@ An agent captures; the curator moves a capture from `00_Inbox/` to `03_Sources/`
 
 1. Run `sb map <url>` first when you only know a site, not a page. Review the list; clip the pages that matter, not the whole site.
 2. `sb clip <url> --dest 00_Inbox/<yyyymmdd>-<short-slug>.md` for a page. Add `--render-js` only when the plain fetch returns an empty shell.
-3. `sb ingest <path> --dest 00_Inbox/<yyyymmdd>-<short-slug>.md` for a local UTF-8 `.md`, `.txt`, `.html`, or `.csv` file (binary files are rejected).
+3. `sb ingest <path> --dest 00_Inbox/<yyyymmdd>-<short-slug>.md` for local UTF-8 text and supported document formats (`.pdf`, `.docx`, `.xlsx`/`.xls`, `.pptx`, `.html`, `.md`, `.txt`, `.csv`) via native `cap-ingest` converters (`source-ingest`).
 4. The file name is the source id, and a wikilink to it must resolve, so use a lowercase slug with the date and no `# | ^ : [ ] %` characters.
 5. Both commands seal the capture: the body gets a `sealed_sha256`. They scrub secrets they recognise, but do not clip pages that show credentials or private data.
 6. Run `sb_audit` afterwards; a new capture is checked for its seal.

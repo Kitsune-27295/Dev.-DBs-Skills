@@ -355,3 +355,70 @@ test("bin/mcp-01-dev.mjs runs scoped stdio sub-MCP", async () => {
   const [initRes] = stdout.trim().split(/\r?\n/).map((l) => JSON.parse(l));
   assert.equal(initRes.result.serverInfo.name, "dev-dbs-skills-01-dev");
 });
+
+test("Hardened JSON-RPC notifications, pagination cursors, scope filtering, and link-escape check", async () => {
+  const { checkSkillsFolder, listScopes } = await import("../src/mcp-core.mjs");
+  const handle = createMcpHandler(PACK_ROOT);
+
+  // Notifications (no id) must return null even for ping/tools/list
+  assert.equal(await handle({ jsonrpc: "2.0", method: "ping" }), null);
+  assert.equal(await handle({ jsonrpc: "2.0", method: "tools/list" }), null);
+
+  // Non-object requests return -32600
+  const arrErr = await handle([]);
+  assert.equal(arrErr.error.code, -32600);
+
+  // Strict cursor validation rejects "10abc" and "-1", accepts "0" -> nextCursor "50"
+  const page0 = await handle({ jsonrpc: "2.0", id: 30, method: "tools/call", params: { name: "list_skills", arguments: { cursor: "0" } } });
+  assert.equal(page0.result.structuredContent.count, 50);
+  assert.equal(page0.result.structuredContent.nextCursor, "50");
+
+  const badCursor = await handle({ jsonrpc: "2.0", id: 31, method: "tools/call", params: { name: "list_skills", arguments: { cursor: "10abc" } } });
+  assert.equal(badCursor.result.isError, true);
+  assert.match(badCursor.result.content[0].text, /Invalid pagination cursor/);
+
+  // Optional scope/category filtering on list_skills and search_skills
+  const sbList = await handle({ jsonrpc: "2.0", id: 32, method: "tools/call", params: { name: "list_skills", arguments: { scope: "06-second-brain" } } });
+  assert.ok(sbList.result.structuredContent.skills.length > 0);
+  assert.ok(sbList.result.structuredContent.skills.every((s) => s.scope === "06-second-brain"));
+
+  // checkSkillsFolder rejects Markdown links escaping the skill folder
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "mcp-escape-"));
+  try {
+    const skillDir = path.join(tmpRoot, "demo-skill");
+    fs.mkdirSync(skillDir, { recursive: true });
+    fs.writeFileSync(path.join(tmpRoot, "secret.txt"), "secret\n", "utf8");
+    fs.writeFileSync(
+      path.join(skillDir, "SKILL.md"),
+      "---\nname: demo-skill\ndescription: \"Demo skill for escape test.\"\n---\n\nSee [leak](../secret.txt).\n",
+      "utf8",
+    );
+    const rep = checkSkillsFolder(PACK_ROOT, tmpRoot, { strictCrossRefs: false });
+    assert.equal(rep.ok, false);
+    assert.ok(rep.problems.some((p) => p.includes("escapes the skill folder")));
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+
+  // Every numbered scope has a bin/mcp-<scope>.mjs wrapper and package.json bin entry
+  const pkg = JSON.parse(fs.readFileSync(path.join(PACK_ROOT, "package.json"), "utf8"));
+  for (const { scope } of listScopes(PACK_ROOT)) {
+    assert.ok(fs.existsSync(path.join(PACK_ROOT, "bin", `mcp-${scope}.mjs`)), `missing bin/mcp-${scope}.mjs`);
+    assert.ok(pkg.bin[`dev-dbs-skills-${scope}`], `missing package.json bin for ${scope}`);
+  }
+});
+
+test("CLI flags: --version, stdout --help, and dedicated wrapper --scope mismatch rejection", async () => {
+  const { spawnSync } = await import("node:child_process");
+  const ver = spawnSync(process.execPath, [path.join(PACK_ROOT, "bin", "mcp-server.mjs"), "--version"], { encoding: "utf8" });
+  assert.equal(ver.status, 0);
+  assert.match(ver.stdout, /^dev-dbs-skills \d+\.\d+\.\d+/);
+
+  const help = spawnSync(process.execPath, [path.join(PACK_ROOT, "bin", "mcp-server.mjs"), "--help"], { encoding: "utf8" });
+  assert.equal(help.status, 0);
+  assert.match(help.stdout, /Dev\.-DBs-Skills MCP server/);
+
+  const mismatch = spawnSync(process.execPath, [path.join(PACK_ROOT, "bin", "mcp-01-dev.mjs"), "--scope", "02-media-and-video"], { encoding: "utf8" });
+  assert.equal(mismatch.status, 2);
+  assert.match(mismatch.stderr, /does not accept --scope=02-media-and-video/);
+});

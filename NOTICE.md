@@ -1,6 +1,6 @@
 # Notice: where these skills come from
 
-This repository distributes **self-contained engineering skills** across several categories. The current catalog (v5.1) is founded on all 60 skills from `cursor/plugins/pstack` (MIT) plus `agent-rules-authoring`, `skill-creation-workflow` and the pack-original `knowledge-map`, with ideas and guardrails synthesized from `dietrichgebert/ponytail` (MIT), `mattpocock/skills` (MIT), Lauren Tan / SpaceXSI (`O_zcc6Xl12g`), and the mined prior `main` (`a13b0d2`) catalog documented in sections 1–6 and 8 below:
+This repository distributes **self-contained engineering and domain skills** across several scoped categories. The current catalog (v6.0.0) is founded on all 60 skills from `cursor/plugins/pstack` (MIT) plus `agent-rules-authoring`, `skill-creation-workflow` and the pack-original `knowledge-map`, with ideas and guardrails synthesized from `dietrichgebert/ponytail` (MIT), `mattpocock/skills` (MIT), Lauren Tan / SpaceXSI (`O_zcc6Xl12g`), and the mined prior `main` (`a13b0d2`) catalog documented in sections 1–6 and 8 below:
 
 ## 1. Software Architecture, Design Principles & Documentation Skills (65 skills)
 
@@ -93,7 +93,7 @@ Ledger: every one of the 6,409 file paths of the five repos was accounted for (r
 - Smart Connections 4.7.2 (custom licence, Copyright (c) 2025 Jobsi, Inc., restricting competing general-purpose Obsidian products): ideas only, namely local-first processing and human pin/hide curation; none of its code or text is used.
 - The maintainer's own `capability-ecosystem` workspace: link resolution, bounded context assembly, query safety gate.
 
-Retrieved statuses, reading limits and the claims deliberately not adopted are in `skills/architecture/knowledge-map/references/sources.md`.
+Retrieved statuses, reading limits and the claims deliberately not adopted are in `skills/01-dev/architecture/knowledge-map/references/sources.md`.
 
 ## 9. 2026-12-10 pack-original skills: `ai-evals` and `deliverable-formats`
 
@@ -106,19 +106,19 @@ Sources, retrieved statuses and reading limits: each skill's `references/sources
 
 ## 10. 2026-12-10 vendored upstream skills (unmodified)
 
-Nine skills are copied byte-for-byte into `skills/documentation/` with their own licence files and an `UPSTREAM.md` recording source, commit, licence and what was omitted:
+Eleven skills are copied byte-for-byte into `skills/01-dev/documentation/` (sections 10 & 15) with their own licence files and an `UPSTREAM.md` recording source, commit, licence and what was omitted:
 
 - From [anthropics/skills](https://github.com/anthropics/skills) at commit `c82f95bc` (2026-12-04), Apache License 2.0, copyright holder Anthropic, PBC: `docx`, `pptx`, `xlsx`, `pdf`, `frontend-design`, `theme-factory`. The Apache-2.0 files keep their licence inside this MIT repository; no file was modified. The `scripts/office/schemas/` folder (ISO/IEC 29500, ECMA-376 and Microsoft `.xsd` files, licence not stated upstream) was **not** redistributed. The Anthropic and Claude names and trademarks are not licensed (Apache-2.0 section 6).
 - From [greensock/gsap-skills](https://github.com/greensock/gsap-skills) at commit `aed9cfd` (2026-04-21), MIT License, Copyright (c) 2026 GreenSock: `gsap-core`, `gsap-timeline`, `gsap-performance`. The GSAP library itself is not included and has its own terms.
 
-Folders with unclear terms (fonts, GPL dependencies, trademarks, no licence file) were left out; reasons are in `skills/cloud-native-ai/deliverable-formats/references/fallbacks-and-sources.md`.
+Folders with unclear terms (fonts, GPL dependencies, trademarks, no licence file) were left out; reasons are in `skills/01-dev/cloud-native-ai/deliverable-formats/references/fallbacks-and-sources.md`.
 
 ## 11. 2026-12-10 security-audit consumption (ideas only)
 
 Ideas from [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) (MIT License, Copyright (c) 2025-2026 Cloudflare, Inc.; commit `b76cf16`) were restated in this pack's own words in three references; no file or text was copied and none of its code or data is bundled:
 
-- `skills/engineering-security/interrogate/references/security-audit-method.md` and `security-attack-classes.md` (the `interrogate` SKILL.md itself is untouched);
-- `skills/cloud-native-ai/skill-creation-workflow/references/skill-effect-measurement-harness.md`.
+- `skills/01-dev/engineering-security/interrogate/references/security-audit-method.md` and `security-attack-classes.md` (the `interrogate` SKILL.md itself is untouched);
+- `skills/01-dev/cloud-native-ai/skill-creation-workflow/references/skill-effect-measurement-harness.md`.
 
 The authors' cost and detection figures are theirs and are not verified here.
 
@@ -213,10 +213,10 @@ The 57 reviewed skills were processed sequentially via `skill-creation-workflow`
 | `animations` (`phaser`) | Rebuilt clean-room under `03-game-dev/phaser-animations` |
 | `freecad-scripts` | Rebuilt clean-room under `04-cad-and-3d/freecad-python-scripting` |
 | `capture`, `meeting-minutes`, `founder-plan`, `launch-strategy`, `common-store-changelog` | Rebuilt clean-room under `05-product-and-ops/` (`brain-dump-capture`, `meeting-minutes`, `product-launch-and-store-notes`) |
+| `youtube-full`, `supermemory`, `google-ads-api-mcp-setup`, `reverse-engineer-anything` | Not admitted to pack: first three are single-vendor proprietary API/MCP setup guides failing portable admission criteria; `reverse-engineer-anything` is already served externally by the dedicated `rea` plugin/MCP ecosystem |
 
 ## 18. Centralized Ecosystem Skills (`01-dev/workspace-ecosystems`, `06-second-brain`, `07-narrative-vault`)
 
 - **Workspace & Ecosystem Ops (`01-dev/workspace-ecosystems`):** migrated `package-authoring`, `verify-cap`, and `workspace-ops` from `Novo` (`capability-ecosystem`) plus `component-authoring`, `ecosystem-ops`, and `verify-nv` from `narrative-vault-ecosystem` (`meta` profile).
 - **Second Brain & Shared Vault Workflows (`06-second-brain`):** migrated `json-canvas`, `obsidian-bases`, `obsidian-markdown`, `second-brain-harness`, `verify-sb`, and `weak-signal-synthesizer` from `Second_Brain-Template-Framework`, and unified `document-architect`, `source-ingest`, and `web-research-agent` across `Second_Brain-Template-Framework` and `narrative-vault-ecosystem`.
 - **Narrative Vault (`07-narrative-vault`):** migrated all 19 narrative/storytelling skills from `narrative-vault-ecosystem` (`vault` profile) so all three consumer repositories seed their `.agents/skills/` and `.claude/skills/` directly from `Dev.-DBs-Skills`.
-| `youtube-full`, `supermemory`, `google-ads-api-mcp-setup`, `reverse-engineer-anything` | Not admitted to pack: first three are single-vendor proprietary API/MCP setup guides failing portable admission criteria; `reverse-engineer-anything` is already served externally by the dedicated `rea` plugin/MCP ecosystem |

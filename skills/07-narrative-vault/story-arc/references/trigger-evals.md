@@ -1,9 +1,9 @@
 # Trigger evals for `story-arc`
 
 ## Should trigger
-1. "Use story-arc to run its primary workflow in this repository."
-2. "Apply story-arc checklist and constraints to this task."
+1. "Design or audit a multi-chapter story arc with turning points, midpoint shift, and climax."
+2. "Map character arc progression across Act II."
 
 ## Should NOT trigger (near-miss)
-1. "Create or refactor a generic Agent Skill SKILL.md." -> `skill-creation-workflow`
-2. "Review code diff for security bugs and edge cases." -> `interrogate`
+1. "Draft the prose of a single scene." -> `scene-drafting`
+2. "Arbitrate a canon contradiction." -> `conflict-arbitration`

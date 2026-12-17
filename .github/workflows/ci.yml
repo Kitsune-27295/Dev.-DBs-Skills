@@ -4,6 +4,8 @@ on:
   pull_request:
 permissions:
   contents: read
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 jobs:
   verify-matrix:
     name: verify (${{ matrix.os }})
@@ -35,6 +37,8 @@ jobs:
           python skills/01-dev/cloud-native-ai/ai-evals/scripts/eval_stats.py --selftest
           python skills/01-dev/cloud-native-ai/docker-and-podman/scripts/container_lint.py --selftest
           python skills/01-dev/documentation/ui-design-system/scripts/design_tokens.py --selftest
+          python skills/07-narrative-vault/anime-image-prompt-synthesis/scripts/check_prompt_pair.py --selftest
+          python skills/07-narrative-vault/character-psychology-profiler/scripts/check_profile.py --selftest
       - name: MCP clone sync script (selftest)
         run: python sync_mcp.py --selftest
       - name: Upstream mirror lock and foundation parity

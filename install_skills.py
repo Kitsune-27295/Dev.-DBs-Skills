@@ -23,7 +23,7 @@ import shutil
 import sys
 from collections.abc import Callable
 
-from check_skills import skill_folders
+from check_skills import skill_folders, stored_bytes
 
 PACK_DIR = pathlib.Path(__file__).resolve().parent
 SOURCE = PACK_DIR / "skills"
@@ -62,14 +62,15 @@ AGENTS: dict[str, tuple[str, Callable[[pathlib.Path], pathlib.Path]]] = {
 
 
 def sha(path: pathlib.Path) -> str:
-    data = path.read_bytes()
-    if b"\0" not in data:  # hash the bytes git stores (LF) so a CRLF Windows checkout matches MANIFEST.sha256
-        data = data.replace(b"\r\n", b"\n")
-    return hashlib.sha256(data).hexdigest()
+    return hashlib.sha256(stored_bytes(path.read_bytes())).hexdigest()
 
 
 def tree_hashes(folder: pathlib.Path) -> dict[str, str]:
-    return {p.relative_to(folder).as_posix(): sha(p) for p in sorted(folder.rglob("*")) if p.is_file()}
+    return {
+        p.relative_to(folder).as_posix(): sha(p)
+        for p in sorted(folder.rglob("*"))
+        if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc"
+    }
 
 
 def parse_args(argv: list[str]) -> argparse.Namespace:
@@ -104,26 +105,35 @@ def main(argv: list[str]) -> int:
     skipped: set[str] = set()
     installed = 0
     scopes = set(args.scope) if args.scope else None
+    if scopes:
+        known = {p.name for p in SOURCE.iterdir() if p.is_dir()} if SOURCE.is_dir() else set()
+        unknown = sorted(scopes - known)
+        if unknown:
+            print(f"FAILED: unknown --scope value(s): {', '.join(unknown)}")
+            return 1
     skills = skill_folders(SOURCE, scopes=scopes)[0]
     if scopes and not skills:
         print(f"FAILED: no skills matched --scope {', '.join(sorted(scopes))}")
         return 1
     for skill in skills:
         dest = target / skill.name
-        if dest.exists() and tree_hashes(dest) == tree_hashes(skill):
+        exists = dest.exists() or dest.is_symlink()
+        if exists and dest.is_dir() and not dest.is_symlink() and tree_hashes(dest) == tree_hashes(skill):
             print(f"  up to date  {skill.name}")
             continue
-        if dest.exists() and not args.force:
+        if exists and not args.force:
             print(f"  SKIPPED     {skill.name}: exists and differs (use --force to overwrite)")
             skipped.add(skill.name)
             continue
-        print(f"  {'would install' if args.dry_run else 'install'}  {skill.name}{' (overwrite)' if dest.exists() else ''}")
+        print(f"  {'would install' if args.dry_run else 'install'}  {skill.name}{' (overwrite)' if exists else ''}")
+        installed += 1
         if args.dry_run:
             continue
-        if dest.exists():
+        if dest.is_symlink() or dest.is_file():
+            dest.unlink()
+        elif dest.exists():
             shutil.rmtree(dest)
-        shutil.copytree(skill, dest)
-        installed += 1
+        shutil.copytree(skill, dest, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
     if not args.dry_run:
         manifest = PACK_DIR / "MANIFEST.sha256"
         manifest_map: dict[str, str] = {}

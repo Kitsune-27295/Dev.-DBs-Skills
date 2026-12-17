@@ -1,9 +1,9 @@
 # Trigger evals for `ecosystem-ops`
 
 ## Should trigger
-1. "Use ecosystem-ops to run its primary workflow in this repository."
-2. "Apply ecosystem-ops checklist and constraints to this task."
+1. "Run eco run verify-all and prepare a clean ecosystem-wide refactor across nv-* packages."
+2. "Check cross-repo pin parity and harness synchronization in narrative-vault-ecosystem."
 
 ## Should NOT trigger (near-miss)
-1. "Create or refactor a generic Agent Skill SKILL.md." -> `skill-creation-workflow`
-2. "Review code diff for security bugs and edge cases." -> `interrogate`
+1. "Add a new nv-domain module respecting hexagonal layer rules." -> `component-authoring`
+2. "Run capability-ecosystem workspace verification gates." -> `verify-cap`

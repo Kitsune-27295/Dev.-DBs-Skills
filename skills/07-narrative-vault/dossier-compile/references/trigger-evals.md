@@ -1,9 +1,9 @@
 # Trigger evals for `dossier-compile`
 
 ## Should trigger
-1. "Use dossier-compile to run its primary workflow in this repository."
-2. "Apply dossier-compile checklist and constraints to this task."
+1. "Compile a canonical dossier note consolidating scattered character/faction facts with source links."
+2. "Assemble a structured reference dossier from 10_Sources/ and 15_Canon/ notes."
 
 ## Should NOT trigger (near-miss)
-1. "Create or refactor a generic Agent Skill SKILL.md." -> `skill-creation-workflow`
-2. "Review code diff for security bugs and edge cases." -> `interrogate`
+1. "Run a quick read-only canon lookup." -> `canon-query`
+2. "Format a multi-page PDF/DOCX proposal." -> `document-architect`

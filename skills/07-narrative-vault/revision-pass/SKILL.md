@@ -28,4 +28,4 @@ Never edit prose line-by-line before the scene structure and beat causality are 
 ## Revision Workflow
 1. Generate an explicit Defect List citing specific paragraphs.
 2. Present the planned changes to the author.
-3. Upon approval, apply the edits and re-verify with `npm test` and link checks.
+3. Upon approval, apply the edits and re-verify with `nv audit` and `nv lore-check`.

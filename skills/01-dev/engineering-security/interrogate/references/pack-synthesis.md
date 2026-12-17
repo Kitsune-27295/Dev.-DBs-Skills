@@ -32,13 +32,8 @@ Report the two axes under separate headings without merging or reranking them: c
 - [repo-quality-audit.md](repo-quality-audit.md): a one-shot quality audit of a folder, package or whole repo (bugs, risk, scale, missing tests, speed, lean), for when there is no diff to review.
 
 ## Additional Guides
-- [`common-failure-scenarios.md`](common-failure-scenarios.md)
-- [`fundamentals-and-security-audit.md`](fundamentals-and-security-audit.md)
-- [`fundamentals-audit-method.md`](fundamentals-audit-method.md)
-- [`fundamentals-sources.md`](fundamentals-sources.md)
-- [`fundamentals-trigger-evals.md`](fundamentals-trigger-evals.md)
-- [`project-foundations-checklist.md`](project-foundations-checklist.md)
-- [`repo-quality-audit.md`](repo-quality-audit.md)
-- [`security-attack-classes.md`](security-attack-classes.md)
-- [`security-audit-eval-notes.md`](security-audit-eval-notes.md)
-- [`security-audit-method.md`](security-audit-method.md)
+- [`common-failure-scenarios.md`](common-failure-scenarios.md): recurring failure modes to scan during fundamentals audits.
+- [`fundamentals-sources.md`](fundamentals-sources.md): provenance for the five-pillar fundamentals audit.
+- [`fundamentals-trigger-evals.md`](fundamentals-trigger-evals.md): trigger evals for fundamentals/security audits.
+- [`project-foundations-checklist.md`](project-foundations-checklist.md): baseline launch readiness checklist.
+- [`security-audit-eval-notes.md`](security-audit-eval-notes.md): notes on security audit evaluation scope.

@@ -1,9 +1,9 @@
 # Trigger evals for `workspace-ops`
 
 ## Should trigger
-1. "Use workspace-ops to run its primary workflow in this repository."
-2. "Apply workspace-ops checklist and constraints to this task."
+1. "Check workspace manifest parity, uv.lock sync, and safe branch/worktree ops in Novo."
+2. "Audit cross-package imports and workspace tooling configuration in capability-ecosystem."
 
 ## Should NOT trigger (near-miss)
-1. "Create or refactor a generic Agent Skill SKILL.md." -> `skill-creation-workflow`
-2. "Review code diff for security bugs and edge cases." -> `interrogate`
+1. "Write a Conventional Commit message and rebase a stacked PR in any repo." -> `git-branch-and-pull-requests`
+2. "Run only the verify-cap feature verification suite." -> `verify-cap`

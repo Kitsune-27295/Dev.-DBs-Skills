@@ -45,6 +45,7 @@ class SourceSpec:
     paths: tuple[str, ...]
     license_rel: str | None
     private_mirror_slug: str | None = None
+    strip_prefix: str = ""
 
 
 DEFAULT_SOURCES: tuple[SourceSpec, ...] = (
@@ -56,6 +57,7 @@ DEFAULT_SOURCES: tuple[SourceSpec, ...] = (
         dest_rel="upstream/pstack",
         paths=("pstack/LICENSE", "pstack/README.md", "pstack/skills"),
         license_rel="pstack/LICENSE",
+        strip_prefix="pstack/",
     ),
     SourceSpec(
         source_id="dietrichgebert-ponytail",
@@ -133,7 +135,10 @@ def _verify_mit_license(src_root: pathlib.Path, spec: SourceSpec) -> None:
         return
     if not spec.license_rel:
         raise PermissionError(f"Source '{spec.source_id}' is marked public-mit but declares no license_rel")
-    lic = (src_root / spec.license_rel).resolve()
+    lic_raw = src_root / spec.license_rel
+    if lic_raw.is_symlink():
+        raise PermissionError(f"Refusing public mirror '{spec.source_id}': symlinked LICENSE at {spec.license_rel}")
+    lic = lic_raw.resolve()
     if not lic.is_relative_to(src_root.resolve()) or not lic.is_file():
         raise PermissionError(f"Refusing public mirror '{spec.source_id}': missing LICENSE file at {spec.license_rel}")
     text = lic.read_text(encoding="utf-8", errors="replace")
@@ -141,49 +146,50 @@ def _verify_mit_license(src_root: pathlib.Path, spec: SourceSpec) -> None:
         raise PermissionError(f"Refusing public mirror '{spec.source_id}': LICENSE at {spec.license_rel} is not verified MIT")
 
 
-def _copy_selected(src_root: pathlib.Path, dest: pathlib.Path, paths: tuple[str, ...]) -> int:
+def _copy_selected(src_root: pathlib.Path, dest: pathlib.Path, paths: tuple[str, ...], strip_prefix: str = "") -> int:
     src_resolved = src_root.resolve()
-    if dest.exists():
-        shutil.rmtree(dest)
-    dest.mkdir(parents=True, exist_ok=True)
     copied = 0
-
-    for rel in paths:
-        cand = (src_root / rel).resolve()
-        if cand != src_resolved and not cand.is_relative_to(src_resolved):
-            raise PermissionError(f"Path traversal in source paths: {rel}")
-        if (src_root / rel).is_symlink():
-            raise PermissionError(f"Symlink blocked in upstream source: {rel}")
-        if not cand.exists():
-            continue
-        if cand.is_file():
-            out_path = dest / (cand.name if rel in (".",) else pathlib.PurePosixPath(rel).name if len(pathlib.PurePosixPath(rel).parts) > 1 and pathlib.PurePosixPath(rel).parts[0] == "pstack" else rel)
-            # Strip leading 'pstack/' prefix for pstack mirror cleanly
-            if rel.startswith("pstack/"):
-                out_path = dest / rel[len("pstack/"):]
-            else:
-                out_path = dest / rel
-            out_path.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(cand, out_path)
-            copied += 1
-            continue
-
-        for cur_root, dirnames, filenames in os.walk(cand, followlinks=False):
-            cur = pathlib.Path(cur_root)
-            dirnames[:] = sorted(d for d in dirnames if d != ".git" and not (cur / d).is_symlink())
-            for fn in sorted(filenames):
-                fp = cur / fn
-                if fp.is_symlink():
-                    raise PermissionError(f"Symlink blocked in upstream source: {fp}")
-                rel_from_src = fp.relative_to(src_resolved).as_posix()
-                if rel_from_src.startswith("pstack/"):
-                    rel_out = rel_from_src[len("pstack/"):]
-                else:
-                    rel_out = rel_from_src
-                out_file = dest / rel_out
-                out_file.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(fp, out_file)
+    with tempfile.TemporaryDirectory(prefix="upstream-stage-") as stage_tmp:
+        stage_dest = pathlib.Path(stage_tmp) / "out"
+        stage_dest.mkdir(parents=True, exist_ok=True)
+        for rel in paths:
+            raw_cand = src_root / rel
+            if raw_cand.is_symlink():
+                raise PermissionError(f"Symlink blocked in upstream source: {rel}")
+            cand = raw_cand.resolve()
+            if cand != src_resolved and not cand.is_relative_to(src_resolved):
+                raise PermissionError(f"Path traversal in source paths: {rel}")
+            if not cand.exists():
+                continue
+            if cand.is_file():
+                rel_out = rel[len(strip_prefix):] if strip_prefix and rel.startswith(strip_prefix) else rel
+                out_path = stage_dest / (cand.name if rel == "." else rel_out)
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(cand, out_path)
                 copied += 1
+                continue
+
+            for cur_root, dirnames, filenames in os.walk(cand, followlinks=False):
+                cur = pathlib.Path(cur_root)
+                dirnames[:] = sorted(d for d in dirnames if d != ".git" and not (cur / d).is_symlink())
+                for fn in sorted(filenames):
+                    fp = cur / fn
+                    if fp.is_symlink():
+                        raise PermissionError(f"Symlink blocked in upstream source: {fp}")
+                    rel_from_src = fp.relative_to(src_resolved).as_posix()
+                    rel_out = (
+                        rel_from_src[len(strip_prefix):]
+                        if strip_prefix and rel_from_src.startswith(strip_prefix)
+                        else rel_from_src
+                    )
+                    out_file = stage_dest / rel_out
+                    out_file.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(fp, out_file)
+                    copied += 1
+        if dest.exists():
+            shutil.rmtree(dest)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(stage_dest, dest)
     return copied
 
 
@@ -194,7 +200,7 @@ def _clone_upstream(spec: SourceSpec, stage_dir: pathlib.Path) -> tuple[str, str
     if need_sparse:
         cmd.extend(["--filter=blob:none", "--sparse"])
     cmd.extend([spec.url, str(stage_dir)])
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:
         raise RuntimeError(f"git clone failed for {spec.url}: {(r.stderr or r.stdout).strip()}")
     if need_sparse:
@@ -202,12 +208,16 @@ def _clone_upstream(spec: SourceSpec, stage_dir: pathlib.Path) -> tuple[str, str
             ["git", "-C", str(stage_dir), "sparse-checkout", "set", "--no-cone", *spec.paths],
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
         )
         if r2.returncode != 0:
             raise RuntimeError(f"git sparse-checkout failed for {spec.source_id}: {(r2.stderr or r2.stdout).strip()}")
-    sha = subprocess.check_output(["git", "-C", str(stage_dir), "rev-parse", "HEAD"], text=True).strip()
+    sha = subprocess.check_output(
+        ["git", "-C", str(stage_dir), "rev-parse", "HEAD"], text=True, encoding="utf-8", errors="replace"
+    ).strip()
     date = subprocess.check_output(
-        ["git", "-C", str(stage_dir), "log", "-1", "--format=%cI"], text=True
+        ["git", "-C", str(stage_dir), "log", "-1", "--format=%cI"], text=True, encoding="utf-8", errors="replace"
     ).strip()
     return sha, date
 
@@ -226,17 +236,31 @@ def _sync_private_mirror(spec: SourceSpec, stage_bare: pathlib.Path) -> None:
         ["gh", "api", f"repos/{spec.private_mirror_slug}", "--jq", "{private: .private}"],
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     if meta_raw.returncode != 0:
         raise RuntimeError(f"Cannot inspect private mirror '{spec.private_mirror_slug}': {meta_raw.stderr.strip()}")
     meta = json.loads(meta_raw.stdout)
     _assert_private_mirror_meta(meta, spec.source_id, spec.private_mirror_slug)
-    r_clone = subprocess.run(["git", "clone", "--bare", spec.url, str(stage_bare)], capture_output=True, text=True)
+    r_clone = subprocess.run(
+        ["git", "clone", "--bare", spec.url, str(stage_bare)],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
     if r_clone.returncode != 0:
         raise RuntimeError(f"git clone --bare failed for {spec.url}: {(r_clone.stderr or r_clone.stdout).strip()}")
     target_url = f"https://github.com/{spec.private_mirror_slug}.git"
     for push_flag in ("--all", "--tags"):
-        r_push = subprocess.run(["git", "-C", str(stage_bare), "push", push_flag, target_url], capture_output=True, text=True)
+        r_push = subprocess.run(
+            ["git", "-C", str(stage_bare), "push", push_flag, target_url],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
         if r_push.returncode != 0:
             raise RuntimeError(f"git push {push_flag} failed for {target_url}: {(r_push.stderr or r_push.stdout).strip()}")
 
@@ -265,8 +289,7 @@ def sync_sources(
             stage = tmp_root / spec.source_id
             sha, committed_at = _clone_upstream(spec, stage)
             _verify_mit_license(stage, spec)
-            _copy_selected(stage, dest, spec.paths)
-            count, tree_sha256 = _tree_digest(dest)
+            _copy_selected(stage, dest, spec.paths, strip_prefix=spec.strip_prefix)
             entry: dict[str, Any] = {
                 "url": spec.url,
                 "ref": spec.ref,
@@ -276,13 +299,13 @@ def sync_sources(
                 "dest": spec.dest_rel,
             }
             if spec.distribution == "public-mit":
+                count, tree_sha256 = _tree_digest(dest)
                 entry["file_count"] = count
                 entry["tree_sha256"] = tree_sha256
             else:
                 if mirror_private and spec.private_mirror_slug:
                     _sync_private_mirror(spec, tmp_root / f"{spec.source_id}-bare.git")
-                    entry["private_mirror"] = spec.private_mirror_slug
-                elif spec.private_mirror_slug:
+                if spec.private_mirror_slug:
                     entry["private_mirror"] = spec.private_mirror_slug
                 entry["local_note"] = "Stored only inside git-ignored .upstream-local/ (and optional private GitHub mirror); omitted from public tree_sha256"
             results[spec.source_id] = entry
@@ -302,26 +325,34 @@ def check_lock(repo_root: pathlib.Path) -> list[str]:
         return ["upstream/upstream.lock.json is missing"]
     data = json.loads(lock_path.read_text(encoding="utf-8"))
     problems: list[str] = []
+    repo_resolved = repo_root.resolve()
     for sid, entry in data.get("sources", {}).items():
+        dest_rel = str(entry.get("dest") or "").strip()
+        if not dest_rel:
+            problems.append(f"{sid}: empty 'dest' in upstream/upstream.lock.json")
+            continue
+        dest = (repo_root / dest_rel).resolve()
+        if not dest.is_relative_to(repo_resolved) or dest == repo_resolved:
+            problems.append(f"{sid}: unsafe 'dest' outside repository root: {dest_rel!r}")
+            continue
         if entry.get("distribution") != "public-mit":
-            local_dest = repo_root / entry.get("dest", "")
-            # Ensure unlicensed copies are NEVER tracked by git
             tracked = subprocess.run(
-                ["git", "-C", str(repo_root), "ls-files", "--error-unmatch", entry.get("dest", "")],
+                ["git", "-C", str(repo_root), "ls-files", "--error-unmatch", dest_rel],
                 capture_output=True,
                 text=True,
+                encoding="utf-8",
+                errors="replace",
             )
             if tracked.returncode == 0:
-                problems.append(f"{sid}: unlicensed local mirror '{entry.get('dest')}' is tracked in git!")
+                problems.append(f"{sid}: unlicensed local mirror '{dest_rel}' is tracked in git!")
             continue
-        dest = (repo_root / entry["dest"]).resolve()
         if not dest.is_dir():
-            problems.append(f"{sid}: directory '{entry['dest']}' is missing")
+            problems.append(f"{sid}: directory '{dest_rel}' is missing")
             continue
         count, digest = _tree_digest(dest)
         if count != entry.get("file_count") or digest != entry.get("tree_sha256"):
             problems.append(
-                f"{sid}: upstream mirror '{entry['dest']}' drifted from upstream/upstream.lock.json "
+                f"{sid}: upstream mirror '{dest_rel}' drifted from upstream/upstream.lock.json "
                 "(run `python scripts/upstream_sync.py sync --public-only` cleanly)"
             )
     return problems
@@ -329,8 +360,8 @@ def check_lock(repo_root: pathlib.Path) -> list[str]:
 
 def _body(text: str) -> str:
     clean = text.replace("\r\n", "\n").lstrip("\ufeff")
-    parts = clean.split("---", 2)
-    return parts[2] if clean.startswith("---") and len(parts) == 3 else clean
+    m = re.match(r"^---\n.*?\n---(?=\n|$)", clean, re.S)
+    return clean[m.end() :] if m else clean
 
 
 def _normalize_pstack_upstream_body(text: str) -> str:
@@ -482,8 +513,9 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--check-lock", action="store_true", help="Verify upstream/ mirrors match upstream.lock.json")
 
     sync_p = sub.add_parser("sync", help="Fetch latest upstream commits into upstream/ (and optional .upstream-local/)")
-    sync_p.add_argument("--public-only", action="store_true", default=True, help="Sync MIT sources into upstream/ (default)")
-    sync_p.add_argument("--include-local", action="store_true", help="Also sync local-only-no-license repos into .upstream-local/")
+    sync_mode = sync_p.add_mutually_exclusive_group()
+    sync_mode.add_argument("--public-only", action="store_true", help="Sync MIT sources into upstream/ (default)")
+    sync_mode.add_argument("--include-local", action="store_true", help="Also sync local-only-no-license repos into .upstream-local/")
     sync_p.add_argument("--mirror-private", action="store_true", help="With --include-local, mirror local-only repos to configured private GitHub mirror")
 
     vf_p = sub.add_parser("verify-foundation", help="Check local skills/ against FOUNDATION.sha256 and upstream mirrors")

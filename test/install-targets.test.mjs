@@ -11,7 +11,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PACK_ROOT = path.resolve(__dirname, "..");
 
 // Expected folders, from the vendor docs cited in
-// skills/cloud-native-ai/agent-config-migration/references/harness-install-matrix.md.
+// skills/01-dev/pillars/poteto-help/references/docs/harness/.
 const EXPECTED_PROJECT = {
   claude: ".claude/skills",
   antigravity: ".agents/skills",

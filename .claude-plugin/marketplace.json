@@ -137,6 +137,13 @@
       "source": "./",
       "strict": false,
       "skills": ["./skills/01-dev/engineering-security"]
+    },
+    {
+      "name": "dev-dbs-workspace-ecosystems",
+      "description": "Monorepo package authoring, ecosystem operations, and workspace verification across capability and narrative ecosystems.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/01-dev/workspace-ecosystems"]
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "name": "dev-dbs-skills",
   "version": "6.0.0",
-  "description": "Scoped MCP server fleet and portable skill pack spanning core software engineering (01-dev) plus media/video, game-dev, CAD, and product/ops domains.",
+  "description": "Scoped MCP server fleet and portable skill pack spanning core software engineering (01-dev) plus media/video, game-dev, CAD, product/ops, Second Brain, and narrative-vault domains.",
   "type": "module",
   "bin": {
     "dev-dbs-skills": "./bin/mcp-server.mjs",
@@ -31,6 +31,7 @@
     "src/",
     "skills/",
     "MANIFEST.sha256",
+    "FOUNDATION.sha256",
     ".claude-plugin/",
     "NOTICE.md",
     "README.md",
