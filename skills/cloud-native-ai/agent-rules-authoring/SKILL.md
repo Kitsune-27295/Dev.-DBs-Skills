@@ -29,7 +29,7 @@ One idea: **keep passive rules short, properly triggered, and inside the host's 
 **Update procedure**
 1. Measure lines and bytes of the file and everything it imports; if over budget, cut before adding.
 2. Check every command and path against the repository; delete what is stale or the model already knows.
-3. Give each fact one home: shared in `AGENTS.md`, tool-specific in `CLAUDE.md`, file-scoped in a rule with a trigger, procedures in a skill.
+3. Give each fact one home: shared in `AGENTS.md`, tool-specific in `CLAUDE.md`, file-scoped in a rule with a trigger, procedures in a skill; graduate recurring `MEMORY.md` notes via `reflect` and remove the stale source note once promoted.
 4. Resolve conflicts by rewording; project rules win over generic behavior rules.
 5. Move anything a command can check into a hook, permission, lint, type, or CI (`correct` for mistake-to-check ratchet & `no-prose` pruning), then delete the duplicate prose.
 6. For each new line name the failure or recurring need it prevents.

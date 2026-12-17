@@ -16,6 +16,10 @@ Keep durable memory in a wiki the next session can read: a shared one if it exis
 
 Clarify with `sharpen`, write the spec with the domain vocabulary of `principle-model-the-domain`, cut it into vertical tracer-bullet tickets, implement each with `tdd`, then triage and run a retrospective with `reflect`. For the full flow (issue tracker, triage states, ticket shape), read [spec-to-ticket-flow.md](spec-to-ticket-flow.md).
 
+## Refactoring smell treatments
+
+When running `playbooks/refactoring.md` and selecting minimal behavior-preserving treatments per code smell (plus the stop-before-redesign escalation gate to `architect`), read [smell-to-refactoring-catalog.md](smell-to-refactoring-catalog.md).
+
 ## Additional Guides
 - [`playbooks/authoring-a-skill.md`](../playbooks/authoring-a-skill.md)
 - [`playbooks/autonomous-run.md`](../playbooks/autonomous-run.md)
@@ -41,4 +45,5 @@ Clarify with `sharpen`, write the spec with the domain vocabulary of `principle-
 - [`playbooks/worktree-cleanup.md`](../playbooks/worktree-cleanup.md)
 - [`bugbot-triage.md`](bugbot-triage.md)
 - [`spec-to-ticket-flow.md`](spec-to-ticket-flow.md)
+- [`smell-to-refactoring-catalog.md`](smell-to-refactoring-catalog.md)
 - [`worker.md`](../worker.md)

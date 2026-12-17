@@ -30,11 +30,12 @@ PACK = (
     "blast-radius",
     "correct",
     "knowledge-map",
-    # cloud-native-ai (13)
+    # cloud-native-ai (14)
     "agent-rules-authoring",
     "ai-evals",
     "arena",
     "deliverable-formats",
+    "docker-and-podman",
     "ketchup",
     "ketchup-video",
     "make-bot-ui",
@@ -44,12 +45,13 @@ PACK = (
     "skill-creation-workflow",
     "swarm",
     "unslop",
-    # documentation (13)
+    # documentation (15)
     "canvas-design",
     "docx",
     "frontend-design",
     "gsap-core",
     "gsap-performance",
+    "gsap-plugins",
     "gsap-timeline",
     "mermaid-diagram",
     "pdf",
@@ -57,8 +59,9 @@ PACK = (
     "teach",
     "technical-writing",
     "theme-factory",
+    "ui-design-system",
     "xlsx",
-    # engineering-security (13)
+    # engineering-security (14)
     "benchmark-checklist",
     "create-formal-verification-skill",
     "create-verification-skill",
@@ -69,6 +72,7 @@ PACK = (
     "maintain-verification-skill",
     "no-comments",
     "no-prose",
+    "react-nextjs-performance",
     "statechart",
     "tdd",
     "typescript-best-practices",

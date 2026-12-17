@@ -1,6 +1,6 @@
 ---
 name: architect
-description: "Sketch types, signatures, and module seams before code using Matt Pocock deep-module vocabulary (Module, Interface, Implementation, Depth, Seam, Adapter, Leverage, Locality), git-log hotspot deepening, parallel design-it-twice exploration, and an architecture review that reports deepening candidates. Not for database schema review (`correct` or DB audit). Use when asked for /architect, 'architect this', 'design this', deepening shallow modules, improving the codebase architecture, or non-trivial work where jumping to code would lock in the wrong shape."
+description: "Sketch types, signatures, and module seams before code using Matt Pocock deep-module vocabulary (Module, Interface, Implementation, Depth, Seam, Adapter, Leverage, Locality), git-log hotspot deepening, clean naming/readability/CQS craft, parallel design-it-twice exploration, and architecture reviews. Not for database schema review (`correct` or DB audit). Use when asked for /architect, 'architect this', 'design this', deepening shallow modules, improving naming and code readability, or non-trivial work where jumping to code locks in the wrong shape."
 ---
 
 # Architect

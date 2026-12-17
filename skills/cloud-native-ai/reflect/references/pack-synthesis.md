@@ -12,3 +12,10 @@ Besides skill edits, a session can teach changes to the agent's environment. Rea
 - **Instruction files:** a large `AGENTS.md` or `CLAUDE.md` whose steering should move into checks or standards; instructions that change no behavior (`agent-rules-authoring`, `no-prose`).
 - **Tool economy:** expensive or token-heavy tool calls to streamline.
 - **Information access:** a fact the agent needed but could not reach (for example dev-server logs, read-only access to a third-party service).
+
+## Auto-memory curation and graduation
+
+Audit `MEMORY.md` (~200-line index cap) and topic overflow files, prune stale or duplicate entries, graduate recurring lessons into `AGENTS.md`, `CLAUDE.md`, `.agents/rules/*.md` / `.claude/rules/*.md` (`agent-rules-authoring`), structural checks (`correct`), or extracted skills (`skill-creation-workflow`), and log recurring tool failures without runtime bloat: read [memory-curation-and-graduation.md](memory-curation-and-graduation.md).
+
+## Additional Guides
+- [`memory-curation-and-graduation.md`](memory-curation-and-graduation.md)

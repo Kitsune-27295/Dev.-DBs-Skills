@@ -1,6 +1,6 @@
 ---
 name: poteto-mode
-description: "poteto's rigorous execution mode (`pstack` 22 playbooks + Matt Pocock `to-spec -> to-tickets -> implement -> triage -> retro` lifecycle, wayfinder maps for foggy multi-session work, delegation with a dated wiki memory + SpaceXSI verification-first token budget): concise verified outputs, deliberate subagents, unslopped prose, and runtime/formal verification artifacts. Not for setup alone (`setup-pstack`). Use when asked for poteto, /poteto-mode, planning/implementing specs & tickets, triaging issues, or running rigorous engineering playbooks."
+description: "poteto's rigorous execution mode (`pstack` 22 playbooks including behavior-preserving refactoring + smell-to-treatment catalog, Matt Pocock `to-spec -> to-tickets -> implement -> triage -> retro` lifecycle, wayfinder maps, dated wiki delegation, SpaceXSI verification-first budget): concise verified outputs, unslopped prose, and runtime/formal artifacts. Not for setup alone (`setup-pstack`). Use when asked for poteto, /poteto-mode, planning/implementing specs & tickets, diagnosing code smells to refactor safely, or running rigorous playbooks."
 ---
 
 # Poteto mode
