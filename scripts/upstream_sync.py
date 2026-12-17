@@ -164,7 +164,7 @@ def _copy_selected(src_root: pathlib.Path, dest: pathlib.Path, paths: tuple[str,
             else:
                 out_path = dest / rel
             out_path.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(cand, out_path)
+            shutil.copyfile(cand, out_path)
             copied += 1
             continue
 
@@ -182,7 +182,7 @@ def _copy_selected(src_root: pathlib.Path, dest: pathlib.Path, paths: tuple[str,
                     rel_out = rel_from_src
                 out_file = dest / rel_out
                 out_file.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(fp, out_file)
+                shutil.copyfile(fp, out_file)
                 copied += 1
     return copied
 
