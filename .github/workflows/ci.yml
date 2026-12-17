@@ -37,6 +37,11 @@ jobs:
           python skills/documentation/ui-design-system/scripts/design_tokens.py --selftest
       - name: MCP clone sync script (selftest)
         run: python sync_mcp.py --selftest
+      - name: Upstream mirror lock and foundation parity
+        run: |
+          python scripts/upstream_sync.py --selftest
+          python scripts/upstream_sync.py --check-lock
+          python scripts/upstream_sync.py verify-foundation
       - name: MCP server and installer tests
         run: node --test test/*.test.mjs
   verify:

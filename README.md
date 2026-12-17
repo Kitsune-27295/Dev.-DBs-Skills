@@ -259,6 +259,8 @@ Dev.-DBs-Skills/
 ├── src/mcp-core.mjs        # Implementação MCP (tools, resources, prompts, install)
 ├── install_skills.py       # Instalador CLI Python multi-agente
 ├── check_skills.py         # Validador estático, redundância e gerador de manifest
+├── scripts/                # Automação de sync e checagem de drift contra upstreams MIT
+├── upstream/               # Espelhos MIT (pstack, ponytail, mattpocock-skills) + upstream.lock.json
 ├── test/mcp-server.test.mjs# Suíte de testes do servidor MCP
 └── skills/                 # skills em categorias
     ├── pillars/ (3)

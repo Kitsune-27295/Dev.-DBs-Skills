@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "cursor-pstack": {
+      "url": "https://github.com/cursor/plugins.git",
+      "ref": "main",
+      "distribution": "public-mit",
+      "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052",
+      "committed_at": "2026-12-16T15:48:39-08:00",
+      "dest": "upstream/pstack",
+      "file_count": 607,
+      "tree_sha256": "ba9dce920f768323ae5a9f091c9ce8dc51ac51c3039880890f14afb5e867537c"
+    },
+    "dietrichgebert-ponytail": {
+      "url": "https://github.com/dietrichgebert/ponytail.git",
+      "ref": "main",
+      "distribution": "public-mit",
+      "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "committed_at": "2026-12-14T18:44:57+01:00",
+      "dest": "upstream/ponytail",
+      "file_count": 48,
+      "tree_sha256": "44c39afa84a32558c7f09338d179ae9faf49dbb2ffa448320c830a2e308100d1"
+    },
+    "marina-wyss-evaluating-ai-systems": {
+      "url": "https://github.com/MarinaWyss/evaluating-ai-systems.git",
+      "ref": "main",
+      "distribution": "local-only-no-license",
+      "commit": "6fb332e5d6205f48414bf25bb905054be780b4c5",
+      "committed_at": "2026-11-21T11:05:02-08:00",
+      "dest": ".upstream-local/evaluating-ai-systems",
+      "local_note": "Stored only inside git-ignored .upstream-local/; omitted from public tree_sha256"
+    },
+    "mattpocock-skills": {
+      "url": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "distribution": "public-mit",
+      "commit": "61703f8f71d668e40369940cc95e0d758d02e67b",
+      "committed_at": "2026-12-17T09:23:43Z",
+      "dest": "upstream/mattpocock-skills",
+      "file_count": 122,
+      "tree_sha256": "15cd53d97867da49a1742efa5057bd7462aa58f2d22f10a6c0a0d590006078b7"
+    }
+  }
+}
