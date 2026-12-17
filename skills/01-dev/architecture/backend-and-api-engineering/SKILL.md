@@ -55,5 +55,5 @@ Read [references/api-contracts-and-auth.md](references/api-contracts-and-auth.md
 
 - [references/stack-and-slo-sizing.md](references/stack-and-slo-sizing.md): workload sizing heuristics, modular monolith vs service triggers, Django/FastAPI/Node tradeoffs, and fullstack integration boundaries. Read when choosing stack or sizing SLOs.
 - [references/api-contracts-and-auth.md](references/api-contracts-and-auth.md): layered scaffold layout, error taxonomy, OAuth 2.1/JWT/Argon2id defaults, rate limits, and query/pagination rules. Read when wiring routes, auth, or repositories.
-- [references/sources.md](references/sources.md): synthesis provenance and design decisions.
-- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries.
+- [references/sources.md](references/sources.md): synthesis provenance and design decisions. Read when auditing provenance or reading limits.
+- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries. Read when tuning this skill's description.

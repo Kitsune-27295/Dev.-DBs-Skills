@@ -59,12 +59,12 @@ Default to a relational database, **Postgres**, for anything with money, users, 
 - [Trigger evals](references/trigger-evals.md) - when you tune the description or check whether a request belongs here or to a neighbor
 
 ## Pack References
-- [`references/constraint-types-and-indexes.md`](references/constraint-types-and-indexes.md)
-- [`references/analytical-readonly-hygiene.md`](references/analytical-readonly-hygiene.md)
-- [`references/gitlab-2017-backup-failures.md`](references/gitlab-2017-backup-failures.md)
-- [`references/migrations-drift-and-environment-separation.md`](references/migrations-drift-and-environment-separation.md)
-- [`references/orm-gaps-and-shared-databases.md`](references/orm-gaps-and-shared-databases.md)
-- [`references/postgres-column-type-pitfalls.md`](references/postgres-column-type-pitfalls.md)
-- [`references/restore-test-design.md`](references/restore-test-design.md)
-- [`references/runaway-bill-case-and-budget-limits.md`](references/runaway-bill-case-and-budget-limits.md)
-- [`references/usage-pricing-mechanics.md`](references/usage-pricing-mechanics.md)
+- [`references/constraint-types-and-indexes.md`](references/constraint-types-and-indexes.md). Read when applying those detailed rules.
+- [`references/analytical-readonly-hygiene.md`](references/analytical-readonly-hygiene.md). Read when applying those detailed rules.
+- [`references/gitlab-2017-backup-failures.md`](references/gitlab-2017-backup-failures.md). Read when applying those detailed rules.
+- [`references/migrations-drift-and-environment-separation.md`](references/migrations-drift-and-environment-separation.md). Read when applying those detailed rules.
+- [`references/orm-gaps-and-shared-databases.md`](references/orm-gaps-and-shared-databases.md). Read when applying those detailed rules.
+- [`references/postgres-column-type-pitfalls.md`](references/postgres-column-type-pitfalls.md). Read when applying those detailed rules.
+- [`references/restore-test-design.md`](references/restore-test-design.md). Read when applying those detailed rules.
+- [`references/runaway-bill-case-and-budget-limits.md`](references/runaway-bill-case-and-budget-limits.md). Read when applying those detailed rules.
+- [`references/usage-pricing-mechanics.md`](references/usage-pricing-mechanics.md). Read when applying those detailed rules.

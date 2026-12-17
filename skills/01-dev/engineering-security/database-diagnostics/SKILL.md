@@ -27,5 +27,15 @@ One idea: **one read-only script per question, run for the server's own version,
 
 ## Deep references
 
-- [Postgres guide](references/postgres/guide.md), [SQL Server guide](references/sql-server/guide.md), [SQLite guide](references/sqlite/guide.md) - the engine procedures; each lists its own deep references and index of scripts.
-- Per engine, `sources.md` (pages read, reading limits, claims not adopted, licence notes) and `trigger-evals.md` (when you tune the description or check whether a request belongs here or to `database-audit`) sit beside the guide.
+- [Postgres guide](references/postgres/guide.md), [SQL Server guide](references/sql-server/guide.md), [SQLite guide](references/sqlite/guide.md) - the engine procedures; each lists its own deep references and index of scripts. Read when applying those detailed rules.
+- Per engine, `sources.md` (read when auditing provenance/licences) and `trigger-evals.md` (read when tuning the description or checking boundary vs `database-audit`) sit beside the guide.
+
+## Gotchas
+
+- Never run diagnostic scripts against production without explicit owner sign-off, and never print secret values in report output.
+- Treat this skill as read-only (`changes nothing`): hand over findings with exact `file:line` or engine-metric evidence (`Done when:` report cites verified read-only outputs).
+
+## Quick Decision Checklist
+
+- [ ] Engine confirmed (Postgres / SQL Server / SQLite) and queries verified strictly read-only?
+- [ ] Every finding backed by real engine output or `file:line`, changing nothing on the database?

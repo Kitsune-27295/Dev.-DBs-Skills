@@ -35,3 +35,14 @@ Present findings with specific paragraph citations (`<!-- p:N -->`):
 - **Strengths:** Concrete elements that function effectively.
 - **Structural Defects:** Gaps in causality, passive protagonist choices, or stalled pacing.
 - **Recommended Actions:** Targeted recommendations for the revision pass.
+
+This audit changes nothing on disk (`Done when:` all five groups are evaluated with `<!-- p:N -->` evidence).
+
+## Gotchas
+- Do not mix line-level prose rewriting into a structural audit; keep recommendations at scene/causality level.
+- Check setups against `foreshadowing-audit` instead of guessing whether an open loop pays off later.
+
+## Quick Decision Checklist
+- [ ] All five groups (Promises, Causality, Agency, Information Flow, Sensory Texture) audited with `<!-- p:N -->` citations?
+- [ ] "And then" episodic breaks distinguished from "Therefore"/"But" causal chains?
+- [ ] Read-only boundary preserved (no manuscript files modified)?

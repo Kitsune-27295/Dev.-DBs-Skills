@@ -23,7 +23,16 @@ uv run eco run verify-all
    uv --directory narrative-engine run nv --vault ..\narrative-template audit
    ```
 
-Verify JSON/exit status is `ok: true` with zero schema or seal mismatches.
+Verify JSON/exit status is `ok: true` with zero schema or seal mismatches (`Done when:` `eco run verify-all` and `nv audit` both pass).
+
+## Gotchas
+
+- Never edit `templates/vault-v9/` without keeping `nv audit` / `nv validate` aligned, and never weaken `lint-imports` or `mypy` contracts.
+
+## Quick Decision Checklist
+
+- [ ] `eco run verify-all` passed all ecosystem gates?
+- [ ] `nv audit` confirmed `ok: true` with zero seal or frontmatter mismatches?
 
 ## Feature Map
 

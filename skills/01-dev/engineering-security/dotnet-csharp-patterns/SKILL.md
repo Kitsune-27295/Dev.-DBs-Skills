@@ -37,5 +37,5 @@ When targeting WPF, WinUI 3, .NET MAUI, Uno, or Avalonia (`CommunityToolkit.Mvvm
 
 ## Deep references
 
-- [references/sources.md](references/sources.md): synthesis provenance from `.NET/C#` and `mvvm-toolkit` guides.
-- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries.
+- [references/sources.md](references/sources.md): synthesis provenance from `.NET/C#` and `mvvm-toolkit` guides. Read when auditing provenance or reading limits.
+- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries. Read when tuning this skill's description.

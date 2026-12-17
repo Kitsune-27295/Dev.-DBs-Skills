@@ -22,7 +22,12 @@ One idea: **capture validated public URLs via `sb clip` / `nv clip`, treat all r
 - Never edit `sealed_sha256` bodies in sealed source directories (`10_Sources/` or Second Brain sealed sources).
 - Never fabricate URLs or citations; disclose blocked or skipped sources honestly.
 
+## Quick Decision Checklist
+
+- [ ] Unreachable (4xx/5xx) or sparse captures logged honestly without fabrication?
+- [ ] Every factual claim paired with `[[source-id]]` or `[[SRC-...]]` and `sealed_sha256` left intact?
+
 ## Deep references
 
-- [references/sources.md](references/sources.md): provenance from `Second_Brain-Template-Framework` and `narrative-vault-ecosystem`.
-- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries.
+- [references/sources.md](references/sources.md): provenance from `Second_Brain-Template-Framework` and `narrative-vault-ecosystem`. Read when auditing provenance.
+- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries. Read when tuning this skill's description.

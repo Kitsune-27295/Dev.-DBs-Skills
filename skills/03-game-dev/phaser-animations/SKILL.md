@@ -45,5 +45,5 @@ Wait to bind Sprite updates until the Sprite is actually on the Scene update lis
 
 ## Deep references
 
-- [references/sources.md](references/sources.md): origin attribution (`phaser` `animations` skill concepts).
-- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries.
+- [references/sources.md](references/sources.md): origin attribution (`phaser` `animations` skill concepts). Read when auditing provenance or reading limits.
+- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries. Read when tuning this skill's description.

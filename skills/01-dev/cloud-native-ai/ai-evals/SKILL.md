@@ -98,10 +98,10 @@ Find the pattern in the reviewers' and judges' explanations, state the change as
 
 ## Deep references
 
-- [references/error-analysis-and-rubrics.md](references/error-analysis-and-rubrics.md): trace and test-question schemas, open and axial coding, sampling, rubric entry template, kappa and versioning. Read in steps 2 and 3.
-- [references/judges-and-calibration.md](references/judges-and-calibration.md): judge prompt skeleton, verdict contract, parser, split, TPR and TNR, correction formula, biases, cost. Read in step 6.
-- [references/components-and-agents.md](references/components-and-agents.md): retrieval metrics, groundedness, tool and trajectory checks, multi-turn and multi-agent, pass@k. Read in step 5.
-- [references/production-ci-and-improvement.md](references/production-ci-and-improvement.md): sampling, review mix, guardrails, CI gates, the improvement loop. Read in steps 7 and 8.
-- [references/sources.md](references/sources.md): sources, licences, what was and was not adopted. Read before reusing any text.
+- [references/error-analysis-and-rubrics.md](references/error-analysis-and-rubrics.md): trace and test-question schemas, open and axial coding, sampling, rubric entry template, kappa and versioning. Read in steps 2 and 3. Read when applying those detailed rules.
+- [references/judges-and-calibration.md](references/judges-and-calibration.md): judge prompt skeleton, verdict contract, parser, split, TPR and TNR, correction formula, biases, cost. Read in step 6. Read when applying those detailed rules.
+- [references/components-and-agents.md](references/components-and-agents.md): retrieval metrics, groundedness, tool and trajectory checks, multi-turn and multi-agent, pass@k. Read in step 5. Read when applying those detailed rules.
+- [references/production-ci-and-improvement.md](references/production-ci-and-improvement.md): sampling, review mix, guardrails, CI gates, the improvement loop. Read in steps 7 and 8. Read when applying those detailed rules.
+- [references/sources.md](references/sources.md): sources, licences, what was and was not adopted. Read before reusing any text. Read when auditing provenance or reading limits.
 - [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss prompts. Read when editing the description.
 - `scripts/eval_stats.py`: kappa, McNemar, Wilson, TPR and TNR, bootstrap correction, pass@k, verdict parser, CI gate, stratified split. Run it, do not read it; `--selftest` first.

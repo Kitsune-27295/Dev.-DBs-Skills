@@ -33,5 +33,5 @@ Ask **at most one targeted question** during/after organizing *only* when an ite
 
 ## Deep references
 
-- [references/sources.md](references/sources.md): origin attribution (`capture` skill concepts).
-- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries.
+- [references/sources.md](references/sources.md): origin attribution (`capture` skill concepts). Read when auditing provenance or reading limits.
+- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries. Read when tuning this skill's description.

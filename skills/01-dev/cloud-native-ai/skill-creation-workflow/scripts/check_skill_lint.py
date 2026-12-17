@@ -16,6 +16,7 @@ Codes:
   W02 the skill spawns or launches a subagent but never says "fresh context" (a harness may fork the parent conversation)
   W03 a reference file over 100 lines has no contents list in its first 15 lines (a partial preview misses the rest)
   W04 a user-reachable dependency written as a bare `/name` slash mention in a step (ambiguous; name the Skill tool)
+  W05 non-foundation, non-vendored skill has no `- [ ]` decision checklist gate (Quick Decision Checklist)
 A vendored folder (it has an `UPSTREAM.md`) is checked for E01 and E02 only, so upstream text stays byte-identical.
 This is a pre-filter for the common cases; a finding is a question for the author, not a verdict.
 """
@@ -32,6 +33,18 @@ TAG = re.compile(r"</?[A-Za-z][\w-]*[^<>]*>")
 RESERVED = ("anthropic", "claude")
 DISPATCH = re.compile(r"\b(Spawn|Launch|Dispatch|Fan[- ]?out|Delegate|Run|Parallelize)\b[^.\n]{0,80}\b(sub-?agents?|workers?|runners?)\b")
 SLASH = re.compile(r"(?<![\w/.:`-])/[a-z][a-z0-9]+(?:-[a-z0-9]+)+(?![\w/.-])")
+
+
+def _foundation_names(start: pathlib.Path) -> set[str]:
+    for parent in (start, *start.parents):
+        lock = parent / "FOUNDATION.sha256"
+        if lock.is_file():
+            return {
+                line.split("  ", 1)[1].strip()
+                for line in lock.read_text(encoding="utf-8").splitlines()
+                if "  " in line
+            }
+    return set()
 
 
 def frontmatter(text: str) -> tuple[dict[str, str], int]:
@@ -86,6 +99,8 @@ def lint(skill_md: pathlib.Path) -> list[tuple[pathlib.Path, int, str, str]]:
     whole = "\n".join(p.read_text(encoding="utf-8") for p in docs)
     if DISPATCH.search(text) and not re.search(r"fresh[- ](context|sub-?agent)", whole, re.I):
         out.append((skill_md, 1, "WARN", "W02 dispatches a subagent but never says to start it with a fresh context window"))
+    if folder.name not in _foundation_names(folder) and "- [ ]" not in text:
+        out.append((skill_md, 1, "WARN", "W05 non-foundation skill is missing a `- [ ]` Quick Decision Checklist gate"))
     return out
 
 
@@ -98,7 +113,7 @@ def targets(args: list[str]) -> list[pathlib.Path]:
 
 
 def selftest() -> int:
-    good = '---\nname: ok-skill\ndescription: "Does a thing. Use when asked."\n---\n\n# Ok\n\n1. Do it.\n'
+    good = '---\nname: ok-skill\ndescription: "Does a thing. Use when asked."\n---\n\n# Ok\n\n1. Do it.\n\n## Quick Decision Checklist\n- [ ] Verified real output?\n'
     bad = (
         '---\nname: claude-helper\ndescription: "Use <b>this</b> when asked."\n---\n\n# Bad\n\n'
         "1. Run /other-skill for the rest, see [x](../other/SKILL.md).\n2. Spawn a subagent to check.\n"
@@ -120,11 +135,11 @@ def selftest() -> int:
         vend = [f for p in targets([str(root / "vendored")]) for f in lint(p)]
         clean = [f for p in targets([str(root / "ok-skill")]) for f in lint(p)]
         dirty = {f[3].split()[0] for p in targets([str(root / "claude-helper")]) for f in lint(p)}
-    want = {"E01", "E02", "W01", "W02", "W03", "W04"}
+    want = {"E01", "E02", "W01", "W02", "W03", "W04", "W05"}
     if clean or vend or dirty != want:
         print(f"selftest FAILED: good skill gave {[f[3] for f in clean]}; bad skill gave {sorted(dirty)}, wanted {sorted(want)}; vendored folder gave {[f[3] for f in vend]}")
         return 1
-    print("selftest OK: good skill clean, bad skill raised all six codes, vendored folder skipped")
+    print("selftest OK: good skill clean, bad skill raised all seven codes, vendored folder skipped")
     return 0
 
 

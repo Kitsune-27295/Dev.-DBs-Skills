@@ -45,5 +45,5 @@ Done when implementation matches observed primary docs with zero unverified assu
 
 ## Deep references
 
-- [references/sources.md](references/sources.md): method provenance (generalized from `remotion-docs` `.md`/search retrieval pattern and `interrogate`/`why` primary-source discipline).
-- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries.
+- [references/sources.md](references/sources.md): method provenance (generalized from `remotion-docs` `.md`/search retrieval pattern and `interrogate`/`why` primary-source discipline). Read when auditing provenance or reading limits.
+- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries. Read when tuning this skill's description.

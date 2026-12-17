@@ -47,4 +47,13 @@ pov_characters: ["<POV Character>"]
 ```
 
 ## 3. Verification
-Verify that arc beats align with the project calendar (epoch declared in `vault.yaml`) documented in `Bible/08_Chronology_Calendar/`.
+Verify that arc beats align with the project calendar (epoch declared in `vault.yaml`) documented in `Bible/08_Chronology_Calendar/` and run `nv audit` (`Done when:` causal beats use `[Therefore]`/`[But]` and chronology + link checks pass).
+
+## Gotchas
+- Reject episodic "And then" chains; every beat transition must state a causal `[Therefore]` or `[But]`.
+- Never invent chronology dates outside the epoch declared in `vault.yaml`.
+
+## Quick Decision Checklist
+- [ ] Dramatic Spine (Lie, Truth, Want, Need) and 3-act structural turns defined?
+- [ ] Every beat transition justified by `[Therefore]` or `[But]` causality?
+- [ ] Chronology alignment and `nv audit` verified after writing or updating the arc file?

@@ -37,5 +37,5 @@ One idea: **encode invariants in the ownership and type system at compile time, 
 
 ## Deep references
 
-- [references/sources.md](references/sources.md): synthesis notes (`apollo-graphql` Rust Best Practices Handbook concepts + `migrate-to-rust` Safe Rust / PGO notes).
-- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries.
+- [references/sources.md](references/sources.md): synthesis notes (`apollo-graphql` Rust Best Practices Handbook concepts + `migrate-to-rust` Safe Rust / PGO notes). Read when auditing provenance or reading limits.
+- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries. Read when tuning this skill's description.

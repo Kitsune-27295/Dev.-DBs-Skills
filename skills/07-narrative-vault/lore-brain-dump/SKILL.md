@@ -20,4 +20,13 @@ One idea: **preserve every raw creative spark in the author's own words, ground 
 ## 2. Guardrails & Clarification
 
 - Ask at most one targeted clarifying question if ambiguity between *Canon Fact* vs *What-If Divergence (`20_Divergence/`)* would misroute the whole note; otherwise mark `[Open Question]` or `[Candidate Divergence]`.
-- Propose concrete follow-up actions (e.g., draft an arc outline with `story-arc`, inspect canon conflicts with `canon-query`) and wait for author approval before writing vault files (`55_Sandbox/` / approved zones only).
+- Propose concrete follow-up actions (e.g., draft an arc outline with `story-arc`, inspect canon conflicts with canon queries) and wait for author approval before writing vault files (`55_Sandbox/` / approved zones only). `Done when:` 100% of raw fragments are bucketed with `nv context` links verified.
+
+## Gotchas
+- Never resolve an open plot mystery or invent unverified `[[Alias]]` wikilinks while sorting raw brain dumps.
+- Never write into `15_Canon/` or `50_Manuscript/` without explicit author approval.
+
+## Quick Decision Checklist
+- [ ] Every fragment from the raw paste preserved in the author's original voice?
+- [ ] `nv context` / canon checked before tagging `[Candidate Divergence]` vs canon links?
+- [ ] Waiting on explicit author approval before creating or editing vault files?

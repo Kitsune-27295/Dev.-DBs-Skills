@@ -47,3 +47,13 @@ For any new MCP server, produce Markdown documentation containing: Mermaid archi
 - GitHub Remote MCP Security & Scalability: `https://blog.github.com/ai-and-ml/generative-ai/how-to-build-secure-and-scalable-remote-mcp-servers/`
 - Docker MCP Server Best Practices: `https://www.docker.com/blog/mcp-server-best-practices/`
 - Official MCP Repos & Beginner Guide: `https://github.com/modelcontextprotocol`, `https://github.com/microsoft/mcp-for-beginners`, `https://github.com/lirantal/awesome-mcp-best-practices`
+
+## Gotchas
+
+- Never log raw `stdout` on a stdio MCP server (reserved for JSON-RPC frames); route diagnostics to `stderr`.
+- Never trust client-supplied paths or URLs without workspace/SSRF containment and pinned tool schemas.
+
+## Quick Decision Checklist
+
+- [ ] Every tool schema typed, bounded (`max_chars`/`timeout`), and `readOnlyHint`/`destructiveHint` accurate?
+- [ ] Real MCP initialize + `tools/list` + call verified over stdio/HTTP (`Done when:` handshake & roundtrip pass)?

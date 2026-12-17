@@ -24,4 +24,13 @@ Format findings:
 |---|---|---|---|---|
 | The sealed scroll | C01_S01 | Act I Climax | Pending | Reinforce seal restriction |
 
-Update scene audit notes in `50_Manuscript/pt-BR/` accordingly.
+Update scene audit notes in `50_Manuscript/pt-BR/` only if requested; otherwise this audit changes nothing on disk (`Done when:` every setup has an explicit location citation and payoff window).
+
+## Gotchas
+- Do not confuse atmospheric texture with an active Chekhov promise; only flag items that create reader expectation.
+- Never silently delete or resolve an open setup in the audit report without author confirmation.
+
+## Quick Decision Checklist
+- [ ] Every explicit and implied setup cited by chapter/scene (`Cxx_Sxx`)?
+- [ ] Orphaned weapons, techniques, and unresolved red herrings listed with concrete payoff windows?
+- [ ] Read-only boundary respected unless manuscript audit updates were explicitly requested?

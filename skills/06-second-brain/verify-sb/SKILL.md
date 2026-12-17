@@ -23,7 +23,16 @@ uv --directory 99_System run --no-sync python scripts/verify.py
    uv --directory 99_System run --no-sync sb --vault .. --json audit
    ```
 
-Confirm `sealed_mismatches: []`, `invalid_frontmatter: []`, and `format_issues: []`.
+Confirm `sealed_mismatches: []`, `invalid_frontmatter: []`, and `format_issues: []`. (`Done when:` `verify.py` and `sb audit` both exit 0 with empty failure arrays.)
+
+## Gotchas
+
+- Always pass `--no-sync` inside `99_System` when verifying a locked environment, and never edit `.vault/*.db` directly.
+
+## Quick Decision Checklist
+
+- [ ] `99_System/scripts/verify.py` passed?
+- [ ] `sb --vault .. --json audit` confirmed empty `sealed_mismatches`, `invalid_frontmatter`, and `format_issues`?
 
 ## Feature Map
 

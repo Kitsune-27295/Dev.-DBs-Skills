@@ -46,5 +46,5 @@ Render representative stills (opening beat, peak action, text hold, exit frame) 
 
 ## Deep references
 
-- [references/sources.md](references/sources.md): synthesis notes (`openmontage` `motion-graphics` + `remotion-docs` retrieval pattern routed to `official-docs-research`).
-- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries.
+- [references/sources.md](references/sources.md): synthesis notes (`openmontage` `motion-graphics` + `remotion-docs` retrieval pattern routed to `official-docs-research`). Read when auditing provenance or reading limits.
+- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries. Read when tuning this skill's description.

@@ -35,8 +35,17 @@ Select the appropriate outcome:
   - *Action:* Formalize a POD note in `20_Divergence/DIV_<Name>.md` and link the POD directly to the diverged Baseline (`[[15_Canon/Baseline_<Topic>|Baseline - <Topic>]]`).
 
 ### Step 3: Vault Integrity Check
-Run vault and canon validators:
+Run vault and canon validators (`Done when:` both exit 0 with zero unresolved link/schema errors):
 ```bash
 nv audit
 nv lore-check
 ```
+
+## Gotchas
+- Never resolve a canon collision by silently overwriting primary `10_Sources/` or `15_Canon/` text; record supersession or formalize a `20_Divergence/DIV_*.md` POD note.
+- In-universe dialogue from biased or misinformed characters (Tier 4) does not override established metaphysical or physical baselines.
+
+## Quick Decision Checklist
+- [ ] Collision logged in `00_Cockpit/04_Continuity_Audits.md` with literal quotes and wikilinks to both assertions?
+- [ ] Governing rule applied strictly by the 4-Tier Hierarchy (POD > Primary > Secondary > Unreliable Narrator)?
+- [ ] Observable verification (`nv audit` and `nv lore-check`) re-run and clean after arbitration?

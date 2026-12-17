@@ -63,12 +63,18 @@ Done when no edit or conclusion rests on an unverified `inferred` or `ambiguous`
 - A build refuses an empty or half-size map (exit 3). If files were really removed, rerun with `--force`.
 - Generated files stay in the map and rank after hand-written code with the same name.
 
+## Quick Decision Checklist
+
+- [ ] `health --strict` run before relying on an existing map?
+- [ ] Claims based on `inferred` or `ambiguous` links verified directly in source before editing?
+- [ ] Prose extraction subagents started with a fresh context window?
+
 ## Deep references
 
 - [references/edge-schema.md](references/edge-schema.md): node ids, relations, tiers, curation file. Read when reading raw output or writing a fragment.
 - [references/extraction-spec.md](references/extraction-spec.md): subagent prompt and fragment JSON. Read when filling gaps from prose.
-- [references/retrieval-and-budget.md](references/retrieval-and-budget.md): how a query ranks, the budget, `eval`, measured results. Read before tuning or reporting numbers.
+- [references/retrieval-and-budget.md](references/retrieval-and-budget.md): how a query ranks, the budget, `eval`, measured results. Read before tuning or reporting numbers. Read when applying those detailed rules.
 - [references/build-gates.md](references/build-gates.md): detection rules, guards, redaction, exit codes. Read when a build is refused or a file is missing.
-- [references/comparison.md](references/comparison.md): measured comparison with graphify, what could not be measured for codegraph and Smart Connections, concept to test traceability. Read before claiming it matches or replaces them.
-- [references/sources.md](references/sources.md): provenance, licences, claims not adopted. Read before reusing ideas from it.
+- [references/comparison.md](references/comparison.md): measured comparison with graphify, what could not be measured for codegraph and Smart Connections, concept to test traceability. Read before claiming it matches or replaces them. Read when applying those detailed rules.
+- [references/sources.md](references/sources.md): provenance, licences, claims not adopted. Read before reusing ideas from it. Read when auditing provenance or reading limits.
 - [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss prompts. Read when editing the description.

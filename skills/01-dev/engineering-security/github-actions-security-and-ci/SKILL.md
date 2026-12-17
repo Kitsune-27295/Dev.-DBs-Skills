@@ -48,5 +48,5 @@ For every `.github/workflows/*.yml`:
 
 ## Deep references
 
-- [references/sources.md](references/sources.md): synthesis notes from `github-actions-hardening` & `github-actions`.
-- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries.
+- [references/sources.md](references/sources.md): synthesis notes from `github-actions-hardening` & `github-actions`. Read when auditing provenance or reading limits.
+- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries. Read when tuning this skill's description.

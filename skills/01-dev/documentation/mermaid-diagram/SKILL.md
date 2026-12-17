@@ -113,6 +113,6 @@ When improving layout or style, keep the diagram type and every node, participan
 ## Deep references
 
 - [references/syntax-by-type.md](references/syntax-by-type.md): every diagram type with its keyword, per-type syntax, frontmatter and themes, a contrast palette, size limits. Read in step 3 and when syntax is in doubt.
-- [references/source-recipes-and-validation.md](references/source-recipes-and-validation.md): what to read and what to draw for code, schemas, IaC, containers and dependencies; validation commands and the repair loop. Read in steps 4 and 6.
-- [references/sources.md](references/sources.md): provenance, licences, what was kept out and what was not verified. Read before reusing text from here.
+- [references/source-recipes-and-validation.md](references/source-recipes-and-validation.md): what to read and what to draw for code, schemas, IaC, containers and dependencies; validation commands and the repair loop. Read in steps 4 and 6. Read when applying those detailed rules.
+- [references/sources.md](references/sources.md): provenance, licences, what was kept out and what was not verified. Read before reusing text from here. Read when auditing provenance or reading limits.
 - [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss prompts. Read when editing the description.

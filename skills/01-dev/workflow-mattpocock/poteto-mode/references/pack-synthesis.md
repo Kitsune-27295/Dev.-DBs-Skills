@@ -4,7 +4,7 @@ Pack additions on top of the pstack `poteto-mode` foundation; `SKILL.md` keeps t
 
 ## Verification share (Lauren Tan, SpaceXSI talk)
 
-Spend most verification effort (the talk cites about 70%) on runtime and formal verification artifacts (`create-verification-skill`, `create-formal-verification-skill`, `statechart`) rather than on reading the diff line by line.
+Spend most verification effort (the talk cites about 70%) on runtime and formal verification artifacts (`create-verification-skill`, `create-formal-verification-skill`, `statechart`) rather than on reading the diff line by line. For applying this same coordinator → `how`/`why` → `arena` → `interrogate` → observable-verification organization to non-code domains (media, 3D/CAD, docs, vaults, ops), see `skill-creation-workflow` (`references/agent-organization-and-pstack.md`).
 
 ## Delegate and keep a dated wiki (mattpocock/skills ea, MIT)
 

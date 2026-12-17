@@ -66,6 +66,12 @@ Each phase ends with a "done when". Open only the references named.
 
 Changes nothing outside the profile it writes.
 
+## Quick Decision Checklist
+
+- [ ] Fictional subject only, Basis + Confidence tags attached, and no invented claim marked as canon?
+- [ ] Phase 4 gates G1–G7 passed and `python scripts/check_profile.py <profile.md>` clean (or manual fallback noted in `Not checked:`)?
+- [ ] Output ends with `Not checked:` and changes nothing outside the profile written?
+
 ## Reference library
 
 | File | Open when |

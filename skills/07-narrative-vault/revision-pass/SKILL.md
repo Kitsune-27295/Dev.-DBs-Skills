@@ -28,4 +28,13 @@ Never edit prose line-by-line before the scene structure and beat causality are 
 ## Revision Workflow
 1. Generate an explicit Defect List citing specific paragraphs.
 2. Present the planned changes to the author.
-3. Upon approval, apply the edits and re-verify with `nv audit` and `nv lore-check`.
+3. Upon approval, apply the edits and re-verify with `nv audit` and `nv lore-check` (`Done when:` both validators exit 0 and cited defects are resolved).
+
+## Gotchas
+- Never polish prose lines (Scale 3) before Scale 1 structural causality and Scale 2 beats are approved.
+- Never apply manuscript edits before presenting the Defect List and receiving explicit author approval.
+
+## Quick Decision Checklist
+- [ ] Defect List generated with paragraph citations across Scale 1 → 2 → 3 in strict order?
+- [ ] Author approval obtained before editing manuscript files?
+- [ ] Observable verification (`nv audit` and `nv lore-check`) re-run and clean after applying edits?

@@ -55,5 +55,5 @@ When PRs form a chain (`main <- branch-1 <- branch-2`):
 ## Deep references
 
 - [references/pr-review-loop.md](references/pr-review-loop.md): read when running or resuming an end-to-end PR review-and-thread-resolution loop (`ponytail-task-to-pr`).
-- [references/sources.md](references/sources.md): synthesis provenance from external Git/PR workflow skills.
-- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries.
+- [references/sources.md](references/sources.md): synthesis provenance from external Git/PR workflow skills. Read when auditing provenance or reading limits.
+- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries. Read when tuning this skill's description.

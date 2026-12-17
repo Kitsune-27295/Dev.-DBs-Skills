@@ -34,5 +34,5 @@ Run `./mvnw verify` or `./gradlew build` (never claim passing integration tests 
 
 ## Deep references
 
-- [references/sources.md](references/sources.md): synthesis notes from `java-springboot` (`github-copilot`).
-- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries.
+- [references/sources.md](references/sources.md): synthesis notes from `java-springboot` (`github-copilot`). Read when auditing provenance or reading limits.
+- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries. Read when tuning this skill's description.

@@ -38,5 +38,5 @@ Key correctness traps:
 ## Deep references
 
 - [references/ffmpeg-recipes.md](references/ffmpeg-recipes.md): copy-ready FFmpeg recipes for resize, compression, audio, trim, speed, concat, GIF palette, and probing. Read when composing filter graphs.
-- [references/sources.md](references/sources.md): origin attribution (`claude-code-video-toolkit` concepts).
-- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries.
+- [references/sources.md](references/sources.md): origin attribution (`claude-code-video-toolkit` concepts). Read when auditing provenance or reading limits.
+- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries. Read when tuning this skill's description.

@@ -56,6 +56,6 @@ When the user asks for an offline interactive one-page architecture/flow explain
 
 ## Deep references
 
-- [references/drawio-xml-and-styles.md](references/drawio-xml-and-styles.md): mxGraph skeleton, semantic color palette, style strings for flowchart/swimlane/UML/ERD/sequence diagrams, and XML checklist. Read before generating `.drawio` XML.
-- [references/sources.md](references/sources.md): origin notes and boundary decisions.
-- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries.
+- [references/drawio-xml-and-styles.md](references/drawio-xml-and-styles.md): mxGraph skeleton, semantic color palette, style strings for flowchart/swimlane/UML/ERD/sequence diagrams, and XML checklist. Read before generating `.drawio` XML. Read when applying those detailed rules.
+- [references/sources.md](references/sources.md): origin notes and boundary decisions. Read when auditing provenance or reading limits.
+- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries. Read when tuning this skill's description.

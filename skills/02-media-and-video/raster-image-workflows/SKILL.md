@@ -40,5 +40,5 @@ Read any project brand/design files (`.agents/brand.md`, design tokens, palette)
 
 ## Deep references
 
-- [references/sources.md](references/sources.md): synthesis notes from `image` (`marketing-skills`) & `imagegen` (`openai`).
-- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries.
+- [references/sources.md](references/sources.md): synthesis notes from `image` (`marketing-skills`) & `imagegen` (`openai`). Read when auditing provenance or reading limits.
+- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries. Read when tuning this skill's description.

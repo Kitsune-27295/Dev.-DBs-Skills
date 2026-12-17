@@ -33,5 +33,5 @@ Compare every decision and action item back against the source transcript/notes:
 
 ## Deep references
 
-- [references/sources.md](references/sources.md): origin attribution (`meeting-minutes` concepts).
-- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries.
+- [references/sources.md](references/sources.md): origin attribution (`meeting-minutes` concepts). Read when auditing provenance or reading limits.
+- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries. Read when tuning this skill's description.

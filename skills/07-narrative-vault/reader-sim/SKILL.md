@@ -20,4 +20,13 @@ Present a paragraph-by-paragraph or beat-by-beat reaction timeline:
 - **[p:06-12] Technical explanation:** Attention dips slightly during detailed power-system theory; recommend interspersing with physical interaction.
 - **[p:13-20] Confrontation:** Spikes tension; satisfying payoff.
 
-Provide actionable pacing recommendations without directly rewriting author prose.
+Provide actionable pacing recommendations without directly rewriting author prose. This simulation changes nothing on disk (`Done when:` every scene section has paragraph-range reaction notes).
+
+## Gotchas
+- Simulate a genuine first-time reader who lacks out-of-band author notes, Bible entries, or future-chapter spoilers.
+- Do not rewrite manuscript paragraphs directly; report engagement, confusion, and pacing signals only.
+
+## Quick Decision Checklist
+- [ ] Draft read sequentially from start to finish without using unreleased Bible/outline spoilers?
+- [ ] Paragraph ranges (`[p:XX-YY]`) cited for attention, curiosity, confusion, and payoff beats?
+- [ ] Read-only boundary respected (no author prose rewritten)?

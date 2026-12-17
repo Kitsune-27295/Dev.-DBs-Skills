@@ -35,5 +35,5 @@ Test macros via `freecadcmd <script>.py` (or FreeCAD Python console), printing `
 ## Deep references
 
 - [references/geometry-sketcher-and-featurepython.md](references/geometry-sketcher-and-featurepython.md): Part primitives, Sketcher constraint indices, `MeshPart` deflection export, and `FeaturePython` boilerplate. Read when authoring BRep/Sketcher/`FeaturePython` scripts.
-- [references/sources.md](references/sources.md): origin attribution (`freecad-scripts` concepts).
-- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries.
+- [references/sources.md](references/sources.md): origin attribution (`freecad-scripts` concepts). Read when auditing provenance or reading limits.
+- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries. Read when tuning this skill's description.

@@ -21,7 +21,16 @@ uv run python scripts/verify.py
 uv run cap --help
 ```
 
-Preserve command output and exit code as proof; never weaken `scripts/verify.py` or skip tests to pass.
+Preserve command output and exit code as proof; never weaken `scripts/verify.py` or skip tests to pass (`Done when:` `verify.py` and `cap --help` exit 0).
+
+## Gotchas
+
+- On Windows when `capture-ingest-mcp.exe` is active in the IDE, avoid bare `uv sync` that fails on locked `.exe`; run `.venv/Scripts/python.exe scripts/verify.py`.
+
+## Quick Decision Checklist
+
+- [ ] `scripts/verify.py` passed with zero skipped or weakened checks?
+- [ ] Real CLI output (`cap --help` or exercised command) recorded as evidence?
 
 ## Feature Map
 

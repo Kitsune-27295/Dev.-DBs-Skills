@@ -43,5 +43,5 @@ When assembling a founder/launch summary:
 
 ## Deep references
 
-- [references/sources.md](references/sources.md): origin attribution (`launch-strategy`, `founder-plan`, `common-store-changelog`).
-- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries.
+- [references/sources.md](references/sources.md): origin attribution (`launch-strategy`, `founder-plan`, `common-store-changelog`). Read when auditing provenance or reading limits.
+- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries. Read when tuning this skill's description.

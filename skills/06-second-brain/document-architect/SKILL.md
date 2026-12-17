@@ -27,7 +27,12 @@ One idea: **combine structural clarity, citation grounding, restrained editorial
 - Never claim a document is visually `Verified` unless rendered pages were actually inspected.
 - Never sacrifice source/canon accuracy for decorative formatting.
 
+## Quick Decision Checklist
+
+- [ ] Core high-uncertainty claims verified against vault notes before drafting?
+- [ ] Rendered pages (or `sb audit` / `nv lore-check`) inspected before claiming `Verified`?
+
 ## Deep references
 
-- [references/sources.md](references/sources.md): provenance from `Second_Brain-Template-Framework` and `narrative-vault-ecosystem`.
-- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries.
+- [references/sources.md](references/sources.md): provenance from `Second_Brain-Template-Framework` and `narrative-vault-ecosystem`. Read when auditing provenance.
+- [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries. Read when tuning this skill's description.
