@@ -43,3 +43,10 @@ queries:
 ## Backup
 
 `sb backup <dest>.db` copies the derived `brain.db` online and verifies it. It is a backup of the index, not of the Markdown; the notes are the source of truth and live in the vault folder (use the curator's own version control or file backup for them). Run it before `sb index --rebuild` on a large vault if a rebuild would be slow to repeat.
+
+## LLM-Wiki Lint & Canonical-Truth Discipline
+
+- **Raw vs. wiki separation:** `00_Inbox/` and `03_Sources/` hold immutable raw/sealed captures; `02_Wiki/` holds synthesized canonical notes. Never overwrite sealed sources; cite them from `02_Wiki/` via wikilinks.
+- **Periodic lint & freshness:** check `stale_after` / `last_verified` windows, unresolved `broken_links`, orphan notes, and contradicting claims across `02_Wiki/` and `04_Memory/`.
+- **Query write-back:** when a multi-note synthesis answers a recurring question cleanly, file it as a new or updated note in `02_Wiki/` instead of letting the synthesis disappear in chat.
+- **Anti-sycophancy rule:** if the user states an assumption that contradicts canonical vault notes, report the contradiction and cite the conflicting note id rather than silently agreeing.

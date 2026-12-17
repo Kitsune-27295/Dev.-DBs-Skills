@@ -248,6 +248,7 @@ cb7bd782cf89968a4ba3d58a5151db837430db92d19a6f52a906973b77b516ba  skills/01-dev/
 6e87b9e7f2791a7776ba1bb83f371cd285c306c67f19d245cc4dd6ca3015c823  skills/01-dev/engineering-security/create-verification-skill/references/feature-map-example/search.md
 424f13ab3b6356af33d89c440cab4aaf20afe21fb0f047aae64aceb10fe8a67d  skills/01-dev/engineering-security/create-verification-skill/references/pack-synthesis.md
 c0e112a4140fdf32fb533182c304807fc84eb35c8b6e3c671fff527515380fd9  skills/01-dev/engineering-security/create-verification-skill/SKILL.md
+cd4fee95bbb5442d51634f8aac0fbce94a4b55e01b68ec041a702a477c121172  skills/01-dev/engineering-security/database-audit/references/analytical-readonly-hygiene.md
 2f8d7e0087855ecc82df7b4c6574e97d3ef75eecf6896e67f3e2adfe84e01001  skills/01-dev/engineering-security/database-audit/references/area-backups.md
 8a75e462f31ea243eafba287e8a1d1b7250beb88e65b6725e94d2af6f39d2659  skills/01-dev/engineering-security/database-audit/references/area-cost.md
 59e37ca4b8a3499938e76fd6936fb23f7e98f943691e1e9bd7ec990944499363  skills/01-dev/engineering-security/database-audit/references/area-exposure.md
@@ -274,7 +275,7 @@ a76ce1d21d4cafb8f5776d6bd0588e400fed9c237b863fa47b9f3dbf83b3b473  skills/01-dev/
 46fa8e64d4543eea52012db0bcf48cf49c5c66a14d1c4134fc10fc562bfe6902  skills/01-dev/engineering-security/database-audit/references/supabase-grants-and-rls.md
 0fc5c92978307368ca54330170e5a35bc78b0389a430325623ffcbe9e16fe2f2  skills/01-dev/engineering-security/database-audit/references/trigger-evals.md
 a0672b1e4691e94093bc1f1fe3fd7eb811786705d0aa09fe642304bcf8a3c370  skills/01-dev/engineering-security/database-audit/references/usage-pricing-mechanics.md
-e55bb86e8bf452ae64d746a7eccb9d1809ea0ac9700479633b2b2b8406acb322  skills/01-dev/engineering-security/database-audit/SKILL.md
+d896d76e2f5a07cc78bbbdc5f89c3f9b4352792e571a2daf6277f1aeb6a56074  skills/01-dev/engineering-security/database-audit/SKILL.md
 1458fe15a02b05175804aead4ccdc58e5d1ab36fae1e01e5fff5cbd7ad37844b  skills/01-dev/engineering-security/database-diagnostics/references/postgres/connection-limits-and-pooling.md
 98c368cb80425074f3948f7ef1583363be21ac8608e8706370a0141005691387  skills/01-dev/engineering-security/database-diagnostics/references/postgres/guide.md
 0292df38e35c6d6d0e414e9823247a6898cd803ef5a280e877bbe17389b0ea5e  skills/01-dev/engineering-security/database-diagnostics/references/postgres/index-health-queries-explained.md
@@ -1146,7 +1147,7 @@ e9c7f4b6fc702691cdd7048da9c478f4d1713a18b9a138050572ee920ba93842  skills/06-seco
 5392a5567be430df47cd107a753e95ca7ab827bbf63e24bd34747aea2122f9ab  skills/06-second-brain/obsidian-markdown/references/sources.md
 ca2fee6b8f3d3c9e932108a2505e5ba60fc5ea3a993fef313b70193501a556a2  skills/06-second-brain/obsidian-markdown/references/trigger-evals.md
 fe3c76c28e910b13de5ba5c5f0dc66b57a4f0be7a2bf647252a59d000af2ef8f  skills/06-second-brain/obsidian-markdown/SKILL.md
-4e19017064fc016c6effe83cd006247f7bbc48d7863f002a76d51b0b2eca0737  skills/06-second-brain/second-brain-harness/references/audit-and-eval.md
+d4d144717fc97a69751fa848b3518246a5af0bdacad1b21543d471af6986fe7a  skills/06-second-brain/second-brain-harness/references/audit-and-eval.md
 b221738317da65e2bd97485364f3b22485938b886389d039323fd8797af828f3  skills/06-second-brain/second-brain-harness/references/capture-and-ingest.md
 577213f3e8761326993417826e29cef3bdf875abe01ae5594b997c805a1ad66c  skills/06-second-brain/second-brain-harness/references/cli-and-mcp-reference.md
 6fa5a28bccc397eb76a87ffeb76ea618a9d78ecbe0e384f97977ad9b4e4b25cf  skills/06-second-brain/second-brain-harness/references/sources.md

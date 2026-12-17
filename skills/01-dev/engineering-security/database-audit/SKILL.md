@@ -60,6 +60,7 @@ Default to a relational database, **Postgres**, for anything with money, users, 
 
 ## Pack References
 - [`references/constraint-types-and-indexes.md`](references/constraint-types-and-indexes.md)
+- [`references/analytical-readonly-hygiene.md`](references/analytical-readonly-hygiene.md)
 - [`references/gitlab-2017-backup-failures.md`](references/gitlab-2017-backup-failures.md)
 - [`references/migrations-drift-and-environment-separation.md`](references/migrations-drift-and-environment-separation.md)
 - [`references/orm-gaps-and-shared-databases.md`](references/orm-gaps-and-shared-databases.md)
