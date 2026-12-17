@@ -1,6 +1,6 @@
 ---
 name: document-architect
-description: "Architect, structure, edit, and verify high-craft documents across Markdown, Word (.docx), PDF, and compiled manuscripts from Second Brain (`02_Wiki/`, `01_Notes/`) or Narrative Vault (`70_Wiki/`, `nv compile-manuscript`) syntheses with two-pass visual/editorial planning and blind-spot reader tests. Not for raw capture ingestion (`source-ingest`), Obsidian Canvas syntax (`json-canvas`), or drafting story prose (`scene-drafting`). Use when turning vault notes or compiled manuscripts into polished memos, specs, bibles, proposals, or reports."
+description: "Architect, structure, edit, and verify high-craft documents across Markdown, Word (.docx), PDF, and compiled manuscripts from Second Brain (`sb search`, wiki/note syntheses) or Narrative Vault (`70_Wiki/`, `nv compile-manuscript`) with two-pass visual/editorial planning and blind-spot reader tests. Not for raw capture ingestion (`source-ingest`), Obsidian Canvas syntax (`json-canvas`), or drafting story prose (`scene-drafting`). Use when turning vault notes or compiled manuscripts into polished memos, specs, bibles, proposals, or reports."
 ---
 
 # Document Architect
@@ -9,7 +9,7 @@ One idea: **combine structural clarity, citation grounding, restrained editorial
 
 ## 1. Execution Mode (Proportionality Gate)
 
-- **Direct Mode:** When complete source notes (`sb search`, `02_Wiki/`, `01_Notes/`) or a compiled manuscript (`nv compile-manuscript`) already exist, infer safe layout defaults and produce the deliverable directly.
+- **Direct Mode:** When complete source notes (`sb search`, `01_Notes/`, or vault wiki syntheses) or a compiled manuscript (`nv compile-manuscript`) already exist, infer safe layout defaults and produce the deliverable directly.
 - **Co-Authoring Mode:** For complex multi-section specs or proposals, gather context first, refine section by section, and run a zero-context reader test.
 
 ## 2. Three-Pass Workflow

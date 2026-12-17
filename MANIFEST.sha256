@@ -1126,8 +1126,8 @@ b004fbbee780a4fb61dcec55a6f6d3e1c20aa495d3d7140418ee32a16beaecd4  skills/05-prod
 ece6c032beebcf393db96f4322077bc39c2a93c76f80853662c7b3ecc614d356  skills/05-product-and-ops/product-launch-and-store-notes/references/trigger-evals.md
 9fb97a96f3076b47df6186a1b1e1c1331b9e4673eac1b9e3888836d11ad6ddaa  skills/05-product-and-ops/product-launch-and-store-notes/SKILL.md
 3df531a38968e3185632288cc862b56854d700e62536785ab03a86f78f44fbd2  skills/06-second-brain/document-architect/references/sources.md
-bc45700402ca5979f6e919a08e0e03623a70247f0d7ca260c20e460b8d212dfe  skills/06-second-brain/document-architect/references/trigger-evals.md
-6d9404fac85f2c1fed4f93a7eb5417c8a081f0d10910ffbaea79457e22a8c7d6  skills/06-second-brain/document-architect/SKILL.md
+7806d19424c1678a22d337c54d9335585c2e7fdefe19b749e40e7787853b1f22  skills/06-second-brain/document-architect/references/trigger-evals.md
+66e3601e9bd18fcf2c4ce6e2ea4803c6516f68c5b5fdad40c3039daae63bb253  skills/06-second-brain/document-architect/SKILL.md
 ef18e5d4c099b2c0898824c80dff4a7150d5c8cd44e0817275197ce9cf05c7af  skills/06-second-brain/json-canvas/references/examples.md
 e3e556f4be450cd8706cb2721efe38b3ca7b40cc15eb3126a12fdc08e4114002  skills/06-second-brain/json-canvas/references/layout-and-sizing.md
 99f6430050b1988c01b5b0e4c25ba894fee28778908617f26974af5fa73e5e45  skills/06-second-brain/json-canvas/references/sources.md
@@ -1153,8 +1153,8 @@ fe3c76c28e910b13de5ba5c5f0dc66b57a4f0be7a2bf647252a59d000af2ef8f  skills/06-seco
 5e5b21aa10d1672b6adc1abf11fcdb8407553fc8487b3e21f0a1b010ec7d75e1  skills/06-second-brain/second-brain-harness/references/trigger-evals.md
 f18c596bcd674d24154fa7602f9ee89c48919ca99fb8e209aff1878027c6ee97  skills/06-second-brain/second-brain-harness/SKILL.md
 88e7b18071bd1e6b6dea64a616b2fb1d359a9c31e2aa45b06ac6a21b651fe923  skills/06-second-brain/source-ingest/references/sources.md
-6ff092ccdc9be0f555cfea082809f6c3f5c0ff9f84f207f0afdac008aa069254  skills/06-second-brain/source-ingest/references/trigger-evals.md
-bea92465702261094f49edcb79a4b0d47603b1ff815890b1caf25a48d928dd1d  skills/06-second-brain/source-ingest/SKILL.md
+057dcce6bbb1e962b7edc212fb15717b4c45b4ab76b98b91e568dbf0f5de17a1  skills/06-second-brain/source-ingest/references/trigger-evals.md
+1a3ee5ccffdbdda516d03b5e55177c0955eefb989720cc43c096cce0345c5914  skills/06-second-brain/source-ingest/SKILL.md
 0caa5c33f70407d57eca51eb2d920de205e08b28196609656abbaebc4721636c  skills/06-second-brain/verify-sb/features/README.md
 189fd7f1e3d5e9827943862a0feedf8c67a23b9dd831cff0b30b22f2f0af5a12  skills/06-second-brain/verify-sb/references/sources.md
 e4b6468ba97e27bd17c8ca5977f67399c719f349ecc0f67fbe0389609fab1672  skills/06-second-brain/verify-sb/references/trigger-evals.md
@@ -1163,8 +1163,8 @@ be59129a0bc6bb42a5176c74668987a32933658aa5b4428bcb556b015fb5442a  skills/06-seco
 bf99522c6006661fcc736d20c34c42ffc094d4d9e1e9568aeec7facf9699c3aa  skills/06-second-brain/weak-signal-synthesizer/references/trigger-evals.md
 9a34209db7c7756c84db7272a5488111516a4f96366a61a22450dd8b88735fbe  skills/06-second-brain/weak-signal-synthesizer/SKILL.md
 2c87f1bdaca148fa6927c0ff1795226de80e85f6f41704d794feca043f1ac9d2  skills/06-second-brain/web-research-agent/references/sources.md
-a7981d718d416d7c8f31d0452a3f88d2facfa96e2b3d7290c61952cb919a6e28  skills/06-second-brain/web-research-agent/references/trigger-evals.md
-7b30d358d09cf993650318d36237f7135708d5ff3fac16d385097e8f05152782  skills/06-second-brain/web-research-agent/SKILL.md
+521ee36048aa49728a8c92fc19b095c81e22195ebe70c740242826a0684f0284  skills/06-second-brain/web-research-agent/references/trigger-evals.md
+9caf5385c1e78137cf272e4eec9ab57a5da3f072f0f4fd47df764dbe719c7995  skills/06-second-brain/web-research-agent/SKILL.md
 6936665e69a13cbc5eb5a70491a9e906dcbac08b35a5e6d76edf205cf0a375fb  skills/07-narrative-vault/anime-image-prompt-synthesis/references/anatomy-and-proportion.md
 94f0d3e347883e06148c49f545fa2f51e2ccb0a80da6ed009c2c4b4cbd6e0e8d  skills/07-narrative-vault/anime-image-prompt-synthesis/references/anime-rendering-conventions.md
 bf1c49b8d8f3894dc4c918156c6513eb9649ffa896987ac3d1c660f4424d5790  skills/07-narrative-vault/anime-image-prompt-synthesis/references/character-and-costume-design.md

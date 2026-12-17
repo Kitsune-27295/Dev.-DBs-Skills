@@ -1,7 +1,7 @@
 # Trigger evals for `source-ingest`
 
 ## Should trigger
-1. "Ingest this local PDF spec into 00_Inbox/ Markdown and promote it to 03_Sources/."
+1. "Ingest this local PDF spec into 00_Inbox/ Markdown and promote it via sb promote."
 2. "Import this manuscript ZIP archive into 05_Inbox/ using nv import-manuscript."
 
 ## Should NOT trigger (near-miss)

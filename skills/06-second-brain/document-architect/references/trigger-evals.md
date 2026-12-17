@@ -1,7 +1,7 @@
 # Trigger evals for `document-architect`
 
 ## Should trigger
-1. "Turn these 02_Wiki notes into a polished Word proposal with a blind-spot reader check."
+1. "Turn these vault wiki notes into a polished Word proposal with a blind-spot reader check."
 2. "Format this compiled manuscript into a clean PDF report with proper heading hierarchy."
 
 ## Should NOT trigger (near-miss)
