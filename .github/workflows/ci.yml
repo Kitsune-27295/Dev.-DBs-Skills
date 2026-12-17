@@ -5,7 +5,8 @@ on:
 permissions:
   contents: read
 jobs:
-  verify:
+  verify-matrix:
+    name: verify (${{ matrix.os }})
     strategy:
       fail-fast: false
       matrix:
@@ -32,7 +33,20 @@ jobs:
       - name: Bundled script selftests
         run: |
           python skills/cloud-native-ai/ai-evals/scripts/eval_stats.py --selftest
+          python skills/cloud-native-ai/docker-and-podman/scripts/container_lint.py --selftest
+          python skills/documentation/ui-design-system/scripts/design_tokens.py --selftest
       - name: MCP clone sync script (selftest)
         run: python sync_mcp.py --selftest
       - name: MCP server and installer tests
         run: node --test test/*.test.mjs
+  verify:
+    needs: verify-matrix
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Gate on matrix verification
+        run: |
+          if [ "${{ needs.verify-matrix.result }}" != "success" ]; then
+            echo "Matrix check did not succeed: ${{ needs.verify-matrix.result }}"
+            exit 1
+          fi
