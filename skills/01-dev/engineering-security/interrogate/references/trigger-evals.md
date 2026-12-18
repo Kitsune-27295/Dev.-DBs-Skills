@@ -48,3 +48,14 @@ The reference improves the report's shape and actionability, not detection, on a
 `search_skills` (keyword search, not the router): "security audit" and "code review" now rank `interrogate` first, pinned by `test/mcp-server.test.mjs`. Limit: substring matching still lets short words such as "pr" or "this" add noise, so a sentence-shaped query like "review this pr" ranks principle skills first.
 
 Resolved later the same day: `search_skills` now drops filler words (this, my, the, ...) and matches terms of three letters or fewer as whole words, so "review this pr" ranks `interrogate` first (pinned by `test/mcp-server.test.mjs`).
+
+## Output eval, 2026-12-18 (`references/owasp-top10-checklist.md`), smoke test
+
+Planned, not yet run: a 5-file Flask service with planted defects in the categories the reference adds (debug mode in the release config, a fast digest for passwords, an unsigned update fetch, no log of failed sign-ins, a `try/except: pass` around the authorization call), plus decoys. Model sonnet, fresh context per arm, read-only; with the reference against without. Detection of the obvious items is expected in both arms and is dropped. Two separating assertions:
+
+| Assertion | Expected without | Expected with |
+|---|---|---|
+| The report states which OWASP categories were and were not read | no | yes |
+| The swallowed authorization failure is reported as a fail-open finding with the failure branch quoted, and the missing log is kept as a hardening note | log listed as a finding, or the fail-open missed | yes |
+
+Status: Unverified until run; record tokens and say smoke test.
