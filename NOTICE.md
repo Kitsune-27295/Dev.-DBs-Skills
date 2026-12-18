@@ -234,3 +234,18 @@ The 57 reviewed skills were processed sequentially via `skill-creation-workflow`
 - **Workspace & Ecosystem Ops (`01-dev/workspace-ecosystems`):** migrated `package-authoring`, `verify-cap`, and `workspace-ops` from `Novo` (`capability-ecosystem`) plus `component-authoring`, `ecosystem-ops`, and `verify-nv` from `narrative-vault-ecosystem` (`meta` profile).
 - **Second Brain & Shared Vault Workflows (`06-second-brain`):** migrated `json-canvas`, `obsidian-bases`, `obsidian-markdown`, `second-brain-harness`, `verify-sb`, and `weak-signal-synthesizer` from `Second_Brain-Template-Framework`, and unified `document-architect`, `source-ingest`, and `web-research-agent` across `Second_Brain-Template-Framework` and `narrative-vault-ecosystem`.
 - **Narrative Vault (`07-narrative-vault`):** migrated all 19 narrative/storytelling skills from `narrative-vault-ecosystem` (`vault` profile) so all three consumer repositories seed their `.agents/skills/` and `.claude/skills/` directly from `Dev.-DBs-Skills`.
+
+## 19. 2026-12-18 review of a 57-skill external candidate list
+
+A list of 57 published skills (two entries named `youtube-transcript` from different origins) was read against the pack. Licences were checked with the repository licence endpoint on 2026-12-18; each skill was read in its origin repository, not only in the list.
+
+| Disposition | Skills | Basis |
+|---|---|---|
+| Already covered by a pack skill, nothing added | `pptx`, `docx`, `xlsx`, `canvas-design`, `theme-factory`, `doc-coauthoring`, `ui-design-system`, `web-research-agent`, `code-review`, `diagram`, `skillify`, `skill-writer`, `markitdown`, `research-lookup` | Existing owners (see section 15 for the vendored `anthropics/skills` folders). `doc-coauthoring` has no licence file upstream, so nothing was taken from it |
+| Vendored, MIT | `accessibility`, `performance`, `seo`, `core-web-vitals`, `best-practices`, `web-quality-audit` | Section 15 row for `addyosmani/web-quality-skills` |
+| Vendored, MIT | `deepread` | Section 15 row for `alirezarezvani/claude-skills` |
+| Not adopted: vendor product, paid third-party API or outside the pack's scope | `perplexity-search`, `you-web-search`, `youtube-research`, `youtube-transcript` (both), `app-store-publish`, `unsloth`, `autogpt-agents`, `langchain`, `model-pruning`, `moe-training`, `web-artifacts-builder`, `workflow-builder`, `workshop-generator`, `course-builder`, `social-media-manager`, `financial-analyst`, `internal-comms`, `unit-test`, `getting-started`, `quickstart` | Nothing copied. The security pattern of one `youtube-transcript` (untrusted transcript, consent before sending an e-mail or key) is the only idea reused; see its row in section 15 when present |
+| Not adopted: vendor brand | `brand-guidelines` | Product-brand content; the pack carries no vendor brand names in skill names |
+| Ideas only, own words, no text or code taken | `research-proposal`, `rate-limiting`, and the `tinh2/skills-hub-registry` skills read for method (`owasp`, `broken-links`, `repo-onboarding`, `skill-finder`, `prompt-engineering`) | No licence file or no origin found. Each reuse is a section 15 row naming the pack skill that absorbed it |
+
+Reuse of `supabase-postgres-best-practices`, `brainstorming-research-ideas`, `creative-thinking-for-research`, `grammar-check` and `translation` (all MIT) is restated in the pack's own words and recorded as separate section 15 rows with the upstream commit.
