@@ -21,7 +21,7 @@ Catálogo modular de **135 Agent Skills** organizadas em **7 escopos numerados**
 - **`03-game-dev/` (1 skill):** `phaser-animations`.
 - **`04-cad-and-3d/` (1 skill):** `freecad-python-scripting`.
 - **`05-product-and-ops/` (3 skills):** `brain-dump-capture`, `meeting-minutes`, `product-launch-and-store-notes`.
-- **`06-second-brain/` (9 skills):** `document-architect`, `json-canvas`, `obsidian-bases`, `obsidian-markdown`, `second-brain-harness`, `source-ingest`, `verify-sb`, `weak-signal-synthesizer`, `web-research-agent`.
+- **`06-second-brain/` (10 skills):** `deepread`, `document-architect`, `json-canvas`, `obsidian-bases`, `obsidian-markdown`, `second-brain-harness`, `source-ingest`, `verify-sb`, `weak-signal-synthesizer`, `web-research-agent`.
 - **`07-narrative-vault/` (19 skills):** `anime-image-prompt-synthesis`, `authors-council`, `canon-query`, `chapter-workflow`, `character-psychology-profiler`, `conflict-arbitration`, `dossier-compile`, `fact-placement`, `foreshadowing-audit`, `lore-brain-dump`, `narrative-architecture-audit`, `prose-revision`, `reader-sim`, `revision-pass`, `scene-drafting`, `story-arc`, `story-coauthor`, `story-critique`, `tone-and-voice-audit`.
 
 ## Por que usar este repositório
@@ -281,34 +281,35 @@ Implementado em [src/mcp-core.mjs](src/mcp-core.mjs) e exposto em [bin/mcp-serve
 | 111 | Produto & Operações | [`brain-dump-capture`](skills/05-product-and-ops/brain-dump-capture/SKILL.md) | Transform a messy, unstructured brain dump of mixed ideas, tasks, plans, and fragments into a structured actionable view with zero i... |
 | 112 | Produto & Operações | [`meeting-minutes`](skills/05-product-and-ops/meeting-minutes/SKILL.md) | Transform meeting transcripts, recordings, or rough notes from short internal meetings (<= 60 min) into concise, actionable minutes:... |
 | 113 | Produto & Operações | [`product-launch-and-store-notes`](skills/05-product-and-ops/product-launch-and-store-notes/SKILL.md) | Plan product launches, verify computed business-plan viability, and write user-facing App Store (<= 4,000 chars) and Google Play (<=... |
-| 114 | Second Brain & Vaults | [`document-architect`](skills/06-second-brain/document-architect/SKILL.md) | Architect, structure, edit, and verify high-craft documents across Markdown, Word (.docx), PDF, and compiled manuscripts from Second... |
-| 115 | Second Brain & Vaults | [`json-canvas`](skills/06-second-brain/json-canvas/SKILL.md) | Creates, edits, and validates JSON Canvas 1.0 files (.canvas, used by Obsidian): text, file, link, and group nodes, directed edges,... |
-| 116 | Second Brain & Vaults | [`obsidian-bases`](skills/06-second-brain/obsidian-bases/SKILL.md) | Creates, edits, and fixes Obsidian Bases (.base files and inline base code blocks): filters, computed formulas, prefixed properties... |
-| 117 | Second Brain & Vaults | [`obsidian-markdown`](skills/06-second-brain/obsidian-markdown/SKILL.md) | Authors, refactors, and fixes Obsidian Flavored Markdown notes: wikilinks, block references, embeds, callouts, YAML properties (fron... |
-| 118 | Second Brain & Vaults | [`second-brain-harness`](skills/06-second-brain/second-brain-harness/SKILL.md) | Operates the local Second Brain vault via its sb CLI and fail-closed MCP servers: checks status, searches notes, assembles cited con... |
-| 119 | Second Brain & Vaults | [`source-ingest`](skills/06-second-brain/source-ingest/SKILL.md) | Convert local documents (PDF, DOCX, XLSX/XLS, PPTX, HTML, manuscript ZIP) and repository archives into inbox Markdown via native `ca... |
-| 120 | Second Brain & Vaults | [`verify-sb`](skills/06-second-brain/verify-sb/SKILL.md) | Project-local verification skill and feature map for Second_Brain-Template-Framework: runs doctor checks, drives `sb status`, `sb --... |
-| 121 | Second Brain & Vaults | [`weak-signal-synthesizer`](skills/06-second-brain/weak-signal-synthesizer/SKILL.md) | Identify emerging cross-domain trends and 3–6 month projections by connecting disparate signals across `00_Inbox/`, `03_Sources/`, a... |
-| 122 | Second Brain & Vaults | [`web-research-agent`](skills/06-second-brain/web-research-agent/SKILL.md) | Perform targeted web research, capture public URLs via native SSRF-pinned `cap-ingest` (`sb clip` or `nv clip`) into inbox Markdown,... |
-| 123 | Narrativa & Ficção | [`anime-image-prompt-synthesis`](skills/07-narrative-vault/anime-image-prompt-synthesis/SKILL.md) | Writes ONE set of three separate prompts for original anime characters and key visuals, never variants: a Master prompt (what the im... |
-| 124 | Narrativa & Ficção | [`authors-council`](skills/07-narrative-vault/authors-council/SKILL.md) | Convene a seven-author editorial roundtable (J.K. Rowling, Negi Haruba, Rikito Nakamura, Ichiei Ishibumi, Ken Akamatsu, Kentaro Yabu... |
-| 125 | Narrativa & Ficção | [`canon-query`](skills/07-narrative-vault/canon-query/SKILL.md) | Query story canon, characters, and worldbuilding without fanon bleed using nv search, nv context, and nv ask. Not for editing chapte... |
-| 126 | Narrativa & Ficção | [`chapter-workflow`](skills/07-narrative-vault/chapter-workflow/SKILL.md) | Validate chapters, CCF v1.1 character/world schemas, wikilink moves, and lore consistency via nv CLI. Not for canon research queries... |
-| 127 | Narrativa & Ficção | [`character-psychology-profiler`](skills/07-narrative-vault/character-psychology-profiler/SKILL.md) | Builds and documents the psychology of fictional characters (canon characters, characters only mentioned in canon, and original char... |
-| 128 | Narrativa & Ficção | [`conflict-arbitration`](skills/07-narrative-vault/conflict-arbitration/SKILL.md) | Formal protocol for arbitrating canon collisions, source contradictions, and Point of Divergence (POD) branchings. Not for routine c... |
-| 129 | Narrativa & Ficção | [`dossier-compile`](skills/07-narrative-vault/dossier-compile/SKILL.md) | Compile frozen canon sources into subject-specific canonical baselines in 15_Canon/. Not for character psychology profiling (use cha... |
-| 130 | Narrativa & Ficção | [`fact-placement`](skills/07-narrative-vault/fact-placement/SKILL.md) | Decide where a story fact lives and whether it earns a note: pick the one zone that owns it, carry its provenance, give a rule its s... |
-| 131 | Narrativa & Ficção | [`foreshadowing-audit`](skills/07-narrative-vault/foreshadowing-audit/SKILL.md) | Track clues, setups, red herrings, and payoffs across serialized chapters and arcs to prevent orphaned Chekhov promises. Not for lin... |
-| 132 | Narrativa & Ficção | [`lore-brain-dump`](skills/07-narrative-vault/lore-brain-dump/SKILL.md) | Triage unstructured author brain dumps of plot hooks, character arcs, worldbuilding fragments, and timeline ideas into zero-loss nar... |
-| 133 | Narrativa & Ficção | [`narrative-architecture-audit`](skills/07-narrative-vault/narrative-architecture-audit/SKILL.md) | Review-only structural audit of a manuscript chapter or arc across promises, causal chain, character change, information flow, and s... |
-| 134 | Narrativa & Ficção | [`prose-revision`](skills/07-narrative-vault/prose-revision/SKILL.md) | Revise existing chapter or scene prose at line level without moving a fact: gate it, build a do-not-touch list, diagnose rhythm, AI-... |
-| 135 | Narrativa & Ficção | [`reader-sim`](skills/07-narrative-vault/reader-sim/SKILL.md) | Simulate a first-time reader of a draft chapter paragraph by paragraph, reporting attention, curiosity, confusion, and trust. Not fo... |
-| 136 | Narrativa & Ficção | [`revision-pass`](skills/07-narrative-vault/revision-pass/SKILL.md) | Plan and execute a structured 3-scale revision (structure, scene, line) with defect list first and author approval second. Not for i... |
-| 137 | Narrativa & Ficção | [`scene-drafting`](skills/07-narrative-vault/scene-drafting/SKILL.md) | Draft a new chapter or scene from the vault's canon: scope the word band, read the bible and timeline, search canon without fanon bl... |
-| 138 | Narrativa & Ficção | [`story-arc`](skills/07-narrative-vault/story-arc/SKILL.md) | Structure and track narrative arcs and plot threads in 40_Timeline/Arcs/ using but-therefore causality and dramatic spine. Not for i... |
-| 139 | Narrativa & Ficção | [`story-coauthor`](skills/07-narrative-vault/story-coauthor/SKILL.md) | Co-author long-form fiction across seven narrative layers (structure, theme, character arc, worldbuilding, story bible, scene brief,... |
-| 140 | Narrativa & Ficção | [`story-critique`](skills/07-narrative-vault/story-critique/SKILL.md) | Critique a chapter, scene or outline through eight single-purpose lenses, with deterministic gates first and an exact quote behind e... |
-| 141 | Narrativa & Ficção | [`tone-and-voice-audit`](skills/07-narrative-vault/tone-and-voice-audit/SKILL.md) | Audit manuscript chapters against character voice guides, negative thematic boundaries, sensory texture, and formality registers. No... |
+| 114 | Second Brain & Vaults | [`deepread`](skills/06-second-brain/deepread/SKILL.md) | Use when the user asks to deeply read a book, article, PDF, or document set; extract claims and evidence; build a knowledge map; or... |
+| 115 | Second Brain & Vaults | [`document-architect`](skills/06-second-brain/document-architect/SKILL.md) | Architect, structure, edit, and verify high-craft documents across Markdown, Word (.docx), PDF, and compiled manuscripts from Second... |
+| 116 | Second Brain & Vaults | [`json-canvas`](skills/06-second-brain/json-canvas/SKILL.md) | Creates, edits, and validates JSON Canvas 1.0 files (.canvas, used by Obsidian): text, file, link, and group nodes, directed edges,... |
+| 117 | Second Brain & Vaults | [`obsidian-bases`](skills/06-second-brain/obsidian-bases/SKILL.md) | Creates, edits, and fixes Obsidian Bases (.base files and inline base code blocks): filters, computed formulas, prefixed properties... |
+| 118 | Second Brain & Vaults | [`obsidian-markdown`](skills/06-second-brain/obsidian-markdown/SKILL.md) | Authors, refactors, and fixes Obsidian Flavored Markdown notes: wikilinks, block references, embeds, callouts, YAML properties (fron... |
+| 119 | Second Brain & Vaults | [`second-brain-harness`](skills/06-second-brain/second-brain-harness/SKILL.md) | Operates the local Second Brain vault via its sb CLI and fail-closed MCP servers: checks status, searches notes, assembles cited con... |
+| 120 | Second Brain & Vaults | [`source-ingest`](skills/06-second-brain/source-ingest/SKILL.md) | Convert local documents (PDF, DOCX, XLSX/XLS, PPTX, HTML, manuscript ZIP) and repository archives into inbox Markdown via native `ca... |
+| 121 | Second Brain & Vaults | [`verify-sb`](skills/06-second-brain/verify-sb/SKILL.md) | Project-local verification skill and feature map for Second_Brain-Template-Framework: runs doctor checks, drives `sb status`, `sb --... |
+| 122 | Second Brain & Vaults | [`weak-signal-synthesizer`](skills/06-second-brain/weak-signal-synthesizer/SKILL.md) | Identify emerging cross-domain trends and 3–6 month projections by connecting disparate signals across `00_Inbox/`, `03_Sources/`, a... |
+| 123 | Second Brain & Vaults | [`web-research-agent`](skills/06-second-brain/web-research-agent/SKILL.md) | Perform targeted web research, capture public URLs via native SSRF-pinned `cap-ingest` (`sb clip` or `nv clip`) into inbox Markdown,... |
+| 124 | Narrativa & Ficção | [`anime-image-prompt-synthesis`](skills/07-narrative-vault/anime-image-prompt-synthesis/SKILL.md) | Writes ONE set of three separate prompts for original anime characters and key visuals, never variants: a Master prompt (what the im... |
+| 125 | Narrativa & Ficção | [`authors-council`](skills/07-narrative-vault/authors-council/SKILL.md) | Convene a seven-author editorial roundtable (J.K. Rowling, Negi Haruba, Rikito Nakamura, Ichiei Ishibumi, Ken Akamatsu, Kentaro Yabu... |
+| 126 | Narrativa & Ficção | [`canon-query`](skills/07-narrative-vault/canon-query/SKILL.md) | Query story canon, characters, and worldbuilding without fanon bleed using nv search, nv context, and nv ask. Not for editing chapte... |
+| 127 | Narrativa & Ficção | [`chapter-workflow`](skills/07-narrative-vault/chapter-workflow/SKILL.md) | Validate chapters, CCF v1.1 character/world schemas, wikilink moves, and lore consistency via nv CLI. Not for canon research queries... |
+| 128 | Narrativa & Ficção | [`character-psychology-profiler`](skills/07-narrative-vault/character-psychology-profiler/SKILL.md) | Builds and documents the psychology of fictional characters (canon characters, characters only mentioned in canon, and original char... |
+| 129 | Narrativa & Ficção | [`conflict-arbitration`](skills/07-narrative-vault/conflict-arbitration/SKILL.md) | Formal protocol for arbitrating canon collisions, source contradictions, and Point of Divergence (POD) branchings. Not for routine c... |
+| 130 | Narrativa & Ficção | [`dossier-compile`](skills/07-narrative-vault/dossier-compile/SKILL.md) | Compile frozen canon sources into subject-specific canonical baselines in 15_Canon/. Not for character psychology profiling (use cha... |
+| 131 | Narrativa & Ficção | [`fact-placement`](skills/07-narrative-vault/fact-placement/SKILL.md) | Decide where a story fact lives and whether it earns a note: pick the one zone that owns it, carry its provenance, give a rule its s... |
+| 132 | Narrativa & Ficção | [`foreshadowing-audit`](skills/07-narrative-vault/foreshadowing-audit/SKILL.md) | Track clues, setups, red herrings, and payoffs across serialized chapters and arcs to prevent orphaned Chekhov promises. Not for lin... |
+| 133 | Narrativa & Ficção | [`lore-brain-dump`](skills/07-narrative-vault/lore-brain-dump/SKILL.md) | Triage unstructured author brain dumps of plot hooks, character arcs, worldbuilding fragments, and timeline ideas into zero-loss nar... |
+| 134 | Narrativa & Ficção | [`narrative-architecture-audit`](skills/07-narrative-vault/narrative-architecture-audit/SKILL.md) | Review-only structural audit of a manuscript chapter or arc across promises, causal chain, character change, information flow, and s... |
+| 135 | Narrativa & Ficção | [`prose-revision`](skills/07-narrative-vault/prose-revision/SKILL.md) | Revise existing chapter or scene prose at line level without moving a fact: gate it, build a do-not-touch list, diagnose rhythm, AI-... |
+| 136 | Narrativa & Ficção | [`reader-sim`](skills/07-narrative-vault/reader-sim/SKILL.md) | Simulate a first-time reader of a draft chapter paragraph by paragraph, reporting attention, curiosity, confusion, and trust. Not fo... |
+| 137 | Narrativa & Ficção | [`revision-pass`](skills/07-narrative-vault/revision-pass/SKILL.md) | Plan and execute a structured 3-scale revision (structure, scene, line) with defect list first and author approval second. Not for i... |
+| 138 | Narrativa & Ficção | [`scene-drafting`](skills/07-narrative-vault/scene-drafting/SKILL.md) | Draft a new chapter or scene from the vault's canon: scope the word band, read the bible and timeline, search canon without fanon bl... |
+| 139 | Narrativa & Ficção | [`story-arc`](skills/07-narrative-vault/story-arc/SKILL.md) | Structure and track narrative arcs and plot threads in 40_Timeline/Arcs/ using but-therefore causality and dramatic spine. Not for i... |
+| 140 | Narrativa & Ficção | [`story-coauthor`](skills/07-narrative-vault/story-coauthor/SKILL.md) | Co-author long-form fiction across seven narrative layers (structure, theme, character arc, worldbuilding, story bible, scene brief,... |
+| 141 | Narrativa & Ficção | [`story-critique`](skills/07-narrative-vault/story-critique/SKILL.md) | Critique a chapter, scene or outline through eight single-purpose lenses, with deterministic gates first and an exact quote behind e... |
+| 142 | Narrativa & Ficção | [`tone-and-voice-audit`](skills/07-narrative-vault/tone-and-voice-audit/SKILL.md) | Audit manuscript chapters against character voice guides, negative thematic boundaries, sensory texture, and formality registers. No... |
 
 ## Validação e Testes
 
@@ -362,7 +363,7 @@ Dev.-DBs-Skills/
     ├── 03-game-dev/ (1 skill)
     ├── 04-cad-and-3d/ (1 skill)
     ├── 05-product-and-ops/ (3 skills)
-    ├── 06-second-brain/ (9 skills)
+    ├── 06-second-brain/ (10 skills)
     └── 07-narrative-vault/ (19 skills)
 ```
 

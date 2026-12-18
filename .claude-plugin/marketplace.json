@@ -79,7 +79,7 @@
     },
     {
       "name": "dev-dbs-06-second-brain",
-      "description": "Scope 06-second-brain: Obsidian Markdown/Bases/JSON Canvas, source ingestion, web research, document architecture, weak-signal synthesis, and Second Brain harness/verify.",
+      "description": "Scope 06-second-brain: Obsidian Markdown/Bases/JSON Canvas, source ingestion, close reading (deepread), web research, document architecture, weak-signal synthesis, and Second Brain harness/verify.",
       "source": "./",
       "strict": false,
       "skills": ["./skills/06-second-brain"]
