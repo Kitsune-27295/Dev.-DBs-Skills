@@ -5,6 +5,8 @@
 
 Last verified 2026-11-27 (mental test against the description; not run in a host).
 
+Contents: should trigger (router, by area), near-misses (inherited, between merged areas), output evals (RLS policy performance, index types, data access patterns).
+
 ## Should trigger (router and whole audit)
 1. "Launch is next week. Can you X-ray my Supabase app's database and tell me what to fix first?" -> `database-audit`
 2. "We keep orders and payments in Firestore. Stay, or move to Postgres?" -> `database-audit` (choice note, no migration)
@@ -79,4 +81,26 @@ Assertions both runs met or both missed were dropped (both wrapped the setting i
 | The membership helper is `SECURITY DEFINER` with a pinned `search_path` and `EXECUTE` revoked from `PUBLIC`, in a private schema | No: a plain inlinable `STABLE` function in the open schema | Yes |
 | The verification runs under the application role and names the `InitPlan` node, warning that owners and superusers skip policies | No: `SET LOCAL` on a session setting, no role warning, no node named | Yes |
 
-Limits: one run per arm, a prompt written by the same author, a small model, answers graded by the author, nothing run against a database. The without-run's inlinable function is a legitimate alternative; the assertion tests the reference's helper pattern, not correctness. Read it as an indication, not proof. The other two new references were not output-evaluated.
+Limits: one run per arm, a prompt written by the same author, a small model, answers graded by the author, nothing run against a database. The without-run's inlinable function is a legitimate alternative; the assertion tests the reference's helper pattern, not correctness. Read it as an indication, not proof. The other two new references were evaluated afterwards (see the next two sections).
+
+## Output eval of `index-types-jsonb-and-text-search.md` (2026-12-18, smoke test, run)
+
+Prompt: a 200M-row append-only `events` table with a JSONB `payload` (containment filter by tenant), a title search box and nightly `created_at` day ranges; a plain b-tree on `payload` is in place and query 1 is slow.
+
+| Assertion | Without | With |
+|---|---|---|
+| Containment is served by GIN (`jsonb_path_ops`) and the b-tree on the whole JSONB is said not to serve `@>` | Said the b-tree cannot serve `@>`; proposed a partial b-tree first and GIN with `btree_gin` as the alternative | GIN `jsonb_path_ops` first, with the tenant caveat and `btree_gin` as the option |
+| Append-only range scans get BRIN with a correlation check and its trade-off | BRIN with `pages_per_range`; no correlation check | BRIN after a `pg_stats` correlation check, keeping the b-tree if correlation is weak |
+
+The correlation check separated the arms; the GIN choice differed in order, not in substance. Nothing was run against a database. Limits: one run per arm, haiku, text only; prompts and assertions written by the same author and graded by the author (not blind); both arms inherited the session's project rules, so some project terms appear in both answers. Read it as an indication, not proof.
+
+## Output eval of `data-access-patterns.md` (2026-12-18, smoke test, run: no separation)
+
+Prompt: workers claim jobs with a select-then-update and two run the same job; a handler holds a transaction open across an external payment call.
+
+| Assertion | Without | With |
+|---|---|---|
+| The claim is one atomic statement with `FOR UPDATE SKIP LOCKED` plus a lease for crashed workers | Met | Met |
+| The external call leaves the transaction and session timeouts are set | Met (and an idempotency key) | Met (and a guarded update) |
+
+Neither assertion separated the arms. The with-arm caught a status-value mismatch between the reference's example and the prompt's table; that is a reading skill, not an uplift. Limits: one run per arm, haiku, text only; prompts and assertions written by the same author and graded by the author (not blind); both arms inherited the session's project rules, so some project terms appear in both answers. Read it as an indication, not proof.

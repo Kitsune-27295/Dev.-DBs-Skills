@@ -30,16 +30,13 @@ Prompt: break an agreed feature (team accounts, invites, member removal, per-tea
 
 Limits: one prompt, one model, graded by the change's author.
 
-## Output eval, 2026-12-18 (`references/pack-synthesis.md`, resumable orchestration), designed, not run
+## Output eval, 2026-12-18 (`references/pack-synthesis.md`, resumable orchestration), smoke test, run
 
-Prompt: a four-step run (spec, two tickets, a PR) is cut off by a session limit after step two; write the note a fresh session resumes from. One fresh-context run without the section and one reading it.
-
-Dropped when confirmed in both arms: states the goal, lists files touched.
+Prompt: a four-step run (spec, two tickets, a PR) is cut off after step two with one ambiguous CI result; write the note a fresh session resumes from.
 
 | Assertion | Without | With |
 |---|---|---|
-| Each step carries a status and the unfinished one is marked as in flight | Expected: prose only | Expected: per-step status |
-| Ends with a single next action plus links to evidence, and any ambiguous outcome is listed as open rather than done | Expected: no | Expected: yes |
+| Each step has a status and the unfinished one is marked in flight | Statuses per step (DONE, NOT verified, NOT STARTED); no explicit in-flight or ambiguous label | `done`, `done`, `ambiguous` marked as the in-flight step, `pending` |
+| One next action, evidence links, and the ambiguous outcome listed as open | Six next steps; the unknown CI treated as not passing | Three ordered next actions; the unknown CI and the unrun tests listed under Open |
 
-Limits: not executed, no outcome recorded; needs two isolated runs graded by someone other than the author.
-
+Only the first assertion separated the arms, and weakly. Both arms treated the unknown CI result as not passing. Limits: one run per arm, haiku, text only; prompts and assertions written by the same author and graded by the author (not blind); both arms inherited the session's project rules, so some project terms appear in both answers. Read it as an indication, not proof.

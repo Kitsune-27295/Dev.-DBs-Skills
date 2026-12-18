@@ -8,7 +8,7 @@ a851190c7e1831f8be9e8b98fe4c82c055d9aaa398942ed4de221973ff6816c7  skills/01-dev/
 af6c028f44a1c16a183e700d3789bbaa2c3bd0738e7381c1094b2d4d38f09e17  skills/01-dev/architecture/backend-and-api-engineering/references/rate-limiting.md
 63469bac15850a1987596e4c3bac3618363808e366512cfc25ac3be9aaed4799  skills/01-dev/architecture/backend-and-api-engineering/references/sources.md
 f1d4c1e3c3d1e26d2f0e61b9638220eecacc87128419bb93a9eee25eba3ab72e  skills/01-dev/architecture/backend-and-api-engineering/references/stack-and-slo-sizing.md
-0ab8e8e0d1aae1db4a3572f5ffdc68d1bcdcbbcc700ca96f448b18985af22e8e  skills/01-dev/architecture/backend-and-api-engineering/references/trigger-evals.md
+4090fd39ed72a0c921e95ecc0d50106a9a093bddab780e194b13dae8c69f15f5  skills/01-dev/architecture/backend-and-api-engineering/references/trigger-evals.md
 3b5ffeb185ab25c2ade16328101a13dcae17f785023544cc5d79de641b11ce07  skills/01-dev/architecture/backend-and-api-engineering/SKILL.md
 46047e895401a9bded8238dfa70fc07b6e512114fc5118711f9102c82837078c  skills/01-dev/architecture/blast-radius/references/pack-synthesis.md
 5ea00b10328cc56d7bb55e9140cdbf6fcc5d4821d2c73c6ed9840199229e3ee0  skills/01-dev/architecture/blast-radius/SKILL.md
@@ -48,7 +48,7 @@ e090381fd085c9a539887cd429d167111946b844259d7c97174c44e418af8616  skills/01-dev/
 bd9667afdd1b62191c26d90139ac6e39fe0ff896490c6095ee0a3a77028f7641  skills/01-dev/cloud-native-ai/agent-rules-authoring/references/prompt-patterns.md
 1926ea5acf64c16d74ea05ee1228200f3c8837dfed42243ba6fccc36be2d5332  skills/01-dev/cloud-native-ai/agent-rules-authoring/references/rule-authoring-template.md
 aca0649b9b5e520c44611375aac600aceb0821e64cdf8db79dacf10981049607  skills/01-dev/cloud-native-ai/agent-rules-authoring/references/sources.md
-ea23bd75d4a1dcbd153e94d0d4546793691b724524708bc517abdbe5bd6bc123  skills/01-dev/cloud-native-ai/agent-rules-authoring/references/trigger-evals.md
+3a6d9b9cb418cbb9adfb1af70a896198ef64d0781adc5b6c2df2f5e90260ea96  skills/01-dev/cloud-native-ai/agent-rules-authoring/references/trigger-evals.md
 a3225ac2f932dd307b4e808980124d534c592e50a8799c8b9cd5e5c0cd157da1  skills/01-dev/cloud-native-ai/agent-rules-authoring/references/triggers-budgets-and-permissions.md
 0a9949d45fd8211259ea6a4075e0562ddccb2e8fd5e6cd02d4f2d56b6afe7f91  skills/01-dev/cloud-native-ai/agent-rules-authoring/SKILL.md
 e3ac56686a524c2f83e63f727a3f358b60874fee8510923c9b3d70505a5b051c  skills/01-dev/cloud-native-ai/ai-evals/references/components-and-agents.md
@@ -210,7 +210,7 @@ e79818a9db4f557551797dc1d671279d1885e7bc6df2fdb38392a08caaa877b2  skills/01-dev/
 87b4b9f384968c3412e23d314b3cdbdda83e3af8b05d5c4d0250a64ad49af037  skills/01-dev/documentation/technical-writing/references/doc-coauthoring-workflow.md
 5c31cdefb529ebe7aa390dc73e69e102540ce6f4a0d195ffdd7dd4ea86477771  skills/01-dev/documentation/technical-writing/references/pack-synthesis.md
 5e3d2c2214e6d52824099ecf047d7cbafd043bb57b7c707048fe5aac277c5375  skills/01-dev/documentation/technical-writing/references/translation-lifecycle.md
-28ae8ed6bb421a05d555ef83cb679cadb059dbac40f282a22f38a8879cbd72f9  skills/01-dev/documentation/technical-writing/references/trigger-evals.md
+da8a5d94777238b20524a1cf7bd6bec27b9266b335266f976470600b2122052e  skills/01-dev/documentation/technical-writing/references/trigger-evals.md
 6453c80730291979a2d2d5de514e1ef84f7be29c1ebf9c1ed0072a828b59490a  skills/01-dev/documentation/technical-writing/SKILL.md
 bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362  skills/01-dev/documentation/theme-factory/LICENSE.txt
 c35893e221e28895c52143cc11bf30e41a44817796b39d4b15727dadc9796552  skills/01-dev/documentation/theme-factory/SKILL.md
@@ -284,7 +284,7 @@ e376143692cf3af59352485a59db094d3fbe6521812a9416f322816b96c3ab37  skills/01-dev/
 a76ce1d21d4cafb8f5776d6bd0588e400fed9c237b863fa47b9f3dbf83b3b473  skills/01-dev/engineering-security/database-audit/references/runaway-bill-case-and-budget-limits.md
 596140f78438b39d40f16c1fbb00d07d4a7ae8bc5f89cab406b5d8e9ea0e92ef  skills/01-dev/engineering-security/database-audit/references/sources.md
 46fa8e64d4543eea52012db0bcf48cf49c5c66a14d1c4134fc10fc562bfe6902  skills/01-dev/engineering-security/database-audit/references/supabase-grants-and-rls.md
-74ff44d3c75bc7363c9a3072d1680140cd23182c74198353b9b1b75ac6bec005  skills/01-dev/engineering-security/database-audit/references/trigger-evals.md
+2a4fd39249666c40249701f7eb7ee767f41dbe77150ea4d2e49c9c0e0fe2ead2  skills/01-dev/engineering-security/database-audit/references/trigger-evals.md
 a0672b1e4691e94093bc1f1fe3fd7eb811786705d0aa09fe642304bcf8a3c370  skills/01-dev/engineering-security/database-audit/references/usage-pricing-mechanics.md
 7966f96dff9f3be0c509b211695992cb866954c2f695ad35bf90965301dc02f0  skills/01-dev/engineering-security/database-audit/SKILL.md
 1458fe15a02b05175804aead4ccdc58e5d1ab36fae1e01e5fff5cbd7ad37844b  skills/01-dev/engineering-security/database-diagnostics/references/postgres/connection-limits-and-pooling.md
@@ -430,7 +430,7 @@ c1fa0b9beb2d8d481f0eab78a19a695a43e1a6ed58060bb0e357c2d6146758f7  skills/01-dev/
 93b5ae8c4ed7e356c803ffd43f4091aa3f53e38d1a1f99dfb994f051e939aaab  skills/01-dev/engineering-security/interrogate/references/security-attack-classes.md
 5ecfdb77bf3a04c6a9c8dd32811b323e9348ecaa317234259551bf1bbf0e9bae  skills/01-dev/engineering-security/interrogate/references/security-audit-eval-notes.md
 bb47436005ace40d48666528d94783217bae19c5d4a68f7874418ad94457a92f  skills/01-dev/engineering-security/interrogate/references/security-audit-method.md
-88551dae1f27a4869dcfff438efeb174be96cd4ab053563c15723572c36c8a22  skills/01-dev/engineering-security/interrogate/references/trigger-evals.md
+29b4b6afe37e486b030f61c4b4418580e08391ecdcba2b1d73eb46ff3037597c  skills/01-dev/engineering-security/interrogate/references/trigger-evals.md
 20f9126eef54f8b8fda52f9625fdd59ec5f420f476c3c4891a8133e51908093c  skills/01-dev/engineering-security/interrogate/SKILL.md
 0aeaf68044a0b40032537c9438080e6e38e4582549e8518a9cb54969f29f6c92  skills/01-dev/engineering-security/maintain-formal-verification-skill/SKILL.md
 43c6d0179516f2e6a5c472bfc1793ffedc6ce2463c3ee9dc88b899941722b071  skills/01-dev/engineering-security/maintain-verification-skill/references/pack-synthesis.md
@@ -1086,7 +1086,7 @@ a2d5e20b544835755407b9bdd945e2b595d2e5f826b44c438cbadf92e7efd797  skills/01-dev/
 3e254e8874b3f634d38b403fc525eca628c7275b07dfafb3ceaaaa919c387964  skills/01-dev/workflow-mattpocock/poteto-mode/references/pack-synthesis.md
 7406db9ec46e3f6adbd5cd76a04800dadeea5de594fef07c97a8a2c217bb444c  skills/01-dev/workflow-mattpocock/poteto-mode/references/smell-to-refactoring-catalog.md
 b5acbb0a5ebb893fc7981352951335edce92b2ef22150218ca3979ea6ec03433  skills/01-dev/workflow-mattpocock/poteto-mode/references/spec-to-ticket-flow.md
-a511a7f0c45b5423bb6f8d84b8491867504a85a1faf7f88220bffc2955218e25  skills/01-dev/workflow-mattpocock/poteto-mode/references/trigger-evals.md
+7936badf7423319e64c8e0d35127e515379a753d58f192e67fd6b37586d74745  skills/01-dev/workflow-mattpocock/poteto-mode/references/trigger-evals.md
 ccd2ed08fd9da9d0d942e5f2491cfc74bb92d8a08fa51755e0da1ac8de287361  skills/01-dev/workflow-mattpocock/poteto-mode/scripts/bootstrap.ts
 667d9cf7222e9aae3fa42a4be383e657784216e9df115da02227fbc5ac7bbe46  skills/01-dev/workflow-mattpocock/poteto-mode/scripts/bun.lock
 0b7aa62edc524bf9d3f735b17f10ab7fea22797b80b7edc4a91620a570332d13  skills/01-dev/workflow-mattpocock/poteto-mode/scripts/package.json
@@ -1108,7 +1108,7 @@ d051060527ab1649fb1e69d1e7d416950264f9955c3de3635c0d63569f1b90d8  skills/01-dev/
 c0738d65008a097cd6db262941d953a8778f6a6979178b17c7bed5d46e4ac8d6  skills/01-dev/workflow-mattpocock/reframe/references/ideation-lenses.md
 12025af031b233100f444d770d1d568294ea67149af3f32151d30d807b317abb  skills/01-dev/workflow-mattpocock/reframe/references/pack-synthesis.md
 e067f01c64aaf8137003033c8f05c6959e0a4099bff4a5fd5934b7f8a573054b  skills/01-dev/workflow-mattpocock/reframe/references/sources.md
-d0e5e654e39c195cc7b5b35aff8c3bb100823e1926c14fa702d1e03b57bfd027  skills/01-dev/workflow-mattpocock/reframe/references/trigger-evals.md
+664487682a6b41d0b1629d64646a3edbba585a41f3e051509425b136b1f6fc38  skills/01-dev/workflow-mattpocock/reframe/references/trigger-evals.md
 bf9a56166d9bb5abdf07e044940d68295af13b3a90ea4a53647a6d9030e52671  skills/01-dev/workflow-mattpocock/reframe/SKILL.md
 a6e6663f12e7b00d3af69875106718ab942c476f57a1126fbd6ba9221817375e  skills/01-dev/workflow-mattpocock/sharpen/references/pack-synthesis.md
 988fd08d17d506cc950d94d71135aac0edaf6be0a67d590b10651b7e5513978d  skills/01-dev/workflow-mattpocock/sharpen/references/trigger-evals.md

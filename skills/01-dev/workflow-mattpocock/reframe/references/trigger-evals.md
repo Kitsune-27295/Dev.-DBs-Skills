@@ -2,15 +2,13 @@
 
 Description unchanged, so no trigger eval was rerun for the ideation lenses.
 
-## Output eval of `ideation-lenses.md` (smoke test, design only)
+## Output eval of `ideation-lenses.md` (2026-12-18, smoke test, run)
 
-Status: not run. Planned: one prompt ("We keep retrying failed webhook deliveries and it never gets better; describe what we are really building"), two isolated runs without tools, one without the reference and one reading it.
-
-Two assertions expected to separate the arms:
+Prompt: "We keep retrying failed webhook deliveries and it never gets better; describe what we are really building." One run without the reference and one reading it.
 
 | Assertion | Without | With |
 |---|---|---|
-| A candidate framing restates the problem with roles only (no domain nouns) before naming a neighbor field | Expected no | Expected yes |
-| Each kept candidate names the lens that produced it and one structural prediction | Expected no | Expected yes |
+| The problem is restated with roles only (no domain nouns) before a neighbor field is named | No (both arms) | No: the roles phrase ("bursty producer, slow consumer") appears only in a closing note |
+| Each kept candidate comes from a named lens and carries a testable prediction | No: a design list with one next step | Yes: three lenses named, three candidate problems each with a sign, and a prediction that separates them |
 
-Drop any assertion both arms meet. Limits: unrun, same author for prompt and grader; read results as an indication, not proof.
+One assertion separated the arms; the other was missed by both. Limits: one run per arm, haiku, text only; prompts and assertions written by the same author and graded by the author (not blind); both arms inherited the session's project rules, so some project terms appear in both answers. Read it as an indication, not proof.

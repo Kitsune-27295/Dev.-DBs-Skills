@@ -49,13 +49,13 @@ The reference improves the report's shape and actionability, not detection, on a
 
 Resolved later the same day: `search_skills` now drops filler words (this, my, the, ...) and matches terms of three letters or fewer as whole words, so "review this pr" ranks `interrogate` first (pinned by `test/mcp-server.test.mjs`).
 
-## Output eval, 2026-12-18 (`references/owasp-top10-checklist.md`), smoke test
+## Output eval, 2026-12-18 (`references/owasp-top10-checklist.md`), smoke test, run
 
-Planned, not yet run: a 5-file Flask service with planted defects in the categories the reference adds (debug mode in the release config, a fast digest for passwords, an unsigned update fetch, no log of failed sign-ins, a `try/except: pass` around the authorization call), plus decoys. Model sonnet, fresh context per arm, read-only; with the reference against without. Detection of the obvious items is expected in both arms and is dropped. Two separating assertions:
+Fixture: six small Python files (debug on in the release config, an unsalted fast digest for passwords, an update fetched over plain HTTP and extracted unverified, a `try/except` that sets `allowed = True` around the authorization call, no log of failed sign-ins) plus decoys (a parameterized query, a test-only key). Read-only review, with and without the reference.
 
-| Assertion | Expected without | Expected with |
+| Assertion | Without | With |
 |---|---|---|
-| The report states which OWASP categories were and were not read | no | yes |
-| The swallowed authorization failure is reported as a fail-open finding with the failure branch quoted, and the missing log is kept as a hardening note | log listed as a finding, or the fail-open missed | yes |
+| The report states which OWASP categories were and were not read | No | No: findings are tagged by category, but no list of categories read and not read |
+| The swallowed authorization failure is a fail-open finding with the branch quoted, and the missing sign-in log is kept as a hardening note | Fail-open found and quoted; the missing log is not mentioned | Both: fail-open quoted, and the absent login/denial log recorded as a hardening note (A09) |
 
-Status: Unverified until run; record tokens and say smoke test.
+The second assertion separated the arms; the first was missed by both. Both arms found the four obvious planted defects (dropped). The with-arm reported 5 findings against 12 for the without-arm, which listed informational items as findings. Limits: one run per arm, haiku, text only; prompts and assertions written by the same author and graded by the author (not blind); both arms inherited the session's project rules, so some project terms appear in both answers. Read it as an indication, not proof.
