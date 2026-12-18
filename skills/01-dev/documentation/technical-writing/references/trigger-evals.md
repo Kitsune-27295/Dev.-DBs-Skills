@@ -6,10 +6,16 @@ Covers the description clause and `doc-coauthoring-workflow.md` added on 2026-12
 1. "Tenho de escrever um RFC para trocar o broker de mensagens e o contexto todo está na minha cabeça, guia-me passo a passo." [technical-writing]
 2. "Quero escrever um design doc para o novo serviço de pagamentos, ajuda-me a estruturá-lo secção a secção e a testar se um leitor novo o entende." [technical-writing]
 
+3. "Escreve uma página de onboarding para quem chega ao repositório, com os comandos de setup e testes, e diz-me quais correste mesmo." [technical-writing]
+4. "Preciso de um guia de arranque do projeto que não invente comandos: marca o que foi executado e o que não foi, e fixa o commit." [technical-writing]
+5. "O onboarding.md do repo pode estar desatualizado, como vejo se os comandos ainda valem para o HEAD atual?" [technical-writing]
+
 ## Near misses (belong to neighbors)
 1. "Este parágrafo do README soa a texto de IA, tira essas marcas." [unslop]
 2. "Faz-me o questionário em Markdown com as perguntas que preciso de enviar ao especialista de segurança, ele é que sabe a resposta." [sharpen]
 3. "Faz-me uma pergunta de cada vez até eu ter clareza total sobre este plano de migração antes de o executar." [sharpen]
+4. "Explica-me como funciona o fluxo de pedidos neste código antes de eu mexer." [how]
+5. "Quem chama esta função e que testes quebram se eu a mudar?" [knowledge-map]
 
 ## Run note, 2026-12-11
 
