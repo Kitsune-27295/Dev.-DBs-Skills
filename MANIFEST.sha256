@@ -88,6 +88,7 @@ e9c7bb7c782984945bd9f4a952fd3fd3dee91605958261ddbcb5bf61894f60f4  skills/01-dev/
 8eda739277772beca2f40d42c51c4a1f64f059aa7185b24b62cb439613b7d9d2  skills/01-dev/cloud-native-ai/skill-creation-workflow/references/description-writing-and-trigger-evals.md
 e6f4baa9924012b7c591e32e9aa18564b82aec6622f3f46de982ff27830be2eb  skills/01-dev/cloud-native-ai/skill-creation-workflow/references/docs-page-per-skill-template.md
 6d8590a2ef50b59b21503ae9a96dfb4d307ff40efea132a08f89a993d5b2318a  skills/01-dev/cloud-native-ai/skill-creation-workflow/references/eval-isolation-checklist.md
+0add772b43b13a41e588b0d158fd88841e573c2f5c1488c8c2ac5c65cd0e174d  skills/01-dev/cloud-native-ai/skill-creation-workflow/references/example-untrusted-transcript-provider.md
 61cc5832f9885278e363b041b4f2a4801de4847ab6da8178ca4bae60ae68f328  skills/01-dev/cloud-native-ai/skill-creation-workflow/references/harness-skill-bootstrap.md
 2d9133eaf4c1b840ca946def0d1dc5280725426140a9421be243fa6046ccf61f  skills/01-dev/cloud-native-ai/skill-creation-workflow/references/library-maintenance-invariants.md
 0eb73f84623d4bc898354a1c61144beaadb2fb270eada021a973a5cae828938f  skills/01-dev/cloud-native-ai/skill-creation-workflow/references/multi-host-distribution.md
@@ -102,15 +103,15 @@ a7691dac8fbcf00279de1ffbcde8bbea39e16d7e78f778d4fa4ffdf347a79157  skills/01-dev/
 9c0b730e67dda009ad71b47f766088ef086ac1d1e9251ab9ad47ed61bc6edcc8  skills/01-dev/cloud-native-ai/skill-creation-workflow/references/skill-runtime-providers-and-security.md
 acf53ca5a026ede78fe6d93d71d5bcc9bd0c19a16e9f719a32e37d2cc34af783  skills/01-dev/cloud-native-ai/skill-creation-workflow/references/skill-spec-and-authoring-rules.md
 9ee63578f6aa9a7bc570a9eee29c54492482151707a2f85673b6c2d604728459  skills/01-dev/cloud-native-ai/skill-creation-workflow/references/sources-userlevel-fold.md
-f7bccb8b6c81cd0ec26f2dcdd9d79c86d6f97d7c7abb6f4c1958722495506c1b  skills/01-dev/cloud-native-ai/skill-creation-workflow/references/sources.md
+ff859986aab8d2e4481a02e5b0fca3d9b72f12cb57bbafc8a67f48cd6853390b  skills/01-dev/cloud-native-ai/skill-creation-workflow/references/sources.md
 9672363300ae09ec60354f6a49798abf9951d1da55d7f5aab794e20e0d6f1148  skills/01-dev/cloud-native-ai/skill-creation-workflow/references/stocktake-and-learned-skills.md
 1952794328a6e45d2e58ed5f99a53a3169ea0cc0bcb4c68f5e0e0a6bc43a8ff5  skills/01-dev/cloud-native-ai/skill-creation-workflow/references/strict-frontmatter-check.md
-99bac2f6e1ef8a9e084112758e7e8d9dcf8f4ab7f71d90015515cee6f8901083  skills/01-dev/cloud-native-ai/skill-creation-workflow/references/trigger-evals.md
+b1684665dc480862c97be3dbe881cfa79f1227f498d49d89a1ccb891b14225c3  skills/01-dev/cloud-native-ai/skill-creation-workflow/references/trigger-evals.md
 c42a188079dc6216c2937d37deccf60d0051ab093a6667c12ea9ca3504b0320d  skills/01-dev/cloud-native-ai/skill-creation-workflow/references/validation-packaging-and-host-paths.md
 e606cba172d78d9a16b7eedf586625670b158cfc9c14231e1031cccdf6d0b57e  skills/01-dev/cloud-native-ai/skill-creation-workflow/references/writing-for-agents-pointers-and-pruning.md
 2de5c3d3a927c2b940283dcb19b4f7367c26beec4c7dde515d09ab0b52ca84e7  skills/01-dev/cloud-native-ai/skill-creation-workflow/scripts/check_frontmatter_strict.py
 8e06030bb0e79cc58b5b4f8bfd1deac9df4aff964f5d81abda5fa61310613712  skills/01-dev/cloud-native-ai/skill-creation-workflow/scripts/check_skill_lint.py
-bd6fcbfd23219b0a78fd966bd20325123aafb86251386d94089f646f237157e0  skills/01-dev/cloud-native-ai/skill-creation-workflow/SKILL.md
+76d62e3fe0ffde3e0c30bdbdad601c34e9d757d270e196c6e94608fb2c298599  skills/01-dev/cloud-native-ai/skill-creation-workflow/SKILL.md
 d7725698fa86dfb3de659346cb9a13b364554c8df0ee0248ad2ad3836d8e6d9e  skills/01-dev/cloud-native-ai/swarm/references/pack-synthesis.md
 70c701e813a9bee01c12f9737a8f254b667186abc43a56624706709cb9c60d20  skills/01-dev/cloud-native-ai/swarm/SKILL.md
 b895416f9719e3733653102a4c546943dc4e64f2da22f4e8dc21637838ec55c6  skills/01-dev/cloud-native-ai/unslop/SKILL.md
