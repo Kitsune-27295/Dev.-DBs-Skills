@@ -5,10 +5,11 @@ a0c01fd3aa968df3c825713d0fe1e6b01db022f0ab0cbc9e514305b01fef4167  skills/01-dev/
 322d739db9b5f6c912b7ea8890ab588a56e104f16e116a421cf7b067a4572b5a  skills/01-dev/architecture/architect/references/trigger-evals.md
 a851190c7e1831f8be9e8b98fe4c82c055d9aaa398942ed4de221973ff6816c7  skills/01-dev/architecture/architect/SKILL.md
 21614e60613b73414c1e367e042632a8177f63a9e3cbb89cc8a692c23d0d784f  skills/01-dev/architecture/backend-and-api-engineering/references/api-contracts-and-auth.md
-b2025fcc8ca244a3d8a63748fc622e045b27c87cae05095eb4c957b1d15c6a84  skills/01-dev/architecture/backend-and-api-engineering/references/sources.md
+af6c028f44a1c16a183e700d3789bbaa2c3bd0738e7381c1094b2d4d38f09e17  skills/01-dev/architecture/backend-and-api-engineering/references/rate-limiting.md
+63469bac15850a1987596e4c3bac3618363808e366512cfc25ac3be9aaed4799  skills/01-dev/architecture/backend-and-api-engineering/references/sources.md
 f1d4c1e3c3d1e26d2f0e61b9638220eecacc87128419bb93a9eee25eba3ab72e  skills/01-dev/architecture/backend-and-api-engineering/references/stack-and-slo-sizing.md
-280ec7f928cd3eeb6ee848f0f39229e0891d55d5d9f373925063b8ead58f8c6e  skills/01-dev/architecture/backend-and-api-engineering/references/trigger-evals.md
-97e1e24d9011aa4264bfa46efce2a0b81d014c9b60ed5cc3092316cfaf33ef59  skills/01-dev/architecture/backend-and-api-engineering/SKILL.md
+0ab8e8e0d1aae1db4a3572f5ffdc68d1bcdcbbcc700ca96f448b18985af22e8e  skills/01-dev/architecture/backend-and-api-engineering/references/trigger-evals.md
+3b5ffeb185ab25c2ade16328101a13dcae17f785023544cc5d79de641b11ce07  skills/01-dev/architecture/backend-and-api-engineering/SKILL.md
 46047e895401a9bded8238dfa70fc07b6e512114fc5118711f9102c82837078c  skills/01-dev/architecture/blast-radius/references/pack-synthesis.md
 5ea00b10328cc56d7bb55e9140cdbf6fcc5d4821d2c73c6ed9840199229e3ee0  skills/01-dev/architecture/blast-radius/SKILL.md
 f86795d924a1da03c197a606c36f793bfb1180313a0a855c836c5ded15022b37  skills/01-dev/architecture/codebase-migration-protocol/references/sources.md
