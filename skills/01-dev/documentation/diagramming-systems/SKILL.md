@@ -42,6 +42,7 @@ When the user asks for an offline interactive one-page architecture/flow explain
 - Put the conclusion and executive takeaway in the top panel; group supporting diagrams, trade-offs, and evidence traces into scannable collapsible/tabbed panels.
 - Inline clean SVG/CSS with zero reliance on external CDN fonts or unpinned JS so the file opens offline cleanly.
 - Never silently generate an HTML explainer for trivial edits, raw logs, or requests asking for text-only output.
+- Place nodes and connectors with [references/html-explainer-layout.md](references/html-explainer-layout.md). Read it when positioning by hand, or when a render has crossing connectors, overlapping labels or a canvas too wide to read.
 
 ## 5. Validate before handoff
 
@@ -57,5 +58,6 @@ When the user asks for an offline interactive one-page architecture/flow explain
 ## Deep references
 
 - [references/drawio-xml-and-styles.md](references/drawio-xml-and-styles.md): mxGraph skeleton, semantic color palette, style strings for flowchart/swimlane/UML/ERD/sequence diagrams, and XML checklist. Read before generating `.drawio` XML. Read when applying those detailed rules.
+- [references/html-explainer-layout.md](references/html-explainer-layout.md): what to show, placement rules (main path, branch, return, fan-out spacing) and the after-render reading check for HTML explainers. Read when placing nodes by hand or fixing a crossing or cramped diagram.
 - [references/sources.md](references/sources.md): origin notes and boundary decisions. Read when auditing provenance or reading limits.
 - [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries. Read when tuning this skill's description.
