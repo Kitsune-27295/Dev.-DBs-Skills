@@ -45,11 +45,12 @@ e090381fd085c9a539887cd429d167111946b844259d7c97174c44e418af8616  skills/01-dev/
 60bfd3f2b34157a512fa347e767e96df780dd47fa7592df18263255be39e2c56  skills/01-dev/architecture/knowledge-map/scripts/kmaplib/tsadapt.py
 11dbc2b1cd9cda52ff6f82f3c50e8faa5cf1052850de6f294a71839360f8bc24  skills/01-dev/architecture/knowledge-map/scripts/kmaplib/watch.py
 075b99bf61e90a66e91e8d973aa82231c263318ca4cf795e88cc4b79837dc29f  skills/01-dev/architecture/knowledge-map/SKILL.md
+bd9667afdd1b62191c26d90139ac6e39fe0ff896490c6095ee0a3a77028f7641  skills/01-dev/cloud-native-ai/agent-rules-authoring/references/prompt-patterns.md
 1926ea5acf64c16d74ea05ee1228200f3c8837dfed42243ba6fccc36be2d5332  skills/01-dev/cloud-native-ai/agent-rules-authoring/references/rule-authoring-template.md
-0f220ac227fb2146b3e2e50e1542fdc9e5924eb26352fbc58b36dff6a26dd367  skills/01-dev/cloud-native-ai/agent-rules-authoring/references/sources.md
-9464698f512817ae085a10fe0593d3d675471081c2b414045d3795160f6d4746  skills/01-dev/cloud-native-ai/agent-rules-authoring/references/trigger-evals.md
+aca0649b9b5e520c44611375aac600aceb0821e64cdf8db79dacf10981049607  skills/01-dev/cloud-native-ai/agent-rules-authoring/references/sources.md
+ea23bd75d4a1dcbd153e94d0d4546793691b724524708bc517abdbe5bd6bc123  skills/01-dev/cloud-native-ai/agent-rules-authoring/references/trigger-evals.md
 a3225ac2f932dd307b4e808980124d534c592e50a8799c8b9cd5e5c0cd157da1  skills/01-dev/cloud-native-ai/agent-rules-authoring/references/triggers-budgets-and-permissions.md
-26ab3281b8ace1f4fedfd7c151873b154869ecbb9f8949e87665228f7826a0b3  skills/01-dev/cloud-native-ai/agent-rules-authoring/SKILL.md
+0a9949d45fd8211259ea6a4075e0562ddccb2e8fd5e6cd02d4f2d56b6afe7f91  skills/01-dev/cloud-native-ai/agent-rules-authoring/SKILL.md
 e3ac56686a524c2f83e63f727a3f358b60874fee8510923c9b3d70505a5b051c  skills/01-dev/cloud-native-ai/ai-evals/references/components-and-agents.md
 a45f93c0ab2fab485a190e2bdae07c5bae63888c93d2df7c5d5c293e2e841f39  skills/01-dev/cloud-native-ai/ai-evals/references/error-analysis-and-rubrics.md
 16798d595f3b09f4ae117705e0b8fe5ea632617961a528534960638608665bae  skills/01-dev/cloud-native-ai/ai-evals/references/judges-and-calibration.md
