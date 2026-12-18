@@ -68,3 +68,6 @@ Default to a relational database, **Postgres**, for anything with money, users, 
 - [`references/restore-test-design.md`](references/restore-test-design.md). Read when applying those detailed rules.
 - [`references/runaway-bill-case-and-budget-limits.md`](references/runaway-bill-case-and-budget-limits.md). Read when applying those detailed rules.
 - [`references/usage-pricing-mechanics.md`](references/usage-pricing-mechanics.md). Read when applying those detailed rules.
+- [`references/rls-policy-performance.md`](references/rls-policy-performance.md). Read when a policy-protected table is slow, a policy calls a function or sub-select, or a security-definer helper is proposed.
+- [`references/index-types-jsonb-and-text-search.md`](references/index-types-jsonb-and-text-search.md). Read when a query filters `jsonb`, arrays, text search, `LIKE '%x%'` or a huge append-only time column and a B-tree does not help.
+- [`references/data-access-patterns.md`](references/data-access-patterns.md). Read when a transaction wraps an external call, timeouts are missing, writes loop per row, or workers claim queue rows.

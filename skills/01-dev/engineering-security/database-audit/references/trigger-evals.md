@@ -67,3 +67,16 @@ Last verified 2026-11-27 (mental test against the description; not run in a host
 3. "Prod and dev share a DATABASE_URL and I edited the schema in the console." -> migrations block; if the question is only "can strangers read my tables" -> exposure block
 4. "Do my backups restore, and who can reach port 5432?" -> run order: exposure first, backups second
 5. "Two requests charge the same order twice." -> not here: write-integrity-fix (area 4)
+
+## Output eval of `rls-policy-performance.md` (2026-12-18, smoke test)
+
+Description unchanged, so no trigger eval was rerun. One realistic prompt (a 5M-row tenant table with a session-setting policy and a membership-function policy, slow list pages), two isolated haiku runs without tools, one without the reference and one reading it.
+
+Assertions both runs met or both missed were dropped (both wrapped the setting in a sub-select; both added a tenant index; both proposed an `EXPLAIN` check). Two assertions separated them:
+
+| Assertion | Without | With |
+|---|---|---|
+| The membership helper is `SECURITY DEFINER` with a pinned `search_path` and `EXECUTE` revoked from `PUBLIC`, in a private schema | No: a plain inlinable `STABLE` function in the open schema | Yes |
+| The verification runs under the application role and names the `InitPlan` node, warning that owners and superusers skip policies | No: `SET LOCAL` on a session setting, no role warning, no node named | Yes |
+
+Limits: one run per arm, a prompt written by the same author, a small model, answers graded by the author, nothing run against a database. The without-run's inlinable function is a legitimate alternative; the assertion tests the reference's helper pattern, not correctness. Read it as an indication, not proof. The other two new references were not output-evaluated.
