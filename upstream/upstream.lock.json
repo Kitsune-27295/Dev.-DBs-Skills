@@ -5,8 +5,8 @@
       "url": "https://github.com/cursor/plugins.git",
       "ref": "main",
       "distribution": "public-mit",
-      "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052",
-      "committed_at": "2026-12-16T15:48:39-08:00",
+      "commit": "6ddd43568b1b1629fa4a51a7e834324e8fae88eb",
+      "committed_at": "2026-12-17T22:32:06-08:00",
       "dest": "upstream/pstack",
       "file_count": 607,
       "tree_sha256": "ba9dce920f768323ae5a9f091c9ce8dc51ac51c3039880890f14afb5e867537c"
@@ -35,11 +35,11 @@
       "url": "https://github.com/mattpocock/skills.git",
       "ref": "main",
       "distribution": "public-mit",
-      "commit": "61703f8f71d668e40369940cc95e0d758d02e67b",
-      "committed_at": "2026-12-17T09:23:43Z",
+      "commit": "349eb107553f051004ac8fb48323ba4e0e804193",
+      "committed_at": "2026-12-18T14:01:09Z",
       "dest": "upstream/mattpocock-skills",
       "file_count": 122,
-      "tree_sha256": "15cd53d97867da49a1742efa5057bd7462aa58f2d22f10a6c0a0d590006078b7"
+      "tree_sha256": "47ffe8266b94b3f1e649280c3c14554a23ace2ad361bb4fbfadd839d917deaa8"
     }
   }
 }
