@@ -12,6 +12,23 @@ In a long run, keep the main thread for the user: hand each task to a background
 
 Keep durable memory in a wiki the next session can read: a shared one if it exists (follow its conventions), otherwise a location agreed with the user. An `index.md` lists every page with a one-line summary; each page covers one decision, problem, subsystem or preference and cites its sources without copying them. Ingest every durable fact into all pages it touches; read the index before a decision or a brief; periodically delegate a pass for contradictions, orphans and stale claims. Write history, not the present: date every claim, cite the commit a claim about code was true at, and mark an old claim superseded instead of rewriting it. After friction, offer the environment change (constrained interfaces, data sources, broken conventions) that would have prevented it (`reflect`, `correct`) before the next feature.
 
+## Resumable orchestration and hand-off notes (ideas only, no licence upstream)
+
+`playbooks/pause-safely.md` and `playbooks/session-pickup.md` already own the stop and the pickup. This adds the ledger a multi-step run keeps while it runs, so a fresh session can resume mid-chain without re-deriving anything. Read it when a run chains three or more steps or skills, or may outlive the session.
+
+Keep one plan file per run, outside the repository tree if it holds nothing worth committing, and append to it; never delete an entry. Each entry records:
+- **Goal:** one line, confirmed by the user, and the status of the run (`draft`, `approved`, `partial`, `complete`, `aborted`).
+- **Steps:** an ordered list; each names the skill or playbook, its status (`pending`, `done`, `failed`, `ambiguous`), and a gap flag when no skill fits.
+- **Hand-off per finished step:** what the next step needs (decisions, file paths, ids), with links to the evidence (commit, test output, issue), not copies.
+- **Open:** blockers and questions waiting on a person.
+- **Next action:** the single first command or step a fresh session runs.
+
+Rules for the run:
+- Classify every outcome as success, failure or ambiguous; an ambiguous outcome is asked about, never recorded as success.
+- Retry a failed step once with a refined brief, then pause with the options (retry, skip, edit the plan, stop) instead of looping.
+- Run steps in order; reorder only through an edit to the plan the user can see.
+- On resume, trust the ledger and verify only the step that was in flight; routing the remaining steps to skills is `poteto-help`.
+
 ## Spec-to-ticket flow (mattpocock/skills, MIT)
 
 Clarify with `sharpen`, write the spec with the domain vocabulary of `principle-model-the-domain`, cut it into vertical tracer-bullet tickets, implement each with `tdd`, then triage and run a retrospective with `reflect`. For the full flow (issue tracker, triage states, ticket shape), read [spec-to-ticket-flow.md](spec-to-ticket-flow.md).

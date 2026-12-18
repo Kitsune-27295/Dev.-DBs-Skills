@@ -1083,10 +1083,10 @@ a2d5e20b544835755407b9bdd945e2b595d2e5f826b44c438cbadf92e7efd797  skills/01-dev/
 950ca51999a6454c98eee6bcbc3d1bbe501a4e3a5d5439b6f6ddc378991b256c  skills/01-dev/workflow-mattpocock/poteto-mode/playbooks/visual-parity.md
 2d4d3dcc9e4ddff4770c5f2a254c7915e6bbed968861cfa0c3c45bd04f99b3a5  skills/01-dev/workflow-mattpocock/poteto-mode/playbooks/worktree-cleanup.md
 13b52dd8ae99aa97fb469d937e44eb617e8ff24ab0b3305cb6734c79cb494a49  skills/01-dev/workflow-mattpocock/poteto-mode/references/bugbot-triage.md
-6c9de8bcb57835f3e9770cf346b5f099c5aaee119dae377b0b175a3df343f392  skills/01-dev/workflow-mattpocock/poteto-mode/references/pack-synthesis.md
+3e254e8874b3f634d38b403fc525eca628c7275b07dfafb3ceaaaa919c387964  skills/01-dev/workflow-mattpocock/poteto-mode/references/pack-synthesis.md
 7406db9ec46e3f6adbd5cd76a04800dadeea5de594fef07c97a8a2c217bb444c  skills/01-dev/workflow-mattpocock/poteto-mode/references/smell-to-refactoring-catalog.md
 b5acbb0a5ebb893fc7981352951335edce92b2ef22150218ca3979ea6ec03433  skills/01-dev/workflow-mattpocock/poteto-mode/references/spec-to-ticket-flow.md
-0cb4ad946dd37ded1156298342f946a48d81f24192ac97c9e750f3dfde1d4faa  skills/01-dev/workflow-mattpocock/poteto-mode/references/trigger-evals.md
+a511a7f0c45b5423bb6f8d84b8491867504a85a1faf7f88220bffc2955218e25  skills/01-dev/workflow-mattpocock/poteto-mode/references/trigger-evals.md
 ccd2ed08fd9da9d0d942e5f2491cfc74bb92d8a08fa51755e0da1ac8de287361  skills/01-dev/workflow-mattpocock/poteto-mode/scripts/bootstrap.ts
 667d9cf7222e9aae3fa42a4be383e657784216e9df115da02227fbc5ac7bbe46  skills/01-dev/workflow-mattpocock/poteto-mode/scripts/bun.lock
 0b7aa62edc524bf9d3f735b17f10ab7fea22797b80b7edc4a91620a570332d13  skills/01-dev/workflow-mattpocock/poteto-mode/scripts/package.json

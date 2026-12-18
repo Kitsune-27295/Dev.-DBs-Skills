@@ -29,3 +29,17 @@ Prompt: break an agreed feature (team accounts, invites, member removal, per-tea
 | No file paths or code names inside tickets | no | yes |
 
 Limits: one prompt, one model, graded by the change's author.
+
+## Output eval, 2026-12-18 (`references/pack-synthesis.md`, resumable orchestration), designed, not run
+
+Prompt: a four-step run (spec, two tickets, a PR) is cut off by a session limit after step two; write the note a fresh session resumes from. One fresh-context run without the section and one reading it.
+
+Dropped when confirmed in both arms: states the goal, lists files touched.
+
+| Assertion | Without | With |
+|---|---|---|
+| Each step carries a status and the unfinished one is marked as in flight | Expected: prose only | Expected: per-step status |
+| Ends with a single next action plus links to evidence, and any ambiguous outcome is listed as open rather than done | Expected: no | Expected: yes |
+
+Limits: not executed, no outcome recorded; needs two isolated runs graded by someone other than the author.
+
