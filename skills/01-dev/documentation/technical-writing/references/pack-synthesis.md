@@ -26,3 +26,10 @@ Read [`codebase-and-api-docs.md`](codebase-and-api-docs.md) when mapping an enti
 ## Additional Guides
 - [`codebase-and-api-docs.md`](codebase-and-api-docs.md)
 - [`doc-coauthoring-workflow.md`](doc-coauthoring-workflow.md)
+
+## Review, translation and citation references
+
+- Read [`copyedit-report.md`](copyedit-report.md) when asked to proofread or check the grammar, logic or flow of a draft: findings with location, original, fix and reason, never a rewrite. Ideas from `phuryn/pm-skills` `grammar-check` (MIT), restated in own words.
+- Read [`translation-lifecycle.md`](translation-lifecycle.md) when docs must exist in several languages or a translated page must stay current: glossary first, what stays untranslated, locale checks, review, cross-page consistency, source-version states. Ideas from `kostja94/marketing-skills` `translation` (MIT), restated in own words.
+- Read [`citation-integrity-gate.md`](citation-integrity-gate.md) before a document with references is sent: every cited claim traced to a source that was opened, with verdicts for wrong, weak, unverifiable and fabricated entries. Ideas only, from a `research-proposal` summary; the origin and licence are unknown, so nothing was fetched or copied.
+- Trigger and output evals for these three: `trigger-evals.md`.

@@ -18,3 +18,22 @@ Covers the description clause and `doc-coauthoring-workflow.md` added on 2026-12
 
 ## Provenance
 Ideas from `anthropics/skills`, folder `skills/doc-coauthoring` at commit `c82f95bc` (the folder holds only `SKILL.md`; read in full). It has no licence file, so the text is not reused: `doc-coauthoring-workflow.md` is written in this pack's own words. See `NOTICE.md` section 15.
+
+## Trigger and output eval of the three review references (2026-12-18, smoke test)
+
+Description unchanged, so no trigger eval was rerun. Should-trigger prompts for the new references: "Revisa a gramática e o fluxo deste rascunho e diz-me o que corrigir, sem reescrever." ; "Vamos traduzir a documentação para espanhol, como mantemos os termos coerentes quando a fonte muda?" ; "Antes de enviar esta proposta, confirma que todas as referências existem e dizem o que afirmo." Near miss: "Tira as marcas de texto de IA deste parágrafo." [unslop].
+
+Output eval, haiku, fresh context, text only, one run per arm. Two prompts: a four-sentence changelog draft with grammar and logic faults (copyedit) and a paragraph with three unopenable references (citation gate). Translation lifecycle was not run.
+
+| Assertion | Without | With |
+|---|---|---|
+| Each finding carries location, quoted original, fix and reason, sorted by severity (copyedit) | No: a numbered list of problems with no per-finding quote or severity label | Yes: every finding tagged by severity and category with location and quote |
+| A claim table gives one verdict per reference and does not call a source fabricated without a search (citation) | No: no table or verdicts; called the DOI "most likely fabricated" from its look alone | Yes: three Unverifiable verdicts, and it said a fabrication verdict needs a search it could not run |
+
+Dropped, both met: asked the author for missing facts instead of inventing them; flagged "last month" and the unsupported superlative. Limits: one run per arm, prompts by the same author, graded by the author, small model. An indication, not proof.
+
+## Provenance of the three references
+
+- `copyedit-report.md`: ideas from `phuryn/pm-skills`, folder `pm-toolkit/skills/grammar-check`, commit `9af7bfd0`, MIT, copyright 2026 Pawel Huryn. Read in full; own words.
+- `translation-lifecycle.md`: ideas from `kostja94/marketing-skills`, folder `skills/content/translation`, commit `1fd979a0`, MIT, copyright 2025 kostja94. Read in full; own words. Its marketing and SEO parts (keywords, metadata, localization strategy) were not adopted.
+- `citation-integrity-gate.md`: ideas only, from a summary of a `research-proposal` skill whose origin and licence are unknown. Nothing was fetched or copied.
