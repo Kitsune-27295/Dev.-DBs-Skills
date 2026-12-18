@@ -30,6 +30,7 @@ Report the two axes under separate headings without merging or reranking them: c
 - [fundamentals-and-security-audit.md](fundamentals-and-security-audit.md): the read-only five-pillar fundamentals audit, the shipping checklist, the SaaS security audit and STRIDE. Read it to choose which audit method below to run.
 - [fundamentals-audit-method.md](fundamentals-audit-method.md), [security-audit-method.md](security-audit-method.md) and [security-attack-classes.md](security-attack-classes.md): the methods themselves.
 - [repo-quality-audit.md](repo-quality-audit.md): a one-shot quality audit of a folder, package or whole repo (bugs, risk, scale, missing tests, speed, lean), for when there is no diff to review.
+- [owasp-top10-checklist.md](owasp-top10-checklist.md): read when a review or audit must map to the OWASP Top 10 or needs a pass over misconfiguration, cryptography, insecure design, integrity, logging or exception handling (only the delta over the attack-class checklists).
 
 ## Additional Guides
 - [`common-failure-scenarios.md`](common-failure-scenarios.md): recurring failure modes to scan during fundamentals audits.
