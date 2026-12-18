@@ -12,6 +12,7 @@ Verified 2026-12-03.
 
 | `https://agents.md/` and `#examples` | Read 2026-12-04 (HTTP 200) | Purpose, no required fields, suggested sections, nearest-file precedence, relation to README, shape of the example file |
 | `https://github.com/multica-ai/andrej-karpathy-skills` (`CLAUDE.md`) | Read 2026-12-04 (HTTP 200) | Four behavior principles, trade-off note, in own wording |
+| tinh2/skills-hub-registry `prompt-engineering` | Read 2026-12-18 from a pasted copy; no LICENSE, ideas only | Topics only (specific requests, context, structure, pitfalls, verification), rewritten from scratch in `references/prompt-patterns.md`; no text copied |
 
 ## Reading limits & claims not adopted
 - User-supplied third-party references (`lytos.org`, `inference.sh`, `medium.com`, `agenticskills.io`, `coreyhaines31/marketingskills`) were not directly fetched; no unverified claims or text were copied from them.

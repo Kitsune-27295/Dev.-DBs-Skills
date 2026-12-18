@@ -100,5 +100,6 @@ Validate every new or edited rule before shipping:
 
 - [references/triggers-budgets-and-permissions.md](references/triggers-budgets-and-permissions.md) — read when configuring workspace/global discovery precedence, `@`-include references, `Deny > Ask > Allow` permissions, or cross-IDE rule layouts (Antigravity, Claude Code, Cursor).
 - [references/rule-authoring-template.md](references/rule-authoring-template.md) — read when scaffolding a new `.agents/rules/*.md` file or installing the `.agents/rules/rule-authoring.md` meta-rule template.
+- [references/prompt-patterns.md](references/prompt-patterns.md) — read when wording a rule, brief or instruction: structure, examples versus rules, constraint phrasing, output contracts, testing the wording by eval.
 - [references/trigger-evals.md](references/trigger-evals.md) — read when tuning or testing this skill's description.
 - [references/sources.md](references/sources.md) — read when checking verified source statuses, reading limits, or claims not adopted.

@@ -18,3 +18,16 @@ Added 2026-12-03 (not yet run against a host). Expected skill in brackets.
 4. "Our agent's context window fills up during long multi-file refactors; design compaction and prompt caching." [`context-and-harness-engineering`]
 5. "Set up Husky pre-commit hooks with Prettier and typecheck." [`setup-pre-commit`]
 6. "Review this third-party npm package for supply-chain risks before installing it." [`interrogate`]
+
+## Output eval of `prompt-patterns.md` (2026-12-18, designed, not run)
+
+Description unchanged, so no trigger eval was rerun. Planned prompt: rewrite a three-line CLAUDE.md rule block ("Be careful with the database. NEVER touch migrations. Write good tests.") into usable rules, one fresh run without the reference and one reading it.
+
+Assertions both runs are expected to meet (dropped when confirmed): removes the filler line, keeps the migrations boundary. Two assertions expected to separate them:
+
+| Assertion | Without | With |
+|---|---|---|
+| Each kept constraint states what to do instead and the reason in the same line | Expected: negative-only, no reason | Expected: alternative plus reason |
+| The "tests" rule names a command or check that proves done | Expected: still a quality adjective | Expected: a runnable check |
+
+Limits: not executed yet, no outcome recorded; a result needs two isolated runs graded against these assertions.
