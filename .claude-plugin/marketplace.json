@@ -20,6 +20,7 @@
         "./skills/01-dev/principles",
         "./skills/01-dev/cloud-native-ai",
         "./skills/01-dev/documentation",
+        "./skills/01-dev/web-quality",
         "./skills/01-dev/workflow-mattpocock",
         "./skills/01-dev/engineering-security",
         "./skills/01-dev/workspace-ecosystems",
@@ -42,6 +43,7 @@
         "./skills/01-dev/principles",
         "./skills/01-dev/cloud-native-ai",
         "./skills/01-dev/documentation",
+        "./skills/01-dev/web-quality",
         "./skills/01-dev/workflow-mattpocock",
         "./skills/01-dev/engineering-security",
         "./skills/01-dev/workspace-ecosystems"
@@ -116,6 +118,13 @@
       "source": "./",
       "strict": false,
       "skills": ["./skills/01-dev/cloud-native-ai"]
+    },
+    {
+      "name": "dev-dbs-web-quality",
+      "description": "Web page quality audits: accessibility (WCAG 2.2), performance and Core Web Vitals, SEO, browser-side best practices and a combined audit. Vendored from addyosmani/web-quality-skills (MIT).",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/01-dev/web-quality"]
     },
     {
       "name": "dev-dbs-documentation",
