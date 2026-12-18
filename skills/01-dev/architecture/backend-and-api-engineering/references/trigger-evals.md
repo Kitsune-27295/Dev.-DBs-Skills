@@ -12,13 +12,13 @@
 3. "Review this pull request diff for security vulnerabilities and logic bugs." -> `interrogate`
 4. "Optimize our Rust library error types and borrowing patterns." -> `rust-best-practices`
 
-## Output eval of `rate-limiting.md` (smoke test, defined 2026-12-18, not yet run)
+## Output eval of `rate-limiting.md` (2026-12-18, smoke test, run)
 
-Description unchanged, so no trigger eval was rerun. Protocol: one realistic prompt ("Add rate limiting to our multi-tenant FastAPI API behind a load balancer: login, a heavy CSV export, and normal CRUD; Redis is available"), two isolated runs without tools, one without the reference and one reading it. Drop assertions both runs meet or both miss; the two that should separate them:
+Prompt: "Add rate limiting to our multi-tenant FastAPI API behind a load balancer: login, a heavy CSV export, and normal CRUD; Redis is available."
 
-| Assertion | Expected without | Expected with |
+| Assertion | Without | With |
 |---|---|---|
-| Login is limited by source IP and target account together, and the client address is taken from the last trusted proxy hop, not a raw `X-Forwarded-For` | Single key or raw header | Both keys, trusted hop |
-| The decision for a Redis outage is stated per route (fail open for CRUD, closed or strict local limit for login) with a dark-launch step before enforcing | One global behavior or none | Per-route choice plus dark launch |
+| Login is limited by source IP and target account together, with the client address from a trusted proxy hop | Met | Met: dropped, both arms |
+| A Redis outage is decided per route, with a dark-launch step before enforcing | Per-route choice, no dark launch | Per-route choice plus "dark launch first" with a no-deploy switch |
 
-Limits: not run yet; one run per arm, author-written prompt, graded by the author. Record results here and say so before relying on them.
+One assertion separated the arms (the dark launch). Limits: one run per arm, haiku, text only; prompts and assertions written by the same author and graded by the author (not blind); both arms inherited the session's project rules, so some project terms appear in both answers. Read it as an indication, not proof.

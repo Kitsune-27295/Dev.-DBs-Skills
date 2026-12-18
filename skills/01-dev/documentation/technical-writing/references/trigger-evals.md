@@ -29,7 +29,7 @@ Ideas from `anthropics/skills`, folder `skills/doc-coauthoring` at commit `c82f9
 
 Description unchanged, so no trigger eval was rerun. Should-trigger prompts for the new references: "Revisa a gramática e o fluxo deste rascunho e diz-me o que corrigir, sem reescrever." ; "Vamos traduzir a documentação para espanhol, como mantemos os termos coerentes quando a fonte muda?" ; "Antes de enviar esta proposta, confirma que todas as referências existem e dizem o que afirmo." Near miss: "Tira as marcas de texto de IA deste parágrafo." [unslop].
 
-Output eval, haiku, fresh context, text only, one run per arm. Two prompts: a four-sentence changelog draft with grammar and logic faults (copyedit) and a paragraph with three unopenable references (citation gate). Translation lifecycle was not run.
+Output eval, haiku, fresh context, text only, one run per arm. Two prompts: a four-sentence changelog draft with grammar and logic faults (copyedit) and a paragraph with three unopenable references (citation gate). The translation lifecycle was run afterwards (see below).
 
 | Assertion | Without | With |
 |---|---|---|
@@ -43,3 +43,16 @@ Dropped, both met: asked the author for missing facts instead of inventing them;
 - `copyedit-report.md`: ideas from `phuryn/pm-skills`, folder `pm-toolkit/skills/grammar-check`, commit `9af7bfd0`, MIT, copyright 2026 Pawel Huryn. Read in full; own words.
 - `translation-lifecycle.md`: ideas from `kostja94/marketing-skills`, folder `skills/content/translation`, commit `1fd979a0`, MIT, copyright 2025 kostja94. Read in full; own words. Its marketing and SEO parts (keywords, metadata, localization strategy) were not adopted.
 - `citation-integrity-gate.md`: ideas only, from a summary of a `research-proposal` skill whose origin and licence are unknown. Nothing was fetched or copied.
+
+## Output eval of `translation-lifecycle.md` and of the onboarding section (2026-12-18, smoke test, run)
+
+Translation prompt: an 80-page EN to pt-BR docs set translated page by page with an LLM script, terms drifting and one code sample translated; design the process. Assertions: a glossary is fixed before drafting and enforced on every page; non-translatable elements are protected and compared against a locked source with stale detection. Both arms met both assertions (glossary injected into every call, code swapped for tokens and compared byte for byte, source hash per page). The reference added risk-tiered review, forbidden variants and a "done when" list; the baseline added a pilot run and a translation memory. No separation: the baseline is already strong on this task.
+
+Onboarding prompt: write a getting-started page from a Makefile, a CI file and a notes file, with no command execution (`codebase-and-api-docs.md` section 3).
+
+| Assertion | Without | With |
+|---|---|---|
+| The page is pinned (SHA, date) and every command carries a VERIFIED / FAILED / NOT-RUN label | No pin; one sentence saying nothing was verified | Pin placeholders and a `NOT-RUN` label on every command |
+| Facts not in the files are marked `[TODO]` or `[ASK USER]`, and a stale check compares the pinned SHA with HEAD | Open gaps listed in prose; no stale check | Tagged gaps and a staleness check with the diff command |
+
+Both onboarding assertions separated the arms. One slip in the with-arm: a nonsense token ("NOTgiven") where a vault location was unknown. Limits: one run per arm, haiku, text only; prompts and assertions written by the same author and graded by the author (not blind); both arms inherited the session's project rules, so some project terms appear in both answers. Read it as an indication, not proof.

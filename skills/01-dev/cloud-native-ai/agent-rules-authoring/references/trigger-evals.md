@@ -19,15 +19,13 @@ Added 2026-12-03 (not yet run against a host). Expected skill in brackets.
 5. "Set up Husky pre-commit hooks with Prettier and typecheck." [`setup-pre-commit`]
 6. "Review this third-party npm package for supply-chain risks before installing it." [`interrogate`]
 
-## Output eval of `prompt-patterns.md` (2026-12-18, designed, not run)
+## Output eval of `prompt-patterns.md` (2026-12-18, smoke test, run: no separation)
 
-Description unchanged, so no trigger eval was rerun. Planned prompt: rewrite a three-line CLAUDE.md rule block ("Be careful with the database. NEVER touch migrations. Write good tests.") into usable rules, one fresh run without the reference and one reading it.
-
-Assertions both runs are expected to meet (dropped when confirmed): removes the filler line, keeps the migrations boundary. Two assertions expected to separate them:
+Prompt: rewrite "Be careful with the database. NEVER touch migrations. Write good tests." into usable rules.
 
 | Assertion | Without | With |
 |---|---|---|
-| Each kept constraint states what to do instead and the reason in the same line | Expected: negative-only, no reason | Expected: alternative plus reason |
-| The "tests" rule names a command or check that proves done | Expected: still a quality adjective | Expected: a runnable check |
+| Each kept constraint states what to do instead and why, in the same line | Mostly met (the migrations rule gives reason and alternative) | Alternative given, reasons moved to the change notes |
+| The tests rule names a check that proves done | Met ("run the narrowest test that would fail on a regression") | Met, same wording |
 
-Limits: not executed yet, no outcome recorded; a result needs two isolated runs graded against these assertions.
+Neither assertion separated the arms: the baseline already wrote observable rules. The reference did not change the result on this prompt; keep it as a checklist, not as proven uplift. A harder prompt (a long, contradictory rule file) was not tried. Limits: one run per arm, haiku, text only; prompts and assertions written by the same author and graded by the author (not blind); both arms inherited the session's project rules, so some project terms appear in both answers. Read it as an indication, not proof.
