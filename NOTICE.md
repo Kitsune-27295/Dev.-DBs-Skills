@@ -183,6 +183,7 @@ The 60 `pstack` skills keep the upstream `SKILL.md` text (`cursor/plugins` main)
 | `vercel-react-best-practices` (`vercel-labs/agent-skills`, no upstream LICENSE) | rebuilt clean-room as `engineering-security/react-nextjs-performance` (no copied text/code; React 19 & Next.js facts verified via `react.dev` / `nextjs.org`) |
 | `ui-design-system` (`alirezarezvani/claude-skills`, MIT) | rebuilt clean-room as `documentation/ui-design-system` with Python stdlib `scripts/design_tokens.py` implementing W3C WCAG 2.1 contrast math |
 | archify (tt-a1i, Apache-2.0; original by Cocoon AI) | `diagramming-systems` (`references/html-explainer-layout.md`), ideas restated in the pack's own words; the Node renderer, update check, brand marks and code-analysis module are not adopted (2026-12-18) |
+| addyosmani/web-quality-skills `accessibility`, `performance`, `seo`, `core-web-vitals`, `best-practices`, `web-quality-audit` (MIT, Copyright (c) 2026 Addy Osmani, commit `afa8da94`) | Vendored as a set in `01-dev/web-quality/` with `LICENSE.txt` and `UPSTREAM.md` per skill. Changes, all listed in each `UPSTREAM.md`: cross-skill links turned into skill names (the pack rejects links that leave a skill folder) and the `best-practices` description narrowed to browser-side scope with a "Not for ... (use `interrogate`)" clause, so a search for a security audit still returns `interrogate` first (2026-12-18) |
 
 ## 16. Upstream Reference Mirrors & Unlicensed Local Backup
 
