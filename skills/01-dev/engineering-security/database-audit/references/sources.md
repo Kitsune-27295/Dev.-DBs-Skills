@@ -235,3 +235,12 @@ Every URL below was re-fetched and checked during the 2026-11-27 rebuild. Last v
 - The internal skill's "about 4x" RLS cost: unverified.
 - Planner use of an index for the row-comparison keyset pattern: not stated on the page; check with `EXPLAIN`.
 - Indexing advice for RLS policy columns: the documentation gives none; it is the skill's inference.
+
+## Added 2026-12-18: RLS performance, index types, data-access patterns
+
+| Source | Status | Used for |
+|---|---|---|
+| github.com/supabase/agent-skills, skill `supabase-postgres-best-practices`, commit c9be0e9 (MIT, Copyright (c) 2026 Supabase; licence confirmed through the GitHub API) | read in full for 7 of its reference files (RLS performance, index types, JSONB, full-text search, short transactions, SKIP LOCKED, batch inserts) | topic selection only; ideas restated in own words, SQL rewritten, no text copied |
+| PostgreSQL documentation pages listed at the top of each new reference | cited, not re-fetched in this pass | the technical claims; check against your version |
+
+Not adopted: upstream multipliers ("5-10x", "100x+", "10-100x") and the product-specific helper calls; the upstream schema, primary-key, constraint, foreign-key-index, pagination, upsert and N+1 pages were judged already covered by existing references and not re-expressed. Planner caching of a wrapped sub-select (InitPlan) and `provolatile` semantics rest on the PostgreSQL docs, not on a measurement in this pack.

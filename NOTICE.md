@@ -191,6 +191,7 @@ The 60 `pstack` skills keep the upstream `SKILL.md` text (`cursor/plugins` main)
 | kostja94/marketing-skills `skills/content/translation` (MIT, Copyright (c) 2025 kostja94, commit `1fd979a0`) | Restated in own words as `technical-writing/references/translation-lifecycle.md`; the SEO and localization-strategy parts are not adopted (2026-12-18) |
 | `research-proposal` (origin and licence not found) | Ideas only from a lead summary, nothing fetched or copied: `technical-writing/references/citation-integrity-gate.md` (2026-12-18) |
 | `repo-onboarding` (tinh2/skills-hub-registry, no licence file) | Ideas only, own words: pin the onboarding page to a commit SHA, label each command VERIFIED, FAILED or NOT-RUN, detect a stale page by SHA. Folded into `technical-writing/references/codebase-and-api-docs.md` section 3; no new skill because `technical-writing` already owns onboarding docs (2026-12-18) |
+| supabase/agent-skills `supabase-postgres-best-practices` (MIT, Copyright (c) 2026 Supabase, commit `c9be0e9`) | RLS policy performance, index types (GIN, BRIN, GiST, JSONB, full-text) and data-access patterns restated in own words in `database-audit/references/` (`rls-policy-performance.md`, `index-types-jsonb-and-text-search.md`, `data-access-patterns.md`). Schema, key, foreign-key, pagination, upsert and N+1 content was already covered and is not adopted; Supabase product notes are left out (2026-12-18) |
 
 ## 16. Upstream Reference Mirrors & Unlicensed Local Backup
 
