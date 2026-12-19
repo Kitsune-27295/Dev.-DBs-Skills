@@ -37,7 +37,7 @@ Done when all unit, property, and strict lint/type checks pass for the ported sl
 
 ## Stage 3 — A/B Differential Parity & Tuning
 
-1. **Automated A/B differential check:** execute legacy baseline and new implementation over identical seeds/fixtures and compare structured outputs (exact equality or explicit numeric `epsilon`).
+1. **Automated A/B differential check:** execute legacy baseline and new implementation over identical seeds/fixtures and compare structured outputs (exact equality or explicit numeric `epsilon`). Before trusting the comparer, prove it can fail (see `references/oracle-verification.md`, read when a parity check is about to be called passed).
 2. **Bisect divergence:** when an output differs, find the **first diverging step or seed** rather than comparing end-of-run totals.
 3. **Optimize after parity (`benchmark-checklist`):** profile hotspots and apply target-runtime optimizations (e.g., Struct-of-Arrays, zero-copy parsing, PGO/LTO) only *after* parity passes, then re-verify A/B parity on the tuned build!
 4. **Before-vs-after census:** report legacy vs target LOC, test coverage, linter warnings, safety posture, runtime speed, and memory side by side with exact commands run.
@@ -54,4 +54,5 @@ Done when A/B parity passes on both unoptimized and tuned builds with zero unver
 ## Deep references
 
 - [references/sources.md](references/sources.md): origin notes and Rust-specific vs agnostic split. Read when auditing provenance or reading limits.
+- [references/oracle-verification.md](references/oracle-verification.md): sealing expected outputs before the port runs, zero tolerance for exact outputs, proving the comparer can fail, vacuous passes, stale proof, reporting the verdict. The obligation ledger and statuses live in `clean-room-reimplementation`. Read when a Stage 3 parity check is about to be called passed, a comparison tool says "equal", or a "verified" claim needs proof that the check could have failed.
 - [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries. Read when tuning this skill's description.
