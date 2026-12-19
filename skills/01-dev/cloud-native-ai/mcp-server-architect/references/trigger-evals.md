@@ -9,4 +9,4 @@
 ## Should NOT Trigger (Near Misses)
 1. "Design a REST API gateway with OpenAPI and rate limiting." -> `architect`
 2. "Package this agent skill folder and fix its SKILL.md frontmatter." -> `skill-creation-workflow`
-3. "Add interactive UI panels to our existing MCP tool in Antigravity." -> `mcp-app-development`
+3. "Add interactive UI panels to our existing MCP tool in Antigravity." -> no skill (UI extensions for MCP tools are not covered by this pack; front-end work is not this skill's scope)

@@ -90,7 +90,7 @@ e74fe6d89aa006a920ec32b7d69a828e9e579ee5fef27170b61715f7cd15df38  skills/01-dev/
 b3b6046ee31bdc8a63d669c0d3cc940a96d28e7d0192ec088f4c9932dccb6663  skills/01-dev/cloud-native-ai/mcp-server-architect/references/evidence-returning-tools.md
 cbb621f526eabb4b603137cd7a7bf25bd657502444feeb47ea6f5976fb4b9ed5  skills/01-dev/cloud-native-ai/mcp-server-architect/references/safe-client-config-merge.md
 23daf58b14dc2f6ff02894fa4036d9f267ce12cfc591fd9b96844ab0359ed49a  skills/01-dev/cloud-native-ai/mcp-server-architect/references/sources.md
-e6db6b0c00008cdf51693bc846ee4dfb4cb971effa49449397e55b5ad02d48d6  skills/01-dev/cloud-native-ai/mcp-server-architect/references/trigger-evals.md
+39a67a2c601dbf377a436ab73b172f3a3bec41430db8d249b994963920a789f7  skills/01-dev/cloud-native-ai/mcp-server-architect/references/trigger-evals.md
 c91912b2ace71f84bc2302292027e42243b8df811d729eb1ee9ba0e69c0f1e0d  skills/01-dev/cloud-native-ai/mcp-server-architect/SKILL.md
 623a17d931bb827621b8db08b9e30b90b3b52902ecc752c0949272100a5d05da  skills/01-dev/cloud-native-ai/recall/references/pack-synthesis.md
 5a99698f7dcf40d6607b29cbf28c94ed34cb8b097585601770721586147acde7  skills/01-dev/cloud-native-ai/recall/SKILL.md
@@ -993,7 +993,7 @@ b60587e9a9bbe2550e93be9819cf0cd4acf77d90fac769a0c43d82bd8e34e279  skills/01-dev/
 289a9127a3597d7b3fbbe10c40aea4aea3f15cd5361a75be43806a07b96f634f  skills/01-dev/pillars/poteto-help/references/docs/harness/claude-code.md
 64445b9b3f346377d3d84a9674d9b92e70a72330ca8a07e4a0d13f26baf56e3b  skills/01-dev/pillars/poteto-help/references/docs/harness/codex.md
 20e8de04098d7a7921b54f38f3a483be6b59523ac4ddd53f76595c2e0c435853  skills/01-dev/pillars/poteto-help/references/orchestration-and-routing.md
-1da48d8702ee36e72c3f223d3f5217ccfdfc197df3089442f1bc31f178c129bf  skills/01-dev/pillars/poteto-help/references/pack-synthesis.md
+4f6bcc776040e27c3a6dec3cc87e60a0930981852193f14b5d5682a8c4ca4bcc  skills/01-dev/pillars/poteto-help/references/pack-synthesis.md
 463f450c44a60afd001a2f69fdf8a5dea174351f339369b12ec3c41515e564d3  skills/01-dev/pillars/poteto-help/references/prompting.md
 2ae5ce6cfd8724a23a01e95863768aa30f2128564327a5abb688a336f31727ce  skills/01-dev/pillars/poteto-help/references/recipes.md
 8b6a8227bba82a2c2e90c9b0a1295ada6aee15cebed21890d56373a7020782e8  skills/01-dev/pillars/poteto-help/SKILL.md
