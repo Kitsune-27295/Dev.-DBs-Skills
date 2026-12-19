@@ -1020,6 +1020,17 @@ db4c9851d5afa7375838923ab674259177f157a727e4629db587439f5b5e513b  skills/01-dev/
 86be6f59427bdd13f0281e4ff16b3b9b18a786d0a08fffb91a31c58eab15a79b  skills/01-dev/principles/principle-test-behavior-not-implementation/SKILL.md
 be0d0fae9b56645b3df11cad991303cab69a5e19f78f705c3f556a0de493beb2  skills/01-dev/principles/principle-type-system-discipline/references/trigger-evals.md
 aa598a50b6068f30948f635bddf6b575b483971db7d4b7a467b3d7a0a348cc5a  skills/01-dev/principles/principle-type-system-discipline/SKILL.md
+ec8322b0716870506b374649da15c9585c7a363e44eff2922780953a9d765a19  skills/01-dev/reverse-engineering/craft-anything-rebuild-workflow/references/loop-and-stop-conditions.md
+6ca40dab52635be99e9b9c6ae4802b30020180d6d52ca67ddc1cb1ec6f25c414  skills/01-dev/reverse-engineering/craft-anything-rebuild-workflow/references/reading-results-and-traps.md
+c4af1e0495d75aa9aa5e45df1acd47b58cab1cb856c3140c5025abafe1b35092  skills/01-dev/reverse-engineering/craft-anything-rebuild-workflow/references/setup-and-boot.md
+7b7207cebc16b38926180ce7f1e239d6d029fe5c75cf824d86d10c759361ce31  skills/01-dev/reverse-engineering/craft-anything-rebuild-workflow/references/sources.md
+bd5d8fd1395ff8479a6d095162105b562a009e23613e7dad430ae6dbafd5c187  skills/01-dev/reverse-engineering/craft-anything-rebuild-workflow/references/spend-and-limits.md
+639cc594298c006532ea7c279e47ee0821a7db0dc4df299fe7d115f8d1c64687  skills/01-dev/reverse-engineering/craft-anything-rebuild-workflow/references/stacks-and-toolchains.md
+e7a3517f4cedc3a3279682cc9cce59f7190b6fb5fc0a45701cbda90e31b15bf0  skills/01-dev/reverse-engineering/craft-anything-rebuild-workflow/references/state-files-and-brief.md
+c6887f1f0c7c215ef98c31057b1448ba0b9d95764bf4a23b4658ef954d80f1e5  skills/01-dev/reverse-engineering/craft-anything-rebuild-workflow/references/study-and-checks.md
+c0e111abcc1649f9eadc3de048be4e1710e402ee527f81cf66cc36e3f288e6e8  skills/01-dev/reverse-engineering/craft-anything-rebuild-workflow/references/trigger-evals.md
+c8c85bc87af2ee4d120ba64e38c85f320bce8af421251ad1894e41d58054c2dc  skills/01-dev/reverse-engineering/craft-anything-rebuild-workflow/scripts/check_toolchains.py
+9c6bf0fc8964f98fa3497755a65d8e7d2b048ba72b240514aafa74f0fd23795e  skills/01-dev/reverse-engineering/craft-anything-rebuild-workflow/SKILL.md
 947e5d19ed387110973283631f1280a90c0b815fc8e0b68f03037845da6fc871  skills/01-dev/reverse-engineering/craft-anything-setup-and-operation/references/clients-and-setup.md
 bfaca9c7168c852cd33741f3b1304444298021d32d6d35e7cdc8be85a0f27490  skills/01-dev/reverse-engineering/craft-anything-setup-and-operation/references/config-env-and-exit-codes.md
 c4fc0b7dbf7be486d959b52db9fbeeadf8be31af799b23d778e3f48a95073a26  skills/01-dev/reverse-engineering/craft-anything-setup-and-operation/references/mcp-server-and-modes.md
