@@ -430,9 +430,10 @@ bb8d298ea28ad722268eb50fb73d4e7ccc5d6cd896315ea13080475593434827  skills/01-dev/
 86dd2b7671d9b7397a54f41cc6f3856da0418eeba8060042fa9b2774d0c0b0bf  skills/01-dev/engineering-security/dotnet-csharp-patterns/references/sources.md
 17d205bf927b838671ddd2107236ad427419b5a36e7090fab7246fa43a208ddc  skills/01-dev/engineering-security/dotnet-csharp-patterns/references/trigger-evals.md
 87bcec77efc2e63a562757814ae3e0e6e0edd778d1647afeba0b3898c88f1d4b  skills/01-dev/engineering-security/dotnet-csharp-patterns/SKILL.md
-63ec95524e1fc03bea56fdecb29f0f5f93f9d019195a3d113f9b9ff6ab5993cb  skills/01-dev/engineering-security/github-actions-security-and-ci/references/sources.md
+e906f7981d00fd4c805e2cdab9f7a8596f8c6b7a70b162201f1f19d54b1098ef  skills/01-dev/engineering-security/github-actions-security-and-ci/references/sources.md
+83369dad1f75cbb472390a2f3f0c50949db4a0ee8bfa0db1d3b2d2a3a834ebfd  skills/01-dev/engineering-security/github-actions-security-and-ci/references/three-role-signing.md
 86669553689222b2ecbb2e6900e7eb9e71757e07ad7118e49b93b6e6cb257cb3  skills/01-dev/engineering-security/github-actions-security-and-ci/references/trigger-evals.md
-bbd3ee047c659cd51791d3bba9b3a1a046095a8214f29c8b93b6bad6c001318d  skills/01-dev/engineering-security/github-actions-security-and-ci/SKILL.md
+1a9074f37c8e4da80f3289c8283a7b22529162a19a03dde087e15d7e5ea5a305  skills/01-dev/engineering-security/github-actions-security-and-ci/SKILL.md
 a135b756398510da9c007ff16b77f5cc8092f90c1678b91527d855ae2aa3ecda  skills/01-dev/engineering-security/interrogate/references/common-failure-scenarios.md
 295853acee4de637824aadceb371ea6ce6a0209d3b67faa624f3faacf4a59c82  skills/01-dev/engineering-security/interrogate/references/fundamentals-and-security-audit.md
 c892dd455b9dd2147ef6fca05c19cbec61fb20b5ea96ac50356f43122f072afa  skills/01-dev/engineering-security/interrogate/references/fundamentals-audit-method.md

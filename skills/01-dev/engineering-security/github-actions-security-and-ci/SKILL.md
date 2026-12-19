@@ -15,6 +15,8 @@ For every `.github/workflows/*.yml`:
 - **Unprivileged (`pull_request`):** fork PRs receive read-only `GITHUB_TOKEN` and no secrets — running repo tests here is safe, assuming no self-hosted runner exposure on a public repo.
 - **Privileged (`pull_request_target`, `workflow_run`, `issue_comment`):** runs with base-repo write permissions and secrets! **CRITICAL:** never checkout PR head (`github.event.pull_request.head.sha`) and execute untrusted build/install/test scripts in the same privileged workflow. Split untrusted code execution into `pull_request` (uploading an artifact or JSON status) and let `workflow_run` read strictly validated artifacts without executing code from the fork.
 
+For release pipelines that also sign, notarize or publish, split build, sign and verify into separate jobs with separate secrets (see `references/three-role-signing.md`, read when such a pipeline is designed or audited).
+
 ## 2. Eliminate Expression & Env/Output Injection
 
 `${{ ... }}` is expanded as raw text *before* the shell or JS parser runs:
@@ -50,3 +52,4 @@ For every `.github/workflows/*.yml`:
 
 - [references/sources.md](references/sources.md): synthesis notes from `github-actions-hardening` & `github-actions`. Read when auditing provenance or reading limits.
 - [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss eval queries. Read when tuning this skill's description.
+- [references/three-role-signing.md](references/three-role-signing.md): release pipeline split into build without secrets, sign without building, verify without secrets; wiring and mutation tests that prove the split; per-download SHA-256 pins and publish hygiene; review points (unpinned signing client, `http://` timestamp, secrets in command-line arguments, action referenced by branch, sandbox-escaping Flatpak permission). Read when a pipeline builds and also signs, notarizes or publishes artifacts, when a signing key or token must live in CI, or when you must test by mutation that a workflow edit cannot hand the build job a secret.
