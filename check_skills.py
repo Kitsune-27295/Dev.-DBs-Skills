@@ -35,6 +35,7 @@ MAX_PACK_DESCRIPTION = 1000  # pack convention (AGENTS.md); not for vendored fol
 
 DEFAULT_README_LABELS = {
     "skills/01-dev/workspace-ecosystems": "Ecossistemas & Workspace",
+    "skills/01-dev/reverse-engineering": "Engenharia Reversa",
     "skills/02-media-and-video": "Mídia & Vídeo",
     "skills/03-game-dev": "Desenvolvimento de Jogos",
     "skills/04-cad-and-3d": "CAD & Modelagem 3D",
