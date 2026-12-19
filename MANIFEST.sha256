@@ -1021,6 +1021,16 @@ db4c9851d5afa7375838923ab674259177f157a727e4629db587439f5b5e513b  skills/01-dev/
 86be6f59427bdd13f0281e4ff16b3b9b18a786d0a08fffb91a31c58eab15a79b  skills/01-dev/principles/principle-test-behavior-not-implementation/SKILL.md
 be0d0fae9b56645b3df11cad991303cab69a5e19f78f705c3f556a0de493beb2  skills/01-dev/principles/principle-type-system-discipline/references/trigger-evals.md
 aa598a50b6068f30948f635bddf6b575b483971db7d4b7a467b3d7a0a348cc5a  skills/01-dev/principles/principle-type-system-discipline/SKILL.md
+096b53745d4e812b7c0afa9210aa1fc204756b78db4892cf926e8ea573740eef  skills/01-dev/reverse-engineering/clean-room-reimplementation/references/lessons-from-real-failures.md
+e363e63025009fa419d9f524d48e345a8dd513fe73256c0383f958d323199f2f  skills/01-dev/reverse-engineering/clean-room-reimplementation/references/licence-triage-and-modes.md
+5e35da2cb8184bbe651ae9582a9b5e1b616872737abf7cff8e108b436ab53eb8  skills/01-dev/reverse-engineering/clean-room-reimplementation/references/obligations-ledger.md
+439b80b232db9b17ec73bbc7fd277756da544cef8bc5d439b08d15ce0a4e8797  skills/01-dev/reverse-engineering/clean-room-reimplementation/references/oracle-and-comparison.md
+ef614a7c11e78b91bbd370d4ab643ee48be3bf9f02868fe72fcaa06e6e53dd7f  skills/01-dev/reverse-engineering/clean-room-reimplementation/references/setup-and-boot.md
+3bb2669faceff208b528553cedc63a8a02a2d215806890b882ac3626bf7238d3  skills/01-dev/reverse-engineering/clean-room-reimplementation/references/sources.md
+c638d33f15ce3b36e9860030ff3ee6ec6791a50efe374b0cddafdf037f3fbbbb  skills/01-dev/reverse-engineering/clean-room-reimplementation/references/stop-and-refine.md
+c0ed5e4ab8679f8ac0c4ea2731495173bbce09bb00d88e5114b70e4bdddb9ce4  skills/01-dev/reverse-engineering/clean-room-reimplementation/references/trigger-evals.md
+b222aac33b1d3e6d1bae02b77fd5d95fb56ae70a6102ff4220f36d3b00c8911f  skills/01-dev/reverse-engineering/clean-room-reimplementation/scripts/seal_oracle.py
+7a7364e3a5fac3dae09fc5a026fb58eb798b9d0b4ef6dbfb13570c0725a04522  skills/01-dev/reverse-engineering/clean-room-reimplementation/SKILL.md
 ec8322b0716870506b374649da15c9585c7a363e44eff2922780953a9d765a19  skills/01-dev/reverse-engineering/craft-anything-rebuild-workflow/references/loop-and-stop-conditions.md
 6ca40dab52635be99e9b9c6ae4802b30020180d6d52ca67ddc1cb1ec6f25c414  skills/01-dev/reverse-engineering/craft-anything-rebuild-workflow/references/reading-results-and-traps.md
 c4af1e0495d75aa9aa5e45df1acd47b58cab1cb856c3140c5025abafe1b35092  skills/01-dev/reverse-engineering/craft-anything-rebuild-workflow/references/setup-and-boot.md
