@@ -1020,6 +1020,15 @@ db4c9851d5afa7375838923ab674259177f157a727e4629db587439f5b5e513b  skills/01-dev/
 86be6f59427bdd13f0281e4ff16b3b9b18a786d0a08fffb91a31c58eab15a79b  skills/01-dev/principles/principle-test-behavior-not-implementation/SKILL.md
 be0d0fae9b56645b3df11cad991303cab69a5e19f78f705c3f556a0de493beb2  skills/01-dev/principles/principle-type-system-discipline/references/trigger-evals.md
 aa598a50b6068f30948f635bddf6b575b483971db7d4b7a467b3d7a0a348cc5a  skills/01-dev/principles/principle-type-system-discipline/SKILL.md
+947e5d19ed387110973283631f1280a90c0b815fc8e0b68f03037845da6fc871  skills/01-dev/reverse-engineering/craft-anything-setup-and-operation/references/clients-and-setup.md
+bfaca9c7168c852cd33741f3b1304444298021d32d6d35e7cdc8be85a0f27490  skills/01-dev/reverse-engineering/craft-anything-setup-and-operation/references/config-env-and-exit-codes.md
+c4fc0b7dbf7be486d959b52db9fbeeadf8be31af799b23d778e3f48a95073a26  skills/01-dev/reverse-engineering/craft-anything-setup-and-operation/references/mcp-server-and-modes.md
+0a00e5f596d8936810dcb8b6af5e0b10c29655a0d768860e5c00f58703ad3946  skills/01-dev/reverse-engineering/craft-anything-setup-and-operation/references/safety-and-supply-chain.md
+352490f8f52d159d738d9413f58c14c89f4a2fadf4414c25a9545a0ed53dfdcd  skills/01-dev/reverse-engineering/craft-anything-setup-and-operation/references/setup-and-boot.md
+417818180a5c623585d71e200b42546b29364211ee7faa4ba1a468ef182de796  skills/01-dev/reverse-engineering/craft-anything-setup-and-operation/references/sources.md
+1b31e4bceb3729731be367121d36f3dd32c072e0a6950356d2548d2586fceeb4  skills/01-dev/reverse-engineering/craft-anything-setup-and-operation/references/trigger-evals.md
+b9e94c725d230c254f4416ea742e619226707fa33f4d95005fa0c6153b841e57  skills/01-dev/reverse-engineering/craft-anything-setup-and-operation/scripts/check_env.py
+948e25fbd2edaaddb3866b3f1f9d641bba9d4c9d38e0d1bcedb36642d56bca49  skills/01-dev/reverse-engineering/craft-anything-setup-and-operation/SKILL.md
 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594  skills/01-dev/reverse-engineering/craft-anything/LICENSE-APACHE
 777b5f0c65bd9c289cb234e32857b594745d5c76d613034870aa05bd00d32622  skills/01-dev/reverse-engineering/craft-anything/LICENSE-MIT
 67af4e9bd3658d277eb057789bdff0d60fbae8df94995d18e444546f1ae1f529  skills/01-dev/reverse-engineering/craft-anything/SKILL.md
