@@ -1024,6 +1024,17 @@ aa598a50b6068f30948f635bddf6b575b483971db7d4b7a467b3d7a0a348cc5a  skills/01-dev/
 777b5f0c65bd9c289cb234e32857b594745d5c76d613034870aa05bd00d32622  skills/01-dev/reverse-engineering/craft-anything/LICENSE-MIT
 67af4e9bd3658d277eb057789bdff0d60fbae8df94995d18e444546f1ae1f529  skills/01-dev/reverse-engineering/craft-anything/SKILL.md
 a97c33f7687fbd38420b0b800cbb8abca9be4a2d2546efa5730b68b45f710cb5  skills/01-dev/reverse-engineering/craft-anything/UPSTREAM.md
+42e14933413d78e773110446d75b04c3f863620662505f9b5c31774af12ea456  skills/01-dev/reverse-engineering/rea-setup-and-environment/references/clients.md
+7ea7ed8ca4337d2669cf8553aad665db1d17d496578b1c36b46368c7e57918fc  skills/01-dev/reverse-engineering/rea-setup-and-environment/references/doctor-and-recovery.md
+944bcd53f99fa3f0a77925b303f26e500e515954754f7e1b58d0a5126b09851c  skills/01-dev/reverse-engineering/rea-setup-and-environment/references/environment-variables.md
+05486fc953582473fd81127d607df665f4ef11c2599dc4d4601e1846f6921b20  skills/01-dev/reverse-engineering/rea-setup-and-environment/references/install-and-verify.md
+e896bcfd2102df402d0359752dd786215e4c17b1e3ade76fca397b932554f159  skills/01-dev/reverse-engineering/rea-setup-and-environment/references/providers.md
+cb889a8b594cc5cbebf982516c92c8dbbc430ea1ff74b8ce28cf150c8313ea55  skills/01-dev/reverse-engineering/rea-setup-and-environment/references/security-notes.md
+915af19bd86b73d8ac8575c33cd502c58c8b2998e72770ec1181b18faf8eb519  skills/01-dev/reverse-engineering/rea-setup-and-environment/references/sources.md
+fcf07c4308093465aa10e1d69b0d4b07f5a6de38963afd4229bb07a219598406  skills/01-dev/reverse-engineering/rea-setup-and-environment/references/trigger-evals.md
+2dc20baa96d02e2e443f999fea17ad9590b6b3ea2a966dc2c69cc9ed964a0c8b  skills/01-dev/reverse-engineering/rea-setup-and-environment/references/windows-and-wsl.md
+9585520be14cff3ee076a9540722cadba17b49f8d70d003230878ba545997fc0  skills/01-dev/reverse-engineering/rea-setup-and-environment/scripts/check_env.py
+06a1238df09b118ca29efff96a10c0c8eeb6bb609788337ed89659fa9456a3e0  skills/01-dev/reverse-engineering/rea-setup-and-environment/SKILL.md
 798f9e4d18e49b30bf2f12696c8ced73dc4e1413da375a333d01281543a1ea8b  skills/01-dev/reverse-engineering/reverse-engineer-anything/LICENSE
 faa7f9a4030e2398d3f0588acab7c9b32ae3d51c3f8c9c3a0df74b243530f4a7  skills/01-dev/reverse-engineering/reverse-engineer-anything/references/android-applications.md
 2a258ceec166ccabaf18f623c2c926d4cfee9f2024aaea77a17c8bedafb6e330  skills/01-dev/reverse-engineering/reverse-engineer-anything/references/connection-and-recovery.md
