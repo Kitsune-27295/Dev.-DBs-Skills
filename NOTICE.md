@@ -199,6 +199,7 @@ The 60 `pstack` skills keep the upstream `SKILL.md` text (`cursor/plugins` main)
 | morluto/rea `reverse-engineer-anything` (MIT, Copyright (c) 2026 morluto; `main` archive of 2026-12-19, package version 7.1.0, no commit id in the archive) | Vendored unmodified in `01-dev/reverse-engineering/reverse-engineer-anything/` with `LICENSE` and `UPSTREAM.md`. The setup and environment knowledge that skill leaves to the product docs is in the pack-original `rea-setup-and-environment` (2026-12-19) |
 | morluto/rea `rea-analysis-optimization`, `rea-artifact-format`, `rea-bug-fix`, `rea-changelog-update`, `rea-ci-tests-audit` | Not adopted: maintainer skills for developing the REA product itself; product-specific procedures belong in the product's own repository (2026-12-19) |
 | morluto/rea `rea.tools` site (i18n, SEO, Cloudflare Worker) | Not adopted: product website maintenance, no task of this pack fails without it (2026-12-19) |
+| storytold/craft-anything `crates/setup/src/skill.md`, the skill the product installs (MIT OR Apache-2.0; texts in `LICENSE-MIT` and `LICENSE-APACHE`; `main` archive of 2026-12-19, no commit id) | Vendored unmodified as `01-dev/reverse-engineering/craft-anything/` (the file renamed to `SKILL.md`, bytes identical) with both licence texts and `UPSTREAM.md`. Not included: the rest of the repository, the upstream `NOTICE` file and per-asset licences, and the ArtCraft brand and raven icon, which are not open source (2026-12-19) |
 
 ## 16. Upstream Reference Mirrors & Unlicensed Local Backup
 
