@@ -30,7 +30,7 @@ LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
 BACKTICK = re.compile(r"`([a-z0-9-]+)`")
 FRONTMATTER_CLOSE = re.compile(r"\r?\n---(?=\r?\n|$)")
 MAX_DESCRIPTION = 1024
-MAX_BODY_LINES = 500  # recommended limit; enforced for this pack's own skills only
+MAX_BODY_LINES = 500  # recommended limit; enforced for this pack's own skills only (not for vendored folders with an UPSTREAM.md)
 MAX_PACK_DESCRIPTION = 1000  # pack convention (AGENTS.md); not for vendored folders, whose upstream text stays unmodified
 
 DEFAULT_README_LABELS = {
@@ -399,7 +399,11 @@ def check(root: pathlib.Path) -> tuple[list[str], int]:
                     "silently (quote the value)"
                 )
         body_lines = len(text.splitlines())
-        if root.resolve() == (PACK_DIR / "skills").resolve() and body_lines > MAX_BODY_LINES:
+        if (
+            root.resolve() == (PACK_DIR / "skills").resolve()
+            and not (folder / "UPSTREAM.md").exists()
+            and body_lines > MAX_BODY_LINES
+        ):
             problems.append(f"{where}: {body_lines} lines (limit {MAX_BODY_LINES}); move detail to references/")
         folder_resolved = folder.resolve()
         for md in sorted(folder.rglob("*.md")):

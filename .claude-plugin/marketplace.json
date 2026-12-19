@@ -24,6 +24,7 @@
         "./skills/01-dev/workflow-mattpocock",
         "./skills/01-dev/engineering-security",
         "./skills/01-dev/workspace-ecosystems",
+        "./skills/01-dev/reverse-engineering",
         "./skills/02-media-and-video",
         "./skills/03-game-dev",
         "./skills/04-cad-and-3d",
@@ -46,7 +47,8 @@
         "./skills/01-dev/web-quality",
         "./skills/01-dev/workflow-mattpocock",
         "./skills/01-dev/engineering-security",
-        "./skills/01-dev/workspace-ecosystems"
+        "./skills/01-dev/workspace-ecosystems",
+        "./skills/01-dev/reverse-engineering"
       ]
     },
     {
@@ -153,6 +155,13 @@
       "source": "./",
       "strict": false,
       "skills": ["./skills/01-dev/workspace-ecosystems"]
+    },
+    {
+      "name": "dev-dbs-reverse-engineering",
+      "description": "Reverse engineering from shipped artifacts and runtime evidence: the REA tool skills, the Craft Anything skills, and clean-room reimplementation.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/01-dev/reverse-engineering"]
     }
   ]
 }
