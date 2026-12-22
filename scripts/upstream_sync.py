@@ -96,6 +96,15 @@ DEFAULT_SOURCES: tuple[SourceSpec, ...] = (
         license_rel=None,
         private_mirror_slug="Kitsune-27295/evaluating-ai-systems-mirror",
     ),
+    SourceSpec(
+        source_id="google-antigravity-cli",
+        url="https://github.com/google-antigravity/antigravity-cli.git",
+        ref="main",
+        distribution="local-only-no-license",
+        dest_rel=".upstream-local/antigravity-cli",
+        paths=(".",),
+        license_rel=None,
+    ),
 )
 
 

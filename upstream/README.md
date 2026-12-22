@@ -12,6 +12,10 @@ Read-only mirror of the open-source MIT upstream skill repositories referenced i
 - **`.upstream-local/` (git-ignored, never committed publicly):** local offline backup of `MarinaWyss/evaluating-ai-systems`, because that repository carries **no `LICENSE` file** (`all rights reserved`) and cannot be redistributed in this public MIT repository. A private cloud backup is also maintained at `Kitsune-27295/evaluating-ai-systems-mirror` (`private: true`), while clean-room theoretical notes live in [`skills/01-dev/cloud-native-ai/ai-evals/references/`](../skills/01-dev/cloud-native-ai/ai-evals/references/).
 - This folder is isolated from [`skills/`](../skills/), [`MANIFEST.sha256`](../MANIFEST.sha256), [`FOUNDATION.sha256`](../FOUNDATION.sha256), [`package.json`](../package.json) `files`, and the MCP server.
 
+## Referenced, not mirrored (no licence)
+
+- [`google-antigravity/antigravity-cli`](https://github.com/google-antigravity/antigravity-cli) (read at `d39486385bb56a253078beda56e7f311a568a9a8`, 2026-12-22): the Antigravity CLI. The repository has no `LICENSE` file, so none of its content is redistributed here. `sync --include-local` keeps a copy in the git-ignored `.upstream-local/antigravity-cli/`.
+
 ## Commands (run)
 
 ```bash
