@@ -78,6 +78,15 @@ DEFAULT_SOURCES: tuple[SourceSpec, ...] = (
         license_rel="LICENSE",
     ),
     SourceSpec(
+        source_id="affaan-m-ecc",
+        url="https://github.com/affaan-m/ECC.git",
+        ref="v2.2.3",
+        distribution="public-mit",
+        dest_rel="upstream/ecc",
+        paths=("LICENSE", "README.md", "skills"),
+        license_rel="LICENSE",
+    ),
+    SourceSpec(
         source_id="marina-wyss-evaluating-ai-systems",
         url="https://github.com/MarinaWyss/evaluating-ai-systems.git",
         ref="main",
