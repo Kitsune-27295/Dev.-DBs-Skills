@@ -212,7 +212,7 @@ The 60 `pstack` skills keep the upstream `SKILL.md` text (`cursor/plugins` main)
 
 ## 16. Upstream Reference Mirrors & Unlicensed Local Backup
 
-- Verified MIT skill trees from `cursor/plugins` (`pstack/skills`, 60 skills), `DietrichGebert/ponytail` (7 skills), and `mattpocock/skills` (39 skills in current pinned mirror) are mirrored with their `LICENSE` files and pinned commit SHAs under `upstream/` (`upstream/upstream.lock.json`), kept isolated from `skills/` and validated by `scripts/upstream_sync.py` (`--check-lock`, `verify-foundation`, `--selftest`).
+- Verified MIT skill trees from `cursor/plugins` (`pstack/skills`, 60 skills), `DietrichGebert/ponytail` (7 skills), `mattpocock/skills` (39 skills in current pinned mirror) and `affaan-m/ECC` (`skills/`, pinned to tag `v2.2.3`; reference mirror only, no skill adopted into `skills/`) are mirrored with their `LICENSE` files and pinned commit SHAs under `upstream/` (`upstream/upstream.lock.json`), kept isolated from `skills/` and validated by `scripts/upstream_sync.py` (`--check-lock`, `verify-foundation`, `--selftest`).
 - `MarinaWyss/evaluating-ai-systems` still carries no `LICENSE` file (`null`), so its files are **excluded** from the public repository and backed up locally inside git-ignored `.upstream-local/` (`python scripts/upstream_sync.py sync --include-local`) and privately at `Kitsune-27295/evaluating-ai-systems-mirror` (`private: true`); clean-room theoretical syntheses live in `skills/01-dev/cloud-native-ai/ai-evals/references/`.
 
 ## 17. Scoped Reorganization (`01-dev` + `NN-*`), Sub-MCP Fleet & 57-Skill Consolidation

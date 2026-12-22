@@ -1,6 +1,16 @@
 {
   "schema_version": 1,
   "sources": {
+    "affaan-m-ecc": {
+      "url": "https://github.com/affaan-m/ECC.git",
+      "ref": "v2.2.3",
+      "distribution": "public-mit",
+      "commit": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+      "committed_at": "2026-10-01T17:50:41-05:00",
+      "dest": "upstream/ecc",
+      "file_count": 587,
+      "tree_sha256": "80be850eadc67e5bc981172fd453b92959b24f42be56f83d7f1466807375fb78"
+    },
     "cursor-pstack": {
       "url": "https://github.com/cursor/plugins.git",
       "ref": "main",
