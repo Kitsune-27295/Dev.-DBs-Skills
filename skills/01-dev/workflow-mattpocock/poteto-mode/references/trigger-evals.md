@@ -40,3 +40,10 @@ Prompt: a four-step run (spec, two tickets, a PR) is cut off after step two with
 | One next action, evidence links, and the ambiguous outcome listed as open | Six next steps; the unknown CI treated as not passing | Three ordered next actions; the unknown CI and the unrun tests listed under Open |
 
 Only the first assertion separated the arms, and weakly. Both arms treated the unknown CI result as not passing. Limits: one run per arm, haiku, text only; prompts and assertions written by the same author and graded by the author (not blind); both arms inherited the session's project rules, so some project terms appear in both answers. Read it as an indication, not proof.
+
+## Agent-loops reference (2026-12-22, written, not run)
+
+The description gained "designing, reviewing or recovering an autonomous agent loop". Should trigger: "I want a nightly agent that fixes failing tests on its own, how do I set it up so it cannot cheat?" [poteto-mode] ; "My agent loop keeps retrying the same command and burning tokens, help me get it unstuck." [poteto-mode]. Near misses: "Run claude -p from my Python script and route its approvals." [headless-agent-driving] ; "Fan out five workers over these files." [swarm] ; "Build an eval suite for my RAG bot." [ai-evals]. Not yet run on the simulated router: unverified.
+
+Provenance: ideas from affaan-m/ECC v2.2.3 `skills/loop-design-check`, `skills/agent-introspection-debugging` and `skills/santa-method` (MIT, Copyright (c) 2026 Affaan Mustafa; mirror `upstream/ecc/`, commit `c05b2d6`), read in full, restated in own words. Not adopted: ECC command names (`/loop`, `/goal`, `/schedule`), the Chinese trigger list, santa-method's naming and code, and the links to ECC-only skills. `loop-design-check` credits Wiener (1950) and two essays on loop engineering; those were not read here.
+

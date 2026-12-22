@@ -37,6 +37,10 @@ Clarify with `sharpen`, write the spec with the domain vocabulary of `principle-
 
 When running `playbooks/refactoring.md` and selecting minimal behavior-preserving treatments per code smell (plus the stop-before-redesign escalation gate to `architect`), read [smell-to-refactoring-catalog.md](smell-to-refactoring-catalog.md).
 
+## Agent loops: design, review and recovery (ECC v2.2.3 `loop-design-check`, `agent-introspection-debugging`, `santa-method`; MIT, own words)
+
+Before handing a repeating task to a loop, when a loop spins or games its check, or when an autonomous run stalls, read [`agent-loops-design-and-recovery.md`](agent-loops-design-and-recovery.md): the four-condition gate, a decidable goal with a must-not boundary, servo vs regulator, plan/build/judge with an independent judge (two fresh reviewers when no deterministic check exists), damping, five failure modes, and contained recovery of a failing run. The Autonomous run and Hillclimb playbooks keep the drive-to-predicate steps. Provenance: `NOTICE.md` section 20.
+
 ## Additional Guides
 - [`playbooks/authoring-a-skill.md`](../playbooks/authoring-a-skill.md)
 - [`playbooks/autonomous-run.md`](../playbooks/autonomous-run.md)
@@ -64,3 +68,4 @@ When running `playbooks/refactoring.md` and selecting minimal behavior-preservin
 - [`spec-to-ticket-flow.md`](spec-to-ticket-flow.md)
 - [`smell-to-refactoring-catalog.md`](smell-to-refactoring-catalog.md)
 - [`worker.md`](../worker.md)
+- [`agent-loops-design-and-recovery.md`](agent-loops-design-and-recovery.md)
