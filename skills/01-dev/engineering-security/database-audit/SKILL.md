@@ -71,3 +71,4 @@ Default to a relational database, **Postgres**, for anything with money, users, 
 - [`references/rls-policy-performance.md`](references/rls-policy-performance.md). Read when a policy-protected table is slow, a policy calls a function or sub-select, or a security-definer helper is proposed.
 - [`references/index-types-jsonb-and-text-search.md`](references/index-types-jsonb-and-text-search.md). Read when a query filters `jsonb`, arrays, text search, `LIKE '%x%'` or a huge append-only time column and a B-tree does not help.
 - [`references/data-access-patterns.md`](references/data-access-patterns.md). Read when a transaction wraps an external call, timeouts are missing, writes loop per row, or workers claim queue rows.
+- [`references/expand-contract-migrations.md`](references/expand-contract-migrations.md). Read when a migration must ship with zero downtime: lock facts, the three deploy phases, per-change sequences, batched backfill.

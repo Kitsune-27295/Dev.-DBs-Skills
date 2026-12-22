@@ -37,3 +37,4 @@ Read [`codebase-and-api-docs.md`](codebase-and-api-docs.md) when mapping an enti
 ## Decision records and living docs (ECC v2.2.3 `architecture-decision-records`, `living-docs-governance`; MIT, own words)
 
 Read [`adr-and-living-docs.md`](adr-and-living-docs.md) when recording or looking up an architecture decision (ADR format, numbering, approval before writing, statuses and supersession, the index), when a design reverses a recorded decision, or when a long-lived repo's docs drift: four roles (constitution, map, status with a delete zone, history), one owner per fact, docs treated as evidence. Provenance: `NOTICE.md` section 20.
+- [`scholarly-work-review-rubric.md`](scholarly-work-review-rubric.md): a nine-dimension rubric and report shape for reviewing a paper, proposal, thesis chapter or literature review (the citation check itself stays in `citation-integrity-gate.md`).

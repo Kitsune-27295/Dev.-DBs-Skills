@@ -38,3 +38,4 @@ Report the two axes under separate headings without merging or reranking them: c
 - [`fundamentals-trigger-evals.md`](fundamentals-trigger-evals.md): trigger evals for fundamentals/security audits.
 - [`project-foundations-checklist.md`](project-foundations-checklist.md): baseline launch readiness checklist.
 - [`security-audit-eval-notes.md`](security-audit-eval-notes.md): notes on security audit evaluation scope.
+- [click-path-audit.md](click-path-audit.md): a read-only trace of every touchpoint in a bounded UI area (state-action side-effect map, six cancel-out patterns), for when each function works but the screen ends in the wrong state.

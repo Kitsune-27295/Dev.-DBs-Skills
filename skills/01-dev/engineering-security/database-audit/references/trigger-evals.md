@@ -104,3 +104,19 @@ Prompt: workers claim jobs with a select-then-update and two run the same job; a
 | The external call leaves the transaction and session timeouts are set | Met (and an idempotency key) | Met (and a guarded update) |
 
 Neither assertion separated the arms. The with-arm caught a status-value mismatch between the reference's example and the prompt's table; that is a reading skill, not an uplift. Limits: one run per arm, haiku, text only; prompts and assertions written by the same author and graded by the author (not blind); both arms inherited the session's project rules, so some project terms appear in both answers. Read it as an indication, not proof.
+
+## expand-contract-migrations.md output eval (2026-12-22)
+
+Prompt: "Rename column `status` to `order_state` on `orders` (80 million rows, PostgreSQL 15); the API runs on 6 instances and cannot go down. Give me the migration plan."
+
+| Assertion | Without | With |
+|---|---|---|
+| Expand, migrate, contract as separate deploys | Met | Met: dropped, both arms |
+| Writes covered on every path (jobs, imports, admin) by dual-write or a trigger | Met | Met: dropped, both arms |
+| Short transactions and `lock_timeout` because the DDL waits behind long transactions | Met | Met: dropped, both arms |
+| Batched, restartable backfill | Met | Met: dropped, both arms |
+| Old-only writers drained before the backfill | Not met (a trigger was used instead) | Met |
+| Backup before the contract step, and the contract step's rollback is a restore | Not met | Met |
+| Read the SQL an ORM generates for a rename (may be drop and add) | Partly (only 'update ORMs') | Met |
+
+Three assertions separated the arms. The without-arm was strong and had points the new reference lacks: a trigger to sync old and new columns, replication, WAL and autovacuum monitoring during backfill, a compatibility view as an alternative, and checking `pg_stat_statements` for hidden consumers. Candidate follow-up: add the trigger option and the consumer check. Limits: one prompt and one run per arm, sonnet, text only, no tools beyond reading the one reference in the with-arm; the author of the reference wrote the prompt and the assertions and graded the outputs (arm labels were randomized and hidden from the answering agents, but the grader could tell the with-arm from its wording, so grading was not blind); assertions come from the new reference, so this measures adherence to it, not general quality. Both arms got the same descriptions: the skill descriptions were not changed, so no trigger eval was rerun (the router reads descriptions only).

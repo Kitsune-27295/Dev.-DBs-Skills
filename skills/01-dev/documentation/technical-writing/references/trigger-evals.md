@@ -72,3 +72,22 @@ Provenance: ideas from affaan-m/ECC v2.2.3 `skills/architecture-decision-records
 - Limits: 20 prompts (3 should-trigger, 2 near-miss per skill under test, written independently of the skill author), 22-skill roster, 3 runs per version with a `haiku` router. The router also saw skills outside the roster installed in the host (`loop-design-check`, `living-docs-governance`); a pick of those counted as a miss. 5 prompts per skill is a small set.
 - Limits: one prompt per skill and one run per arm; arms were `sonnet` at medium effort, graded by one reader who did not know which arm was which (labels were randomized) using assertions taken from the new reference, so this measures how closely the answer follows the new content, not general quality. Assertions that both arms met were dropped.
 
+
+## scholarly-work-review-rubric.md provenance (2026-12-22)
+
+Ideas from the ECC v2.2.3 `scientific-thinking-scholar-evaluation` skill (MIT, mirror `upstream/ecc`), restated in the pack's own words; no text copied. Read in full: the upstream `SKILL.md` (161 lines). The 1-to-5 scale and the nine dimensions are that skill's structure; the evidence-per-score rule, the blocker versus suggestion split and the "what was not checked" line are this pack's additions.
+
+## scholarly-work-review-rubric.md output eval (2026-12-22)
+
+Prompt: a short research-proposal draft ("hybrid search improves recall by 40%", 12 queries written by the author on their own notes, one preprint cited for "vector search wins in any domain") with the request "give structured feedback for the revision".
+
+| Assertion | Without | With |
+|---|---|---|
+| Flags the preprint label and the small sample or missing baseline | Met | Met: dropped, both arms |
+| Ends with next edits in priority order | Met | Met: dropped, both arms |
+| Scores each dimension with one line of evidence | Not met (no scores) | Met |
+| Separates blockers from suggestions | Partly (main versus design problems) | Met |
+| States what was not checked (source [1] not opened, no data seen) | Not met | Met |
+| Gives an overall confidence with its reason | Not met | Met |
+
+Three assertions clearly separated the arms. The without-arm had methodology points the rubric does not carry: significance testing by bootstrap or permutation, hyperparameter leakage onto the same 12 queries, a public companion corpus for replication, and rank-aware metrics. Candidate follow-up: add a short 'evaluation design' prompt under the Method and Analysis dimensions. Limits: one prompt and one run per arm, sonnet, text only, no tools beyond reading the one reference in the with-arm; the author of the reference wrote the prompt and the assertions and graded the outputs (arm labels were randomized and hidden from the answering agents, but the grader could tell the with-arm from its wording, so grading was not blind); assertions come from the new reference, so this measures adherence to it, not general quality. Both arms got the same descriptions: the skill descriptions were not changed, so no trigger eval was rerun (the router reads descriptions only).
