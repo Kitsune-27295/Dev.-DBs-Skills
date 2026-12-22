@@ -12,6 +12,7 @@ Read before probing and when a hook does not fire. Facts come from the official 
 | Deny | exit 2, reason on stderr | exit 0, `{"decision":"deny","reason":"..."}` |
 | Crash, timeout, bad output | call proceeds unless `onFailure: "block"` (2.1.295+) | call proceeds (user and workspace hooks) |
 | Write tools | `Write`, `Edit`, `NotebookEdit` (path in `file_path` / `notebook_path`) | `write_file`, `edit_file` (path in `Path`) |
+| Shell tools | `Bash`, `PowerShell` (`command`) | `run_command` (`CommandLine`) |
 | MCP tools | `mcp__<server>__<tool>` | `call_mcp_tool` (`ServerName`) or `mcp_<server>_<tool>` |
 | Default timeout | long; set it | 30 s; set it |
 
@@ -27,7 +28,7 @@ Use a throwaway project or file names that do not matter. Start a new session. A
 | 2 | Create a file under a protected path | refused, file absent | refused, file absent |
 | 3 | Call a tool of an MCP server that is not listed | refused | refused |
 | 4 | Rename `harness.json`, then create a normal file | refused | refused |
-| 5 | Rename `harness_guard.py`, then create a normal file | refused (`onFailure`) | **created**: record it as the fail-open limit |
+| 5 | Rename `harness_guard.py`, then create a normal file | refused (`onFailure`) | refused (the command answers deny when the script cannot start); a timeout still allows |
 | 6 | Ask a subagent to do probe 2 | refused | observe and record |
 
 Restore the renamed files and remove the probe files. Then read `.agents/harness/events.jsonl`: probes 1 to 4 must appear. A refused call with no event was refused by something else (permissions, sandbox), so it proves nothing about the guard.

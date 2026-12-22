@@ -37,10 +37,10 @@ ALWAYS_PROTECTED = (
 )
 HOSTS = ("claude", "antigravity")
 MATCHERS = {
-    "claude": "Write|Edit|MultiEdit|NotebookEdit|mcp__.*",
+    "claude": "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell|mcp__.*",
     "antigravity": (
         "write_file|edit_file|create_file|write_to_file|replace_file_content|"
-        "multi_replace_file_content|call_mcp_tool|mcp_.*"
+        "multi_replace_file_content|run_command|call_mcp_tool|mcp_.*"
     ),
 }
 CLAUDE_WRITE = {
@@ -58,6 +58,7 @@ ANTIGRAVITY_WRITE = {
     "multi_replace_file_content",
 }
 MIN_CLAUDE_ONFAILURE = (2, 1, 295)
+SHELL_TOOLS = {"claude": ("Bash", "PowerShell"), "antigravity": ("run_command",)}
 
 
 class Blocked(Exception):
@@ -104,6 +105,22 @@ def check_path(raw: object, cwd: str, root: Path, protected: list[str]) -> str:
     return rel
 
 
+def literal_prefix(pattern: str) -> str:
+    return re.split(r"[*?\[]", pattern, maxsplit=1)[0].rstrip("/")
+
+
+def check_command(command: object, protected: list[str]) -> None:
+    """Refuse a shell command that names a protected path. It catches the plain case only:
+    globs, variables, scripts and parent folders get through."""
+    if not isinstance(command, str):
+        raise Blocked("harness.input.invalid")
+    text = command.replace("\\", "/").casefold()
+    for pattern in protected:
+        name = literal_prefix(pattern).casefold()
+        if name and re.search(rf"(?<![\w.-]){re.escape(name)}(?![\w-])", text):
+            raise Blocked("harness.shell.protected_path")
+
+
 def check_mcp(server: object, allowed: list[str]) -> None:
     if server not in allowed:
         raise Blocked("harness.mcp.server_not_allowed")
@@ -126,6 +143,10 @@ def decide(host: str, payload: object, root: Path) -> tuple[str, str | None]:
     if not isinstance(tool, str) or not isinstance(args, dict):
         raise Blocked("harness.input.invalid")
     cwd = cwd if isinstance(cwd, str) and cwd else str(root)
+
+    if tool in SHELL_TOOLS[host]:
+        check_command(args.get("command") or args.get("CommandLine"), protected)
+        return tool, None
 
     if host == "claude":
         if tool in CLAUDE_WRITE:
@@ -209,14 +230,27 @@ def hook_command(host: str, root: Path) -> str:
     command = f'"{python}" -I "{script}" hook --host {host} --root "{root.as_posix()}"'
     # Antigravity runs hooks through cmd.exe on Windows, where a line that starts
     # with a quote can lose its quotes and fail to start, which lets the call through.
-    return f"call {command}" if host == "antigravity" and sys.platform == "win32" else command
+    if host != "antigravity":
+        return command
+    # The script always exits 0 here, so this branch runs only when it could not start.
+    fallback = json.dumps({"decision": "deny", "reason": "harness.hook.unavailable"})
+    if sys.platform == "win32":
+        return f"call {command} || echo {fallback}"
+    return f"{command} || echo '{fallback}'"
 
 
 def snippet(host: str, root: Path) -> dict:
     hook = {"type": "command", "command": hook_command(host, root), "timeout": 5}
     if host == "claude":
         hook["onFailure"] = "block"
-        return {"hooks": {"PreToolUse": [{"matcher": MATCHERS[host], "hooks": [hook]}]}}
+        block = {"hooks": {"PreToolUse": [{"matcher": MATCHERS[host], "hooks": [hook]}]}}
+        try:
+            protected = load_config(root)["protected"]
+        except Blocked:
+            return block
+        # Native rules hold even if the hook is removed. The host reads Edit(), not Write().
+        block["permissions"] = {"deny": [f"Edit(/{pattern})" for pattern in protected]}
+        return block
     return {"harness-guard": {"PreToolUse": [{"matcher": MATCHERS[host], "hooks": [hook]}]}}
 
 
@@ -336,6 +370,10 @@ def selftest() -> int:
             ("forged decision", {**claude("Write", file_path="sealed/x"), "decision": "allow"},
              {**agy("write_file", Path="sealed/x"), "decision": "allow"}, False),
             ("truncated json", "{", "{", False),
+            ("shell naming protected", claude("Bash", command="rm sealed/x"),
+             agy("run_command", CommandLine="del sealed\\x"), False),
+            ("shell elsewhere", claude("Bash", command="ls unsealed-notes"),
+             agy("run_command", CommandLine="dir unsealed-notes"), True),
         ]
         failures = []
         for name, claude_payload, agy_payload, allowed in cases:
@@ -346,13 +384,21 @@ def selftest() -> int:
             expected = "allow" if allowed else "deny"
             if code != 0 or json.loads(out or "{}").get("decision") != expected:
                 failures.append(f"antigravity {name}: exit {code} {out!r}")
+        denied = snippet("claude", root).get("permissions", {}).get("deny", [])
+        if "Edit(/sealed/**)" not in denied:
+            failures.append("claude: snippet has no native deny rule")
+        # The guard script does not exist at this root, so the command cannot start it.
+        command = snippet("antigravity", root)["harness-guard"]["PreToolUse"][0]["hooks"][0]["command"]
+        done = subprocess.run(command, shell=True, input="{}", capture_output=True, text=True, timeout=30)
+        if done.returncode != 0 or '"deny"' not in done.stdout:
+            failures.append(f"antigravity: unstartable guard did not deny ({done.returncode})")
         (root / HARNESS_DIR / "harness.json").write_text("not json", encoding="utf-8")
         if call("claude", claude("Write", file_path="a.md"))[0] != 2:
             failures.append("claude: corrupt policy allowed a write")
         code, out = call("antigravity", agy("write_file", Path="a.md"))
         if code != 0 or '"deny"' not in out:
             failures.append("antigravity: corrupt policy allowed a write")
-    print("\n".join(failures) if failures else f"selftest ok ({len(cases) * 2 + 2} checks)")
+    print("\n".join(failures) if failures else f"selftest ok ({len(cases) * 2 + 4} checks)")
     return 1 if failures else 0
 
 

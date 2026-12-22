@@ -14,7 +14,7 @@ Role: executor and verifier. Spawns no agents. It changes host configuration, so
 1. **Plan before writing.** Show every file to be created or merged. Merge into existing JSON and keep other keys; if a file does not parse, stop and report it.
 2. **Antigravity fails open.** A workspace hook that exits non-zero, times out, is missing or prints bad JSON lets the call through. A deny there is exit 0 plus `{"decision":"deny"}`. Never port an exit-2 hook unchanged.
 3. **Claude Code fails open too unless `"onFailure": "block"`** (2.1.295 or later).
-4. **Never call it a sandbox.** Shell writes are not covered. Say what is detective only.
+4. **Never call it a sandbox.** A shell command is refused only when it names a protected path; globs, variables, scripts and parent folders get through. Say so.
 5. **No installers from the internet, no skip-permissions flags, no third-party write tools** added to make setup easier.
 6. **Reuse the project's own guard** if it has one (for example a package that already decides writes). Add only the missing host adapter and probes; do not run two guards.
 
@@ -41,7 +41,7 @@ Done when: the user approved the file list and this file:
 ## 3. Apply
 
 1. Copy `scripts/harness_guard.py` to `.agents/harness/` and write `.agents/harness/harness.json`.
-2. Print each host's block and merge it: `python .agents/harness/harness_guard.py snippet --host claude --root <project>` into `.claude/settings.local.json`; `--host antigravity` into `.agents/hooks.json`. The command holds absolute paths, so keep both out of version control or regenerate per machine.
+2. Print each host's block and merge it: `python .agents/harness/harness_guard.py snippet --host claude --root <project>` into `.claude/settings.local.json`; `--host antigravity` into `.agents/hooks.json`. The Claude block also carries native `permissions.deny` rules: merge them with the existing list. The command holds absolute paths, so keep both out of version control or regenerate per machine.
 3. Add `.agents/harness/events.jsonl` to `.gitignore`.
 4. Instructions: facts in `AGENTS.md`, `CLAUDE.md` imports it. Wording and budgets belong to `agent-rules-authoring`.
 
@@ -63,7 +63,7 @@ Read [references/model-gates.md](references/model-gates.md): prompt files with i
 Hosts: <name version> — verified | partially | unverified
 Applied: <files>
 Probes: <probe: observed effect>
-Not covered: shell writes, <others>
+Not covered: indirect shell writes, <others>
 Undo: remove the entries that run harness_guard.py, then delete .agents/harness/
 ```
 
@@ -82,7 +82,7 @@ Undo: remove the entries that run harness_guard.py, then delete .agents/harness/
 - [ ] Deny observed in every host claimed as protected?
 - [ ] Broken-guard behaviour observed and reported per host?
 - [ ] Other keys in host config preserved?
-- [ ] Shell and unverified items listed in the report?
+- [ ] Indirect shell writes and unverified items listed in the report?
 
 ## Deep references
 

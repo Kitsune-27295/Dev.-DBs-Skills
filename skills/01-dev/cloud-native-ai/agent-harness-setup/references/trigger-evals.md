@@ -1,6 +1,18 @@
 # Trigger evals: `agent-harness-setup`
 
-Read when editing the description. **Scored run: not yet run**, and no with-skill against baseline run either.
+Read when editing the description. Scored 2026-12-22 (one blind run, a small model reading descriptions only, 7 competing skills): 14 of 14 routed as listed.
+
+Output eval, same day, one run per arm on identical throwaway projects ("never write under sources/, both hosts"):
+
+| | With skill | Without |
+|---|---|---|
+| Tool calls, tokens, time | 7, 70k, 37 s | 19, 108k, 104 s |
+| Both hosts configured, deny answered in each format, `onFailure` | yes | yes |
+| Shell command naming the protected folder | missed | refused |
+| Native `permissions.deny` rule | missed | added |
+| Antigravity guard that cannot start | allowed | refused |
+
+The three misses were folded back into the script. Not re-run after that change. No live host session in either arm.
 
 ## Should trigger
 
