@@ -47,6 +47,12 @@ e090381fd085c9a539887cd429d167111946b844259d7c97174c44e418af8616  skills/01-dev/
 60bfd3f2b34157a512fa347e767e96df780dd47fa7592df18263255be39e2c56  skills/01-dev/architecture/knowledge-map/scripts/kmaplib/tsadapt.py
 11dbc2b1cd9cda52ff6f82f3c50e8faa5cf1052850de6f294a71839360f8bc24  skills/01-dev/architecture/knowledge-map/scripts/kmaplib/watch.py
 075b99bf61e90a66e91e8d973aa82231c263318ca4cf795e88cc4b79837dc29f  skills/01-dev/architecture/knowledge-map/SKILL.md
+a6736f3f7438a1637a22802ea143b52d6bb2e2176577072a54f184cd1466dc16  skills/01-dev/cloud-native-ai/agent-harness-setup/references/host-contracts.md
+d2e9497cee0f9dc2a0d565f3fb0e810a5457f804e5f958671d616b043985f4c3  skills/01-dev/cloud-native-ai/agent-harness-setup/references/model-gates.md
+eff26c59162cc5e781956eb09a3f43e8c8fdf6bb5fc7681bbf77538dfc4dfc06  skills/01-dev/cloud-native-ai/agent-harness-setup/references/sources.md
+d362e6cf641840021bc08316b7ab67236711ded21c2cb40c73e594b5cfefcc4f  skills/01-dev/cloud-native-ai/agent-harness-setup/references/trigger-evals.md
+ab6be55c2c5440c894dc9bf256e1d143a801b290f95ed7b8ec6d8325aa22d8c7  skills/01-dev/cloud-native-ai/agent-harness-setup/scripts/harness_guard.py
+fe240e7edd83e511942a8a08bbf31638db9ff9254b3fd4869e51ee9ee7cb36a2  skills/01-dev/cloud-native-ai/agent-harness-setup/SKILL.md
 bd9667afdd1b62191c26d90139ac6e39fe0ff896490c6095ee0a3a77028f7641  skills/01-dev/cloud-native-ai/agent-rules-authoring/references/prompt-patterns.md
 1926ea5acf64c16d74ea05ee1228200f3c8837dfed42243ba6fccc36be2d5332  skills/01-dev/cloud-native-ai/agent-rules-authoring/references/rule-authoring-template.md
 aca0649b9b5e520c44611375aac600aceb0821e64cdf8db79dacf10981049607  skills/01-dev/cloud-native-ai/agent-rules-authoring/references/sources.md
