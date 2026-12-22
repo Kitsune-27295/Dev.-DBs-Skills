@@ -58,7 +58,7 @@ a45f93c0ab2fab485a190e2bdae07c5bae63888c93d2df7c5d5c293e2e841f39  skills/01-dev/
 16798d595f3b09f4ae117705e0b8fe5ea632617961a528534960638608665bae  skills/01-dev/cloud-native-ai/ai-evals/references/judges-and-calibration.md
 61e354d253055b09818f5180b8a78ef9a64605c038a688429c3521e87633a02d  skills/01-dev/cloud-native-ai/ai-evals/references/production-ci-and-improvement.md
 008331bbd034592ec36ec5cdd07a329d383b68eb0ced1d564fe1f7cad28b73bc  skills/01-dev/cloud-native-ai/ai-evals/references/sources.md
-5be01ac436a3c1f2c10bb7b47d4d9249a258bc147f1863df6de098f37280e0b0  skills/01-dev/cloud-native-ai/ai-evals/references/trigger-evals.md
+20d32c72a0c220b320698e54d5bcee510b82ceca99eafe502cc3895fb1846c72  skills/01-dev/cloud-native-ai/ai-evals/references/trigger-evals.md
 069ddd8c754e5ab4f2957e088720e9c47487af0b16410621f704c2b62d4dfcb7  skills/01-dev/cloud-native-ai/ai-evals/scripts/eval_stats.py
 76b19cb50ae38c77d4f8321e99e143b6a476217db267358b64e177b61d3f86c7  skills/01-dev/cloud-native-ai/ai-evals/SKILL.md
 8d5a450f8bcc13482c8a89700d1a087f60125e9ee305efcfaee173acf2e23c8d  skills/01-dev/cloud-native-ai/arena/references/pack-synthesis.md
@@ -227,7 +227,7 @@ e79818a9db4f557551797dc1d671279d1885e7bc6df2fdb38392a08caaa877b2  skills/01-dev/
 87b4b9f384968c3412e23d314b3cdbdda83e3af8b05d5c4d0250a64ad49af037  skills/01-dev/documentation/technical-writing/references/doc-coauthoring-workflow.md
 1b7d9c8c734fb67bb2d3d031f4b574ea83a139d82586394a51351b004ad1ea36  skills/01-dev/documentation/technical-writing/references/pack-synthesis.md
 5e3d2c2214e6d52824099ecf047d7cbafd043bb57b7c707048fe5aac277c5375  skills/01-dev/documentation/technical-writing/references/translation-lifecycle.md
-ad266098ba085a3ea5d67bf94d9fe3e924c3201af57aadbc1760b52288bd8885  skills/01-dev/documentation/technical-writing/references/trigger-evals.md
+faeb6f7a39db1ef0dc1ef8afd821a226c4a55cfa5a49e66d79d997072e525b0d  skills/01-dev/documentation/technical-writing/references/trigger-evals.md
 b05d4dd68c3fc7352422d4db602ff716715b1238e7a0b6a60358409ebff01013  skills/01-dev/documentation/technical-writing/SKILL.md
 bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362  skills/01-dev/documentation/theme-factory/LICENSE.txt
 c35893e221e28895c52143cc11bf30e41a44817796b39d4b15727dadc9796552  skills/01-dev/documentation/theme-factory/SKILL.md
@@ -1016,7 +1016,7 @@ a05cc169f430cf170e77f6679e2922353defb436ceeee7f9761c20317583402f  skills/01-dev/
 4609be3f7b2e7c0cbd8bc3b040d9b11a5d55087c7b4f00dc32ba83be41eed893  skills/01-dev/principles/principle-guard-the-context-window/references/context-harness-and-rag.md
 8f3f3c88c55c9eb32606ddb641e6688705ad72012b66d3dd547467447f9211bc  skills/01-dev/principles/principle-guard-the-context-window/references/pack-synthesis.md
 0d914a8ca5d16aa0beedee122a06b859cedadbaacb09ac4cb5331f83b3d7db52  skills/01-dev/principles/principle-guard-the-context-window/references/resident-context-and-retrieval.md
-9141f87f26052b3178fc5e6277fd284c07ac5dad00187cb8ec3794f4fa665aad  skills/01-dev/principles/principle-guard-the-context-window/references/trigger-evals.md
+46b5fa31e17808f5662303627001d856618280452e141ebbd1a7421edf53a09f  skills/01-dev/principles/principle-guard-the-context-window/references/trigger-evals.md
 3635f4277ec17c169f0c406657c10011acfa9bd9104bcb055584dc0180307511  skills/01-dev/principles/principle-guard-the-context-window/SKILL.md
 4ea6c16add4b65bf689791596515047259df9f5dde330fc1526817d79c9a1446  skills/01-dev/principles/principle-laziness-protocol/references/pack-synthesis.md
 f40271a974868b06785e07ae8b76cb4f224b0cd031437accea9e545f609c30cc  skills/01-dev/principles/principle-laziness-protocol/SKILL.md
@@ -1164,7 +1164,7 @@ e7d5c4d6cb376c9baca76827abc367bfc7b588d46414e39541ef9939deeb8e56  skills/01-dev/
 1e5c36cf1b34aafdfbb60514bfb9302d6250d53917caaacafb342ddf1f699f0f  skills/01-dev/workflow-mattpocock/poteto-mode/references/pack-synthesis.md
 7406db9ec46e3f6adbd5cd76a04800dadeea5de594fef07c97a8a2c217bb444c  skills/01-dev/workflow-mattpocock/poteto-mode/references/smell-to-refactoring-catalog.md
 b5acbb0a5ebb893fc7981352951335edce92b2ef22150218ca3979ea6ec03433  skills/01-dev/workflow-mattpocock/poteto-mode/references/spec-to-ticket-flow.md
-9d3fcfd992f2a26c2a8a914496433628d537ebf77efd0a64d48ee85ca5921be2  skills/01-dev/workflow-mattpocock/poteto-mode/references/trigger-evals.md
+11e1713ebf97d181358d588b7acec896394a941994f2c08d2b9f90f15d415124  skills/01-dev/workflow-mattpocock/poteto-mode/references/trigger-evals.md
 ccd2ed08fd9da9d0d942e5f2491cfc74bb92d8a08fa51755e0da1ac8de287361  skills/01-dev/workflow-mattpocock/poteto-mode/scripts/bootstrap.ts
 667d9cf7222e9aae3fa42a4be383e657784216e9df115da02227fbc5ac7bbe46  skills/01-dev/workflow-mattpocock/poteto-mode/scripts/bun.lock
 0b7aa62edc524bf9d3f735b17f10ab7fea22797b80b7edc4a91620a570332d13  skills/01-dev/workflow-mattpocock/poteto-mode/scripts/package.json
@@ -1294,7 +1294,7 @@ c21942bc8ff3aed2b32ccbdcbfaf206d17826c6a0e2f8e87f0cacc9e66d70070  skills/06-seco
 7048be136b15c6e674cef7dc488edb9d8fcfb5c3c1763601ef8a94914fa086ce  skills/06-second-brain/web-research-agent/references/research-method.md
 dac967fba5d01d36aed710e60b6b5d01d3f8524d0ad31bb5fe2996f35716d6d8  skills/06-second-brain/web-research-agent/references/sources.md
 d04f584e92381ec14ca833d1787053d6ed402f412360731e897d9c4b6e31a121  skills/06-second-brain/web-research-agent/references/systematic-review-protocol.md
-0dbaf72b046b8a80e1ec7adc827fba60657c46fe9e0ddb3f1da32f0d452bc3c6  skills/06-second-brain/web-research-agent/references/trigger-evals.md
+64666f430a5b5325371936744a65d80918aca473d9a7465ded50e168153c12e9  skills/06-second-brain/web-research-agent/references/trigger-evals.md
 dce6b911b47b5920bf84885a8b38a661142ffd0b8a41f01dd5e0048af5dd0bbe  skills/06-second-brain/web-research-agent/scripts/check_research_ledger.py
 2bb19742acc0ac2302e917a20c7826b3a523057894abda457e40e0567c0652bf  skills/06-second-brain/web-research-agent/SKILL.md
 6936665e69a13cbc5eb5a70491a9e906dcbac08b35a5e6d76edf205cf0a375fb  skills/07-narrative-vault/anime-image-prompt-synthesis/references/anatomy-and-proportion.md

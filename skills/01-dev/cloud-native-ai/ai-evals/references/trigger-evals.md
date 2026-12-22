@@ -30,3 +30,11 @@ Simulated router, not a host: a haiku-class model saw only the 65 name+descripti
 ## Agent stack layer audit (2026-12-22)
 
 Description unchanged, so no trigger eval was rerun. Should-trigger prompt for the new reference: "Our support agent answers fine in the playground but gets things wrong in the app, and sometimes says it checked the order without calling the tool." [ai-evals]. Near misses: "My agent loop keeps retrying the same command." [poteto-mode] ; "Review this agent code for prompt-injection holes." [interrogate]. Output eval not run: unverified.
+
+## Run of 2026-12-22 (iteration 1)
+
+- Output (support bot regressed after a four-change release): the new version meets 4 assertions in full and 1 in part that the previous one does not: names the layer of each suspect, maps each finding to symptom, mechanism, layer, evidence and confidence, reports findings by severity, replays the failing input on the bare model before blaming the model, names the wrapper-regression pattern. The previous version had a useful sample-size warning (25 cases, 4 fixed and 0 broken gives p = 0.125) and logs the pre-filter text. The description is unchanged, so no trigger eval was run for this skill.
+
+
+- Limits: one prompt per skill and one run per arm; arms were `sonnet` at medium effort, graded by one reader who did not know which arm was which (labels were randomized) using assertions taken from the new reference, so this measures how closely the answer follows the new content, not general quality. Assertions that both arms met were dropped.
+

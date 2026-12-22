@@ -47,3 +47,12 @@ The description gained "designing, reviewing or recovering an autonomous agent l
 
 Provenance: ideas from affaan-m/ECC v2.2.3 `skills/loop-design-check`, `skills/agent-introspection-debugging` and `skills/santa-method` (MIT, Copyright (c) 2026 Affaan Mustafa; mirror `upstream/ecc/`, commit `c05b2d6`), read in full, restated in own words. Not adopted: ECC command names (`/loop`, `/goal`, `/schedule`), the Chinese trigger list, santa-method's naming and code, and the links to ECC-only skills. `loop-design-check` credits Wiener (1950) and two essays on loop engineering; those were not read here.
 
+## Run of 2026-12-22 (iteration 1)
+
+- Trigger: 3 of 3 should-trigger pass with the new description; with the previous description the agent-loop prompt picked no skill in 3 of 3 runs (2 of 3 prompts passed). 0 false activations (`setup-pstack`, `poteto-help`). Two misses on the new version went to `loop-design-check`, outside the roster.
+
+- Output (overnight test-fixing loop): the new version meets 4 assertions in full and 2 in part that the previous one does not: the four-condition loop gate, names the loop type and how it stops, two independent reviewers when no script can judge, staged rollout (by hand, supervised batch, schedule), settle ambiguity before launch, capture-classify-contain for a stuck run. The previous version had two ideas the new reference lacks: test the judge by loosening an assertion on purpose, and concrete anti-gaming scans (collected-test count against baseline, `skip`/`xfail`/`.only`/`|| true` in the diff).
+
+- Limits: 20 prompts (3 should-trigger, 2 near-miss per skill under test, written independently of the skill author), 22-skill roster, 3 runs per version with a `haiku` router. The router also saw skills outside the roster installed in the host (`loop-design-check`, `living-docs-governance`); a pick of those counted as a miss. 5 prompts per skill is a small set.
+- Limits: one prompt per skill and one run per arm; arms were `sonnet` at medium effort, graded by one reader who did not know which arm was which (labels were randomized) using assertions taken from the new reference, so this measures how closely the answer follows the new content, not general quality. Assertions that both arms met were dropped.
+
