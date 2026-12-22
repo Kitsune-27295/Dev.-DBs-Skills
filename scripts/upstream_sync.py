@@ -96,6 +96,15 @@ DEFAULT_SOURCES: tuple[SourceSpec, ...] = (
         license_rel=None,
         private_mirror_slug="Kitsune-27295/evaluating-ai-systems-mirror",
     ),
+    SourceSpec(
+        source_id="ink-q-agy-fast",
+        url="https://github.com/INK-Q/agy-fast.git",
+        ref="v0.4.0",
+        distribution="public-mit",
+        dest_rel="upstream/agy-fast",
+        paths=(".",),
+        license_rel="LICENSE",
+    ),
 )
 
 

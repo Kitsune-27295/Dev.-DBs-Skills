@@ -9,6 +9,7 @@ Read-only mirror of the open-source MIT upstream skill repositories referenced i
   - [`ponytail/`](ponytail/) — `dietrichgebert/ponytail` (`skills/`, `benchmarks/`, `docs/`, `scripts/`, `LICENSE`, `README.md`; MIT)
   - [`mattpocock-skills/`](mattpocock-skills/) — `mattpocock/skills` (`skills/`, `LICENSE`, `README.md`, `SCOPE.md`; MIT)
   - [`ecc/`](ecc/) — `affaan-m/ECC` (`skills/`, `LICENSE`, `README.md`; MIT; pinned to tag `v2.2.3`)
+  - [`agy-fast/`](agy-fast/) — `INK-Q/agy-fast` (whole repository; MIT; pinned to tag `v0.4.0`; inert reference, never run from here)
 - **`.upstream-local/` (git-ignored, never committed publicly):** local offline backup of `MarinaWyss/evaluating-ai-systems`, because that repository carries **no `LICENSE` file** (`all rights reserved`) and cannot be redistributed in this public MIT repository. A private cloud backup is also maintained at `Kitsune-27295/evaluating-ai-systems-mirror` (`private: true`), while clean-room theoretical notes live in [`skills/01-dev/cloud-native-ai/ai-evals/references/`](../skills/01-dev/cloud-native-ai/ai-evals/references/).
 - This folder is isolated from [`skills/`](../skills/), [`MANIFEST.sha256`](../MANIFEST.sha256), [`FOUNDATION.sha256`](../FOUNDATION.sha256), [`package.json`](../package.json) `files`, and the MCP server.
 
