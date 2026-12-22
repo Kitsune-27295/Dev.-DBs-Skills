@@ -54,7 +54,7 @@ def check_folder(folder: Path, max_sources: int) -> list[str]:
     summaries = read_list(folder / "summaries.json", problems)
     reports = [folder / name for name in REPORT_NAMES if (folder / name).is_file()]
     if not reports:
-        problems.append("no report.md, report.txt or report.json")
+        problems.append("missing report: expected one of " + ", ".join(REPORT_NAMES))
 
     seen_ids: set[str] = set()
     known_urls: set[str] = set()

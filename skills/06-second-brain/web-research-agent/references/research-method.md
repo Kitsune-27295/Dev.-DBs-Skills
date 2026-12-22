@@ -32,7 +32,7 @@ Pick the lane before searching; each lane has a different stopping point.
 
 ## 3. Source tiers
 
-Prefer, in order: primary (official docs, specs, papers, first-party data, the repository itself) > reputable secondary (established press, recognized reviews) > community (forums, blogs, social posts) > aggregators and SEO pages. A claim held only by one community source is labelled single-source. A confident page is still one source's assertion: corroborate before a claim reaches the answer.
+Prefer, in order: primary (official docs, specs, papers, first-party data, the repository itself) > reputable secondary (established press, recognized reviews) > community (forums, blogs, social posts) > aggregators and SEO pages. A claim held only by one community source is labelled single-source. However sure a page sounds, it is one voice: find a second, independent source before the claim enters the answer.
 
 ## 4. Evidence types in the answer
 
@@ -45,11 +45,11 @@ Keep four kinds apart, and say which is which for every important claim:
 | Inference | "Taken together, this suggests Z (inference)." |
 | Recommendation | "Use A, because B." |
 
-Freshness-sensitive claims carry the date the source states, or "date not stated". A quote or a price found by search may be stale: give its date or say it could not be confirmed as current.
+Freshness-sensitive claims carry the date the source states, or "date not stated". A quote or price surfaced by search can be old: print the date it carries, or write that its currency is unconfirmed.
 
 ## 5. Platform limits worth knowing
 
-Declared limits, not guarantees; sites change and block without notice.
+These are typical limits, not promises: sites change their pages and their blocking at any time.
 
 - **Code hosts:** an issue or pull request page or API call returns a bounded number of comments; compare the returned count with the total. Inline review comments are separate from issue comments.
 - **Video:** a page or metadata call gives title and description, not speech. A list of subtitle tracks is not a transcript. A missing track in the requested language does not mean the video has none. If no transcript can be read, ask the user to paste it.
@@ -64,13 +64,13 @@ Declared limits, not guarantees; sites change and block without notice.
 | Condition | Action |
 |---|---|
 | Rate limit (`429`, quota message) | stop on that site; no other backend, account or mirror |
-| Anti-bot or verification page | stop; do not retry or work around it |
-| Login wall | keep the partial result; the user logs in themselves if they want more |
+| Anti-bot or verification page | end the attempt there; no retries, no evasion |
+| Login wall | deliver what was public; the user signs in on their own if they want the rest |
 | A tool is missing | name it; install only after the user says yes |
-| Host unreachable from this environment | switch to the built-in search and fetch; do not probe other hosts |
-| Timeout, broken upstream | one different route once, then report |
-| Not found, bad input | check the link or the arguments |
-| The search or fetch tool hits its own usage limit | stop collecting and report what you have |
+| Host unreachable from this environment | fall back to the host's own search and fetch tools; no scanning of other addresses |
+| Timeout, broken upstream | try one alternative route, then report |
+| Not found, bad input | recheck the link, id or arguments |
+| The search or fetch tool reports its own quota is spent | end collection and write up the sources already in hand |
 
 ## 7. Parallel collection
 

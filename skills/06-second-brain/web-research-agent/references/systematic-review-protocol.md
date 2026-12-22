@@ -44,7 +44,7 @@ Keep the raw identifiers (DOI, index id, URL) and abstracts in the ledger (`repo
 
 ## 5. Deduplicate
 
-Match in this order: DOI, then the index identifier, then the exact title, then the normalized title with first author and year. Record how many duplicates were removed.
+Match on the strongest key available: DOI first, then the index identifier, then an exact title match, then a normalized title together with first author and year. Note the number of duplicates dropped.
 
 ## 6. Screen
 
@@ -59,7 +59,7 @@ A table with one row per included study: design, population or dataset, method, 
 Group by theme, not paper by paper. Cover the strongest evidence, the conflicting evidence, methodological weaknesses, population or dataset limits, recency and replication, and open questions. Grade each claim:
 
 - **High:** replicated, good-quality evidence from independent groups.
-- **Medium:** plausible but limited by sample, method or recency.
+- **Medium:** plausible, yet held back by a small sample, a weak method or age.
 - **Low:** early, single-source, speculative or weakly measured.
 
 Report negative and conflicting findings; leaving them out biases the review.
