@@ -56,3 +56,9 @@ Onboarding prompt: write a getting-started page from a Makefile, a CI file and a
 | Facts not in the files are marked `[TODO]` or `[ASK USER]`, and a stale check compares the pinned SHA with HEAD | Open gaps listed in prose; no stale check | Tagged gaps and a staleness check with the diff command |
 
 Both onboarding assertions separated the arms. One slip in the with-arm: a nonsense token ("NOTgiven") where a vault location was unknown. Limits: one run per arm, haiku, text only; prompts and assertions written by the same author and graded by the author (not blind); both arms inherited the session's project rules, so some project terms appear in both answers. Read it as an indication, not proof.
+
+## Trigger evals of `adr-and-living-docs.md` (2026-12-22, written, not run)
+
+The description gained an ADR and living-docs clause. Should trigger: "Regista esta decisão de trocar o Redis pelo Postgres como ADR." [technical-writing] ; "Porque escolhemos REST em vez de GraphQL? Vê se há um ADR." [technical-writing] ; "Os docs do repo já não batem com o código e o agente redescobre tudo em cada sessão, organiza isto." [technical-writing]. Near misses: "Desenha dois formatos de módulo para este serviço antes de eu codar." [architect] ; "Porque mudou a política de retry no mês passado? Vê os commits." [why] ; "O CLAUDE.md está grande demais, corta-o." [agent-rules-authoring]. Not yet run on the simulated router: unverified.
+
+Provenance: ideas from affaan-m/ECC v2.2.3 `skills/architecture-decision-records` and `skills/living-docs-governance` (MIT, Copyright (c) 2026 Affaan Mustafa; mirror `upstream/ecc/`, commit `c05b2d6`), read in full and restated in own words. Not adopted: ECC agent names (planner, code reviewer), the Chinese trigger list, a fixed `docs/adr/` path (the reference uses the repo's existing folder).
