@@ -22,3 +22,18 @@ Prompt: "Add rate limiting to our multi-tenant FastAPI API behind a load balance
 | A Redis outage is decided per route, with a dark-launch step before enforcing | Per-route choice, no dark launch | Per-route choice plus "dark launch first" with a no-deploy switch |
 
 One assertion separated the arms (the dark launch). Limits: one run per arm, haiku, text only; prompts and assertions written by the same author and graded by the author (not blind); both arms inherited the session's project rules, so some project terms appear in both answers. Read it as an indication, not proof.
+
+## consumer-first-contract-change.md output eval (2026-12-22)
+
+Prompt: "React front end and FastAPI back end built in parallel for a new checkout; last week a renamed field broke the front and a large order ID arrived rounded in the browser. How do we organize the work so it does not happen again?"
+
+| Assertion | Without | With |
+|---|---|---|
+| One authoritative contract artifact (OpenAPI), copies are not authority | Met | Met: dropped, both arms |
+| Contract changed and reviewed before code | Met | Met: dropped, both arms |
+| Provider output validated against the contract, not only static types | Met | Met: dropped, both arms |
+| Mocks and fixtures must satisfy the contract | Met | Met: dropped, both arms |
+| IDs as strings and the database driver set to return string or bigint (converting after rounding does not repair it) | Not met: string only | Met |
+| Business verdicts computed in the backend and served with a message key | Not met | Met |
+
+Two assertions separated the arms (driver-level ID fix, backend-owned verdicts). The without-arm had useful points the new reference lacks: an automated breaking-change diff of the contract in CI, money as integer cents or decimal string, and a team convention list. Candidate follow-up: add the CI diff check to the reference. Limits: one prompt and one run per arm, sonnet, text only, no tools beyond reading the one reference in the with-arm; the author of the reference wrote the prompt and the assertions and graded the outputs (arm labels were randomized and hidden from the answering agents, but the grader could tell the with-arm from its wording, so grading was not blind); assertions come from the new reference, so this measures adherence to it, not general quality. Both arms got the same descriptions: the skill descriptions were not changed, so no trigger eval was rerun (the router reads descriptions only).

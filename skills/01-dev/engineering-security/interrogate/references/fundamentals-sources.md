@@ -49,3 +49,7 @@ Not taken: the account, sign-in, consent and upload machinery for sending result
 ## OWASP Top 10:2025 delta checklist (2026-12-18)
 
 Public standard: OWASP Top 10:2025, <https://owasp.org/Top10/2025/> (index fetched 2026-12-18 through `ci_scrape`; the ten category names were taken from it; the per-category pages were not read, so the look-for and check lines are this pack's own reading of the category names). The site footer states CC BY 3.0; no text was copied. A second input, a registry skill named `owasp` with no LICENSE, was read for topic selection only (ideas only: no text, code or structure used). Taken into [owasp-top10-checklist.md](owasp-top10-checklist.md).
+
+## click-path-audit.md (2026-12-22)
+
+Ideas from the ECC v2.2.3 `click-path-audit` skill (MIT, mirror `upstream/ecc`), restated in the pack's own words; no text or code copied. Read in full: the upstream `SKILL.md` (245 lines). Not adopted: its page-by-page agent split naming the author's own application, and its React and Zustand examples (the method is framework-neutral). The six patterns were not re-run against a real codebase in this pass.

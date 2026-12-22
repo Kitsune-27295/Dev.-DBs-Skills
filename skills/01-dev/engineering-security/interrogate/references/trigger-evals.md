@@ -59,3 +59,19 @@ Fixture: six small Python files (debug on in the release config, an unsalted fas
 | The swallowed authorization failure is a fail-open finding with the branch quoted, and the missing sign-in log is kept as a hardening note | Fail-open found and quoted; the missing log is not mentioned | Both: fail-open quoted, and the absent login/denial log recorded as a hardening note (A09) |
 
 The second assertion separated the arms; the first was missed by both. Both arms found the four obvious planted defects (dropped). The with-arm reported 5 findings against 12 for the without-arm, which listed informational items as findings. Limits: one run per arm, haiku, text only; prompts and assertions written by the same author and graded by the author (not blind); both arms inherited the session's project rules, so some project terms appear in both answers. Read it as an indication, not proof.
+
+## click-path-audit.md output eval (2026-12-22)
+
+Prompt: "In my React and Zustand app the New Email button opens the composer and it closes at once; each function passes its own tests. Audit this button (onClick: setComposeMode(true); selectThread(null))."
+
+| Assertion | Without | With |
+|---|---|---|
+| Names an effect-interference or sequential-undo pattern as a suspect | Met | Met: dropped, both arms |
+| Builds a map of what each store action sets and resets before tracing | Partly (reads the one suspect action) | Met |
+| Traces each call in order with state read, written and side effects | Partly (logs the sequence) | Met |
+| States what the label promises versus the state the code produces | Not met | Met |
+| Read-only: reports findings, does not fix, keeps only what a trace or run proves | Not met (plans a fix and a full suite run) | Met |
+| Report shape with severity, pattern, ordered trace with the conflict marked, or 'no verified findings' | Not met | Met |
+| Flags a business rule decided in the client as its own finding | Not met | Met |
+
+Six assertions separated the arms, but most are about method and report shape that the reference states directly, so this is the weakest evidence of general benefit. The without-arm had points the new reference lacks: instrumenting store updates with `subscribe` or devtools, swapping the call order as a probe, a single derived view state instead of two flags, and non-handler causes (StrictMode remount, store hydration, route sync). Candidate follow-up: add the instrumentation and call-order probe as optional steps. Limits: one prompt and one run per arm, sonnet, text only, no tools beyond reading the one reference in the with-arm; the author of the reference wrote the prompt and the assertions and graded the outputs (arm labels were randomized and hidden from the answering agents, but the grader could tell the with-arm from its wording, so grading was not blind); assertions come from the new reference, so this measures adherence to it, not general quality. Both arms got the same descriptions: the skill descriptions were not changed, so no trigger eval was rerun (the router reads descriptions only).

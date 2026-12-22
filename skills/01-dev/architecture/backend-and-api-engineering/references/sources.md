@@ -17,3 +17,7 @@ Ideas only: a third-party `rate-limiting` skill of unknown origin and licence wa
 - Stripe engineering, "Scaling your API with rate limiters" (token bucket, concurrency limiter, load shedders, fail open, dark launch): <https://stripe.com/blog/rate-limiters>
 
 Unread or unverified: the algorithm trade-offs for fixed window, sliding window and leaky bucket are textbook knowledge not checked against a fetched source; the draft's older `RateLimit-Limit/Remaining/Reset` form was not read, only mentioned as legacy naming; RFC 9110 was read through a summarizing fetch, not line by line.
+
+## consumer-first-contract-change.md (2026-12-22)
+
+Ideas from the ECC v2.2.3 `contract-first` skill (affaan-m/ECC, MIT, mirror `upstream/ecc`), restated in the pack's own words; no text or code copied. Read in full: the upstream `SKILL.md` (287 lines). Not read: any ECC `api-design` or `ai-regression-testing` skill it points to. The `$ref` allowlist and least-privilege generator advice is the upstream skill's claim, kept because it matches this pack's untrusted-content rule; not tested here.

@@ -244,3 +244,7 @@ Every URL below was re-fetched and checked during the 2026-11-27 rebuild. Last v
 | PostgreSQL documentation pages listed at the top of each new reference | cited, not re-fetched in this pass | the technical claims; check against your version |
 
 Not adopted: upstream multipliers ("5-10x", "100x+", "10-100x") and the product-specific helper calls; the upstream schema, primary-key, constraint, foreign-key-index, pagination, upsert and N+1 pages were judged already covered by existing references and not re-expressed. Planner caching of a wrapped sub-select (InitPlan) and `provolatile` semantics rest on the PostgreSQL docs, not on a measurement in this pack.
+
+## expand-contract-migrations.md (2026-12-22)
+
+Ideas from the ECC v2.2.3 `database-migrations` skill (MIT, mirror `upstream/ecc`), restated in the pack's own words. Read in full: the v2.2.3 `SKILL.md`, and the diff to a later upstream revision that corrected its lock and rewrite claims (added columns still take an `ACCESS EXCLUSIVE` lock, `NOT NULL` without a default fails on a populated table instead of rewriting it, volatile defaults rewrite). This file follows the corrected facts, not the v2.2.3 wording. The `NOT NULL` via validated check constraint step is from PostgreSQL knowledge, not re-fetched: confirm against the `ALTER TABLE` page for the version in use. Not adopted: the Prisma, Drizzle, Kysely, Django and golang-migrate command sections.
