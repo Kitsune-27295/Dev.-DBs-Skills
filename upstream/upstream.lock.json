@@ -15,8 +15,8 @@
       "url": "https://github.com/cursor/plugins.git",
       "ref": "main",
       "distribution": "public-mit",
-      "commit": "6ddd43568b1b1629fa4a51a7e834324e8fae88eb",
-      "committed_at": "2026-12-17T22:32:06-08:00",
+      "commit": "559923e0c8236ab1ca43d0ccf56a634248053548",
+      "committed_at": "2026-12-22T00:10:23-08:00",
       "dest": "upstream/pstack",
       "file_count": 607,
       "tree_sha256": "ba9dce920f768323ae5a9f091c9ce8dc51ac51c3039880890f14afb5e867537c"
@@ -30,6 +30,16 @@
       "dest": "upstream/ponytail",
       "file_count": 48,
       "tree_sha256": "44c39afa84a32558c7f09338d179ae9faf49dbb2ffa448320c830a2e308100d1"
+    },
+    "ink-q-agy-fast": {
+      "url": "https://github.com/INK-Q/agy-fast.git",
+      "ref": "v0.4.0",
+      "distribution": "public-mit",
+      "commit": "256e4344d716b05d18ad6efd001b4bd69973fd22",
+      "committed_at": "2026-12-18T10:34:12+08:00",
+      "dest": "upstream/agy-fast",
+      "file_count": 118,
+      "tree_sha256": "9a2b7fa832d3e86b49850e269ae572556e8cc0f2fd733ed174202ce03c0b5cc3"
     },
     "marina-wyss-evaluating-ai-systems": {
       "url": "https://github.com/MarinaWyss/evaluating-ai-systems.git",
