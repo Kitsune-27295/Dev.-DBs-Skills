@@ -1,6 +1,6 @@
 # Agent loops: design, review and recovery
 
-Read before handing a repeating task to an agent loop (write, test, fix, verify; a nightly keeper; a watch-until-green), when reviewing an existing loop that spins, games its check or runs a wrong answer to the end, and when an autonomous run is failing in the middle. The **Autonomous run** and **Hillclimb** playbooks own the drive-to-predicate procedure; this file owns whether to build a loop, how to make its goal and judge safe, and how to recover a run that stalls.
+Read before handing a repeating task to an agent loop (write, test, fix, verify; a nightly keeper; a watch-until-green), when reviewing an existing loop that spins, games its check or runs a wrong answer to the end, and when an autonomous run is failing in the middle. The **Autonomous run** and **Hillclimb** playbooks own the drive-to-predicate procedure, and `figure-it-out` owns pairing delegated work with a judge inside a larger playbook; this file owns whether to build a loop, how to make its goal and judge safe, and how to recover a run that stalls.
 
 ## Contents
 - 1. Two levels of feedback
