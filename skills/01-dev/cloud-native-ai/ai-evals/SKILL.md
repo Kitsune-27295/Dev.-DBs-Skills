@@ -15,6 +15,7 @@ One idea: **an eval is a measurement of your own app's failures, so start by rea
 |---|---|
 | "How do I evaluate this bot / RAG / agent?" | Steps 1 to 4 |
 | "Why is it giving wrong answers?" | Step 2 (error analysis) |
+| "Fine in the playground, wrong inside our app" / "tools are skipped" | Step 2, then the agent stack layer audit |
 | "Write a rubric / do two reviewers agree?" | Step 3 and the rubrics reference |
 | "Build or trust an LLM judge" | Step 6 and the judges reference |
 | "Is retrieval or the prompt at fault?" / "check the tool calls" | Step 5 and the components reference |
@@ -41,7 +42,7 @@ One idea: **an eval is a measurement of your own app's failures, so start by rea
 4. **Axial coding:** group the notes into failure modes and count them. Check the list against the generic categories (judgment, groundedness, execution, completion, propagation) without forcing a fit.
 5. Rank by frequency over all traces (passes included) and by harm. About 100 traces is a good start; work in rounds of 50 until new traces stop adding new failure kinds.
 
-Schemas, sampling and worked notes: [references/error-analysis-and-rubrics.md](references/error-analysis-and-rubrics.md) (read in steps 2 and 3).
+Schemas, sampling and worked notes: [references/error-analysis-and-rubrics.md](references/error-analysis-and-rubrics.md) (read in steps 2 and 3). When the traces show the bare model answering correctly but the app failing (wrapper layers, memory, tool enforcement, hidden repair passes, transport): [references/agent-stack-layer-audit.md](references/agent-stack-layer-audit.md) (read before blaming the model).
 
 ## 3. Write the rubric and test it
 
@@ -100,6 +101,7 @@ Find the pattern in the reviewers' and judges' explanations, state the change as
 
 - [references/error-analysis-and-rubrics.md](references/error-analysis-and-rubrics.md): trace and test-question schemas, open and axial coding, sampling, rubric entry template, kappa and versioning. Read in steps 2 and 3. Read when applying those detailed rules.
 - [references/judges-and-calibration.md](references/judges-and-calibration.md): judge prompt skeleton, verdict contract, parser, split, TPR and TNR, correction formula, biases, cost. Read in step 6. Read when applying those detailed rules.
+- [references/agent-stack-layer-audit.md](references/agent-stack-layer-audit.md): twelve layers around the model, failure patterns, code-first fix order, severity. Read in step 2 when the wrapper, not the model, looks at fault.
 - [references/components-and-agents.md](references/components-and-agents.md): retrieval metrics, groundedness, tool and trajectory checks, multi-turn and multi-agent, pass@k. Read in step 5. Read when applying those detailed rules.
 - [references/production-ci-and-improvement.md](references/production-ci-and-improvement.md): sampling, review mix, guardrails, CI gates, the improvement loop. Read in steps 7 and 8. Read when applying those detailed rules.
 - [references/sources.md](references/sources.md): sources, licences, what was and was not adopted. Read before reusing any text. Read when auditing provenance or reading limits.

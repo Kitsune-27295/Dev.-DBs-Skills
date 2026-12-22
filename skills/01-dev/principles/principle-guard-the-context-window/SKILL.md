@@ -1,6 +1,6 @@
 ---
 name: principle-guard-the-context-window
-description: "Apply when context is filling up: large outputs, long files, repeated reads, fan-out planning. Route bulk to subagents; keep summaries in the main thread, not raw payloads. Use when invoking principle-guard-the-context-window."
+description: "Apply when context is filling up: large outputs, long files, repeated reads, fan-out planning. Route bulk to subagents; keep summaries in the main thread, not raw payloads. Use when invoking principle-guard-the-context-window, auditing the context cost of skills, agents, rules or MCP servers, deciding when to compact, or briefing a subagent whose files are unknown."
 ---
 
 # Guard the Context Window

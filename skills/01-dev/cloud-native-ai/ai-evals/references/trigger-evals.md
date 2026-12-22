@@ -26,3 +26,15 @@ Simulated router, not a host: a haiku-class model saw only the 65 name+descripti
 **Admission:** a search of the pack found nothing on LLM judges, kappa or error analysis, so the topic is not covered elsewhere (about 0 percent overlap); not product-specific; three should-trigger phrases and several near misses exist above; the description costs about 1,000 characters of resident context. Passed.
 
 **Output eval** (one prompt, fresh context per arm, sonnet, same model; a judge with 6 of 10 failures caught on 40 labeled traces, "deploy this week?"). The base model already answered well: correct recall and specificity, Wilson intervals, "do not deploy as authoritative", more labels, a held-out test, shadow mode. Assertions that passed in both arms were dropped. Only the skill arm: kappa on the human labels, the corrected production pass rate, pinning judge model and prompt versions, a per-check gate, counting judge errors as wrong. Only the baseline arm: the prevalence effect (about 9 of 10 flags false at a 2 percent failure rate); the skill lacked it, so it was added (judges reference, section 7). Token cost (subagent totals): 70.9k with the skill against 56.0k without, about 15k more. Single prompt, single run per arm, no blind judge (the grader wrote the checklist): treat as a smoke test, and rerun with more prompts before claiming a gain.
+
+## Agent stack layer audit (2026-12-22)
+
+Description unchanged, so no trigger eval was rerun. Should-trigger prompt for the new reference: "Our support agent answers fine in the playground but gets things wrong in the app, and sometimes says it checked the order without calling the tool." [ai-evals]. Near misses: "My agent loop keeps retrying the same command." [poteto-mode] ; "Review this agent code for prompt-injection holes." [interrogate]. Output eval not run: unverified.
+
+## Run of 2026-12-22 (iteration 1)
+
+- Output (support bot regressed after a four-change release): the new version meets 4 assertions in full and 1 in part that the previous one does not: names the layer of each suspect, maps each finding to symptom, mechanism, layer, evidence and confidence, reports findings by severity, replays the failing input on the bare model before blaming the model, names the wrapper-regression pattern. The previous version had a useful sample-size warning (25 cases, 4 fixed and 0 broken gives p = 0.125) and logs the pre-filter text. The description is unchanged, so no trigger eval was run for this skill.
+
+
+- Limits: one prompt per skill and one run per arm; arms were `sonnet` at medium effort, graded by one reader who did not know which arm was which (labels were randomized) using assertions taken from the new reference, so this measures how closely the answer follows the new content, not general quality. Assertions that both arms met were dropped.
+

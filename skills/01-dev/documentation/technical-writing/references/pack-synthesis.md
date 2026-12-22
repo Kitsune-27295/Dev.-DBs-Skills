@@ -33,3 +33,7 @@ Read [`codebase-and-api-docs.md`](codebase-and-api-docs.md) when mapping an enti
 - Read [`translation-lifecycle.md`](translation-lifecycle.md) when docs must exist in several languages or a translated page must stay current: glossary first, what stays untranslated, locale checks, review, cross-page consistency, source-version states. Ideas from `kostja94/marketing-skills` `translation` (MIT), restated in own words.
 - Read [`citation-integrity-gate.md`](citation-integrity-gate.md) before a document with references is sent: every cited claim traced to a source that was opened, with verdicts for wrong, weak, unverifiable and fabricated entries. Ideas only, from a `research-proposal` summary; the origin and licence are unknown, so nothing was fetched or copied.
 - Trigger and output evals for these three: `trigger-evals.md`.
+
+## Decision records and living docs (ECC v2.2.3 `architecture-decision-records`, `living-docs-governance`; MIT, own words)
+
+Read [`adr-and-living-docs.md`](adr-and-living-docs.md) when recording or looking up an architecture decision (ADR format, numbering, approval before writing, statuses and supersession, the index), when a design reverses a recorded decision, or when a long-lived repo's docs drift: four roles (constitution, map, status with a delete zone, history), one owner per fact, docs treated as evidence. Provenance: `NOTICE.md` section 20.

@@ -18,7 +18,7 @@ Read [clean-code-and-readability.md](clean-code-and-readability.md) when shaping
 
 - **Dependency direction:** domain entities and policy rules point strictly inward; HTTP handlers, ORMs, caches, and UI adapters sit on the outside behind interfaces. Flag business logic or repository/query calls leaking inside controllers or UI view loops.
 - **Parallel split smell:** flag stale `ServiceV2` / `HandlerNew` / backup suffixes (`principle-migrate-callers-then-delete-legacy-apis`) and mega-files exceeding clear single-responsibility seams.
-- **NFRs & ADR trigger:** record scale, consistency, latency, and security targets alongside trade-offs in an ADR whenever locking a cross-cutting structural boundary.
+- **NFRs & ADR trigger:** record scale, consistency, latency, and security targets alongside trade-offs in an ADR whenever locking a cross-cutting structural boundary; the ADR format, lifecycle and index belong to `technical-writing` (its `adr-and-living-docs.md` reference).
 
 ## Additional Guides
 - [`architecture-styles-and-components.md`](architecture-styles-and-components.md)
