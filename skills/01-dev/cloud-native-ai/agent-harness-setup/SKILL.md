@@ -14,7 +14,7 @@ Role: executor and verifier. Spawns no agents. It changes host configuration, so
 1. **Plan before writing.** Show every file to be created or merged. Merge into existing JSON and keep other keys; if a file does not parse, stop and report it.
 2. **Antigravity fails open.** A workspace hook that exits non-zero, times out, is missing or prints bad JSON lets the call through. A deny there is exit 0 plus `{"decision":"deny"}`. Never port an exit-2 hook unchanged.
 3. **Claude Code fails open too unless `"onFailure": "block"`** (2.1.295 or later).
-4. **Never call it a sandbox.** A shell command is refused only when it names a protected path; globs, variables, scripts and parent folders get through. Say so.
+4. **Never call it a sandbox.** A shell command is refused only when it names a protected path or a control file, or is a `git` form that rewrites the whole tree; globs, variables, scripts and parent folders get through. Say so.
 5. **No installers from the internet, no skip-permissions flags, no third-party write tools** added to make setup easier.
 6. **Reuse the project's own guard** if it has one (for example a package that already decides writes). Add only the missing host adapter and probes; do not run two guards.
 
@@ -30,7 +30,7 @@ Done when: you can list, per host, what exists, what is missing, and any hook th
 
 ## 2. Agree the policy
 
-Ask only what you cannot infer: hosts to support, paths the agent must never write, MCP servers it may call, and whether the project calls a model itself. `.git`, `.claude/`, `.agents/hooks.json` and `.agents/harness/` are always protected. Writes outside the project root are denied.
+Ask only what you cannot infer: hosts to support, paths the agent must never write, MCP servers it may call, and whether the project calls a model itself. `.git`, `.claude/`, `.agents/hooks.json`, `.agents/harness/` and `.mcp.json` are always protected. Writes outside the project root are denied.
 
 Done when: the user approved the file list and this file:
 
@@ -75,6 +75,7 @@ Undo: remove the entries that run harness_guard.py, then delete .agents/harness/
 - MCP tool names differ per host; a matcher without them leaves third-party write tools open.
 - A moved project or interpreter breaks the absolute command: Claude Code blocks, Antigravity allows. Run `check` and the probes again.
 - Scratch or memory writes outside the project are denied by design.
+- From the shell, naming an always protected path, `CLAUDE.md` or `AGENTS.md` is refused, reading included, and so are `git reset --hard`, `stash`, `checkout .`, `restore .` and `clean -f`. Run those, and `check` on the installed copy, in your own terminal.
 
 ## Quick Decision Checklist
 
