@@ -39,6 +39,12 @@ Choose a domain only when the repository shows its signals (imports, file types,
 | **Supply chain and release** | workflows, package manifests, publish and signing steps | Does contributor-controlled code run in a workflow with secrets or write tokens (trigger, checked-out ref, approvals)? Namespace or registry confusion, unpinned inputs, a lockfile not enforced at install. Expression and environment-file injection. Do released artifacts differ from reviewed source, does an attestation bind the subject? Update rollback, plugin trust expansion, secrets in image layers or source maps. |
 | **Web protocol and authentication** | sessions, cookies, OAuth, tokens, SAML, CSRF, MFA, login, API keys | Do two components read one request differently (smuggling, cache keys, path normalization)? Does every credential check all its bindings (issuer, audience, client, session, expiry, single use)? For human-verification challenges (CAPTCHA/Turnstile), does the server enforce verification unconditionally on every auth, reset, and API alias route, reject empty/null values, bind tokens to action/session, invalidate tokens after one use, and apply IP/account rate-limiting independently of the challenge? Is authorization missing on some routes or are public-path allow-lists too loose? CSRF, session fixation and invalidation, callback and state binding, MFA downgrade and step-up bypass, account-linking collisions, reset flows, trust of host and forwarded headers. |
 
+### Two contracts to walk line by line
+
+**Outbound request** (any URL a lower-trust party influences): every redirect hop is checked again; the socket connects to the address that was checked, not to a second name lookup; private, loopback and shared ranges are refused in every spelling, including IPv6 forms that carry an IPv4 address; environment proxies are ignored.
+
+**Archive reader:** only compression methods whose declared size bounds the output are accepted; entry count, total size and ratio are limited; the byte budget counts every read, since one member can be referenced many times; member names cannot leave the target folder.
+
 ## 4. Validation rules for every domain
 
 1. Trace from the attacker-controlled entry to the sink and name every file and line.
