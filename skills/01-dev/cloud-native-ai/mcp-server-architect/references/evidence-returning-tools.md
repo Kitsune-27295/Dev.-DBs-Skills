@@ -10,6 +10,7 @@ Facts marked "reference product" come from the REA reverse-engineering MCP serve
 - Typed errors that name the limit
 - Coverage and absence
 - Untrusted target content
+- Limits on what comes in
 - Catalog size: hot/cold and client limits
 - Effects, annotations and a reviewed baseline
 - Schemas for portable clients
@@ -71,6 +72,14 @@ Rules for callers and authors:
 - The marker is a hint. A host hook or permission rule must enforce extra approval when the marker is present; prose alone does not.
 - Redact declared secrets in errors, validation text and registration output. Do not infer secrets from field names; tell users to inspect exports before sharing.
 
+## Limits on what comes in
+
+- Cap each incoming message before it is kept in memory. An oversized line gets a typed error, not a crash and not a silent drop.
+- The text must not be able to forge the frame around it: match the frame tag even with invisible characters inside it, and keep every frame attribute on one line.
+- Resolve every file path a tool receives and hold it inside the declared roots.
+- Put the rule in the server. A host hook covers one host, and every other client reaches the same tool.
+- One test snapshots the tool list of every profile, so a writing tool cannot appear in a read-only profile unnoticed.
+
 ## Catalog size: hot/cold and client limits
 
 - Every advertised schema costs context on every request. Cost is the whole task (schemas, calls, retries, cached input), not description bytes. The reference product measured one sample per arm, so treat its token numbers as an anecdote.
@@ -100,4 +109,5 @@ Rules for callers and authors:
 - [ ] Errors branch on kind and retry class; limits name their control and range?
 - [ ] Coverage declared; no empty or truncated result read as absence?
 - [ ] Target text marked untrusted; approvals enforced outside the prose?
+- [ ] Input size capped, paths held to roots, and each profile's tool list pinned by a test?
 - [ ] Default catalog fits the smallest client cap; destructive baseline pinned by a test?

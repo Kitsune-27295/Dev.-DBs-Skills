@@ -13,3 +13,4 @@ To audit what the setup itself costs (instruction files, rules, agent and skill 
 ## Additional Guides
 - [`context-harness-and-rag.md`](context-harness-and-rag.md)
 - [`resident-context-and-retrieval.md`](resident-context-and-retrieval.md)
+- [`tool-output-offload.md`](tool-output-offload.md): read when deciding what the model sees of a large command or tool output.
