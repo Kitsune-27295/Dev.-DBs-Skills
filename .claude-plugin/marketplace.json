@@ -5,163 +5,16 @@
     "url": "https://github.com/Kitsune-27295"
   },
   "metadata": {
-    "description": "Dev.-DBs-Skills: modular scoped agent skill catalog (01-dev and NN-* domain scopes) with dedicated per-scope MCP servers.",
-    "version": "6.0.0"
+    "description": "Skills for authoring Agent Skills and agent instruction files, served over MCP.",
+    "version": "7.0.0"
   },
   "plugins": [
     {
-      "name": "dev-dbs-all",
-      "description": "Every skill of the pack across all numbered scopes and categories.",
+      "name": "dev-dbs-authoring",
+      "description": "skill-creation-workflow and agent-rules-authoring.",
       "source": "./",
       "strict": false,
-      "skills": [
-        "./skills/01-dev/pillars",
-        "./skills/01-dev/architecture",
-        "./skills/01-dev/principles",
-        "./skills/01-dev/cloud-native-ai",
-        "./skills/01-dev/documentation",
-        "./skills/01-dev/web-quality",
-        "./skills/01-dev/workflow-mattpocock",
-        "./skills/01-dev/engineering-security",
-        "./skills/01-dev/workspace-ecosystems",
-        "./skills/01-dev/reverse-engineering",
-        "./skills/02-media-and-video",
-        "./skills/03-game-dev",
-        "./skills/04-cad-and-3d",
-        "./skills/05-product-and-ops",
-        "./skills/06-second-brain",
-        "./skills/07-narrative-vault"
-      ]
-    },
-    {
-      "name": "dev-dbs-01-dev",
-      "description": "Scope 01-dev: software architecture, engineering principles, backend/APIs, database audits, TDD, security, CI hardening, cloud-native AI harnesses, and technical docs.",
-      "source": "./",
-      "strict": false,
-      "skills": [
-        "./skills/01-dev/pillars",
-        "./skills/01-dev/architecture",
-        "./skills/01-dev/principles",
-        "./skills/01-dev/cloud-native-ai",
-        "./skills/01-dev/documentation",
-        "./skills/01-dev/web-quality",
-        "./skills/01-dev/workflow-mattpocock",
-        "./skills/01-dev/engineering-security",
-        "./skills/01-dev/workspace-ecosystems",
-        "./skills/01-dev/reverse-engineering"
-      ]
-    },
-    {
-      "name": "dev-dbs-02-media-and-video",
-      "description": "Scope 02-media-and-video: FFmpeg pipelines, SVG character animation, design-led motion graphics, and raster image workflows.",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/02-media-and-video"]
-    },
-    {
-      "name": "dev-dbs-03-game-dev",
-      "description": "Scope 03-game-dev: Phaser 4 sprite sheet and atlas frame animations.",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/03-game-dev"]
-    },
-    {
-      "name": "dev-dbs-04-cad-and-3d",
-      "description": "Scope 04-cad-and-3d: parametric FreeCAD Python scripting, BRep geometry, Sketcher, and FeaturePython automation.",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/04-cad-and-3d"]
-    },
-    {
-      "name": "dev-dbs-05-product-and-ops",
-      "description": "Scope 05-product-and-ops: zero-loss brain-dump capture, structured meeting minutes, launch planning, and store release notes.",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/05-product-and-ops"]
-    },
-    {
-      "name": "dev-dbs-06-second-brain",
-      "description": "Scope 06-second-brain: Obsidian Markdown/Bases/JSON Canvas, source ingestion, close reading (deepread), web research, document architecture, weak-signal synthesis, and Second Brain harness/verify.",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/06-second-brain"]
-    },
-    {
-      "name": "dev-dbs-07-narrative-vault",
-      "description": "Scope 07-narrative-vault: canon queries, chapter workflows, story arcs, scene drafting, character psychology, reader simulation, and narrative audits.",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/07-narrative-vault"]
-    },
-    {
-      "name": "dev-dbs-pillars",
-      "description": "Entry, setup and automation: poteto-help, setup-pstack, and automate-me.",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/01-dev/pillars"]
-    },
-    {
-      "name": "dev-dbs-architecture",
-      "description": "Architecture, backend/API engineering, blast radius analysis, course correction, and a persistent knowledge map.",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/01-dev/architecture"]
-    },
-    {
-      "name": "dev-dbs-principles",
-      "description": "24 engineering principles: context window guards, domain modeling, idempotency, deep modules, error handling, simplicity, and decoupling.",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/01-dev/principles"]
-    },
-    {
-      "name": "dev-dbs-cloud-native-ai",
-      "description": "AI agent workflows, harness authoring, memory, and multi-agent execution.",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/01-dev/cloud-native-ai"]
-    },
-    {
-      "name": "dev-dbs-web-quality",
-      "description": "Web page quality audits: accessibility (WCAG 2.2), performance and Core Web Vitals, SEO, browser-side best practices and a combined audit. Vendored from addyosmani/web-quality-skills (MIT).",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/01-dev/web-quality"]
-    },
-    {
-      "name": "dev-dbs-documentation",
-      "description": "Teaching, visual design systems, documents, GSAP web animations, system diagramming, and technical documentation.",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/01-dev/documentation"]
-    },
-    {
-      "name": "dev-dbs-workflow-mattpocock",
-      "description": "Deliberate thinking, Git/PR branch delivery, and agent workflow modes.",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/01-dev/workflow-mattpocock"]
-    },
-    {
-      "name": "dev-dbs-engineering-security",
-      "description": "Verification, formal verification, interrogation, statecharts, TDD, CI hardening, TypeScript, Rust, .NET, and Spring Boot discipline.",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/01-dev/engineering-security"]
-    },
-    {
-      "name": "dev-dbs-workspace-ecosystems",
-      "description": "Monorepo package authoring, ecosystem operations, and workspace verification across capability and narrative ecosystems.",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/01-dev/workspace-ecosystems"]
-    },
-    {
-      "name": "dev-dbs-reverse-engineering",
-      "description": "Reverse engineering from shipped artifacts and runtime evidence: the REA tool skills, the Craft Anything skills, and clean-room reimplementation.",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/01-dev/reverse-engineering"]
+      "skills": ["./skills"]
     }
   ]
 }

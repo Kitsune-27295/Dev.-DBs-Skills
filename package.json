@@ -1,41 +1,45 @@
 {
   "name": "dev-dbs-skills",
-  "version": "6.0.0",
-  "description": "Scoped MCP server fleet and portable skill pack spanning core software engineering (01-dev) plus media/video, game-dev, CAD, product/ops, Second Brain, and narrative-vault domains.",
+  "version": "7.0.0",
+  "description": "MCP server that delivers Agent Skills, with the repository checks that keep them sound.",
   "type": "module",
-  "bin": {
-    "dev-dbs-skills": "./bin/mcp-server.mjs",
-    "dev-dbs-skills-mcp": "./bin/mcp-server.mjs",
-    "dev-dbs-skills-01-dev": "./bin/mcp-01-dev.mjs",
-    "dev-dbs-skills-02-media-and-video": "./bin/mcp-02-media-and-video.mjs",
-    "dev-dbs-skills-03-game-dev": "./bin/mcp-03-game-dev.mjs",
-    "dev-dbs-skills-04-cad-and-3d": "./bin/mcp-04-cad-and-3d.mjs",
-    "dev-dbs-skills-05-product-and-ops": "./bin/mcp-05-product-and-ops.mjs",
-    "dev-dbs-skills-06-second-brain": "./bin/mcp-06-second-brain.mjs",
-    "dev-dbs-skills-07-narrative-vault": "./bin/mcp-07-narrative-vault.mjs"
-  },
-  "scripts": {
-    "start": "node ./bin/mcp-server.mjs",
-    "test": "node --test test/"
-  },
-  "engines": {
-    "node": ">=18.0.0"
-  },
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/Kitsune-27295/Dev.-DBs-Skills.git"
   },
-  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "dev-dbs-skills": "./bin/mcp-server.mjs",
+    "dev-dbs-skills-cli": "./bin/cli.mjs"
+  },
   "files": [
     "bin/",
     "src/",
     "skills/",
-    "MANIFEST.sha256",
-    "FOUNDATION.sha256",
     ".claude-plugin/",
     "NOTICE.md",
-    "README.md",
-    "install_skills.py",
-    "check_skills.py"
-  ]
+    "!**/__pycache__/"
+  ],
+  "scripts": {
+    "start": "node bin/mcp-server.mjs",
+    "doctor": "node bin/cli.mjs doctor",
+    "check": "node bin/cli.mjs check && node bin/cli.mjs check --redundancy",
+    "lint": "biome check",
+    "format": "biome check --write",
+    "typecheck": "tsc",
+    "test": "node --test test/*.test.mjs",
+    "verify": "npm run lint && npm run typecheck && npm run check && npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@types/node": "22.20.8",
+    "typescript": "7.1.2"
+  }
 }
