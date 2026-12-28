@@ -8,7 +8,7 @@ const MAX_LINES = 500;
 // Past this a host may cut a skill when it reloads it after compaction.
 const MAX_BYTES = 20_000;
 // A comment above `---` inside an example makes whoever copies it ship a file whose front matter is ignored.
-const LATE_FRONTMATTER = /```(?:ya?ml|markdown|md)\n(?:#[^\n]*\n)+---\n[A-Za-z_-]+:/;
+const LATE_FRONTMATTER = /^[ \t]*```(?:ya?ml|markdown|md)\n(?:[ \t]*(?:#[^\n]*)?\n)+[ \t]*---\n[ \t]*[A-Za-z_-]+:/m;
 const LINK = /\]\(([^)#\s]+)(?:#[^)\s]*)?(?:\s+"[^"]*")?\)/g;
 const SKILL_MENTION = /`\/?([a-z0-9-]+)`/g;
 
@@ -54,7 +54,7 @@ function bodyProblems(name, text) {
   if (bytes > MAX_BYTES)
     problems.push(`${name}/SKILL.md: ${bytes} bytes (limit ${MAX_BYTES}); move detail to references/`);
   // Headings inside a fenced template are examples, not steps.
-  const prose = text.replace(/```[\s\S]*?```/g, "");
+  const prose = text.replace(/(```|~~~)[\s\S]*?\1/g, "");
   const steps = prose.split(/^(?=## )/m).filter((section) => /^## \d+[a-z]?\. /.test(section));
   for (const step of steps) {
     if (!step.includes("Done when:"))

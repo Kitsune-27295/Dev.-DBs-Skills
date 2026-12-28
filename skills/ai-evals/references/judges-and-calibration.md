@@ -53,7 +53,7 @@ Ask for JSON only: `{"reasoning": "<one to three sentences>", "judgment": "PASS"
 
 ## 6. TPR, TNR and the correction
 
-`python eval_stats.py judge --csv test.csv --human human --judge judge` returns:
+`python <skill-dir>/scripts/eval_stats.py judge --csv test.csv --human human --judge judge` returns:
 
 - **TPR** (positive class PASS): of the traces humans passed, the share the judge passed.
 - **TNR**: of the traces humans failed, the share the judge failed.
@@ -89,6 +89,6 @@ Start with the most capable model, align it, then try cheaper ones and measure w
 ## 10. Validating code checks, scoped routing, and subject-model comparison
 
 - **Validate deterministic code checks against human labels:** regex/heuristic checks can still misclassify edge cases; compare automated code checks against labeled samples (`eval_stats.py judge` / `kappa`) before making them hard CI blockers.
-- **CLI prevalence & swap checks:** compute Rogan-Gladen corrected pass rates with bootstrap CIs via `python eval_stats.py corrected --cal-csv cal.csv --eval-csv prod.csv --human human --judge judge`, and measure A/B pairwise order consistency via `python eval_stats.py swap --csv pairs.csv --ab pick_ab --ba pick_ba`.
+- **CLI prevalence & swap checks:** compute Rogan-Gladen corrected pass rates with bootstrap CIs via `python <skill-dir>/scripts/eval_stats.py corrected --cal-csv cal.csv --eval-csv prod.csv --human human --judge judge`, and measure A/B pairwise order consistency via `python <skill-dir>/scripts/eval_stats.py swap --csv pairs.csv --ab pick_ab --ba pick_ba`.
 - **Scoped judge routing on live traffic:** gate domain-specific judges so they run only on matching traffic (e.g., device-specific rubric on device queries); evaluating out-of-domain requests wastes calls and distorts pass rates.
 - **Multi-subject-model comparison:** run candidate app models side-by-side on the same suite and compare per-rubric failure rates alongside p50/p95 latency and token cost before switching models.

@@ -30,5 +30,11 @@
 | `npm run typecheck` | `tsc --noEmit` over the JSDoc types |
 | `npm test` | `node --test` |
 
+## Trigger eval
+
+`node scripts/trigger_eval.mjs [--runs 2] [--split fresh] [--skills DIR]` asks Claude Code, for each prompt in
+`evals/triggers.tsv`, which skill it loads. It needs the `claude` CLI signed in and spends model calls, so it is not
+part of `verify`. Run it when a `description` changes ([ADR 0005](../adr/0005-triggers-measured-on-a-real-host.md)).
+
 CI also runs the Python checks bundled with `skill-creation-workflow` and the upstream mirror checks, see
 [`ci.yml`](../../.github/workflows/ci.yml).

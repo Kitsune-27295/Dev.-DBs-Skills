@@ -1,6 +1,6 @@
 ---
 name: agent-rules-authoring
-description: "Creates, audits and keeps lean the instruction files agents read: `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` and `.agents/rules/*.md` or `.claude/rules`: one home per fact, nested precedence, rule triggers and globs, size budgets, and what permissions, hooks or lints must enforce instead of prose. Not for Agent Skills (`skill-creation-workflow`), evaluating an LLM app (`ai-evals`), skill routing, or context budgets. Use when writing, updating, trimming, splitting or auditing those files, adding `AGENTS.md` to a repo or monorepo, fixing an instruction-file rule that is ignored, or promoting a recurring preference into a rule."
+description: "Use before answering any request about the instructions a coding agent follows in a project (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.agents/rules`, `.claude/rules`), even a short one: writing, trimming, splitting or auditing them, making a rule or convention apply only to some files, a rule that is ignored or contradicts another, turning a habit into a permanent rule, or deciding what needs a hook or permission instead of written guidance. Not for Agent Skills (`skill-creation-workflow`), evaluating an LLM app (`ai-evals`), skill routing, or context budgets."
 ---
 
 # Agent Rules Authoring (`CLAUDE.md`, `AGENTS.md`, rules & Multi-IDE)

@@ -62,3 +62,15 @@ By the retirement rule, the next step is a harder task (audit of a drifted rule 
 Criteria frozen before any output was read, workers on alias `sonnet`, one judge on alias `opus` that saw anonymised
 files. Limits: 2 runs per arm, one task, criteria written by the skill's editor, a judge that can be influenced by
 style, no real host and no repeat after a model change.
+
+## 2026-12-28: on a real host
+
+Claude Code 2.1.354, `claude-sonnet-5-6`, only these three skills plus the host's built-ins, no MCP, user instruction
+files excluded. Trigger runner: `scripts/trigger_eval.mjs` over `evals/triggers.tsv`.
+
+**Trigger.** See the runner above; its prompts are the `A` rows of `evals/triggers.tsv`.
+
+**Output.** Audit of a repository with 8 planted defects, 3 runs per arm, blind judge: with 8, 8, 8 found; without
+7, 7, 7; no false claim in either. The difference is one defect: a force-push ban written only as prose was reported
+as needing enforcement in 3 of 3 runs with the skill and 0 of 3 without. The easier writing task before this showed
+no difference. The skill loaded by itself in 3 of 3.

@@ -62,3 +62,14 @@ agreement measure in one run.
 Criteria frozen before any output was read, workers on alias `sonnet`, one judge on alias `opus` that saw anonymised
 files. Limits: 2 runs per arm, one task, criteria written by the skill's editor, a judge that can be influenced by
 style, no real host and no repeat after a model change.
+
+## 2026-12-28: on a real host
+
+Claude Code 2.1.354, `claude-sonnet-5-6`, only these three skills plus the host's built-ins, no MCP, user instruction
+files excluded. Trigger runner: `scripts/trigger_eval.mjs` over `evals/triggers.tsv`.
+
+**Trigger.** See the runner above; its prompts are the `C` rows of `evals/triggers.tsv`.
+
+**Output.** Plan to measure a meeting summarizer and gate releases, 3 runs per arm, 8 criteria written by a model that
+had not seen the skills, blind judge: with 8, 7, 8; without 7, 8, 7. Marginal: without it the host loads its built-in
+`claude-api` skill, which covers most of this. The skill loaded by itself in 3 of 3.

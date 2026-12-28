@@ -1,0 +1,55 @@
+# id	expected	split	prompt   (A agent-rules-authoring, B skill-creation-workflow, C ai-evals, N none)
+1	B	train	Turn our deploy checklist into something the agent loads when it needs it.
+2	A	train	Set up instruction files so every coding agent knows how to run our tests.
+3	C	train	Our bot gives wrong refund answers; how often is that really happening?
+4	N	train	Why is this React component re-rendering twice?
+5	B	train	My skill never gets picked up even though the file is there.
+6	A	train	The agent keeps ignoring our rule about not touching migrations. Fix it.
+7	C	train	How do I know the LLM grader I wrote can be trusted?
+8	N	train	Which model should the cheap subagents use?
+9	B	train	Is this worth a skill or just a note somewhere?
+10	A	train	Our rules folder is way too big, trim it.
+11	C	train	Two of us rated the same chat answers and disagree a lot. What now?
+12	N	train	Benchmark this endpoint and tell me the p99.
+13	B	train	Chain our design, build and review steps so one hands over to the next.
+14	A	train	We have CLAUDE.md and AGENTS.md saying different things.
+15	C	train	Block the release if the assistant starts inventing policies again.
+16	N	train	Write a unit test for this date parser.
+17	B	train	Check whether this downloaded skill is safe to enable.
+18	A	train	Make the CSS rules apply only when editing the web app.
+19	B	tuned	Does my new skill actually help compared with not having it?
+20	A	tuned	Add a GEMINI.md to this monorepo.
+21	C	tuned	Our retrieval chatbot sounds confident and is wrong. Where is the fault?
+22	N	tuned	Merge these two pull requests.
+23	B	tuned	The agent knows it should write tests first and still skips it, make the skill stick.
+24	A	tuned	Promote my habit of asking for small diffs into a permanent rule.
+25	C	tuned	We changed the system prompt. Did answers get better or worse?
+26	N	tuned	My context window fills up too fast.
+27	B	tuned	Package this skill so the whole team can install it.
+28	A	tuned	Which of these should be a hook and which should stay written guidance in our agent rules?
+29	C	tuned	Monitor the quality of our AI support agent in production.
+30	N	tuned	Explain how this repository handles authentication.
+101	B	fresh	I wrote a skill for our code review steps but I am not sure it earns its place. How would I find out?
+102	B	fresh	Can the name of a skill have spaces and capitals?
+103	B	fresh	We do the same database migration dance every week; capture it so the agent can follow it next time.
+104	B	fresh	Someone sent me a skill from the internet that runs a script. Should I install it?
+105	B	fresh	How do I ship our skills to people who use a different coding agent than I do?
+106	A	fresh	New repo, and the agent keeps guessing the build command. Where should I write it down?
+107	A	fresh	Half of what is in our GEMINI.md is out of date. Clean it up.
+108	A	fresh	I want the agent to never run a production deploy, no matter what I type later.
+109	A	fresh	Our API folder needs different conventions from the rest of the repo for the agent.
+110	A	fresh	Every session I have to repeat that we use spaces, not tabs.
+111	C	fresh	Customers say the support assistant makes things up about warranty. Is it getting worse?
+112	C	fresh	We are about to swap the model behind our summarizer. How do we know nothing broke?
+113	C	fresh	My colleague and I cannot agree on which chatbot replies are acceptable.
+114	C	fresh	I have a model scoring another model's answers. Can I believe the number?
+115	C	fresh	The search step of our question-answering app returns odd passages. How do I measure that?
+116	N	fresh	Fix the failing build in CI.
+117	N	fresh	Add a dark mode toggle to the settings page.
+118	N	fresh	Explain the difference between a process and a thread.
+119	N	fresh	Our SQL query is slow, find out why.
+120	N	fresh	Review this pull request for security problems.
+121	N	fresh	Deploy the current branch to staging.
+122	N	fresh	Write release notes from the last ten commits.
+123	N	fresh	Which database index would help this lookup?
+124	N	fresh	Summarise this meeting transcript.

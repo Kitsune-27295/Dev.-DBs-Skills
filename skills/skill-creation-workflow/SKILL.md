@@ -1,6 +1,6 @@
 ---
 name: skill-creation-workflow
-description: "Builds and maintains Agent Skills (SKILL.md), alone or as sets that work as one, to the agentskills.io spec. Not for instruction files (`agent-rules-authoring`), evaluating an LLM app or agent (`ai-evals`), context-window curation, skill routing, or model and budget setup. Use when asked to create, write or scaffold a skill, decide whether something should be one, tune or test its description, measure it against no skill, package, publish, install or port it, prune or retire it, keep it in sync with code, chain skills into a workflow or agent framework with subagents and handoffs, harden a skill rule that agents skip, check what the spec allows (name length, frontmatter keys, 500 lines), explain why an installer skips a skill (YAML), add skills support to an agent, or audit third-party skills."
+description: "Use before answering any question or request about Agent Skills (SKILL.md), even a short one: whether something should be a skill, why one is not picked up or not installed, whether a downloaded one is safe to enable, and its creation, description, trigger and output evals against no skill, packaging, porting, pruning and retirement. Also for chaining skills into a workflow with subagents and handoffs, hardening a skill rule that agents skip, spec limits (name, frontmatter, 500 lines) and adding skills support to an agent. Not for instruction files (`agent-rules-authoring`), evaluating an LLM app or agent (`ai-evals`), context-window curation, skill routing, or model and budget setup."
 ---
 
 # Skill Creation Workflow
@@ -27,7 +27,7 @@ One idea: **a skill is shipped like code: define the behavior it must change, me
 ## Shared rules
 
 - Specification numbers live only in [references/skill-spec-and-authoring-rules.md](references/skill-spec-and-authoring-rules.md); read it whenever a limit, key or naming rule is in question.
-- **This library's conventions, not the spec:** description at most 1,000 characters, any "Not for" clause before a final "Use when" sentence; front matter holds `name` and `description`; `SKILL.md` at most 500 lines and 20,000 bytes; links one level deep, each saying when to read it; every numbered step has a "Done when:".
+- **This library's conventions, not the spec:** description at most 1,000 characters, opening with when to use it and closing with any "Not for"; front matter holds `name` and `description`; `SKILL.md` at most 500 lines and 20,000 bytes; links one level deep, each saying when to read it; every numbered step has a "Done when:".
 - Count and verify by script, never by eye.
 - `<skill-dir>` below is the folder that holds this file.
 
@@ -62,7 +62,13 @@ Done when: kind, role, folder layout and, for a set, the handoffs are written.
 
 ## 4. Write the description
 
-It is the only text a host sees before activating. Say what the skill is for and when to use it, in the user's words, including requests that do not name the domain; third person, a little pushy, no XML tags. Do **not** summarize its steps: an agent may follow the summary and skip the body. State the near-miss boundary with each neighbor. Patterns, limits, eval-set design and the tuning loop: [references/description-writing-and-trigger-evals.md](references/description-writing-and-trigger-evals.md) (read in steps 4, 7 and 8).
+It is the only text a host sees before activating. Write three parts, in this order:
+
+1. **"Use before ..." or "Use when ..."**: the situations and requests in the user's words, including ones that do not name the domain. Add "even a short one" when a model could answer alone without loading the skill.
+2. **The subjects it knows about, as nouns.** A verb naming something the skill does ("bumps", "drafts", "publishes") is a step: it belongs in the body, because an agent may follow the summary and never open the skill.
+3. **"Not for ..."**: each near-miss neighbor.
+
+Third person, no XML tags. Patterns, limits, eval-set design and the tuning loop: [references/description-writing-and-trigger-evals.md](references/description-writing-and-trigger-evals.md) (read in steps 4, 7 and 8).
 
 Done when: the description passes the checker and names what it is not for.
 
@@ -87,7 +93,7 @@ Done when: every command exits 0 and you have read its output.
 
 ## 7. Trigger eval: does it fire?
 
-About 20 realistic prompts, half should-trigger and half near misses that a neighbor owns, split 60/40 into train and held-out, 3 runs each; tune on train only and report held-out. Store the prompts verbatim with the results. On a crowded host descriptions can shrink to bare names: [references/activation-eval-and-listing-budget.md](references/activation-eval-and-listing-budget.md) (read when a description changes or the library is large).
+About 20 realistic prompts, half should-trigger and half near misses that a neighbor owns, split 60/40 into train and held-out, at least 2 runs each. **Run them on the real host**: a simulated router must pick something and hides under-triggering. Tune on train only, and once you have read a held-out miss, write a fresh set for the final number. Store the prompts verbatim with the results. On a crowded host descriptions can shrink to bare names: [references/activation-eval-and-listing-budget.md](references/activation-eval-and-listing-budget.md) (read when a description changes or the library is large).
 
 Done when: held-out results, the model used and the limits are recorded in the skill's `references/trigger-evals.md`.
 
@@ -124,7 +130,7 @@ A **skill** is instructions and resources an agent loads on demand. **MCP** conn
 ```markdown
 ---
 name: <kebab-case-same-as-folder>
-description: "<What it is for, in user terms. Not for <near miss> (use <sibling>). Use when <triggers, indirect phrasings included>.>"
+description: "Use when <requests in user words, indirect ones included>. Covers <subjects, as nouns>. Not for <near miss> (`<sibling>`)."
 ---
 
 # <Title>

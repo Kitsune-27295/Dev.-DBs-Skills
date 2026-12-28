@@ -22,13 +22,13 @@ At startup a host loads only each skill's name and description; the agent activa
 |---|---|
 | Spec and `skills-ref` validator | 1-1024 characters (all spec facts: [skill-spec-and-authoring-rules.md](skill-spec-and-authoring-rules.md)) |
 | Claude Code listing | `description` plus `when_to_use` truncated at 1,536 characters |
-| This library's rule (convention, not spec) | at most 1,000 characters; "Not for X (use Y)" before a final "Use when ..." sentence |
+| This library's rule (convention, not spec) | at most 1,000 characters; opens with "Use when/before ...", closes with "Not for ..." |
 
 The library's 1,000 is a deliberate margin inside the 1,024 spec cap, not a vendor number. Descriptions grow during tuning, so recount after every edit with a script.
 
 ## Writing patterns
 
-- Imperative framing: tell the agent when to act ("Use when ...").
+- Imperative framing, first: tell the agent when to act. Measured here on Claude Code (2026-12-28, 24 unseen prompts, 2 runs): descriptions that opened with what the skill does loaded 34 of 48 times; opening with when to use it, "before answering", 45 of 48, with no false positives.
 - No step summary: saying what the skill does is not saying how. One project saw agents follow a workflow summary in the description instead of the body (observed, not measured).
 - User intent over implementation: describe what the person wants, including phrasings that do not name the domain.
 - Slightly pushy: list contexts explicitly.
@@ -36,7 +36,7 @@ The library's 1,000 is a deliberate margin inside the 1,024 spec cap, not a vend
 - Third person, exclusion clause naming the neighbor skill, and collision handling: treat the description as a routing condition.
 
 Before: `description: Process CSV files.`
-After (own example): `description: Analyze tabular data files (CSV, TSV, spreadsheets): summary stats, derived columns, charts, cleaning. Not for database loading or formula editing in a workbook. Use when the user has a data file and wants to explore or visualize it, even if they never say "CSV".`
+After (own example): `description: Use when the user has a data file and wants to explore or visualize it, even if they never say "CSV". Covers tabular data files (CSV, TSV, spreadsheets): summary statistics, derived columns, charts, cleaning. Not for database loading or formula editing in a workbook.`
 
 ## Trigger eval sets
 

@@ -1,6 +1,6 @@
 # Agent stack layer audit: when the wrapper, not the model, is wrong
 
-Read in step 2 when error analysis shows the model answers correctly on its own (in a playground or a direct API call) but badly inside the app, when an agent "got worse" after a new prompt layer, memory or tool, or when tools are declared but skipped. This is a code-and-trace audit of the layers around the model; the eval loop in `SKILL.md` measures the result before and after the fix. Agent runs that stall mid-task belong to the poteto-mode skill (archived) (its agent-loops reference); security review of the same code belongs to the interrogate skill (archived).
+Read in step 2 when error analysis shows the model answers correctly on its own (in a playground or a direct API call) but badly inside the app, when an agent "got worse" after a new prompt layer, memory or tool, or when tools are declared but skipped. This is a code-and-trace audit of the layers around the model; the eval loop in `SKILL.md` measures the result before and after the fix.
 
 ## Contents
 - 1. The layers

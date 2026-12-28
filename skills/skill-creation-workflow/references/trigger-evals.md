@@ -9,6 +9,7 @@
 - 2026-12-28: after the descriptions dropped the archived neighbours
 - 2026-12-28: after adding sets of skills and discipline wording
 - 2026-12-28: three skills, with a held-out split and an output eval against no skill
+- 2026-12-28: on a real host
 
 > Historical record. Skill names here belong to earlier versions of the library: archived under `archive/skills/` or since renamed. None of them is served.
 
@@ -131,3 +132,21 @@ the description still summarised the workflow, so the wording of step 4 does not
 Criteria frozen before any output was read, workers on alias `sonnet`, one judge on alias `opus` that saw anonymised
 files. Limits: 2 runs per arm, one task, criteria written by the skill's editor, a judge that can be influenced by
 style, no real host and no repeat after a model change.
+
+## 2026-12-28: on a real host
+
+Claude Code 2.1.354, `claude-sonnet-5-6`, only these three skills plus the host's built-ins, no MCP, user instruction
+files excluded. Trigger runner: `scripts/trigger_eval.mjs` over `evals/triggers.tsv`.
+
+**Trigger.** The descriptions scored above loaded the right skill 46 of 60 times here, against 90 of 90 on the
+simulated router, with no wrong skill. On 24 prompts written afterwards and never seen (2 runs): those descriptions
+34 of 48, the current ones (open with when to use it) 45 of 48. All 54 prompts with the current ones: 106 of 108,
+no false positive; both misses are a ban on production deploys that the host's `update-config` skill takes. The
+earlier held-out split was read before rewriting, so only the unseen set counts.
+
+**Output.** "Turn our incident postmortem process into a skill", 3 runs per arm, 8 criteria written by a model that had
+not seen the skills, blind judge: with 7, 7, 7; without 5, 5, 6. The skill loaded by itself in 3 of 3. Cost per run
+USD 0.08 against 0.10. All runs missed "owner, date and a verifiable completion for each action item".
+
+**Description wording.** Six samples per wording, same task: the previous guidance ("do not summarize its steps")
+produced a step summary in 6 of 6; the three-part recipe now in step 4, in 0 of 6.

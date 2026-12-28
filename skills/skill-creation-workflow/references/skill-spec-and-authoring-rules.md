@@ -36,7 +36,7 @@ These are this library's rules, not the specification's; do not present them as 
 | Pack rule | Spec position |
 |---|---|
 | `description` at most 1,000 characters (margin under the 1,024 cap) | spec: 1-1024 |
-| `description` ends with a "Use when ..." sentence, with any "Not for X (use Y)" clause placed **before** it | spec: only "what it does and when to use it"; no required wording or ending |
+| `description` opens with "Use when ..." or "Use before ..." and closes with any "Not for ..." clause | spec: only "what it does and when to use it"; no required wording or ending |
 | `SKILL.md` body at most 500 lines (enforced by the repository checker, which also caps descriptions at 1,000) | spec: under 500 lines and about 5,000 tokens, as recommendations; no byte limit in either |
 | Frontmatter limited to `name` and `description` for portability | spec: also allows `license`, `compatibility`, `metadata`, experimental `allowed-tools` |
 | One-level-deep links, each with a "read when" condition | spec: one level deep recommended |
@@ -73,7 +73,7 @@ Build evaluations before extensive prose (baseline-first method: `skill-admissio
 Windows backslash paths (use forward slashes); five libraries offered instead of one default plus an escape hatch; assuming a package is installed; generic file names; deeply nested links; explaining what the model already knows.
 
 ## How an agent should apply this
-- Check frontmatter against the table: no leading, trailing or double hyphen, name equals folder, description at most 1,024 characters (this library: 1,000, ending "Use when ...", a library convention), third person.
+- Check frontmatter against the table: no leading, trailing or double hyphen, name equals folder, description at most 1,024 characters (this library: 1,000, opening with when to use it, a library convention), third person.
 - Before adding a paragraph, apply the token-cost test; move detail to a one-level-deep reference with a table of contents if over 100 lines.
 - Choose the freedom level per step: exact command for fragile steps, heuristics elsewhere.
 - Require at least three eval scenarios and a no-skill baseline before declaring a skill done.

@@ -123,3 +123,15 @@ test("an example whose front matter does not start the block is rejected", async
     /front matter must be the first line of the code block/,
   );
 });
+
+test("late front matter is caught with a blank line or an indented fence, and tilde fences hold no steps", async () => {
+  const blank = "```yaml\n# comment\n\n---\ntrigger: manual\n---\n```\n";
+  const indented = "- item\n\n  ```yaml\n  # comment\n  ---\n  trigger: manual\n  ---\n  ```\n";
+  for (const example of [blank, indented]) {
+    assert.match(await problemsOf({ "skills/good/r.md": example }), /front matter must be the first line/);
+  }
+  assert.equal(
+    await problemsOf({ "skills/s/SKILL.md": skill("s", "Kind: procedure.\n\n~~~\n## 1. Example\n~~~\n") }),
+    "",
+  );
+});

@@ -29,7 +29,7 @@ An eval measures after the fact, usually on a sample; a guardrail runs on every 
 Run a small purpose-built set in CI (about 100 cases: core features, past bugs, known edge cases), lean on code checks because judges cost money and time on every run, and run the larger judge suite on a schedule or before a release. A single threshold on the whole suite can hide a check that keeps failing, so every important check gets its own gate. Input to `eval_stats.py gate` is a CSV of `case,check,passed`; output lists the suite rate, each check's rate and gate, and a deploy verdict; the exit code is 1 when blocked:
 
 ```bash
-python eval_stats.py gate --csv checks.csv --suite 0.9 --check no_invented_tool=1.0 --check lookup_before_return=1.0
+python <skill-dir>/scripts/eval_stats.py gate --csv checks.csv --suite 0.9 --check no_invented_tool=1.0 --check lookup_before_return=1.0
 ```
 
 Regression checks usually need (nearly) 100 percent; capability checks may start lower.

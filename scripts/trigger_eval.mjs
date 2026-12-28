@@ -1,0 +1,105 @@
+#!/usr/bin/env node
+// Trigger eval on a real host: which active skill does Claude Code load for a plain request?
+// Spends model calls on your account. Usage: node scripts/trigger_eval.mjs [--runs 2] [--split fresh] [--skills DIR]
+import { spawn } from "node:child_process";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const { values } = parseArgs({
+  options: { runs: { type: "string", default: "2" }, split: { type: "string" }, skills: { type: "string" } },
+});
+const LETTERS = { "agent-rules-authoring": "A", "skill-creation-workflow": "B", "ai-evals": "C" };
+
+// On Windows `claude` is a shell shim that spawn cannot run; use the executable behind it.
+const shimmed = path.join(process.env.APPDATA ?? "", "npm/node_modules/@anthropic-ai/claude-code/bin/claude.exe");
+const claude = process.env.CLAUDE_BIN ?? (process.platform === "win32" && existsSync(shimmed) ? shimmed : "claude");
+
+// A throwaway project holding only these skills. User rules and memory are excluded: they steer routing.
+const project = mkdtempSync(path.join(os.tmpdir(), "trigger-eval-"));
+mkdirSync(path.join(project, ".claude"));
+cpSync(path.resolve(values.skills ?? path.join(ROOT, "skills")), path.join(project, ".claude", "skills"), {
+  recursive: true,
+});
+const home = os.homedir().replaceAll("\\", "/");
+const excludes = ["**/.claude/CLAUDE.md", "**/.claude/rules/**", `${home}/.claude/**`, "**/AGENTS.md"];
+writeFileSync(
+  path.join(project, ".claude", "settings.json"),
+  JSON.stringify({ claudeMdExcludes: excludes, autoMemoryEnabled: false }),
+);
+
+const rows = readFileSync(path.join(ROOT, "evals", "triggers.tsv"), "utf8")
+  .split(/\r?\n/)
+  .filter((line) => line && !line.startsWith("#"))
+  .map((line) => line.split("\t"))
+  .filter((row) => !values.split || row[2] === values.split);
+
+const blocked =
+  "Bash PowerShell Read Write Edit Glob Grep Agent Task WebFetch WebSearch NotebookEdit ToolSearch AskUserQuestion";
+const args = [
+  ...["-p", "--setting-sources", "project", "--strict-mcp-config", "--no-session-persistence"],
+  ...["--output-format", "stream-json", "--verbose", "--model", "sonnet", "--max-turns", "2"],
+  ...["--max-budget-usd", "0.5", "--allowedTools", "Skill", "--disallowedTools", ...blocked.split(" ")],
+];
+
+/** A killed process leaves half a line; one bad line must not lose the other paid results. */
+function events(output) {
+  return output.split("\n").flatMap((line) => {
+    try {
+      return [JSON.parse(line)];
+    } catch {
+      return [];
+    }
+  });
+}
+
+/** An API or auth failure also answers with text: without this it would count as "loaded no skill". */
+function verdict(seen) {
+  const calls = seen.flatMap((e) => (e.type === "assistant" ? e.message.content : []));
+  const loaded = calls.find((c) => c.type === "tool_use" && c.name === "Skill" && c.input.skill in LETTERS);
+  if (loaded) return LETTERS[loaded.input.skill];
+  const result = seen.find((e) => e.type === "result");
+  const completed = result && (!result.is_error || result.subtype === "error_max_turns");
+  return completed ? "N" : `ERROR ${result?.subtype ?? "no result"}`;
+}
+
+function route([id, expected, split, prompt]) {
+  return new Promise((resolve) => {
+    const child = spawn(claude, args, { cwd: project });
+    let output = "";
+    child.stdout.on("data", (chunk) => (output += chunk));
+    const timer = setTimeout(() => child.kill(), 180_000);
+    child.stdin.on("error", () => {});
+    child.on("error", (error) => resolve({ id, expected, split, got: `ERROR ${error.message}`, cost: 0 }));
+    child.on("close", () => {
+      clearTimeout(timer);
+      const seen = events(output);
+      const cost = seen.find((e) => e.type === "result")?.total_cost_usd ?? 0;
+      resolve({ id, expected, split, got: verdict(seen), cost });
+    });
+    child.stdin.end(prompt);
+  });
+}
+
+const jobs = Array.from({ length: Number(values.runs) }, () => rows).flat();
+const results = [];
+let next = 0;
+await Promise.all(
+  Array.from({ length: 6 }, async () => {
+    while (next < jobs.length) results.push(await route(jobs[next++]));
+  }),
+);
+rmSync(project, { recursive: true, force: true });
+
+const hits = results.filter((r) => r.got === r.expected).length;
+const errors = results.filter((r) => r.got.startsWith("ERROR")).length;
+const falsePositives = results.filter((r) => r.expected === "N" && r.got !== "N" && !r.got.startsWith("ERROR")).length;
+for (const r of results.filter((r) => r.got !== r.expected))
+  console.log(`miss #${r.id} expected ${r.expected} got ${r.got}`);
+const cost = results.reduce((sum, r) => sum + r.cost, 0).toFixed(2);
+console.log(`${hits}/${results.length} correct, ${falsePositives} false positive(s), ${errors} error(s), USD ${cost}`);
+// An errored run measured nothing.
+process.exitCode = errors ? 1 : 0;

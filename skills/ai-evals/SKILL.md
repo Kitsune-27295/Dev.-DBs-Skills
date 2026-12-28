@@ -1,6 +1,6 @@
 ---
 name: ai-evals
-description: "Builds the evaluation loop for an LLM app, RAG pipeline or agent: traces, error analysis, versioned rubric and reviewer agreement (kappa), eval suite, component evals (retrieval, groundedness, tool calls, trajectory), LLM judge calibrated against human labels (TPR, TNR, held-out test), CI and production gates, one change at a time. Not for performance benchmarking, or trigger and output evals of a skill (`skill-creation-workflow`). Use when asked how to evaluate, test or monitor an AI feature, find why a bot gives wrong answers, write a rubric or judge prompt, measure judge agreement, compare two prompt versions, gate a release on evals, or trust an LLM-as-judge score."
+description: "Use before answering any question about how well an AI feature, chatbot, assistant or RAG pipeline answers, even a short one: how often it is wrong and why, whether a prompt or model change made it better or worse, stopping a release when its answers regress, people disagreeing when they rate answers, or trusting a model that grades them. Builds the evaluation loop: traces, error analysis, rubric and agreement, eval suite, component checks, calibrated judge, CI and production gates. Not for performance benchmarking, or evals of a skill (`skill-creation-workflow`)."
 ---
 
 # AI Evals
