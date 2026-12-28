@@ -14,8 +14,18 @@ Breaking. See [Migrate from v6](docs/how-to/migrate-from-v6.md).
 
 ### Added
 
+- Every rule of `upstream/pstack` and `upstream/superpowers` is carried, with a parity ledger held by a test (ADR 0007).
+- Skills `formal-verification` and `session-diagnosis`, references and portable scripts in the other skills.
+
 - `skill-creation-workflow` covers sets of skills and skills that must hold under pressure.
 - `upstream/evaluating-ai-systems` as a submodule pointer to an unlicensed source (no file is committed).
+- References in 11 foundation skills from the other upstream repositories and the archive
+  (docs/explanation/integration-matrix.md). No new skill.
+- 26 mechanisms from a full read of the 293 ECC skills (docs/explanation/ecc-triage.md). No new skill.
+- Further mechanisms from a full read of every other file in `upstream/` and `archive/`
+  (docs/explanation/full-read-verdicts.tsv), including `reviewing-changes/references/untrusted-input-and-local-access.md`.
+- A foundation of 13 skills synthesised from `pstack` and `superpowers` (ADR 0006), and a 5,000 character budget for
+  descriptions.
 - `ai-evals` is served again, with lessons from a second audit of its course source.
 - `check` enforces rules the skills state about themselves: size, a done condition per step, a declared kind,
   front matter first in examples.

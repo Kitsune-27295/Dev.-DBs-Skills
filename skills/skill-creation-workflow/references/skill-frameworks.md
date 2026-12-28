@@ -38,6 +38,7 @@ those are the projects' own reports, not reproduced here. See [sources.md](sourc
 - Where two rules can pull apart, one of them states which wins and where the other stops.
 - Copy the chosen playbook's steps into the task list; mark a step that does not apply `n/a: <reason>` instead of
   dropping it (P).
+- When any skill has a checklist or steps, copy each item into the task list and track it.
 - Give unmatched work a path: a fallback that designs a playbook, or an honest "no playbook fits" (P).
 - A variant of another skill is written as a delta ("follow `x`, except ..."), naming the one invariant it breaks,
   not as a copy (P).
@@ -53,6 +54,7 @@ A bootstrap (S: `hooks/`, `docs/porting-to-a-new-harness.md`) needs all of these
 - short, and delivered by the host's own plugin mechanism, never by editing the user's configuration;
 - re-injected after compaction, deduplicated, and skipped inside subagents so a worker does not restart the flow;
 - user instructions stated to outrank it;
+- precedence stated: user instructions and instruction files, then skills, then default behavior;
 - an acceptance test: a clean session, a plain request, and proof the right skill loaded before any code.
 
 Write skill bodies in actions ("start a subagent", "add to the task list") and keep one tool mapping per host, so
@@ -93,6 +95,7 @@ A stage hands off through a named artifact, not through chat memory.
   to conclude, and list what they declined to judge (S).
 - One writer per file. Parallel writers need separate worktrees.
 - State what happens without subagents: run in order, and label a review "not independent".
+- A worker forbidden to spawn does the delegated part itself, with the same review separation.
 
 ## 5. Loops, stops and rulings
 
@@ -121,6 +124,7 @@ State the model and effort per role in one overridable place, by role or tier, n
 Name a model on every delegation: an unnamed one can inherit the most expensive. If a named model is rejected,
 fall back and say so. A judge from a different model family than the author avoids shared blind spots. Choosing
 the models themselves is out of this skill's scope.
+Never pass a rejected model name again; fall back in a stated order and report it.
 
 ## 8. Testing the chain
 

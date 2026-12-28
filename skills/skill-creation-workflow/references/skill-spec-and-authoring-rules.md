@@ -72,6 +72,10 @@ Build evaluations before extensive prose (baseline-first method: `skill-admissio
 ## Anti-patterns
 Windows backslash paths (use forward slashes); five libraries offered instead of one default plus an escape hatch; assuming a package is installed; generic file names; deeply nested links; explaining what the model already knows.
 
+## Dollar placeholders in the body
+
+Claude Code substitutes `$ARGUMENTS`, `$0`, `$1` and declared argument names in `SKILL.md` when the skill is invoked with arguments, so an SQL or shell `$1` in an example can be rewritten. Escape it as `\$1`, or move the example to a reference file, which is read as is. The escape is host-specific (checked 2026-12-28 at code.claude.com/docs/en/skills).
+
 ## How an agent should apply this
 - Check frontmatter against the table: no leading, trailing or double hyphen, name equals folder, description at most 1,024 characters (this library: 1,000, opening with when to use it, a library convention), third person.
 - Before adding a paragraph, apply the token-cost test; move detail to a one-level-deep reference with a table of contents if over 100 lines.

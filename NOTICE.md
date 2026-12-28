@@ -312,3 +312,45 @@ Vincent), `ChromeDevTools/chrome-devtools-mcp` (BSD-3-Clause, Copyright (c) The 
 
 `MarinaWyss/evaluating-ai-systems` has no licence. `upstream/evaluating-ai-systems` is a git submodule pointer to the GitHub
 fork `Kitsune-27295/evaluating-ai-systems`: this repository contains its address and commit, and none of its content.
+
+## 24. 2026-12-28 foundation skills
+
+Thirteen skills in `skills/` were synthesised, in new words, from `obra/superpowers` (MIT, Copyright (c) 2025 Jesse
+Vincent) and `cursor/plugins` pstack (MIT, Copyright (c) 2026 Lauren Tan). Each skill lists its sources in
+`references/sources.md`.
+
+## 25. 2026-12-28 enrichment of the foundation (ideas only)
+
+| Upstream skill | Now in |
+|---|---|
+| ecc `security-review`, ponytail `ponytail-review` | `reviewing-changes` |
+| ecc `intent-driven-development`, `contract-first` | `designing-changes` |
+| ecc `error-handling`, ponytail `ponytail`, mattpocock `codebase-design` | `engineering-principles` |
+| mattpocock `diagnosing-bugs` | `principle-fix-root-causes` |
+| chrome-devtools-mcp skills (BSD-3-Clause, The Chromium Authors) | `verifying-work` |
+| ecc `database-migrations` | `principle-migrate-callers-then-delete-legacy-apis` |
+| mattpocock `pr`, `handoff` | `shipping-changes`, `poteto-mode` |
+
+MIT sources: ecc (Affaan Mustafa), ponytail (DietrichGebert), mattpocock/skills (Matt Pocock); licences in `upstream/`.
+What was not adopted: [integration matrix](docs/explanation/integration-matrix.md).
+
+## 26. 2026-12-28 full read of ECC (MIT)
+
+All 293 skills of `upstream/ecc` (MIT, Copyright (c) 2026 Affaan Mustafa) were read. 26 mechanisms were restated in this
+library's own words; no text or script was copied. Sources per skill: each `references/sources.md`; verdicts:
+`docs/explanation/ecc-triage.md`.
+
+## 27. 2026-12-28 full read of the other upstream repositories and the archive
+
+Every file was read. The additions restate mechanisms in this library's own words from `upstream/agy-fast` (MIT),
+`upstream/chrome-devtools-mcp` (BSD-3-Clause), `upstream/markitdown` (MIT, Microsoft), `upstream/pstack`,
+`upstream/superpowers`, `upstream/ponytail`, `upstream/mattpocock-skills` (MIT) and `archive/`. Nothing was taken from
+`upstream/evaluating-ai-systems`. Sources per skill: each `references/sources.md`.
+
+## 28. 2026-12-28 full parity with pstack and superpowers (MIT)
+
+Every rule of the two sources was carried into `skills/` in this library's own words. Scripts were vendored, with
+changes, where portable: `skills/designing-changes`, `executing-plans`, `formal-verification`, `poteto-mode`,
+`principle-fix-root-causes`, `shipping-changes` and `skill-creation-workflow`, each with `scripts/UPSTREAM.md` holding
+the source path, the changes and the licence text. Copyright (c) 2025 Jesse Vincent (superpowers), 2026 Lauren Tan
+(pstack). Rule-by-rule record: `docs/parity/ledger.tsv`.

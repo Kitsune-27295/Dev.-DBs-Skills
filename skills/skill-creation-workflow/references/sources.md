@@ -203,3 +203,29 @@ the release notes and the specification file (8/10 to 5/10, 4.4 against 3.6, the
 superpowers' external eval repository and the pstack guide pages were not available. Not adopted: a "1% chance"
 invocation rule and all-capital wording (over-triggering), mandatory test-before-any-edit (not proportional),
 "delete the reason, keep the order" (conflicts with explaining flexible steps), host-only frontmatter keys.
+
+## ECC full read (2026-12-28)
+
+MIT, Copyright (c) 2026 Affaan Mustafa. Restated in own words.
+
+- `upstream/ecc/skills/skill-scout/SKILL.md`: search published skills first.
+- `upstream/ecc/skills/security-review/SKILL.md`: argument substitution in examples; checked at code.claude.com/docs/en/skills.
+
+## Full read of upstream and archive (2026-12-28)
+
+Mechanisms restated in own words.
+
+- `upstream/ponytail/benchmarks/agentic/run.py` (MIT)
+- `upstream/superpowers/docs/porting-to-a-new-harness.md` (MIT)
+- `upstream/superpowers/skills/writing-skills/SKILL.md` (MIT)
+- `upstream/superpowers/tests/sdd-helper-paths/test-sdd-helper-paths.sh` (MIT)
+- `upstream/superpowers/docs/superpowers/specs/2026-07-06-sdd-plan-scoped-workspace-eval-results.md` (MIT)
+
+## Parity with pstack and superpowers (2026-12-28)
+
+MIT. Restated in own words; `scripts/render-graphs.mjs` is vendored (see `scripts/UPSTREAM.md`).
+
+- `upstream/superpowers/skills/writing-skills/` (SKILL.md, every reference, render-graphs.js) (MIT)
+- `upstream/pstack/skills/automate-me/SKILL.md`, `reflect/SKILL.md`, `no-prose/SKILL.md`, `setup-pstack/SKILL.md` (MIT)
+- `upstream/pstack/skills/poteto-mode/playbooks/authoring-a-skill.md`, `eval.md`, `scripts/bootstrap.ts` (MIT)
+- `upstream/pstack/skills/correct/SKILL.md`, `principle-subtract-before-you-add/SKILL.md` (MIT)

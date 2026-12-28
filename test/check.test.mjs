@@ -135,3 +135,18 @@ test("late front matter is caught with a blank line or an indented fence, and ti
     "",
   );
 });
+
+test("an active skill may be named even when an archived one had the same name", async () => {
+  const files = {
+    "archive/skills/x/good/SKILL.md": skill("good", "x"),
+    "skills/other/SKILL.md": skill("other", "Then use `good`."),
+  };
+  assert.equal(await problemsOf(files), "");
+});
+
+test("descriptions that together overflow the host listing are rejected", async () => {
+  const files = Object.fromEntries(
+    Array.from({ length: 6 }, (_, i) => [`skills/big${i}/SKILL.md`, skill(`big${i}`, "x", "d".repeat(900))]),
+  );
+  assert.match(await problemsOf(files), /descriptions total \d+ characters \(limit 5000\)/);
+});

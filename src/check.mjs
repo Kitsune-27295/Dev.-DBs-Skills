@@ -7,6 +7,9 @@ const MAX_DESCRIPTION = 1000;
 const MAX_LINES = 500;
 // Past this a host may cut a skill when it reloads it after compaction.
 const MAX_BYTES = 20_000;
+// A host lists skills in about 1% of its context (some 6,000 characters on a 200k window, bundled skills included);
+// past that a skill is listed by name alone and stops firing.
+const MAX_LISTING = 5000;
 // A comment above `---` inside an example makes whoever copies it ship a file whose front matter is ignored.
 const LATE_FRONTMATTER = /^[ \t]*```(?:ya?ml|markdown|md)\n(?:[ \t]*(?:#[^\n]*)?\n)+[ \t]*---\n[ \t]*[A-Za-z_-]+:/m;
 const LINK = /\]\(([^)#\s]+)(?:#[^)\s]*)?(?:\s+"[^"]*")?\)/g;
@@ -94,7 +97,9 @@ export async function checkRepository(root, { documents: withDocuments = true } 
   const archived = new Set(
     walk(path.join(root, "archive", "skills"))
       .filter((file) => path.basename(file) === "SKILL.md")
-      .map((file) => path.basename(path.dirname(file))),
+      .map((file) => path.basename(path.dirname(file)))
+      // A name taken again by an active skill refers to the active one.
+      .filter((name) => !catalog?.list().some((skill) => skill.name === name)),
   );
 
   for (const skill of catalog?.list() ?? []) {
@@ -118,6 +123,9 @@ export async function checkRepository(root, { documents: withDocuments = true } 
       }
     }
   }
+
+  const listed = (catalog?.list() ?? []).reduce((sum, skill) => sum + skill.description.length, 0);
+  if (listed > MAX_LISTING) problems.push(`descriptions total ${listed} characters (limit ${MAX_LISTING})`);
 
   const documents = [
     ...readdirSync(root).filter((name) => name.endsWith(".md")),

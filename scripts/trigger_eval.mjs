@@ -2,7 +2,7 @@
 // Trigger eval on a real host: which active skill does Claude Code load for a plain request?
 // Spends model calls on your account. Usage: node scripts/trigger_eval.mjs [--runs 2] [--split fresh] [--model sonnet] [--skills DIR]
 import { spawn } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,7 +17,6 @@ const { values } = parseArgs({
     skills: { type: "string" },
   },
 });
-const LETTERS = { "agent-rules-authoring": "A", "skill-creation-workflow": "B", "ai-evals": "C" };
 
 // On Windows `claude` is a shell shim that spawn cannot run; use the executable behind it.
 const shimmed = path.join(process.env.APPDATA ?? "", "npm/node_modules/@anthropic-ai/claude-code/bin/claude.exe");
@@ -29,6 +28,8 @@ mkdirSync(path.join(project, ".claude"));
 cpSync(path.resolve(values.skills ?? path.join(ROOT, "skills")), path.join(project, ".claude", "skills"), {
   recursive: true,
 });
+// The skills under test; a host built-in that fires instead counts as none of ours.
+const ours = new Set(readdirSync(path.join(project, ".claude", "skills")));
 const home = os.homedir().replaceAll("\\", "/");
 const excludes = ["**/.claude/CLAUDE.md", "**/.claude/rules/**", `${home}/.claude/**`, "**/AGENTS.md"];
 writeFileSync(
@@ -40,7 +41,8 @@ const rows = readFileSync(path.join(ROOT, "evals", "triggers.tsv"), "utf8")
   .split(/\r?\n/)
   .filter((line) => line && !line.startsWith("#"))
   .map((line) => line.split("\t"))
-  .filter((row) => !values.split || row[2] === values.split);
+  // `obsolete` rows were labelled before other skills came to own them.
+  .filter((row) => (values.split ? row[2] === values.split : row[2] !== "obsolete"));
 
 const blocked =
   "Bash PowerShell Read Write Edit Glob Grep Agent Task WebFetch WebSearch NotebookEdit ToolSearch AskUserQuestion";
@@ -64,11 +66,11 @@ function events(output) {
 /** An API or auth failure also answers with text: without this it would count as "loaded no skill". */
 function verdict(seen) {
   const calls = seen.flatMap((e) => (e.type === "assistant" ? e.message.content : []));
-  const loaded = calls.find((c) => c.type === "tool_use" && c.name === "Skill" && c.input.skill in LETTERS);
-  if (loaded) return LETTERS[loaded.input.skill];
+  const loaded = calls.find((c) => c.type === "tool_use" && c.name === "Skill" && ours.has(c.input.skill));
+  if (loaded) return loaded.input.skill;
   const result = seen.find((e) => e.type === "result");
   const completed = result && (!result.is_error || result.subtype === "error_max_turns");
-  return completed ? "N" : `ERROR ${result?.subtype ?? "no result"}`;
+  return completed ? "none" : `ERROR ${result?.subtype ?? "no result"}`;
 }
 
 function route([id, expected, split, prompt]) {
@@ -101,7 +103,9 @@ rmSync(project, { recursive: true, force: true });
 
 const hits = results.filter((r) => r.got === r.expected).length;
 const errors = results.filter((r) => r.got.startsWith("ERROR")).length;
-const falsePositives = results.filter((r) => r.expected === "N" && r.got !== "N" && !r.got.startsWith("ERROR")).length;
+const falsePositives = results.filter(
+  (r) => r.expected === "none" && r.got !== "none" && !r.got.startsWith("ERROR"),
+).length;
 for (const r of results.filter((r) => r.got !== r.expected))
   console.log(`miss #${r.id} expected ${r.expected} got ${r.got}`);
 const cost = results.reduce((sum, r) => sum + r.cost, 0).toFixed(2);

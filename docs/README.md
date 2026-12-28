@@ -12,6 +12,10 @@ Organised by what the reader needs ([Diátaxis](https://diataxis.fr/)).
 | Look up: commands and checks | [CLI and checks](reference/cli.md) |
 | Understand: modules, boundaries, decisions | [Architecture](explanation/architecture.md) |
 | Understand: why it is this way | [Decision records](adr/) |
+| Study: what was integrated from upstream and the archive, and what was not | [Integration matrix](explanation/integration-matrix.md) |
+| Study: all 293 ECC skills, with the verdict for each | [ECC triage](explanation/ecc-triage.md) |
+| Study: every other file of upstream and archive, with its verdict | [Full-read verdicts](explanation/full-read-verdicts.tsv) |
+| Study: where each pstack and superpowers rule lives in the catalog | [Parity ledger](parity/ledger.tsv) |
 | Study: two public skill frameworks, skill by skill | [Framework audit](explanation/agent-framework-audit.md) |
 
 Keep one home per fact: a page links to the owner instead of repeating it. `npm run check` fails on a broken link.

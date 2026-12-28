@@ -34,7 +34,7 @@ test("a forced install that cannot replace a folder leaves it whole and leaves n
     await new Promise((resolve) => holder.once("close", resolve));
   }
   assert.equal(walk(skill).length, before);
-  assert.deepEqual(readdirSync(target).sort(), ["agent-rules-authoring", "ai-evals", "skill-creation-workflow"]);
+  assert.deepEqual(readdirSync(target).sort(), readdirSync(SKILLS_DIR).sort());
 });
 
 test("a dangling skill link is left alone without force", () => {

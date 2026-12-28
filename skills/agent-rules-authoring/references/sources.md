@@ -18,3 +18,29 @@ Verified 2026-12-03.
 ## Reading limits & claims not adopted
 - User-supplied third-party references (`lytos.org`, `inference.sh`, `medium.com`, `agenticskills.io`, `coreyhaines31/marketingskills`) were not directly fetched; no unverified claims or text were copied from them.
 - CLI unavailability of `manual` rules comes from grounded search commentary rather than the built-in `docs/rules.md`; verify against the target Antigravity CLI version before relying on it.
+
+## ECC full read (2026-12-28)
+
+MIT, Copyright (c) 2026 Affaan Mustafa. Restated in own words.
+
+- `upstream/ecc/skills/delivery-gate/SKILL.md`: what a hook may block on.
+- `upstream/ecc/skills/gateguard/SKILL.md`: denial and parallel calls.
+- `upstream/ecc/skills/inherit-legacy-style/SKILL.md`: rules derived from code.
+- `upstream/ecc/skills/skill-comply/prompts/scenario_generator.md`: testing an ignored rule.
+
+## Full read of upstream and archive (2026-12-28)
+
+Mechanisms restated in own words.
+
+- `upstream/chrome-devtools-mcp/docs/configuration.md` (BSD-3-Clause)
+- `upstream/agy-fast/dist/mcp-server.mjs` (MIT)
+- `archive/skills/01-dev/cloud-native-ai/agent-harness-setup/` (MIT (repository `LICENSE`))
+- `archive/skills/01-dev/principles/principle-guard-the-context-window/references/tool-output-offload.md` (MIT (repository `LICENSE`))
+- `archive/skills/01-dev/reverse-engineering/clean-room-reimplementation/references/licence-triage-and-modes.md` (MIT (repository `LICENSE`))
+
+## Parity with pstack and superpowers (2026-12-28)
+
+MIT. Restated in own words.
+
+- `upstream/pstack/skills/correct/SKILL.md` (MIT)
+- `upstream/superpowers/skills/writing-skills/references/CLAUDE_MD_TESTING.md` (MIT)

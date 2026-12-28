@@ -9,7 +9,26 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SERVER = path.join(ROOT, "bin", "mcp-server.mjs");
 
 // The whole active catalog, listed on purpose: adding or restoring a skill has to change this line.
-const ACTIVE = ["agent-rules-authoring", "ai-evals", "skill-creation-workflow"];
+const ACTIVE = [
+  "agent-rules-authoring",
+  "ai-evals",
+  "delegating-work",
+  "designing-changes",
+  "engineering-principles",
+  "executing-plans",
+  "formal-verification",
+  "poteto-mode",
+  "principle-fix-root-causes",
+  "principle-migrate-callers-then-delete-legacy-apis",
+  "reviewing-changes",
+  "session-diagnosis",
+  "shipping-changes",
+  "skill-creation-workflow",
+  "technical-writing",
+  "test-driven-development",
+  "verifying-work",
+  "writing-plans",
+];
 
 /** @type {import("../src/rpc.mjs").Connection} */
 let legacy;
@@ -67,7 +86,7 @@ test("every active skill loads with their instructions and bundled files", async
 });
 
 test("an archived or unknown skill is an error, not content", async () => {
-  for (const name of ["tdd", "poteto-mode", "../archive", "nope"]) {
+  for (const name of ["tdd", "figure-it-out", "../archive", "nope"]) {
     const res = await call("get_skill", { name });
     assert.equal(res.result.isError, true, name);
   }

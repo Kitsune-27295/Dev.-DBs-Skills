@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Begin one task of an inline plan execution in a single call: extract the
+# task's brief (via task-brief, so inline and
+# delegated execution share one workspace) and record BASE, the commit the task's review range is
+# cut from. One tool call instead of two, because every call in an inline
+# session is a turn that re-reads the whole context.
+#
+# Usage: task-start PLAN_FILE TASK_NUMBER
+# Prints:
+#   brief: <path to the task's brief file>
+#   base:  <full SHA of HEAD, or of a tree snapshot when the tree is not clean>
+set -euo pipefail
+
+if [ $# -ne 2 ]; then
+  echo "usage: task-start PLAN_FILE TASK_NUMBER" >&2
+  exit 2
+fi
+
+plan=$1
+n=$2
+sdd="$(cd "$(dirname "$0")" && pwd)"
+
+# BASE comes from the same repository the brief is written into (sdd-repo
+# also refuses one with no commit yet), not from the bare cwd.
+# Invoke via bash rather than direct exec: some extractors (Python zipfile)
+# strip Unix exec bits when unpacking marketplace packages (#2040, #2642).
+repo=$("${BASH:-bash}" "$sdd/sdd-repo" --with-commit)
+out=$("${BASH:-bash}" "$sdd/task-brief" "$plan" "$n")
+brief=$(printf '%s\n' "$out" | sed -n 's/^wrote \(.*\): [0-9][0-9]* lines$/\1/p')
+[ -n "$brief" ] || { echo "task-brief did not report a path: $out" >&2; exit 1; }
+# A clean tree is named by its commit. A tree with uncommitted or untracked
+# files (project rules may forbid committing) is named by a tree snapshot.
+if [ -z "$(git -C "$repo" status --porcelain)" ]; then
+  base=$(git -C "$repo" rev-parse --verify HEAD)
+else
+  base=$("${BASH:-bash}" "$sdd/snapshot-tree" "$repo")
+fi
+
+echo "brief: $brief"
+echo "base: $base"

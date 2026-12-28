@@ -1,10 +1,11 @@
 # Migrate from v6
 
-v7 serves 3 skills instead of 150. Do this **before** the v7 branch reaches the `main` your clients follow.
+v7 serves 18 skills instead of 150. `poteto-mode` and the two `principle-*` names that instruction files usually require
+are served, rewritten and shorter. Do this **before** the v7 branch reaches the `main` your clients follow.
 
 ## If anything still depends on an archived skill
 
-Instruction files that require `poteto-mode`, `principle-*` or any other archived skill keep working only against a
+Instruction files that require an archived skill (any name not in `skills/`) keep working only against a
 server pinned at `legacy-v6.0.0`. Do not run `sync` on that clone:
 
 ```bash

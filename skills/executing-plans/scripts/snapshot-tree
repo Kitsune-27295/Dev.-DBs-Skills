@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Print the id of a git tree holding the working tree as it is now, untracked
+# files included and ignored files left out. It uses a temporary index, so the
+# real index, HEAD and branches are untouched and nothing is committed.
+#
+# Usage: snapshot-tree REPO_ROOT
+set -euo pipefail
+
+[ $# -eq 1 ] || { echo "usage: snapshot-tree REPO_ROOT" >&2; exit 2; }
+cd "$1"
+tmp=$(mktemp -d)
+trap 'rm -rf -- "$tmp"' EXIT
+export GIT_INDEX_FILE="$tmp/index"
+git read-tree HEAD
+untracked=$(git ls-files --others --exclude-standard)
+[ -z "$untracked" ] || printf 'warning: untracked files are copied into the snapshot; check for secrets:\n%s\n' "$untracked" >&2
+git add -A >/dev/null
+git write-tree

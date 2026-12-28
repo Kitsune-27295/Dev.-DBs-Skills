@@ -42,6 +42,7 @@ jobs:
           python scripts/upstream_sync.py --selftest
           python scripts/upstream_sync.py --check-lock
           python scripts/upstream_sync.py verify-foundation
+          node scripts/parity_drift.mjs
   verify:
     needs: verify-matrix
     if: ${{ !cancelled() }}

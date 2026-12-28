@@ -1,7 +1,7 @@
 // install, sync and doctor, against real folders and real git repositories.
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { after, test } from "node:test";
@@ -9,16 +9,17 @@ import { installSkills, targetFolder } from "../src/install.mjs";
 import { ROOT, SKILLS_DIR } from "../src/paths.mjs";
 import { syncClone } from "../src/sync.mjs";
 
+const SKILL_COUNT = readdirSync(SKILLS_DIR).length;
 const tmp = mkdtempSync(path.join(os.tmpdir(), "dbs-cli-"));
 after(() => rmSync(tmp, { recursive: true, force: true }));
 
 test("install is idempotent, never overwrites without force, and honours dry run", () => {
   const target = path.join(tmp, "host");
   const installed = () => installSkills(SKILLS_DIR, target, {});
-  assert.equal(installSkills(SKILLS_DIR, target, { dryRun: true }).installed.length, 3);
+  assert.equal(installSkills(SKILLS_DIR, target, { dryRun: true }).installed.length, SKILL_COUNT);
   assert.equal(existsSync(target), false);
-  assert.equal(installed().installed.length, 3);
-  assert.equal(installed().upToDate.length, 3);
+  assert.equal(installed().installed.length, SKILL_COUNT);
+  assert.equal(installed().upToDate.length, SKILL_COUNT);
   const edited = path.join(target, "agent-rules-authoring", "SKILL.md");
   writeFileSync(edited, "local edit");
   assert.deepEqual(installed().skipped, ["agent-rules-authoring"]);
@@ -67,6 +68,6 @@ test("sync fast-forwards, refuses a dirty clone, and fails when the clone's chec
 test("doctor passes on this checkout", () => {
   const run = spawnSync(process.execPath, [path.join(ROOT, "bin", "cli.mjs"), "doctor"], { encoding: "utf8" });
   assert.equal(run.status, 0, run.stdout + run.stderr);
-  assert.match(run.stdout, /3 skill\(s\)/);
+  assert.match(run.stdout, new RegExp(`${SKILL_COUNT} skill\\(s\\)`));
   assert.match(run.stdout, /mcpServers/);
 });
