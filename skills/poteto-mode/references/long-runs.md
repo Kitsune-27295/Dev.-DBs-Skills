@@ -1,0 +1,74 @@
+# Long runs
+
+Read when work is unattended, spans sessions or phases, is paused or picked up, or fits no stage skill.
+
+## Contents
+
+- Design the phases
+- Loop until the predicate holds
+- Decision log
+- Waiting on events
+- Pause
+- Pick up
+- Hand back
+
+## Design the phases
+
+For a task no stage skill fits, the first deliverable is the workflow.
+
+1. Frame: the done predicate, the scope counted in rough units, the blockers found while looking, and the rigor level. Irreversible steps and wide blast radius get more gates and artifacts; cheap reversible steps get fewer. For a run of hours, present this framing once before committing.
+2. Build the check before the work and capture the baseline from the unchanged state, so results read as old value against new value.
+3. Split into small units that can land alone, riskiest unknown first. Design one-way doors with `designing-changes`.
+4. Parallelize only across real seams, one writer per file or branch (`delegating-work`).
+5. Write the phase list down. It is what a person reviews.
+
+## Loop until the predicate holds
+
+Each iteration is an experiment: state the hypothesis, make the smallest change, measure on the real artifact, keep it if it advanced, revert it if not. Commit kept work only where the project's rules allow it. Changes that "might help" do not stay.
+
+A verdict is verified, not verified or inconclusive, and inconclusive is not a pass. When something passes too easily, suspect the way it was observed. A plateau is a reason to change approach, within the retry limits of the main procedure.
+
+Problems found mid-run that block the goal are yours to fix, as separate changes. Return to the predicate after each. If the gate itself is wrong, fix the gate in its own change instead of routing around it. A correction that recurs becomes a test, lint rule or script.
+
+## Decision log
+
+One append-only tab-separated file, one row per decision or checkpoint, with the header:
+
+`ts	phase	decision	why	evidence	result`
+
+- `ts` is ISO 8601. Cells are one line. `evidence` is a pointer (file and line, commit, artifact path), not prose.
+- Log forks chosen, units completed with their check result, pivots and reverts with the trigger, blockers, fixed gates. Skip routine actions.
+- A wrong row is superseded by a new one, never edited, so the history stays honest.
+- Strip tabs and newlines from cells. Prefix a cell that starts with `=`, `+`, `-` or `@` with a single quote, because a spreadsheet would run it as a formula.
+- A run that adds to a log written by another run starts with a row whose phase is `start`.
+- Keep it out of version control unless a reviewer needs it to trust the result.
+
+Before handing back, compare each row of this run with what actually happened: evidence resolves, no decision that shaped the work is missing. For high-stakes work, also have a subagent in a fresh context, on a different model role where available, read the log and diff and flag weak evidence, skipped checks and scope creep.
+
+## Waiting on events
+
+To wait on CI, a merge or a long job, watch for the event where the host allows it, with a long timed fallback. With no event, check at an interval matched to how fast the result can change. Bound the wait and say what happens when it expires.
+
+## Pause
+
+Only on an explicit request to stop. "Keep going" is not one.
+
+1. Finish the current atomic step or back out of it. Start nothing new and stop running subagents.
+2. Take no irreversible or external action in order to pause.
+3. Make the work durable as the project's rules allow: a clearly marked work-in-progress commit, or else leave the files and say they are uncommitted. Note a broken tree.
+4. Write the resume note to a durable file: goal, progress, what is verified, current state, next step, key files, traps. Point to the decision log instead of copying it.
+
+The reply states where the loop stands, what is on disk and what is only in your head, whether the tree is clean, and the first action on resume.
+
+## Pick up
+
+1. Find the prior trail: the resume note, decision log, plan, branch. Read only this project's records. Read summaries and the last entries first; give a long transcript to a subagent in a fresh context and keep its timeline.
+2. Rebuild the state: branch and workspace, what landed, open items, decisions made. Treat decisions as settled unless new evidence contradicts them.
+3. Compare done with planned, name the resume point, and do not redo finished work.
+4. Check the inherited claims that the goal depends on against the real artifact. A prior self-report is not proof.
+
+The reply states where the earlier work stopped, what was inherited and what was redone, and the outcome.
+
+## Hand back
+
+Check the whole against the predicate on the real product, not only the harness built for it. Report the predicate, iterations, what landed, what was discarded, the log path, and what is still open.

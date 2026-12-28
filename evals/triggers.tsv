@@ -2,33 +2,33 @@
 1	skill-creation-workflow	train	Turn our deploy checklist into something the agent loads when it needs it.
 2	agent-rules-authoring	train	Set up instruction files so every coding agent knows how to run our tests.
 3	ai-evals	train	Our bot gives wrong refund answers; how often is that really happening?
-4	none	train	Why is this React component re-rendering twice?
+4	none	obsolete	Why is this React component re-rendering twice?
 5	skill-creation-workflow	train	My skill never gets picked up even though the file is there.
 6	agent-rules-authoring	train	The agent keeps ignoring our rule about not touching migrations. Fix it.
 7	ai-evals	train	How do I know the LLM grader I wrote can be trusted?
-8	none	train	Which model should the cheap subagents use?
+8	none	obsolete	Which model should the cheap subagents use?
 9	skill-creation-workflow	train	Is this worth a skill or just a note somewhere?
 10	agent-rules-authoring	train	Our rules folder is way too big, trim it.
 11	ai-evals	train	Two of us rated the same chat answers and disagree a lot. What now?
-12	none	train	Benchmark this endpoint and tell me the p99.
+12	none	obsolete	Benchmark this endpoint and tell me the p99.
 13	skill-creation-workflow	train	Chain our design, build and review steps so one hands over to the next.
 14	agent-rules-authoring	train	We have CLAUDE.md and AGENTS.md saying different things.
 15	ai-evals	train	Block the release if the assistant starts inventing policies again.
-16	none	train	Write a unit test for this date parser.
+16	none	obsolete	Write a unit test for this date parser.
 17	skill-creation-workflow	train	Check whether this downloaded skill is safe to enable.
 18	agent-rules-authoring	train	Make the CSS rules apply only when editing the web app.
 19	skill-creation-workflow	tuned	Does my new skill actually help compared with not having it?
 20	agent-rules-authoring	tuned	Add a GEMINI.md to this monorepo.
 21	ai-evals	tuned	Our retrieval chatbot sounds confident and is wrong. Where is the fault?
-22	none	tuned	Merge these two pull requests.
+22	none	obsolete	Merge these two pull requests.
 23	skill-creation-workflow	tuned	The agent knows it should write tests first and still skips it, make the skill stick.
 24	agent-rules-authoring	tuned	Promote my habit of asking for small diffs into a permanent rule.
 25	ai-evals	tuned	We changed the system prompt. Did answers get better or worse?
-26	none	tuned	My context window fills up too fast.
+26	none	obsolete	My context window fills up too fast.
 27	skill-creation-workflow	tuned	Package this skill so the whole team can install it.
 28	agent-rules-authoring	tuned	Which of these should be a hook and which should stay written guidance in our agent rules?
 29	ai-evals	tuned	Monitor the quality of our AI support agent in production.
-30	none	tuned	Explain how this repository handles authentication.
+30	none	obsolete	Explain how this repository handles authentication.
 101	skill-creation-workflow	fresh	I wrote a skill for our code review steps but I am not sure it earns its place. How would I find out?
 102	skill-creation-workflow	fresh	Can the name of a skill have spaces and capitals?
 103	skill-creation-workflow	fresh	We do the same database migration dance every week; capture it so the agent can follow it next time.
@@ -44,15 +44,15 @@
 113	ai-evals	fresh	My colleague and I cannot agree on which chatbot replies are acceptable.
 114	ai-evals	fresh	I have a model scoring another model's answers. Can I believe the number?
 115	ai-evals	fresh	The search step of our question-answering app returns odd passages. How do I measure that?
-116	none	fresh	Fix the failing build in CI.
-117	none	fresh	Add a dark mode toggle to the settings page.
-118	none	fresh	Explain the difference between a process and a thread.
-119	none	fresh	Our SQL query is slow, find out why.
-120	none	fresh	Review this pull request for security problems.
-121	none	fresh	Deploy the current branch to staging.
-122	none	fresh	Write release notes from the last ten commits.
-123	none	fresh	Which database index would help this lookup?
-124	none	fresh	Summarise this meeting transcript.
+116	none	obsolete	Fix the failing build in CI.
+117	none	obsolete	Add a dark mode toggle to the settings page.
+118	none	obsolete	Explain the difference between a process and a thread.
+119	none	obsolete	Our SQL query is slow, find out why.
+120	none	obsolete	Review this pull request for security problems.
+121	none	obsolete	Deploy the current branch to staging.
+122	none	obsolete	Write release notes from the last ten commits.
+123	none	obsolete	Which database index would help this lookup?
+124	none	obsolete	Summarise this meeting transcript.
 201	agent-rules-authoring	independent	the agent keeps using npm in this repo even tho we're on pnpm, how do i make it remember that for good
 202	agent-rules-authoring	independent	can you write up the project conventions so any coding agent that opens this repo knows how we work
 203	agent-rules-authoring	independent	our CLAUDE.md is like 900 lines now and I think it just ignores half of it, help me trim it
@@ -77,15 +77,49 @@
 222	ai-evals	independent	the search part of our RAG might be the problem, or maybe it's the generation, how do I tell which one is failing
 223	ai-evals	independent	I changed the prompt for the summarizer and it looks better on 3 examples, is that enough to ship?
 224	ai-evals	independent	two of us scored the same bot conversations and we disagree on like a third of them, what now
-225	none	independent	write unit tests for the discount calculator, it breaks on negative amounts
-226	none	independent	set up eslint so it blocks default exports across the project
-227	none	independent	add a chatbot widget to our landing page, bottom right corner, just needs to call our api
-228	none	independent	can you write a README so new devs can get this running locally
-229	none	independent	the bot's replies take like 12 seconds to show up, can we stream them or something
-230	none	independent	make a github action that runs the tests on every PR and blocks merging if they fail
-231	none	independent	what should I learn to get better at backend stuff? I'm mostly a frontend person
-232	none	independent	check if this endpoint returns the right answer when the user has no orders
-233	none	independent	we need validation on the signup form, password min 10 chars and no disposable emails
-234	none	independent	preciso medir quanto tempo cada consulta no banco tá levando, a tela de relatórios tá lenta
-235	none	independent	make a reusable date picker component, we've copy pasted it in like five places
-236	none	independent	write an onboarding guide for our new support agents, the human ones, on how to handle refunds
+225	none	obsolete	write unit tests for the discount calculator, it breaks on negative amounts
+226	none	obsolete	set up eslint so it blocks default exports across the project
+227	none	obsolete	add a chatbot widget to our landing page, bottom right corner, just needs to call our api
+228	none	obsolete	can you write a README so new devs can get this running locally
+229	none	obsolete	the bot's replies take like 12 seconds to show up, can we stream them or something
+230	none	obsolete	make a github action that runs the tests on every PR and blocks merging if they fail
+231	none	obsolete	what should I learn to get better at backend stuff? I'm mostly a frontend person
+232	none	obsolete	check if this endpoint returns the right answer when the user has no orders
+233	none	obsolete	we need validation on the signup form, password min 10 chars and no disposable emails
+234	none	obsolete	preciso medir quanto tempo cada consulta no banco tá levando, a tela de relatórios tá lenta
+235	none	obsolete	make a reusable date picker component, we've copy pasted it in like five places
+236	none	obsolete	write an onboarding guide for our new support agents, the human ones, on how to handle refunds
+301	poteto-mode	foundation	can you take this whole migration from start to finish? I'm heading out, just keep going and don't stop to ask me
+302	poteto-mode	foundation	how does the login session actually stay alive in this codebase? walk me through why it's built that way
+303	designing-changes	foundation	users keep asking for a way to pause their subscription, help me figure out how that should behave before we touch any code
+304	designing-changes	foundation	thinking of changing what happens when someone deletes a project. soft delete? grace period? let's hash it out first
+305	writing-plans	foundation	ok we're settled on the approach for the notification system, now chop it up into bite-size steps we can tick off
+306	writing-plans	foundation	take the design doc we agreed on and turn it into an ordered todo list with what files each bit touches
+307	executing-plans	foundation	the plan is in docs/plan.md, go through it and build it
+308	executing-plans	foundation	pick up where we left off on the checklist, tasks 4 through 9 still need doing
+309	delegating-work	foundation	spin up a few helpers to go through these six services at the same time
+310	delegating-work	foundation	could you farm out the test writing to another agent while you keep on the api part
+311	principle-fix-root-causes	foundation	checkout page goes blank every other time I click pay, no idea why
+312	principle-fix-root-causes	foundation	this test passes on my machine but blows up in CI, sort it out
+313	test-driven-development	foundation	add a discount code field, but write the failing tests first and then make them pass
+314	test-driven-development	foundation	fix the rounding thing in invoices, and I want a test that shows it breaking before you change anything
+315	verifying-work	foundation	the other guy says the slow query is fixed now. is it really? check
+316	verifying-work	foundation	you said everything's done but I don't buy it, prove the export actually works
+317	reviewing-changes	foundation	look over my diff before I send it, anything in there gonna bite us?
+318	reviewing-changes	foundation	my coworker left 12 comments on my PR, go through them and tell me which ones are fair
+319	shipping-changes	foundation	open a PR for this and babysit it till it's green
+320	shipping-changes	foundation	it got approved, merge it and get rid of the old branch
+321	engineering-principles	foundation	this OrderManager class does everything, help me split it up sensibly
+322	engineering-principles	foundation	we've got three booleans for loading/error/done and they keep contradicting each other, how should I model this instead
+323	principle-migrate-callers-then-delete-legacy-apis	foundation	we have a new sendEmail function, move everything off the old one and kill it
+324	principle-migrate-callers-then-delete-legacy-apis	foundation	time to drop the v1 config format, but a bunch of scripts still read it
+325	technical-writing	foundation	the readme reads like a robot wrote it, can you tighten it up
+326	technical-writing	foundation	write me a short description for this PR that a non-dev could follow
+327	none	foundation	what's the difference between a process and a thread again?
+328	none	foundation	run npm install for me
+329	none	foundation	fix the typo "recieve" on line 14 of header.tsx
+330	none	foundation	what port does postgres use by default
+331	none	foundation	show me the last five commits
+332	none	foundation	whats the regex for matching a hex color
+333	none	foundation	bump the version number in package.json to 2.3.1
+334	none	foundation	how do I undo my last commit but keep the changes? just tell me the command

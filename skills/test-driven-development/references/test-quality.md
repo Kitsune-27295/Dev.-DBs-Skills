@@ -1,0 +1,34 @@
+# Test quality
+
+## Name the break
+
+Each test should catch a specific bug: a wrong branch, a missing side effect, a wrong argument, a boundary case, a broken contract.
+
+- Expected values are literals or hand-checked fixtures. Table cases with literal expected values work well.
+- Avoid change detectors, which fail only on a deliberate decision. Instead of asserting that a retry constant equals 5, assert that a failing call is attempted the allowed number of times and no more.
+- Assert the error type or code that callers branch on, not message wording.
+- Do not assert that a source file, script or config contains a line. Run it and check outputs, effects or exit code. Instructions for agents are tested by how an agent behaves with them (`skill-creation-workflow`).
+- Test your own boundary (the query you send, the payload you produce), not the framework's mechanics. If an external behavior surprised you, one narrow test that records the assumption is worth keeping.
+- Constructors, getters and plain forwarding need a test only when they validate, default, derive, enforce or cause an effect.
+
+## Use the real thing
+
+- Never assert on the mock itself: it passes when the mock is present and says nothing about the component.
+- Before replacing a method, learn its side effects. Keep the ones the test relies on and mock below them, at the slow or external edge. When unsure, run once against the real implementation.
+- Mock data mirrors the whole real structure, not only the fields this test reads.
+- When arguments, call counts or order are part of the contract, assert them. Give success, error and malformed cases their own fixtures.
+- Cleanup used only by tests belongs in test utilities, not as a method on a production class.
+- When mock setup is longer than the test, or breaks as the mock changes, use an integration test with real components.
+
+## Hard to test
+
+| Problem | Try |
+|---|---|
+| Unsure how to test | Write the call you wish existed and its assertion first |
+| Setup is huge | Extract helpers; if still large, simplify the interface |
+| Everything must be mocked | Pass dependencies in at the input/output boundary |
+| Flaky result | Control time, randomness and order; wait on conditions, not delays |
+
+## Mutation check
+
+Before finishing, change the production code in your head, or for real and then restore: wrong constant, wrong branch, missing write, empty or default return, missing handling of zero, empty, null, unauthorized or malformed input. At least one test should fail for each realistic one. A change that nothing catches marks an unprotected behavior or a test that cannot fail.

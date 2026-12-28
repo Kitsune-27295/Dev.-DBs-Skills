@@ -1,0 +1,13 @@
+# Sources
+
+| Upstream path | Contributed | Not adopted, and why |
+|---|---|---|
+| `superpowers/skills/dispatching-parallel-agents/SKILL.md` | Independence test, focused self-contained briefs, constraints, integrate and run the suite | The session example and diagrams: illustration only |
+| `pstack/skills/swarm/SKILL.md` | Done predicate, partition or race with a rule declared first, pinned commit and method, dropout and gap handling | Cloud environment, model names, slash command: host specific |
+| `pstack/skills/arena/SKILL.md` | Rubric before output, separate outputs, cross-judge, pick a base and graft, convergence signals | Fixed runner and judge models: roles only. Links to other upstream skills |
+| `pstack/skills/principle-guard-the-context-window/SKILL.md` | Route bulk to subagents and keep summaries | Turn budgets per phase: no usable figure given |
+| `pstack/skills/poteto-mode/worker.md` | Standing rules travel in the brief, the brief's bar is the whole bar, limits on stopping | Never asking the person, always opening pull requests ready, fixed body headings: user gates win, and pull request text belongs to `shipping-changes` |
+
+Return status names come from `superpowers/skills/subagent-driven-development`.
+
+Licence: MIT. `superpowers` copyright 2025 Jesse Vincent; `pstack` copyright 2026 Lauren Tan. Text is rewritten; mechanisms are credited above.

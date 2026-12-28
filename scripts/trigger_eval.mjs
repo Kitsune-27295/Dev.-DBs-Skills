@@ -41,7 +41,8 @@ const rows = readFileSync(path.join(ROOT, "evals", "triggers.tsv"), "utf8")
   .split(/\r?\n/)
   .filter((line) => line && !line.startsWith("#"))
   .map((line) => line.split("\t"))
-  .filter((row) => !values.split || row[2] === values.split);
+  // `obsolete` rows were labelled before other skills came to own them.
+  .filter((row) => (values.split ? row[2] === values.split : row[2] !== "obsolete"));
 
 const blocked =
   "Bash PowerShell Read Write Edit Glob Grep Agent Task WebFetch WebSearch NotebookEdit ToolSearch AskUserQuestion";

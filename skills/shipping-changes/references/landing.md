@@ -1,0 +1,23 @@
+# Landing
+
+Read when merging a pull request, and always for a stack of dependent ones. Merging needs the user's authorization.
+
+## Before any merge
+
+- No check is failed or pending, and required approvals exist.
+- The verification covers the current head. A rebase changes the commits without failing any check; compare `git patch-id` of the verified patch and the current one, and verify again if the change differs.
+- For behavior a user can see, prefer a verdict from someone who did not write the code and ran it the way a user would, base against head. Green CI alone does not run the product. A reviewer subagent for this starts in a fresh context.
+
+## Stacks
+
+1. Walk up from the lowest unmerged request and stop at the first without a passing verdict. Land only that contiguous run. A verified request above a gap waits, unless it does not need the code below, in which case it moves onto the base branch and is verified again.
+2. Merge from the bottom, one at a time.
+3. After each merge, point the next request at the base branch and move its patch onto the merge result. This rewrites a pushed branch, so it needs authorization and uses `--force-with-lease`.
+4. Change no other branch or base while the run is landing. If a merge stalls, find out why before touching anything.
+5. Stop at the top of the verified run. Extending it needs new verdicts.
+
+## Confirm
+
+Read each request back: state merged, base is the intended branch. A queued or auto-merge request is not merged yet. Arm auto-merge only when the verdict covers the current head, because it lands whatever head turns ready.
+
+Report what landed and how you confirmed it, who gave each verdict, and what the next one needs.

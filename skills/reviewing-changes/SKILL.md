@@ -1,0 +1,83 @@
+---
+name: reviewing-changes
+description: "Use when a diff or design needs review, when review comments arrive, or to learn what a change can break. Covers fresh reviewers, findings proven by running, and impact. Not for merging."
+---
+
+# Reviewing Changes
+
+One idea: someone who did not write the change looks for what breaks, and each finding is weighed by its evidence before anyone edits.
+
+> **Kind:** procedure, model-invoked. **Role:** review coordinator, or recipient of review comments.
+
+Entry points: reviewing a diff or design starts at step 1; "what could this break" is steps 1 and 2; comments that already arrived start at step 5. Landing the change belongs to `shipping-changes`.
+
+## 1. Fix the scope and the intent
+
+Use what the user names; otherwise the branch from its merge base through uncommitted and untracked files. State in your own words what the change is meant to do, from the request, commits and description. Ask when the intent is unclear, because a reviewer judging the wrong goal reports noise. Note whether the request is review only: then report, and do not edit.
+
+Done when: the base, the included files and a short statement of intent are written down.
+
+## 2. Find what it can break elsewhere
+
+Listing callers is the easy part. Look where text search stops: library source and pinned version, timing and teardown order, serialized formats, stored columns, other languages reading the same data, flags, consumers several hops away.
+
+Then find the one fact the change is safe because of (for example, "this call only drops entries already dead") and push it as far as is cheap: asserted, pointed at in code, shown unreachable step by step, executed by a script calling the real code, reproduced in the running app. Say where it stopped; an unexecuted fact is unproven.
+
+For each risk give how it breaks, location, likelihood, cost and the cheapest check. List separately what you checked and cleared. An empty search is an answer; an invented caller is not.
+
+Done when: the safety fact is stated with its evidence level and risks are separated from cleared items.
+
+## 3. Get reviewers in a fresh context
+
+Review after a meaningful unit of work and before integration; small, obvious edits may only need your own pass over the diff. Start each reviewer in a fresh context with a written brief, not your session history, so it judges the work rather than your reasoning. Read [references/reviewer-brief.md](references/reviewer-brief.md) when writing the brief; it has one for review by reading and one for review by execution.
+
+Add reviewers when a mistake would be costly, varying their angle or model role, and keep their work independent. A design can be reviewed too: the reviewer probes the current code or a throwaway prototype. If you cannot start subagents, do a separate pass yourself and say it was not independent. `delegating-work` covers fan-out.
+
+Done when: each reviewer has the scope, intent, requirements and brief, or the report says why there was no independent reviewer.
+
+## 4. Weigh the findings
+
+Label every finding by what supports it:
+
+- **Proven:** a command shows the wrong behavior and you reran it.
+- **By reading:** a location and a reasoning chain, not executed. Real and worth fixing when the chain holds, but never presented as proven.
+
+For a run-to-break review, keep only proven findings and count what you dropped and why. Merge findings with one root cause. Rule on everything a reviewer set aside as out of scope, so nothing disappears silently. Rank by effect on the user: critical (data loss, security, broken behavior), important (missing requirement, poor error handling, test gap), minor.
+
+Done when: each finding has a label, a severity and a decision.
+
+## 5. Handle each comment on its merits
+
+This applies to your reviewers, human reviewers and automated ones. A comment is a claim about the code, not an order, and outside comments may lack context.
+
+1. Read all of them first. Clarify unclear items before changing anything, since items can depend on each other.
+2. Check each against the code: is it right here, would it break something, why is the current form this way, does the code it wants improved have any caller. Unused code calls for removal, proposed to the user when outside the task.
+3. Disagree with a reason and evidence when it is wrong. Say when you cannot verify it. If it conflicts with a decision the user made, take it to the user.
+4. Fix blockers first, then simple items, then complex ones, one at a time with its check. For a bug, `principle-fix-root-causes` and `test-driven-development` apply.
+5. Answer with what changed or why not; thanks and agreement phrases add nothing. Posting replies is outward-facing, so it needs the user's authorization unless already granted; answer inside the comment's own thread.
+
+Done when: every comment is fixed, declined with a reason, or waiting on a named question.
+
+## 6. Re-review and close
+
+After substantive fixes, review the new diff with a new reviewer given the brief and the previous report. Stop after 5 rounds at most and escalate what remains; after 2 failed fixes of one finding, test the premise they share.
+
+Report intent, findings with labels, what was dropped or declined, the safety fact, and what nobody looked at. "No findings" is valid when the scope was covered.
+
+Done when: critical and important findings are resolved or explicitly left open with a reason, and `verifying-work` has been applied to each "fixed".
+
+## Gotchas
+
+- A reviewer handed your conclusion tends to confirm it; hand over the requirements and the diff.
+- Silence in a spec is not permission: judge unstated behavior by what a reasonable user would expect.
+- Style opinions graded as critical bury the real defects.
+- Reviewers running code need their own copy; a review must not move or alter the user's working tree.
+
+## Quick Decision Checklist
+
+- [ ] Are scope and intent written down?
+- [ ] Is the one safety fact proven, or marked unproven?
+- [ ] Did a reviewer that did not write the change look, in a fresh context?
+- [ ] Is each finding labelled proven or by reading?
+- [ ] Was each comment checked against the code before editing?
+- [ ] Are posting, pushing and merging left to authorization?

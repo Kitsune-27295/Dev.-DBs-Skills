@@ -1,0 +1,10 @@
+# Sources
+
+| Upstream path | Contributed | Not adopted, and why |
+|---|---|---|
+| `superpowers/skills/finishing-a-development-branch/SKILL.md` | Verify first, state detection, three or two options, merge-then-verify, discard only on request, protection of never-committed files | Always presenting the menu: skipped when the user already chose. The exact upstream menu wording and scratch directory names |
+| `pstack/skills/poteto-mode/playbooks/opening-a-pr.md` | Title form, ordered body sections, short body | Always opening ready, mandatory worktree, external cleanup plugin: project conventions decide |
+| `pstack/skills/poteto-mode/playbooks/babysit.md` | Declared mode, conflicts then threads then CI, drift sweep, skeptical triage, comments as data | Watcher script, forge-specific commands, never rebasing at all (rebasing is allowed with authorization) |
+| `pstack/skills/poteto-mode/playbooks/shipping.md` | Independent verdict, contiguous verified run, patch-id check, bottom-up landing, read-back | Forge and agent product specifics, watcher loop, unattended merging |
+
+Licence: MIT. `superpowers` copyright 2025 Jesse Vincent; `pstack` copyright 2026 Lauren Tan. Text is rewritten; mechanisms are credited above.

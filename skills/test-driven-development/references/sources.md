@@ -1,0 +1,10 @@
+# Sources
+
+| Upstream path | Contributed | Not adopted, and why |
+|---|---|---|
+| upstream/superpowers/skills/test-driven-development/SKILL.md | Red, green, refactor; correct-failure check; minimal code; full suite and named failures | "No production code without a failing test" and deleting code written first: this library keeps test-first proportional and never deletes user code automatically. Rationalization tables and absolute wording |
+| upstream/superpowers/skills/test-driven-development/writing-good-tests.md | Name the break, independent expectations, mocking rules, mutation check | Person-directed phrasing and tool-specific examples |
+| upstream/pstack/skills/tdd/SKILL.md | When a test is impractical, substitute checks, failing-before and passing-after report | The trigger "only when explicitly asked": the given description covers any behavior change or fix |
+| upstream/pstack/skills/principle-test-behavior-not-implementation/SKILL.md | Two imagined edits, observable behavior, error type over message, paired negative case | Nothing |
+
+Licence: MIT for both upstream trees (copyright 2025 and 2026; holders named in each upstream LICENSE). Restated in own words.
