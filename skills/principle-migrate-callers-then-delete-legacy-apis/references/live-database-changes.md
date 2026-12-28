@@ -40,6 +40,10 @@ throwaway database when you can. Failure prevented: finding out during an incide
   transaction block, and many migration tools open one by default. Check the docs for what a failed build leaves behind
   before retrying.
 
+## Table rebuilds
+
+A migration that an ORM generates by rebuilding a table from its model drops what the model does not know (hand-written constraints, partial indexes, triggers). Add them again and confirm in the database catalog.
+
 ## Backfill
 
 - Key-limited batches, each its own transaction, never one `UPDATE` over the whole table.

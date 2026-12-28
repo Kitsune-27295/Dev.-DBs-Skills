@@ -16,3 +16,9 @@ Licence: MIT (copyright 2026; holder named in the upstream LICENSE). Restated in
 MIT, Copyright (c) 2026 Affaan Mustafa. Restated in own words.
 
 - `upstream/ecc/skills/living-docs-governance/SKILL.md`: record deliberate removals.
+
+## Full read of upstream and archive (2026-12-28)
+
+Mechanisms restated in own words.
+
+- `archive/skills/01-dev/engineering-security/database-audit/references/orm-gaps-and-shared-databases.md` (MIT (repository `LICENSE`))

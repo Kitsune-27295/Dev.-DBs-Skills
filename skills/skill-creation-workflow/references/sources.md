@@ -210,3 +210,13 @@ MIT, Copyright (c) 2026 Affaan Mustafa. Restated in own words.
 
 - `upstream/ecc/skills/skill-scout/SKILL.md`: search published skills first.
 - `upstream/ecc/skills/security-review/SKILL.md`: argument substitution in examples; checked at code.claude.com/docs/en/skills.
+
+## Full read of upstream and archive (2026-12-28)
+
+Mechanisms restated in own words.
+
+- `upstream/ponytail/benchmarks/agentic/run.py` (MIT)
+- `upstream/superpowers/docs/porting-to-a-new-harness.md` (MIT)
+- `upstream/superpowers/skills/writing-skills/SKILL.md` (MIT)
+- `upstream/superpowers/tests/sdd-helper-paths/test-sdd-helper-paths.sh` (MIT)
+- `upstream/superpowers/docs/superpowers/specs/2026-07-06-sdd-plan-scoped-workspace-eval-results.md` (MIT)

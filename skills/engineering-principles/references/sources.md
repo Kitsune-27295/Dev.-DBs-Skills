@@ -40,3 +40,19 @@ MIT, Copyright (c) 2026 Affaan Mustafa. Restated in own words.
 - `upstream/ecc/skills/agent-payment-x402/SKILL.md`: fail-closed limit checks.
 - `upstream/ecc/skills/operator-approval-loop/SKILL.md`: claim before dispatch, approval bound to payload.
 - `upstream/ecc/skills/autonomous-agent-harness/SKILL.md`: verify a package before adding it.
+
+## Full read of upstream and archive (2026-12-28)
+
+Mechanisms restated in own words.
+
+- `upstream/chrome-devtools-mcp/src/BrowserManager.ts` (BSD-3-Clause)
+- `upstream/chrome-devtools-mcp/src/ToolHandler.ts` (BSD-3-Clause)
+- `upstream/chrome-devtools-mcp/src/utils/text.ts` (BSD-3-Clause)
+- `upstream/agy-fast/src/utils/workspace-cache.ts` (MIT)
+- `upstream/agy-fast/scripts/install.mjs` (MIT)
+- `upstream/pstack/skills/poteto-mode/references/bugbot-triage.md` (MIT)
+- `upstream/pstack/skills/statechart/scripts/test/config-fuzz.test.ts` (MIT)
+- `upstream/superpowers/skills/brainstorming/scripts/stop-server.sh` (MIT)
+- `archive/skills/01-dev/cloud-native-ai/headless-agent-driving/` (MIT (repository `LICENSE`))
+- `archive/skills/01-dev/cloud-native-ai/mcp-server-architect/references/safe-client-config-merge.md` (MIT (repository `LICENSE`))
+- `archive/skills/01-dev/architecture/knowledge-map/references/build-gates.md` (MIT (repository `LICENSE`))

@@ -19,6 +19,8 @@ Breaking. See [Migrate from v6](docs/how-to/migrate-from-v6.md).
 - References in 11 foundation skills from the other upstream repositories and the archive
   (docs/explanation/integration-matrix.md). No new skill.
 - 26 mechanisms from a full read of the 293 ECC skills (docs/explanation/ecc-triage.md). No new skill.
+- Further mechanisms from a full read of every other file in `upstream/` and `archive/`
+  (docs/explanation/full-read-verdicts.tsv), including `reviewing-changes/references/untrusted-input-and-local-access.md`.
 - A foundation of 13 skills synthesised from `pstack` and `superpowers` (ADR 0006), and a 5,000 character budget for
   descriptions.
 - `ai-evals` is served again, with lessons from a second audit of its course source.

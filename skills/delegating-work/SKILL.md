@@ -38,6 +38,8 @@ One brief per worker, standing alone, in a file when it is long:
 - output: where to write the full report and the short form to return;
 - that it does not start further subagents unless the brief says so.
 
+When the worker must read everything, ask for what it read per file and check that against the files or the host's log; reject a partial read.
+
 Done when: someone who never saw your conversation could do the task from the brief.
 
 ## 3. Choose the model by role

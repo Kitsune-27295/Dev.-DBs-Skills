@@ -53,6 +53,25 @@ new one. No description changed, so the trigger results stand.
 | `test-driven-development` | One contract suite for every implementation |
 | `principle-migrate-callers-then-delete-legacy-apis` | Record deliberate removals |
 
+## Third pass: every other file of `upstream/` and `archive/` read in full
+
+The first pass had judged these sources without reading every file. All 2212 distinct files outside ECC
+(651 more are exact copies) were then read, and the reads were checked line by line against the
+agents' transcripts. ECC's `README.md` and `LICENSE`, missed in the second pass, were read too. Verdict per file:
+[full-read-verdicts.tsv](full-read-verdicts.tsv). 55 files carried a mechanism the catalog lacked; after merging
+repeats they became the additions below. Still no new skill and no description change.
+
+| Skill | Added |
+|---|---|
+| `reviewing-changes` | Untrusted checkouts (read-only git runs repository-configured programs), path guards, outbound URLs, archives, localhost servers, review rules from the base branch |
+| `engineering-principles` | Timeouts and late results, fallback scope, partial caches, PID reuse, spend reservation, version marker last, shrunken regeneration, user config, text cuts, differential testing of a reimplemented reader |
+| `agent-rules-authoring` | Guards that fail open, probing a guard, guard files the agent cannot write, wrapper tools, tree-wide git commands |
+| `skill-creation-workflow` | Eval leaks and fixtures, script paths and executable bits |
+| `verifying-work` | Value that must differ, rerun after repairing a check, background windows |
+| `test-driven-development` | Isolated fixtures, barrier events, mutation that changed nothing, mocks from the interface |
+| `shipping-changes` | Fork target repository, zero checks is not green, pagination, people's threads |
+| `poteto-mode`, `delegating-work`, `principle-migrate-callers-then-delete-legacy-apis`, `ai-evals` | Persisted loop counters, verified read coverage, table rebuilds, prompt and eval-set hashes |
+
 ## Left in the archive
 
 - **Stack or library specific:** .NET, Rust, Spring Boot, React, GSAP, Phaser, FreeCAD, FFmpeg, Docker, MCP servers.
@@ -70,5 +89,6 @@ new one. No description changed, so the trigger results stand.
 
 ## Limits
 
-Each classification is one reader's judgment from reading, except the two admission baselines. The 26 additions of
-the second pass had no with and without comparison: they are short guards, not a measured gain.
+Each classification is one reader's judgment from reading, except the two admission baselines. The additions of the
+second and third passes had no with and without comparison: they are short guards, not a measured gain. The git and
+hook claims were checked (a local test on git 2.55; vendor documentation); the others rest on their sources.

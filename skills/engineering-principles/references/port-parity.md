@@ -12,3 +12,7 @@ Read when code moves to another language, runtime or framework, or a subsystem i
 8. Optimize only after parity, then run the comparison again on the optimized build.
 
 Report the old version, the input set, the exact command, the result and what was not covered. A pass covers only those inputs.
+
+## Reading a format another tool owns
+
+A reimplemented reader of a format that another program defines is compared with that program on seeded, mutated inputs. It reads each one the same way or refuses it.

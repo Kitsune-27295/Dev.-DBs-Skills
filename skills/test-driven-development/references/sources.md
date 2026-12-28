@@ -14,3 +14,11 @@ Licence: MIT for both upstream trees (copyright 2025 and 2026; holders named in 
 MIT, Copyright (c) 2026 Affaan Mustafa. Restated in own words.
 
 - `upstream/ecc/skills/hexagonal-architecture/SKILL.md`: shared contract tests.
+
+## Full read of upstream and archive (2026-12-28)
+
+Mechanisms restated in own words.
+
+- `upstream/agy-fast/scripts/test.mjs` (MIT)
+- `upstream/superpowers/tests/brainstorm-server/server.test.js` (MIT)
+- `archive/skills/01-dev/engineering-security/github-actions-security-and-ci/references/three-role-signing.md` (MIT (repository `LICENSE`))

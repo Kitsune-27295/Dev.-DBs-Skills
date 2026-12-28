@@ -27,3 +27,13 @@ MIT, Copyright (c) 2026 Affaan Mustafa. Restated in own words.
 - `upstream/ecc/skills/gateguard/SKILL.md`: denial and parallel calls.
 - `upstream/ecc/skills/inherit-legacy-style/SKILL.md`: rules derived from code.
 - `upstream/ecc/skills/skill-comply/prompts/scenario_generator.md`: testing an ignored rule.
+
+## Full read of upstream and archive (2026-12-28)
+
+Mechanisms restated in own words.
+
+- `upstream/chrome-devtools-mcp/docs/configuration.md` (BSD-3-Clause)
+- `upstream/agy-fast/dist/mcp-server.mjs` (MIT)
+- `archive/skills/01-dev/cloud-native-ai/agent-harness-setup/` (MIT (repository `LICENSE`))
+- `archive/skills/01-dev/principles/principle-guard-the-context-window/references/tool-output-offload.md` (MIT (repository `LICENSE`))
+- `archive/skills/01-dev/reverse-engineering/clean-room-reimplementation/references/licence-triage-and-modes.md` (MIT (repository `LICENSE`))

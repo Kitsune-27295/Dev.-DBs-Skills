@@ -20,3 +20,9 @@ MIT, Copyright (c) 2026 Affaan Mustafa. Restated in own words.
 - `upstream/ecc/skills/continuous-learning-v2/agents/observer-loop.sh`: completion marker, hook recursion.
 - `upstream/ecc/skills/council-multi-model/SKILL.md`: cross-vendor egress.
 - `upstream/ecc/skills/dev-team/SKILL.md`: outside material marked as data.
+
+## Full read of upstream and archive (2026-12-28)
+
+Mechanisms restated in own words.
+
+- `archive/skills/01-dev/architecture/knowledge-map/references/extraction-spec.md` (MIT (repository `LICENSE`))

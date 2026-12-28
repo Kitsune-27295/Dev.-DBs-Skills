@@ -15,3 +15,11 @@ Licence: MIT. `superpowers` copyright 2025 Jesse Vincent; `pstack` copyright 202
 MIT, Copyright (c) 2026 Affaan Mustafa. Restated in own words.
 
 - `upstream/ecc/skills/github-ops/references/ecc-release-checklist.md`: publishing a release artifact.
+
+## Full read of upstream and archive (2026-12-28)
+
+Mechanisms restated in own words.
+
+- `upstream/mattpocock-skills/skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md` (MIT)
+- `upstream/pstack/skills/poteto-mode/scripts/watch-pr/github.ts` (MIT)
+- `archive/skills/01-dev/workflow-mattpocock/git-branch-and-pull-requests/references/pr-review-loop.md` (MIT (repository `LICENSE`))

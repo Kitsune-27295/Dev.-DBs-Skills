@@ -29,3 +29,9 @@ The code was not run.
 ## Reading limits
 
 The video's visuals were not seen, only the transcript. The subagent that read the repo did not run any of its code and did not read the Phoenix exporter in depth.
+
+## Full read of upstream and archive (2026-12-28)
+
+Mechanisms restated in own words.
+
+- `archive/skills/01-dev/cloud-native-ai/agent-harness-setup/references/model-gates.md` (MIT (repository `LICENSE`))

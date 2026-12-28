@@ -23,3 +23,11 @@ MIT, Copyright (c) 2026 Affaan Mustafa. Restated in own words.
 - `upstream/ecc/skills/browser-qa/SKILL.md`: read-only in production.
 - `upstream/ecc/skills/benchmark-optimization-loop/SKILL.md`: ceiling and holdout.
 - `upstream/ecc/skills/master-agreement-generator/SKILL.md`: remove stale generated output.
+
+## Full read of upstream and archive (2026-12-28)
+
+Mechanisms restated in own words.
+
+- `upstream/superpowers/docs/plans/2025-11-28-skills-improvements-from-user-feedback.md` (MIT)
+- `archive/skills/01-dev/reverse-engineering/clean-room-reimplementation/references/lessons-from-real-failures.md` (MIT (repository `LICENSE`))
+- `archive/skills/01-dev/reverse-engineering/reverse-engineer-anything/references/runtime-observation.md` (MIT (repository `LICENSE`))

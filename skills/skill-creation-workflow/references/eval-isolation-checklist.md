@@ -54,3 +54,9 @@ Test the grader before the subject: feed it a known-good and a known-bad output 
 ## 7. Trigger evals
 
 Keep the existing `trigger-evals.md` convention for trigger sets; do not create a second file for them.
+
+## Leaks that look like results
+
+- Run each arm in a fresh folder outside your repositories (a throwaway repository with neutral history when the task needs git): the host shows the model the branch and recent commit messages.
+- Fixtures survive inspection. Agents notice invented hashes and stubs, and an arm then passes or fails for the wrong reason.
+- To show that injected context reaches the model, plant a unique marker and find it in the model's own output. Repeat on each host, including forks of one.

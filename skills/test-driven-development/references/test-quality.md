@@ -36,3 +36,11 @@ Before finishing, change the production code in your head, or for real and then 
 ## One contract, several implementations
 
 When a boundary has more than one implementation, including an in-memory fake, run one shared set of contract tests against each. Prevents: a fake that drifts, so tests pass against behavior the real implementation does not have.
+
+## A test that cannot lie to you
+
+- Run fixture tests with a throwaway `HOME` (and `USERPROFILE` on Windows) and with `GIT_DIR`, `GIT_WORK_TREE`, `GIT_INDEX_FILE` and `GIT_CONFIG_*` unset: a git hook exports them, and a fixture repository would then act on the real one.
+- To show something did not happen in asynchronous code, send a later event through the same ordered channel, wait for it, then assert. A sleep proves nothing.
+- A scripted mutation first asserts that the text changed; a target that is absent passes falsely.
+- Derive a mock from the interface it stands for, not from how the calling code happens to use it.
+- To test the "tool is missing" path, simulate its absence.

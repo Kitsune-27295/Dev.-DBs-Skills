@@ -76,6 +76,7 @@ Done when: TPR and TNR on the unseen test split, with intervals and judge versio
 ## 7. Production and CI
 
 - After release, label real traces with the same failure modes and track the rates; sample 1 to 10 percent of high-volume traffic (more until the judge is validated) and always read judge-flagged, thumbs-down, outlier and random traces. Track escalation to a human, error rate, cost, tokens and latency.
+- Record with each result the hashes of the prompt and eval set and the model id, and fail CI when the current ones differ, so a change cannot ship on an old run.
 - A guardrail runs on every live request; measure it as a classifier (bad let through, good blocked) and put adversarial inputs in the suite.
 - In CI run a small purpose-built set (about 100 cases: core features, past bugs, edge cases) with code checks; run the judge suite nightly or before release. **Gate each important check on its own** (`eval_stats.py gate`): a suite average can pass while a check keeps failing.
 

@@ -339,3 +339,10 @@ What was not adopted: [integration matrix](docs/explanation/integration-matrix.m
 All 293 skills of `upstream/ecc` (MIT, Copyright (c) 2026 Affaan Mustafa) were read. 26 mechanisms were restated in this
 library's own words; no text or script was copied. Sources per skill: each `references/sources.md`; verdicts:
 `docs/explanation/ecc-triage.md`.
+
+## 27. 2026-12-28 full read of the other upstream repositories and the archive
+
+Every file was read. The additions restate mechanisms in this library's own words from `upstream/agy-fast` (MIT),
+`upstream/chrome-devtools-mcp` (BSD-3-Clause), `upstream/markitdown` (MIT, Microsoft), `upstream/pstack`,
+`upstream/superpowers`, `upstream/ponytail`, `upstream/mattpocock-skills` (MIT) and `archive/`. Nothing was taken from
+`upstream/evaluating-ai-systems`. Sources per skill: each `references/sources.md`.

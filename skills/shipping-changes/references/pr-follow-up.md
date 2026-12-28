@@ -19,3 +19,9 @@ State the mode before the first status check:
 Waiting for an approval is a wait, not permission to merge. After 3 failed fixes of the same check, stop and escalate.
 
 Report the mode, what was fixed, what was dismissed and why, and what is still waiting on whom.
+
+## Reading the state
+
+- Read every page of review threads and checks before saying none are open.
+- Where checks are expected, none reported is not green: see [landing.md](landing.md).
+- Reply to a person's thread you disagree with and leave it open for them to resolve.

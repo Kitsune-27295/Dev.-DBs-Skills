@@ -28,3 +28,18 @@ Read when code calls something that can fail (network, disk, database, another p
 - **A limit or permission check fails closed.** If it throws, is unreachable, returns an unexpected shape or compares against `NaN` or infinity (every comparison with `NaN` is false, so `amount > limit` lets it through), the answer is deny, unless a recorded decision says that guard fails open (some rate limiters do).
 - **Spending needs its own opt-in.** In code that tests, scripts or agents can run, a call that costs money or reaches real people requires an explicit live switch besides the credential, checked where the request leaves. Prevents: a test or an agent spending because a key happened to be set.
 - **A non-idempotent effect is claimed before it is dispatched.** When the outcome is unknown (timeout, crash), hold the claim and reconcile with the other side; no lease expiry or automatic retry, and if it cannot be reconciled, hand it to a person. An approval names the exact payload (hash or version), so an edit voids it. Prevents: the same payment, message or deploy twice.
+
+## Time, partial results and processes
+
+- **A timeout ends the wait, not necessarily the work.** Unless it is confirmed to cancel (a killed process, a database statement timeout), the running task keeps its lock, slot or connection until it settles. Mark the attempt abandoned (a token checked after every wait) and discard and close its late result.
+- **A fallback fires only for "the primary is unavailable".** Widened to any error, it reruns a real failure and hides it.
+- **Never cache a truncated, timed-out or aborted result**, and a computation started before an invalidating write must not repopulate the cache (compare a generation number).
+- **Before killing a PID read from a file**, prove it is still your process (a per-start id in its arguments or environment). PIDs are reused, so when in doubt do not kill.
+
+## Money and data that can be lost quietly
+
+- **A spend cap reserves before the call:** under a lock, billed plus held plus worst case stays within the limit; settle afterwards. An unknown cost keeps the hold and never counts as zero.
+- **A multi-file update writes its version marker last**, so an interrupted run never reports the new version over old files.
+- **Regenerating a derived artifact refuses empty input** or a result far smaller than the previous one unless forced, so a wrong path cannot silently wipe it.
+- **A tool that edits a user's config** owns only the entries it can recognise by what they launch, and keeps arguments it did not set.
+- **Cutting text** at a length limit cuts on a character (grapheme) boundary; half a UTF-16 pair or percent escape is rejected by strict parsers.

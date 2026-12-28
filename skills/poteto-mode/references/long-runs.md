@@ -26,7 +26,7 @@ For a task no stage skill fits, the first deliverable is the workflow.
 
 Each iteration is an experiment: state the hypothesis, make the smallest change, measure on the real artifact, keep it if it advanced, otherwise take your own edit back out. Undo only the lines you added, never with a checkout, restore or stash of files that may hold the user's edits. Commit kept work only where the project's rules allow it. Changes that "might help" do not stay.
 
-Before an unattended loop, set a hard cap on iterations, wall clock and spend, stop on whichever comes first and hand back. Write into the predicate the moves that do not count, such as deleting or weakening a test, or a loop will find them.
+Before an unattended loop, set a hard cap on iterations, wall clock and spend, stop on whichever comes first and hand back. Keep the counters in a file, so a rerun or "try again" does not reset them; if a spend cap was set and spend cannot be read, say so before starting and bound the run by iterations and wall clock. Write into the predicate the moves that do not count, such as deleting or weakening a test, or a loop will find them.
 
 A verdict is verified, not verified or inconclusive, and inconclusive is not a pass. When something passes too easily, suspect the way it was observed. A plateau is a reason to change approach. A hypothesis that was measured and taken back out under a fixed stop condition is an experiment, not one of the failed fixes that trigger the retry limit.
 
@@ -64,7 +64,7 @@ The reply states where the loop stands, what is on disk and what is only in your
 
 ## Pick up
 
-1. Find the prior trail: the resume note, decision log, plan, branch. Read only this project's records. Read summaries and the last entries first; give a long transcript to a subagent in a fresh context and keep its timeline.
+1. Find the prior trail: the resume note, decision log, plan, branch. Read only this project's records. Read summaries and the last entries first; give a long transcript to a subagent in a fresh context and keep its timeline. One transcript line can be enormous: check file size and line lengths before reading, and take small fields.
 2. Rebuild the state: branch and workspace, what landed, open items, decisions made. Treat decisions as settled unless new evidence contradicts them.
 3. Compare done with planned, name the resume point, and do not redo finished work.
 4. Check the inherited claims that the goal depends on against the real artifact. A prior self-report is not proof.

@@ -29,3 +29,10 @@ MIT, Copyright (c) 2026 Affaan Mustafa. Restated in own words.
 
 - `upstream/ecc/skills/autonomous-loops/SKILL.md`: hard caps on loops.
 - `upstream/ecc/skills/loop-design-check/SKILL.md`: forbidden moves in the predicate.
+
+## Full read of upstream and archive (2026-12-28)
+
+Mechanisms restated in own words.
+
+- `archive/skills/01-dev/reverse-engineering/clean-room-reimplementation/references/stop-and-refine.md` (MIT (repository `LICENSE`))
+- `upstream/superpowers/docs/superpowers/specs/2026-08-27-diagnosing-superpowers-design.md` (MIT)

@@ -27,3 +27,17 @@ MIT, Copyright (c) 2026 Affaan Mustafa. Restated in own words.
 
 - `upstream/ecc/skills/production-audit/SKILL.md`: webhook and queue probes.
 - `upstream/ecc/skills/ecc-tools-cost-audit/SKILL.md`: self-triggering automation.
+
+## Full read of upstream and archive (2026-12-28)
+
+Mechanisms restated in own words.
+
+- `upstream/agy-fast/CHANGELOG.md` (MIT)
+- `upstream/agy-fast/src/tools/batch-search.ts` (MIT)
+- `upstream/agy-fast/src/tools/apply-edits.ts` (MIT)
+- `upstream/chrome-devtools-mcp/src/utils/network.ts` (BSD-3-Clause)
+- `upstream/chrome-devtools-mcp/src/utils/url.ts` (BSD-3-Clause)
+- `upstream/markitdown/packages/markitdown/src/markitdown/_archive.py` (MIT)
+- `upstream/superpowers/skills/brainstorming/scripts/server.cjs` (MIT)
+- `upstream/superpowers/docs/superpowers/specs/2026-06-10-visual-companion-auth-hardening-design.md` (MIT)
+- `archive/skills/01-dev/engineering-security/interrogate/references/` (MIT (repository `LICENSE`))

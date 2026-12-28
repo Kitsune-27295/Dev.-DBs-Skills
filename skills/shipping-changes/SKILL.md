@@ -37,7 +37,7 @@ Done when: the chosen option is authorized, or the branch is kept and the pendin
 
 **Local merge.** It creates a commit, so the project's commit rule applies. Update the base, merge, and run the checks on the merged result. If they fail, stop with branch and worktree intact. Delete the branch only after it is green, with `git branch -d`.
 
-**Pull request.** Push the branch (a rejected push means the remote moved; investigate instead of forcing) and open the request with the forge's tool. Keep the worktree for review fixes.
+**Pull request.** Push the branch (a rejected push means the remote moved; investigate instead of forcing) and open the request with the forge's tool. In a fork, name the target repository: the tool may default to the upstream one and publish there by mistake. Keep the worktree for review fixes.
 
 **Keep.** Report the branch name and location.
 

@@ -30,7 +30,7 @@ Done when: every claim has a named check that can fail.
 
 ## 2. Run it fresh on the real thing
 
-Run the whole check after the last edit, and read all of the output: exit status, counts, warnings, skipped items. When the claim rests on a build or report file, move the previous one aside first (never snapshots, lockfiles or files holding edits), so a stale artifact cannot pass as this run's. Check the real object (read the stored value, open the page, inspect the diff) rather than a proxy such as a file timestamp or cached output. When a result surprises you, check the way you are observing before concluding the system is wrong: wrong build, stale process, wrong target.
+Run the whole check after the last edit, and read all of the output: exit status, counts, warnings, skipped items. When the claim rests on a build or report file, move the previous one aside first (never snapshots, lockfiles or files holding edits), so a stale artifact cannot pass as this run's. Check the real object (read the stored value, open the page, inspect the diff) rather than a proxy such as a file timestamp or cached output. When a result surprises you, check the way you are observing before concluding the system is wrong: wrong build, stale process, wrong target. After a config, flag or provider change, observe the value that should now differ (the model or account that answered); a successful call is not that proof. After repairing a broken check, rerun everything it had accepted.
 
 Script a comparison you will repeat, and keep its output where the user can see it. Commit it only when the trail has to be auditable and the project's rules allow the commit.
 
@@ -48,7 +48,7 @@ Done when: you saw the failing result, or the report states why you could not an
 - The claim is that an app, CLI or service behaves correctly and there is no scripted way to drive it, or that driver has drifted: read [references/proving-an-app.md](references/proving-an-app.md).
 - The claim is about a web page (looks right, accessible, faster to load or respond): read [references/web-ui-and-web-performance.md](references/web-ui-and-web-performance.md).
 
-Against production, drive read-only by default: journeys that pay, delete, send or change many records need another environment, test accounts and an explicit opt-in.
+A minimised or covered browser window can yield stale screenshots, so bring it to the front before judging what you see. Against production, drive read-only by default: journeys that pay, delete, send or change many records need another environment, test accounts and an explicit opt-in.
 
 Done when: the matching reference was followed, or no case applies.
 

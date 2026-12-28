@@ -60,3 +60,7 @@ Run when the app has moved or a recipe fails. Edit only the driver and map, not 
 ## Production and real data
 
 Drive production read-only by default. Journeys that pay, delete, send or change many records run outside production, with test accounts and an explicit opt-in. Redact secrets and personal data from screenshots, traces and logs before saving them.
+
+## A window that is not in front
+
+A minimised or covered browser window pauses animation frames and slows timers, so a screenshot can succeed and show stale state. Bring it to the front before judging timing or animation.

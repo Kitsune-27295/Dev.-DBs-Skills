@@ -28,3 +28,4 @@ When a merge ends in a package, image or binary and the user authorized publishi
 
 - Publish the exact file that was tested, not a rebuild (when the pipeline must build inside the publish job, test what it builds), and read its digest or version back from the registry.
 - A published version is never moved or reused (moving aliases such as `latest` or a major tag are meant to move); fix with a new one. Only a definite not-found from the registry shows a version is unused: a timeout or an authentication error does not.
+- Where checks are expected, none reported or unreadable is not the same as none failed: confirm they ran on the head.
