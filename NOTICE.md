@@ -1,5 +1,8 @@
 # Notice: where these skills come from
 
+> Since v7.0.0 only `skill-creation-workflow` and `agent-rules-authoring` are active, in `skills/`. Everything else
+> below is under `archive/skills/` with its original path; earlier sections describe the layout of their date.
+
 This repository distributes **self-contained engineering and domain skills** across several scoped categories. The current catalog (v6.0.0) is founded on all 60 skills from `cursor/plugins/pstack` (MIT) plus `agent-rules-authoring`, `skill-creation-workflow` and the pack-original `knowledge-map`, with ideas and guardrails synthesized from `dietrichgebert/ponytail` (MIT), `mattpocock/skills` (MIT), Lauren Tan / SpaceXSI (`O_zcc6Xl12g`), and the mined prior `main` (`a13b0d2`) catalog documented in sections 1–6 and 8 below:
 
 ## 1. Software Architecture, Design Principles & Documentation Skills (65 skills)

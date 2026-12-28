@@ -31,7 +31,7 @@ from typing import Any
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 UPSTREAM_DIR = REPO_ROOT / "upstream"
 LOCK_FILE = UPSTREAM_DIR / "upstream.lock.json"
-FOUNDATION_LOCK = REPO_ROOT / "FOUNDATION.sha256"
+FOUNDATION_LOCK = REPO_ROOT / "archive" / "FOUNDATION.sha256"
 LOCAL_BACKUP_DIRNAME = ".upstream-local"
 
 
@@ -390,14 +390,14 @@ def _normalize_pstack_upstream_body(text: str) -> str:
 
 
 def verify_foundation(repo_root: pathlib.Path, strict_upstream: bool = False) -> tuple[list[str], dict[str, Any]]:
-    skills_root = repo_root / "skills"
+    skills_root = repo_root / "archive" / "skills"
     pstack_skills = repo_root / "upstream" / "pstack" / "skills"
-    found_lock = repo_root / "FOUNDATION.sha256"
+    found_lock = repo_root / "archive" / "FOUNDATION.sha256"
     issues: list[str] = []
     if not pstack_skills.is_dir():
         return [f"Missing upstream/pstack/skills under {repo_root}"], {}
     if not found_lock.is_file():
-        return [f"Missing FOUNDATION.sha256 under {repo_root}"], {}
+        return [f"Missing archive/FOUNDATION.sha256 under {repo_root}"], {}
 
     pinned = {}
     for line in found_lock.read_text(encoding="utf-8").splitlines():
@@ -414,7 +414,7 @@ def verify_foundation(repo_root: pathlib.Path, strict_upstream: bool = False) ->
     for name, expected_hash in sorted(pinned.items()):
         pack_md = pack_map.get(name)
         if not pack_md:
-            issues.append(f"Missing foundation skill in skills/: {name}")
+            issues.append(f"Missing foundation skill in archive/skills/: {name}")
             continue
         pack_body = _body(pack_md.read_text(encoding="utf-8"))
         actual_hash = hashlib.sha256(pack_body.encode("utf-8")).hexdigest()
@@ -499,17 +499,17 @@ def selftest() -> int:
             raise AssertionError("Expected PermissionError when LICENSE file missing")
 
         # Verify foundation parity checker catches body drift cleanly
-        (root / "skills" / "arch" / "demo").mkdir(parents=True)
+        (root / "archive" / "skills" / "arch" / "demo").mkdir(parents=True)
         body = "\n\n# Demo\n\nKeep behavior.\n"
         skill_text = '---\nname: demo\ndescription: "Demo."\n---' + body
-        (root / "skills" / "arch" / "demo" / "SKILL.md").write_text(skill_text, encoding="utf-8", newline="\n")
+        (root / "archive" / "skills" / "arch" / "demo" / "SKILL.md").write_text(skill_text, encoding="utf-8", newline="\n")
         (root / "upstream" / "pstack" / "skills" / "demo").mkdir(parents=True)
         (root / "upstream" / "pstack" / "skills" / "demo" / "SKILL.md").write_text(skill_text, encoding="utf-8", newline="\n")
         h = hashlib.sha256(body.encode("utf-8")).hexdigest()
-        (root / "FOUNDATION.sha256").write_text(f"{h}  demo\n", encoding="utf-8", newline="\n")
+        (root / "archive" / "FOUNDATION.sha256").write_text(f"{h}  demo\n", encoding="utf-8", newline="\n")
         issues, info = verify_foundation(root)
         assert not issues and info["foundation_skills_checked"] == 1
-        (root / "skills" / "arch" / "demo" / "SKILL.md").write_text(skill_text + "DRIFT\n", encoding="utf-8")
+        (root / "archive" / "skills" / "arch" / "demo" / "SKILL.md").write_text(skill_text + "DRIFT\n", encoding="utf-8")
         drift_issues, _ = verify_foundation(root)
         assert any("drifted" in msg for msg in drift_issues)
 
@@ -536,7 +536,7 @@ def main(argv: list[str]) -> int:
     sync_mode.add_argument("--include-local", action="store_true", help="Also sync local-only-no-license repos into .upstream-local/")
     sync_p.add_argument("--mirror-private", action="store_true", help="With --include-local, mirror local-only repos to configured private GitHub mirror")
 
-    vf_p = sub.add_parser("verify-foundation", help="Check local skills/ against FOUNDATION.sha256 and upstream mirrors")
+    vf_p = sub.add_parser("verify-foundation", help="Check archive/skills/ against archive/FOUNDATION.sha256 and upstream mirrors")
     vf_p.add_argument("--strict-upstream", action="store_true", help="Exit 1 if upstream pstack skill text differs from pinned pack body")
 
     args = parser.parse_args(argv)

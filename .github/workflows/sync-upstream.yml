@@ -61,8 +61,12 @@ jobs:
           git checkout -B chore/sync-upstream
           git add -- upstream/
           git commit -m "chore(upstream): sync MIT skill mirrors and lockfile"
-          git push --force-with-lease origin chore/sync-upstream
-          if ! gh pr view chore/sync-upstream >/dev/null 2>&1; then
+          # The bot branch outlives its merged PR and this checkout only knows main, so the lease names the remote head.
+          lease="$(git ls-remote origin refs/heads/chore/sync-upstream | cut -f1)"
+          git push --force-with-lease="chore/sync-upstream:${lease}" origin chore/sync-upstream
+          # `gh pr view <branch>` also returns merged PRs; only an open one can be reused.
+          open_pr() { gh pr list --head chore/sync-upstream --state open --json number --jq ".[0].number // empty"; }
+          if [ -z "$(open_pr)" ]; then
             {
               echo "## Automated Upstream Mirror Sync"
               echo ""
@@ -78,5 +82,5 @@ jobs:
               --title "chore(upstream): sync MIT skill mirrors" \
               --body-file pr_body.md
           fi
-          PR_NUM="$(gh pr view chore/sync-upstream --json number --jq .number)"
+          PR_NUM="$(open_pr)"
           gh pr merge "$PR_NUM" --auto --squash --delete-branch || echo "Auto-merge pending repo setting or CI trigger token."

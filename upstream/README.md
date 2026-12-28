@@ -1,6 +1,6 @@
 # Upstream Reference Mirror
 
-Read-only mirror of the open-source MIT upstream skill repositories referenced in [`NOTICE.md`](../NOTICE.md), kept beside [`skills/`](../skills/) so maintainers can inspect original texts, audit foundation parity after edits, and retain an offline snapshot if an upstream repository is later privatized.
+Read-only mirror of the open-source MIT upstream skill repositories referenced in [`NOTICE.md`](../NOTICE.md), kept beside [`archive/skills/`](../archive/skills/) so maintainers can inspect original texts, audit foundation parity after edits, and retain an offline snapshot if an upstream repository is later privatized.
 
 ## Separation & licensing invariant
 
@@ -10,8 +10,8 @@ Read-only mirror of the open-source MIT upstream skill repositories referenced i
   - [`mattpocock-skills/`](mattpocock-skills/) — `mattpocock/skills` (`skills/`, `LICENSE`, `README.md`, `SCOPE.md`; MIT)
   - [`ecc/`](ecc/) — `affaan-m/ECC` (`skills/`, `LICENSE`, `README.md`; MIT; pinned to tag `v2.2.3`)
   - [`agy-fast/`](agy-fast/) — `INK-Q/agy-fast` (whole repository; MIT; pinned to tag `v0.4.0`; inert reference, never run from here)
-- **`.upstream-local/` (git-ignored, never committed publicly):** local offline backup of `MarinaWyss/evaluating-ai-systems`, because that repository carries **no `LICENSE` file** (`all rights reserved`) and cannot be redistributed in this public MIT repository. A private cloud backup is also maintained at `Kitsune-27295/evaluating-ai-systems-mirror` (`private: true`), while clean-room theoretical notes live in [`skills/01-dev/cloud-native-ai/ai-evals/references/`](../skills/01-dev/cloud-native-ai/ai-evals/references/).
-- This folder is isolated from [`skills/`](../skills/), [`MANIFEST.sha256`](../MANIFEST.sha256), [`FOUNDATION.sha256`](../FOUNDATION.sha256), [`package.json`](../package.json) `files`, and the MCP server.
+- **`.upstream-local/` (git-ignored, never committed publicly):** local offline backup of `MarinaWyss/evaluating-ai-systems`, because that repository carries **no `LICENSE` file** (`all rights reserved`) and cannot be redistributed in this public MIT repository. A private cloud backup is also maintained at `Kitsune-27295/evaluating-ai-systems-mirror` (`private: true`), while clean-room theoretical notes live in [`skills/01-dev/cloud-native-ai/ai-evals/references/`](../archive/skills/01-dev/cloud-native-ai/ai-evals/references/).
+- This folder is isolated from [`archive/skills/`](../archive/skills/), [`package.json`](../package.json) `files`, and the MCP server.
 
 ## Commands (run)
 
@@ -21,7 +21,7 @@ python scripts/upstream_sync.py sync --public-only                      # refres
 python scripts/upstream_sync.py sync --include-local                    # also back up unlicensed repo into .upstream-local/
 python scripts/upstream_sync.py sync --include-local --mirror-private   # also sync private GitHub mirror (fails if not private)
 python scripts/upstream_sync.py --check-lock                            # verify lockfile matches files on disk
-python scripts/upstream_sync.py verify-foundation                       # compare skills/ against upstream/ & FOUNDATION.sha256
+python scripts/upstream_sync.py verify-foundation                       # compare archive/skills/ against upstream/ & archive/FOUNDATION.sha256
 ```
 
 ## Autonomous GitHub Actions sync (`sync-upstream.yml`)
