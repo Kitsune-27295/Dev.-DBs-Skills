@@ -15,18 +15,18 @@
       "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp.git",
       "ref": "main",
       "distribution": "public",
-      "commit": "f9851abe672a26947f293597b1841e24dcfadfdb",
-      "committed_at": "2026-12-28T02:19:05-08:00",
+      "commit": "82a3d7e4468ecdb07bdbb6e53fcf49a0188776f8",
+      "committed_at": "2026-12-28T07:05:14-08:00",
       "dest": "upstream/chrome-devtools-mcp",
       "file_count": 249,
-      "tree_sha256": "ed30812289b434760ca19413a2319e3fb0b362a22520f0cd383e8865c1f2d2db"
+      "tree_sha256": "e05ac2b6d9eb8829dc60ef5ab6e15e5aad00b9bed3f7c49db4f07709e0fdabdc"
     },
     "cursor-pstack": {
       "url": "https://github.com/cursor/plugins.git",
       "ref": "main",
       "distribution": "public",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
-      "committed_at": "2026-12-24T13:41:33+05:30",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
+      "committed_at": "2026-12-28T22:13:00+05:30",
       "dest": "upstream/pstack",
       "file_count": 607,
       "tree_sha256": "ba9dce920f768323ae5a9f091c9ce8dc51ac51c3039880890f14afb5e867537c"
@@ -65,11 +65,11 @@
       "url": "https://github.com/mattpocock/skills.git",
       "ref": "main",
       "distribution": "public",
-      "commit": "349eb107553f051004ac8fb48323ba4e0e804193",
-      "committed_at": "2026-12-18T14:01:09Z",
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
+      "committed_at": "2026-12-28T10:13:12-06:00",
       "dest": "upstream/mattpocock-skills",
       "file_count": 122,
-      "tree_sha256": "47ffe8266b94b3f1e649280c3c14554a23ace2ad361bb4fbfadd839d917deaa8"
+      "tree_sha256": "aad0dc5a2f6bf75ed2859472a0dc3beee44b7eb2d46f23a3abcbbbcf5b3c2121"
     },
     "microsoft-markitdown": {
       "url": "https://github.com/microsoft/markitdown.git",
