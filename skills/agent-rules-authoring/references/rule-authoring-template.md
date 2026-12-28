@@ -4,15 +4,17 @@ Read when scaffolding a new `.agents/rules/*.md` file or installing a self-check
 
 ## 1. Valid Frontmatter Snippets (All 4 Antigravity Triggers)
 
+Always active (keep tiny; shares the 20,000-token defaultRulesBudget):
+
 ```yaml
-# Always active (keep tiny; shares the 20,000-token defaultRulesBudget)
 ---
 trigger: always_on
 ---
 ```
 
+Path-scoped (loads when creating, modifying, or touching matching files):
+
 ```yaml
-# Path-scoped (loads when creating, modifying, or touching matching files)
 ---
 trigger: glob
 globs: "src/web/**/*.tsx, src/web/**/*.css"
@@ -20,16 +22,18 @@ description: "Frontend component and styling invariants."
 ---
 ```
 
+Model-decided (loads only when description matches the task):
+
 ```yaml
-# Model-decided (loads only when description matches the task)
 ---
 trigger: model_decision
 description: "Apply when creating or editing database migrations or schema files."
 ---
 ```
 
+Manual (explicit @-mention in chat UI; unavailable in CLI harness):
+
 ```yaml
-# Manual (explicit @-mention in chat UI; unavailable in CLI harness)
 ---
 trigger: manual
 ---

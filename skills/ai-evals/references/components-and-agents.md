@@ -36,6 +36,8 @@ Deterministic tests on the store itself, no judge and no labels. A metric on a s
 - **Query plan:** a test reads the plan and fails on a full scan, which is fast on test data and slow in production.
 - **Limit after grouping:** cutting chunks and then grouping by document returns fewer documents than asked.
 
+Labels go stale with the index: after changing chunking or K, label the newly returned items before scoring, and refuse to score blanks as irrelevant.
+
 ## 2. Generation: groundedness
 
 Even with the right chunks the model can add things not in them. Split the answer into individual claims, check each against the retrieved text, score the share supported; one unsupported claim can flag the whole answer. The checker can be a small hallucination classifier, a typed-output decision model, or an LLM prompt; whichever you use is a judge and must be validated against human labels (`judges-and-calibration.md`).
@@ -50,9 +52,13 @@ Four action failures: wrong action, right action with wrong details, a required 
 
 Every call can look right and the run still fail, so check the ordered steps: did all required steps happen, in the right order, and was information from one step used correctly in the next? Rebuild the trajectory from the trace and write focused checks (lookup before return); a broad "followed the policy" judge helps, but a focused check tells you which rule broke. Prefer grading what the agent produced to requiring one exact path, since several valid paths exist.
 
+Score three things apart: the end state, the steps taken and what the answer claims. An empty expected end state passes a run that invented everything, and a right end state can hide a skipped lookup.
+
+Test against a fake system that is **as permissive as the real one** (if the real API accepts a late return, so does the fake: the policy is the agent's job), reset it for every case, and pin "today" so date rules do not rot.
+
 **Keep outcome and process as two scores.** A return can exist and be right while the bot skipped the lookup and got lucky; one merged "task success" number hides it. Each evaluator gets only the scope its question needs: a tool call is one span, an ordering rule is the trajectory, a remembered fact is the whole session, an end state is the database.
 
-For efficiency compare the shortest working path with the path taken (shortest / actual calls; a value above 1 means a needed step was skipped) and the share of unneeded actions.
+For efficiency compare the shortest working path with the path taken (shortest / actual calls; a value above 1 means a needed step was skipped, so report no efficiency score for that run) and the share of unneeded actions.
 
 ## 5. Agents across turns
 
@@ -66,12 +72,12 @@ For a router plus specialists, a handoff is a span like a tool call (`transfer_t
 
 ## 7. Repeated runs: pass@k and pass^k
 
-Outputs vary, so run each case several times (3 to 5 to start). **pass@k**: at least one of k tries passes, rises with k, fits cases where one success is enough (code a developer will review). **pass^k**: all k tries pass, falls with k, fits customer-facing apps where every user needs it to work. If success is 75 percent per try, at least one of three passes about 98 percent of the time but three in a row only about 42 percent. From n runs with c passes use the unbiased estimators: `python eval_stats.py passk --n 5 --c 4 --k 3`.
+Outputs vary, so run each case several times (3 to 5 to start). **pass@k**: at least one of k tries passes, rises with k, fits cases where one success is enough (code a developer will review). **pass^k**: all k tries pass, falls with k, fits customer-facing apps where every user needs it to work. If success is 75 percent per try, at least one of three passes about 98 percent of the time but three in a row only about 42 percent. From n runs with c passes use the unbiased estimators: `python <skill-dir>/scripts/eval_stats.py passk --n 5 --c 4 --k 3`.
 
 **Read-only end-state trap:** on read-only queries where expected database mutations are empty, checking only the final store state passes trivially even when the agent hallucinates facts or denies existing records — always pair end-state checks with answer/claim verification against retrieved records.
 
-**Executable retrieval & groundedness contracts:** compute `hit_rate`, `recall`, `precision`, `mrr`, and `ndcg` (with `--dedup-section` when multiple chunks from the same document/section should count once) via `python eval_stats.py retrieval --csv retrieval.csv --k 5 --dedup-section`. For claim-level groundedness judges, require JSON output as `{"claims": [{"claim": "...", "supported": true}]}` so you can derive both continuous support ratio and a binary `flagged` gate (and count parse errors as flagged).
+**Executable retrieval & groundedness contracts:** compute `hit_rate`, recall, `precision`, `mrr`, and `ndcg` (with `--dedup-section` when multiple chunks from the same document/section should count once) via `python <skill-dir>/scripts/eval_stats.py retrieval --csv retrieval.csv --k 5 --dedup-section`. For claim-level groundedness judges, require JSON output as `{"claims": [{"claim": "...", "supported": true}]}` so you can derive both continuous support ratio and a binary `flagged` gate (and count parse errors as flagged).
 
 ## 8. Stage attribution and sub-components
 
-When an end-to-end failure happens, isolate which stage broke before editing prompts: (1) missing/wrong retrieved context -> fix chunking/query/reranking; (2) relevant context retrieved but ignored -> fix prompt instructions or grounding; (3) missing rule for an edge case -> add explicit policy; (4) wrong tool or bad arguments -> fix tool schema/descriptions. Also test deterministic or classifier sub-components (intent routers, product/category classifiers) against their own labeled golden CSVs and summarize multi-column failure rates with `python eval_stats.py failures --csv runs.csv --cols c1,c2`.
+When an end-to-end failure happens, isolate which stage broke before editing prompts: (1) missing/wrong retrieved context -> fix chunking/query/reranking; (2) relevant context retrieved but ignored -> fix prompt instructions or grounding; (3) missing rule for an edge case -> add explicit policy; (4) wrong tool or bad arguments -> fix tool schema/descriptions. Also test deterministic or classifier sub-components (intent routers, product/category classifiers) against their own labeled golden CSVs and summarize multi-column failure rates with `python <skill-dir>/scripts/eval_stats.py failures --csv runs.csv --cols c1,c2`.

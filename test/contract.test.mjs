@@ -9,7 +9,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SERVER = path.join(ROOT, "bin", "mcp-server.mjs");
 
 // The whole active catalog, listed on purpose: adding or restoring a skill has to change this line.
-const ACTIVE = ["agent-rules-authoring", "skill-creation-workflow"];
+const ACTIVE = ["agent-rules-authoring", "ai-evals", "skill-creation-workflow"];
 
 /** @type {import("../src/rpc.mjs").Connection} */
 let legacy;
@@ -49,7 +49,7 @@ test("only the two active skills are discoverable, on every surface", async () =
   );
 });
 
-test("both kept skills load with their instructions and bundled files", async () => {
+test("every active skill loads with their instructions and bundled files", async () => {
   for (const name of ACTIVE) {
     const loaded = await call("get_skill", { name });
     assert.match(loaded.result.content[0].text, new RegExp(`name: ${name}`));
@@ -57,14 +57,17 @@ test("both kept skills load with their instructions and bundled files", async ()
     const file = await call("read_skill_file", { name, path: "references/sources.md" });
     assert.ok(file.result.content[0].text.length > 100);
   }
-  const prompt = await legacy.request("prompts/get", { name: ACTIVE[0], arguments: { context: "audit AGENTS.md" } });
+  const prompt = await legacy.request("prompts/get", {
+    name: "agent-rules-authoring",
+    arguments: { context: "audit AGENTS.md" },
+  });
   assert.match(prompt.result.messages[0].content.text, /audit AGENTS\.md/);
-  const bare = await legacy.request("prompts/get", { name: ACTIVE[1] });
+  const bare = await legacy.request("prompts/get", { name: "skill-creation-workflow" });
   assert.match(bare.result.messages[0].content.text, /Skill Creation Workflow/);
 });
 
 test("an archived or unknown skill is an error, not content", async () => {
-  for (const name of ["poteto-mode", "../archive", "nope"]) {
+  for (const name of ["tdd", "poteto-mode", "../archive", "nope"]) {
     const res = await call("get_skill", { name });
     assert.equal(res.result.isError, true, name);
   }

@@ -1,6 +1,6 @@
 # Sources — Skill Creation Workflow
 
-> Historical record. Skill names written without code formatting are archived under `archive/skills/` and are no longer served.
+> Historical record. Skill names here belong to earlier versions of the library: archived under `archive/skills/` or since renamed. None of them is served.
 
 ## Contents
 - Re-verification and new official pages, 2026-12-03 (verbatim)

@@ -16,13 +16,16 @@ Breaking. See [Migrate from v6](docs/how-to/migrate-from-v6.md).
 
 - `skill-creation-workflow` covers sets of skills and skills that must hold under pressure.
 - `upstream/evaluating-ai-systems` as a submodule pointer to an unlicensed source (no file is committed).
+- `ai-evals` is served again, with lessons from a second audit of its course source.
+- `check` enforces rules the skills state about themselves: size, a done condition per step, a declared kind,
+  front matter first in examples.
 - Upstream mirrors of `obra/superpowers`, `ChromeDevTools/chrome-devtools-mcp` (BSD-3-Clause) and
   `microsoft/markitdown`; `upstream_sync.py sync --only`.
 - `bin/cli.mjs` (`doctor`, `check`, `install`, `sync`), the MCP skills extension, `docs/`, `LICENSE`.
 
 ### Removed
 
-- 148 skills, moved to `archive/`.
+- 147 skills, moved to `archive/`.
 - Numbered scopes, per-scope servers, `install_skills` and `check_installed_skills`, the Python tooling for the
   catalog, `MANIFEST.sha256` and the generated catalog table.
 

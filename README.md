@@ -1,14 +1,15 @@
 # Dev.-DBs-Skills
 
 A small MCP server that delivers [Agent Skills](https://agentskills.io/) to coding agents, and the repository that
-checks them. It serves two skills:
+checks them. It serves three skills:
 
 | Skill | What it owns |
 |---|---|
 | [`skill-creation-workflow`](skills/skill-creation-workflow/SKILL.md) | The lifecycle of a skill: intent, admission, description, evals, packaging, retirement |
+| [`ai-evals`](skills/ai-evals/SKILL.md) | Evaluating an app, RAG pipeline or agent: error analysis, rubrics, judges, gates |
 | [`agent-rules-authoring`](skills/agent-rules-authoring/SKILL.md) | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and rule files |
 
-The 148 skills of earlier versions are kept, unchanged, in [`archive/`](archive/README.md). Upgrading from v6? Read
+The other 147 skills of earlier versions are kept, unchanged, in [`archive/`](archive/README.md). Upgrading from v6? Read
 [Migrate from v6](docs/how-to/migrate-from-v6.md) first.
 
 ## Quick start

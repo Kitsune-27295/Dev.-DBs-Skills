@@ -61,9 +61,17 @@ Changelog: 1.0 initial; 1.1 <what changed and why>
 
 The list of failure modes is a fixed vocabulary: a reviewer who finds something new puts it on a discussion list instead of inventing a category mid-labeling.
 
+Rules that keep the labels usable:
+
+- **A ruling made while labeling goes into the rubric**, not only into the row's note: the judge is built from the rubric, so a ruling kept in notes is one the judge will get wrong on every such case.
+- **Say which mode wins** when two could claim one failure, or reviewers and judge split it differently.
+- **Spread each kind of hard case across train, dev and test**, and split by scenario or source, not by row: near-copies on both sides make the held-out score look far better than it is.
+- **Offer "none" or "unsure" where it is a valid answer**, and report results per class; a high overall rate can hide that the ambiguous inputs are always forced into a class.
+- A tool that rewrites label sheets must never overwrite labels a person entered.
+
 ## 7. Agreement and versioning
 
 1. Two people label the same 10 to 20 traces, independently, without talking.
-2. Compute raw agreement and **Cohen's kappa** (`python eval_stats.py kappa --csv labels.csv --a r1 --b r2`; it also lists the disagreeing rows). Raw agreement misleads: when 90 percent of traces pass, two reviewers agree about 82 percent of the time by chance. Kappa zero is chance, one is perfect; above 0.6 is usually acceptable, above 0.8 strong (conventions, not laws). Use Fleiss' kappa for three or more reviewers and weighted kappa for ordinal scales; this script covers two raters.
+2. Compute raw agreement and **Cohen's kappa** (`python <skill-dir>/scripts/eval_stats.py kappa --csv labels.csv --a r1 --b r2`; it also lists the disagreeing rows). Raw agreement misleads: when 90 percent of traces pass, two reviewers agree about 82 percent of the time by chance. Kappa zero is chance, one is perfect; above 0.6 is usually acceptable, above 0.8 strong (conventions, not laws). Use Fleiss' kappa for three or more reviewers and weighted kappa for ordinal scales; this script covers two raters.
 3. Low agreement points at the rubric first. For each disagreement ask which sentence caused it (a vague word, a missing edge case, no example), add the rule or example, bump the version, write one changelog line, relabel the affected traces and repeat on a fresh batch.
 4. Use one rubric version and the same reviewers per round, and record prompt version and commit in each sheet; otherwise old and new rules mix in one column.

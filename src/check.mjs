@@ -5,6 +5,10 @@ import { isCache, openCatalog } from "./catalog.mjs";
 
 const MAX_DESCRIPTION = 1000;
 const MAX_LINES = 500;
+// Past this a host may cut a skill when it reloads it after compaction.
+const MAX_BYTES = 20_000;
+// A comment above `---` inside an example makes whoever copies it ship a file whose front matter is ignored.
+const LATE_FRONTMATTER = /^[ \t]*```(?:ya?ml|markdown|md)\n(?:[ \t]*(?:#[^\n]*)?\n)+[ \t]*---\n[ \t]*[A-Za-z_-]+:/m;
 const LINK = /\]\(([^)#\s]+)(?:#[^)\s]*)?(?:\s+"[^"]*")?\)/g;
 const SKILL_MENTION = /`\/?([a-z0-9-]+)`/g;
 
@@ -37,6 +41,27 @@ function linkProblems(file, label, boundary) {
       problems.push(`${label}: link \`${target}\` does not resolve`);
     }
   }
+  return problems;
+}
+
+/**
+ * Rules a skill states about itself: size, a done condition per numbered step and a declared kind.
+ * @param {string} name @param {string} text
+ */
+function bodyProblems(name, text) {
+  const problems = [];
+  const bytes = Buffer.byteLength(text);
+  if (bytes > MAX_BYTES)
+    problems.push(`${name}/SKILL.md: ${bytes} bytes (limit ${MAX_BYTES}); move detail to references/`);
+  // Headings inside a fenced template are examples, not steps.
+  const prose = text.replace(/(```|~~~)[\s\S]*?\1/g, "");
+  const steps = prose.split(/^(?=## )/m).filter((section) => /^## \d+[a-z]?\. /.test(section));
+  for (const step of steps) {
+    if (!step.includes("Done when:"))
+      problems.push(`${name}: step "${step.split("\n")[0].slice(3)}" has no "Done when:"`);
+  }
+  if (steps.length && !text.includes("Kind:"))
+    problems.push(`${name}: no "Kind:" line (procedure, mode, report or reference)`);
   return problems;
 }
 
@@ -77,11 +102,16 @@ export async function checkRepository(root, { documents: withDocuments = true } 
     if (skill.description.length > MAX_DESCRIPTION) {
       problems.push(`${skill.name}: description is ${skill.description.length} characters (limit ${MAX_DESCRIPTION})`);
     }
-    const lines = readFileSync(path.join(folder, "SKILL.md"), "utf8").trimEnd().split("\n").length;
+    const text = readFileSync(path.join(folder, "SKILL.md"), "utf8").replace(/\r\n/g, "\n");
+    problems.push(...bodyProblems(skill.name, text));
+    const lines = text.trimEnd().split("\n").length;
     if (lines > MAX_LINES) problems.push(`${skill.name}/SKILL.md: ${lines} lines (limit ${MAX_LINES})`);
     for (const file of walk(folder).filter((f) => f.endsWith(".md"))) {
       const label = `${skill.name}/${posix(path.relative(folder, file))}`;
       problems.push(...linkProblems(file, label, folder));
+      if (LATE_FRONTMATTER.test(readFileSync(file, "utf8").replace(/\r\n/g, "\n"))) {
+        problems.push(`${label}: front matter must be the first line of the code block`);
+      }
       const mentions = new Set([...readFileSync(file, "utf8").matchAll(SKILL_MENTION)].map((match) => match[1]));
       for (const name of mentions) {
         if (archived.has(name)) problems.push(`${label}: names the archived skill \`${name}\``);

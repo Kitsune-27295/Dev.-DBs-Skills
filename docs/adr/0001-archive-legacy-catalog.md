@@ -2,6 +2,7 @@
 
 - Status: accepted (2026-12-28)
 - Supersedes: the catalog decisions recorded in [`NOTICE.md`](../../NOTICE.md) sections 7, 15 and 17
+- Amended by: [ADR 0004](0004-restore-ai-evals.md), which serves `ai-evals` again
 
 ## Context
 

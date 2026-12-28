@@ -47,9 +47,13 @@ Ask for JSON only: `{"reasoning": "<one to three sentences>", "judgment": "PASS"
 4. When dev is good, run test **once**. If it holds, the judge generalizes; if not, you overfit the dev examples. A case used to revise the prompt is no longer a clean test.
 5. Spot-check again after launch and whenever the judge model or prompt changes.
 
+- **Give the judge the domain facts its rule depends on.** Read its reasoning also where the verdict matches the label: a right verdict reasoned from invented facts will be wrong on the next case.
+- **Delimit the judged text as data.** It can carry instructions, and ordinary words in it or in the judge's prose ("did not fail") fool a parser that falls back to searching for PASS or FAIL.
+- Parse types strictly: the string "false" is truthy, and an empty list of claims is not a grounded answer.
+
 ## 6. TPR, TNR and the correction
 
-`python eval_stats.py judge --csv test.csv --human human --judge judge` returns:
+`python <skill-dir>/scripts/eval_stats.py judge --csv test.csv --human human --judge judge` returns:
 
 - **TPR** (positive class PASS): of the traces humans passed, the share the judge passed.
 - **TNR**: of the traces humans failed, the share the judge failed.
@@ -73,6 +77,9 @@ To report an honest pass rate on production traffic, correct the observed rate f
 - **Numbers**: judges miss rules that depend on arithmetic (an order that is 40 days old); give them the computed value or use code.
 - A small judge trained on a large model's verdicts inherits its biases; check it against human labels as well.
 
+- **A forced choice needs a tie.** Without one, a judge on two equal answers shows only its position habit, and that habit can hide a length bias: probe each separately.
+- Some model APIs drop a temperature setting silently; repeat runs instead of assuming determinism.
+
 ## 9. Cost and versioning
 
 Compare subject models only under one judge model, cache each verdict by a hash of the case, the output, the judge prompt version and the judge model, and run the judge without tools.
@@ -82,6 +89,6 @@ Start with the most capable model, align it, then try cheaper ones and measure w
 ## 10. Validating code checks, scoped routing, and subject-model comparison
 
 - **Validate deterministic code checks against human labels:** regex/heuristic checks can still misclassify edge cases; compare automated code checks against labeled samples (`eval_stats.py judge` / `kappa`) before making them hard CI blockers.
-- **CLI prevalence & swap checks:** compute Rogan-Gladen corrected pass rates with bootstrap CIs via `python eval_stats.py corrected --cal-csv cal.csv --eval-csv prod.csv --human human --judge judge`, and measure A/B pairwise order consistency via `python eval_stats.py swap --csv pairs.csv --ab pick_ab --ba pick_ba`.
+- **CLI prevalence & swap checks:** compute Rogan-Gladen corrected pass rates with bootstrap CIs via `python <skill-dir>/scripts/eval_stats.py corrected --cal-csv cal.csv --eval-csv prod.csv --human human --judge judge`, and measure A/B pairwise order consistency via `python <skill-dir>/scripts/eval_stats.py swap --csv pairs.csv --ab pick_ab --ba pick_ba`.
 - **Scoped judge routing on live traffic:** gate domain-specific judges so they run only on matching traffic (e.g., device-specific rubric on device queries); evaluating out-of-domain requests wastes calls and distorts pass rates.
 - **Multi-subject-model comparison:** run candidate app models side-by-side on the same suite and compare per-rubric failure rates alongside p50/p95 latency and token cost before switching models.

@@ -207,7 +207,8 @@ def retrieval_metrics(rows: list[dict], k: int = 5, dedup_section: bool = False)
         raw_ret = [x.strip() for x in str(r.get("retrieved", "")).split(";") if x.strip()]
         rel = set(x.strip() for x in str(r.get("relevant", "")).split(";") if x.strip())
         ret = (_dedup_keep_first(raw_ret) if dedup_section else raw_ret)[:k]
-        rel_hits = [1 if item in rel else 0 for item in ret]
+        # A relevant chunk earns its hit once, however many copies were retrieved.
+        rel_hits = [1 if item in rel and item not in ret[:i] else 0 for i, item in enumerate(ret)]
         n_rel_found = sum(rel_hits)
         hits.append(1.0 if n_rel_found > 0 else 0.0)
         recalls.append(n_rel_found / len(rel) if rel else 0.0)
@@ -259,12 +260,17 @@ def swap_consistency(a_first: list[str], b_first: list[str]) -> dict:
     }
 
 
+def is_label(value: object, label: str) -> bool:
+    """Spreadsheets mix cases and pad cells: "fail " is FAIL."""
+    return str(value).strip().casefold() == label.strip().casefold()
+
+
 def failure_rates(rows: list[dict], cols: list[str], fail: str = "FAIL") -> dict:
     """Summarize failure counts, rates, and Wilson 95% intervals across rubric columns."""
     n = len(rows)
     out = {}
     for col in cols:
-        fails = sum(1 for r in rows if str(r.get(col, "")).strip() == fail)
+        fails = sum(1 for r in rows if is_label(r.get(col, ""), fail))
         out[col] = {"fails": fails, "n": n, "rate": (fails / n) if n else 0.0, "wilson95": wilson_interval(fails, n)}
     return {"n": n, "fail_value": fail, "columns": out}
 
@@ -321,6 +327,10 @@ def selftest() -> int:
     checks.append(("swap consistency 2/3", sw["consistent"] == 2 and sw["position_bias_flips"] == 1))
     fr = failure_rates([{"c1": "FAIL", "c2": "PASS"}, {"c1": "PASS", "c2": "PASS"}], ["c1", "c2"])
     checks.append(("failure rates multi-col", fr["columns"]["c1"]["fails"] == 1 and fr["columns"]["c2"]["fails"] == 0))
+    dup = retrieval_metrics([{"retrieved": "s2;s2;s2", "relevant": "s2"}], k=3)
+    checks.append(("a chunk retrieved twice counts once", near(dup["recall"], 1.0) and dup["ndcg"] <= 1.0))
+    low = failure_rates([{"c1": "fail"}, {"c1": " Pass "}], ["c1"])
+    checks.append(("labels compare without case", low["columns"]["c1"]["fails"] == 1 and is_label("fail", "FAIL")))
     bad = [name for name, passed in checks if not passed]
     print(f"selftest {'FAILED: ' + ', '.join(bad) if bad else 'OK'} ({len(checks) - len(bad)}/{len(checks)})")
     return 1 if bad else 0
@@ -369,7 +379,7 @@ def main(argv: list[str]) -> int:
                "disagreements": [i + 2 for i, (u, v) in enumerate(zip(x, y)) if u != v]}
     elif a.cmd == "mcnemar":
         rows = _read(a.csv)
-        out = mcnemar_exact([r[a.before] == a.fail for r in rows], [r[a.after] == a.fail for r in rows])
+        out = mcnemar_exact([is_label(r[a.before], a.fail) for r in rows], [is_label(r[a.after], a.fail) for r in rows])
     elif a.cmd == "judge":
         rows = _read(a.csv)
         out = tpr_tnr([r[a.human] for r in rows], [r[a.judge] for r in rows], a.pos, a.neg)

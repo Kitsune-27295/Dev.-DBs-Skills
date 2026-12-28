@@ -1,6 +1,17 @@
 # Trigger Evals
 
-> Historical record. Skill names written without code formatting are archived under `archive/skills/` and are no longer served.
+## Contents
+
+- Should trigger
+- Near misses (belong to neighbors)
+- Boundary pairs between modes (same words, different skill)
+- Output eval of `example-untrusted-transcript-provider.md` (2026-12-18, smoke test)
+- 2026-12-28: after the descriptions dropped the archived neighbours
+- 2026-12-28: after adding sets of skills and discipline wording
+- 2026-12-28: three skills, with a held-out split and an output eval against no skill
+- 2026-12-28: on a real host
+
+> Historical record. Skill names here belong to earlier versions of the library: archived under `archive/skills/` or since renamed. None of them is served.
 
 > **Scored run, 2026-12-01 (3 runs, train/validation).** A haiku-class router saw only the 112 name+description lines and anonymized prompts (the 227 cases of the 15 merged skills, shuffled differently in each of 3 independent runs). A case passes at a trigger rate above 0.5 (should-trigger) or below 0.5 (should-not-trigger) over the 3 runs; split 60/40 stratified, fixed. This skill: should-trigger 8/8 (train 4/4, validation 4/4); should-not-trigger 7/7 (train 5/5, validation 2/2). Labels come from each case's `Expected` text; some misses are mislabeled near-misses or ties between two skills. No description was tuned against these cases.
 
@@ -85,3 +96,62 @@ and chain testing (1 to 2); the other five passed in both and do not discriminat
 
 Limits: the criteria come from the material that was added, one person scored without blinding, 2 runs per arm, no
 no-skill arm, and nothing shows that skills built from these designs behave better.
+
+## 2026-12-28: three skills, with a held-out split and an output eval against no skill
+
+**Trigger.** Simulated router that saw only the three active descriptions, alias `haiku`, 3 independent runs of 30
+plain-language prompts: 8 per skill and 6 for none; 18 train, 12 held out; nothing was tuned after the runs. All 90
+answers matched, 36 of them held out. Prompts that must load this skill:
+
+| # | Split | Prompt |
+|---|---|---|
+| 1 | train | Turn our deploy checklist into something the agent loads when it needs it. |
+| 5 | train | My skill never gets picked up even though the file is there. |
+| 9 | train | Is this worth a skill or just a note somewhere? |
+| 13 | train | Chain our design, build and review steps so one hands over to the next. |
+| 17 | train | Check whether this downloaded skill is safe to enable. |
+| 19 | held | Does my new skill actually help compared with not having it? |
+| 23 | held | The agent knows it should write tests first and still skips it, make the skill stick. |
+| 27 | held | Package this skill so the whole team can install it. |
+
+Prompts that must load none of the three:
+
+| # | Split | Prompt |
+|---|---|---|
+| 4 | train | Why is this React component re-rendering twice? |
+| 8 | train | Which model should the cheap subagents use? |
+| 12 | train | Benchmark this endpoint and tell me the p99. |
+| 16 | train | Write a unit test for this date parser. |
+| 22 | held | Merge these two pull requests. |
+| 26 | held | My context window fills up too fast. |
+| 30 | held | Explain how this repository handles authentication. |
+
+**Output, against no skill.** Task: write a skill that releases an npm library. 7 criteria, 2 runs per arm.
+With the skill 5 and 5; without 4 and 4. The difference is a completion condition on every step. In all four runs
+the description still summarised the workflow, so the wording of step 4 does not yet change that behavior.
+Criteria frozen before any output was read, workers on alias `sonnet`, one judge on alias `opus` that saw anonymised
+files. Limits: 2 runs per arm, one task, criteria written by the skill's editor, a judge that can be influenced by
+style, no real host and no repeat after a model change.
+
+## 2026-12-28: on a real host
+
+Claude Code 2.1.354, `claude-sonnet-5-6`, only these three skills plus the host's built-ins, no MCP, user instruction
+files excluded. Trigger runner: `scripts/trigger_eval.mjs` over `evals/triggers.tsv`.
+
+**Trigger.** The descriptions scored above loaded the right skill 46 of 60 times here, against 90 of 90 on the
+simulated router, with no wrong skill. On 24 prompts written afterwards and never seen (2 runs): those descriptions
+34 of 48, the current ones (open with when to use it) 45 of 48. All 54 prompts with the current ones: 106 of 108,
+no false positive; both misses are a ban on production deploys that the host's `update-config` skill takes. The
+earlier held-out split was read before rewriting, so only the unseen set counts.
+
+**Output.** "Turn our incident postmortem process into a skill", 3 runs per arm, 8 criteria written by a model that had
+not seen the skills, blind judge: with 7, 7, 7; without 5, 5, 6. The skill loaded by itself in 3 of 3. Cost per run
+USD 0.08 against 0.10. All runs missed "owner, date and a verifiable completion for each action item".
+
+**Description wording.** Six samples per wording, same task: the previous guidance ("do not summarize its steps")
+produced a step summary in 6 of 6; the three-part recipe now in step 4, in 0 of 6.
+
+**Prompts written by someone else, two models.** 36 prompts (rows `independent` of `evals/triggers.tsv`, 12 of them
+for none, some in Portuguese) from a model that had seen neither the skills nor their descriptions; nothing was tuned
+afterwards. `claude-sonnet-5-6`, 2 runs: 69 of 72. `haiku`, 1 run: 29 of 36. No false positive on either. The smaller
+model mostly misses by loading nothing, on requests phrased without the word "skill".

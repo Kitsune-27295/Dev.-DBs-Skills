@@ -47,4 +47,4 @@ A template beats prose for shape (spec best practices). Fix these parts, then le
 
 ## 6. Size budgets
 
-Spec numbers and the pack cap are in the spec reference and the `SKILL.md` shared rules (a byte budget is not a rule). A sticky mode or a one-shot report is paid on every load: keep it as short as you can and measure it by script. Source of the patterns: the `ponytail` skills (MIT), read 2026-12-10 (see `sources.md`).
+Spec numbers and the library cap are in the spec reference and the `SKILL.md` shared rules (a byte budget is not a rule). A sticky mode or a one-shot report is paid on every load: keep it as short as you can and measure it by script. Source of the patterns: the `ponytail` skills (MIT), read 2026-12-10 (see `sources.md`).

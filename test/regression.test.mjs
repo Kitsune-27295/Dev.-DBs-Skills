@@ -34,7 +34,7 @@ test("a forced install that cannot replace a folder leaves it whole and leaves n
     await new Promise((resolve) => holder.once("close", resolve));
   }
   assert.equal(walk(skill).length, before);
-  assert.deepEqual(readdirSync(target).sort(), ["agent-rules-authoring", "skill-creation-workflow"]);
+  assert.deepEqual(readdirSync(target).sort(), ["agent-rules-authoring", "ai-evals", "skill-creation-workflow"]);
 });
 
 test("a dangling skill link is left alone without force", () => {
@@ -82,4 +82,18 @@ test("a broken link with a title is still broken", async () => {
   cpSync(path.join(ROOT, ".claude-plugin"), path.join(root, ".claude-plugin"), { recursive: true });
   writeFileSync(path.join(root, "A.md"), '[x](missing.md "Title")\n');
   assert.match((await checkRepository(root)).join("\n"), /A\.md: link `missing\.md`/);
+});
+
+test("the bundled Python checks fail on a target that holds no skill, instead of passing silently", () => {
+  const scripts = path.join(SKILLS_DIR, "skill-creation-workflow", "scripts");
+  const python = process.platform === "win32" ? "python" : "python3";
+  const empty = path.join(tmp, "no-skills");
+  mkdirSync(empty, { recursive: true });
+  for (const script of ["check_frontmatter_strict.py", "check_skill_lint.py"]) {
+    for (const target of [empty, path.join(tmp, "nope")]) {
+      const run = spawnSync(python, [path.join(scripts, script), target], { encoding: "utf8" });
+      assert.equal(run.status, 2, `${script} ${target}: ${run.stdout}`);
+      assert.match(run.stdout + run.stderr, /no SKILL\.md/);
+    }
+  }
 });

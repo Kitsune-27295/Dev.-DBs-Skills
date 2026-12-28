@@ -1,6 +1,6 @@
 # Trigger Evals — `agent-rules-authoring`
 
-> Historical record. Skill names written without code formatting are archived under `archive/skills/` and are no longer served.
+> Historical record. Skill names here belong to earlier versions of the library: archived under `archive/skills/` or since renamed. None of them is served.
 
 Added 2026-12-03 (not yet run against a host). Expected skill in brackets.
 
@@ -38,3 +38,39 @@ Simulated router with only the two active descriptions, small model, 3 independe
 prompts (4 expected for each skill, 4 for neither). Prompts that must pick this skill: fix an ignored commit rule, add a first AGENTS.md, trim the rules folder. Every run matched the expectation on all 12.
 
 Limits: a roster of two, prompts written by the editor of the descriptions, no held-out set, no real host.
+
+## 2026-12-28: three skills, with a held-out split and an output eval against no skill
+
+**Trigger.** Simulated router that saw only the three active descriptions, alias `haiku`, 3 independent runs of 30
+plain-language prompts: 8 per skill and 6 for none; 18 train, 12 held out; nothing was tuned after the runs. All 90
+answers matched, 36 of them held out. Prompts that must load this skill:
+
+| # | Split | Prompt |
+|---|---|---|
+| 2 | train | Set up instruction files so every coding agent knows how to run our tests. |
+| 6 | train | The agent keeps ignoring our rule about not touching migrations. Fix it. |
+| 10 | train | Our rules folder is way too big, trim it. |
+| 14 | train | We have CLAUDE.md and AGENTS.md saying different things. |
+| 18 | train | Make the CSS rules apply only when editing the web app. |
+| 20 | held | Add a GEMINI.md to this monorepo. |
+| 24 | held | Promote my habit of asking for small diffs into a permanent rule. |
+| 28 | held | Which of these should be a hook and which should stay written guidance in our agent rules? |
+
+**Output, against no skill.** Task: write `AGENTS.md` and a path-scoped rule for a small monorepo. 7 criteria, 2 runs per arm.
+With the skill 6 and 6; without 6 and 6. **No measurable gain on this task**: a mid-size model already does it.
+By the retirement rule, the next step is a harder task (audit of a drifted rule set) before keeping or cutting it.
+Criteria frozen before any output was read, workers on alias `sonnet`, one judge on alias `opus` that saw anonymised
+files. Limits: 2 runs per arm, one task, criteria written by the skill's editor, a judge that can be influenced by
+style, no real host and no repeat after a model change.
+
+## 2026-12-28: on a real host
+
+Claude Code 2.1.354, `claude-sonnet-5-6`, only these three skills plus the host's built-ins, no MCP, user instruction
+files excluded. Trigger runner: `scripts/trigger_eval.mjs` over `evals/triggers.tsv`.
+
+**Trigger.** See the runner above; its prompts are the `A` rows of `evals/triggers.tsv`.
+
+**Output.** Audit of a repository with 8 planted defects, 3 runs per arm, blind judge: with 8, 8, 8 found; without
+7, 7, 7; no false claim in either. The difference is one defect: a force-push ban written only as prose was reported
+as needing enforcement in 3 of 3 runs with the skill and 0 of 3 without. The easier writing task before this showed
+no difference. The skill loaded by itself in 3 of 3.

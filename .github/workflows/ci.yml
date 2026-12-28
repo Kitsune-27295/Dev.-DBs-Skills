@@ -5,7 +5,6 @@ on:
 permissions:
   contents: read
 env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
   PYTHONDONTWRITEBYTECODE: "1"
 jobs:
   verify-matrix:
@@ -17,21 +16,23 @@ jobs:
         node: ["22", "24"]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
       - name: Lint, typecheck, repository checks and tests
         run: npm run verify
-      - name: Checks bundled with skill-creation-workflow
+      - name: Checks bundled with the skills
         # pwsh, the Windows default, only reports the last command of a step.
         shell: bash
         run: |
+          python skills/ai-evals/scripts/eval_stats.py --selftest
+          python skills/skill-creation-workflow/scripts/check_frontmatter_strict.py --selftest
           python skills/skill-creation-workflow/scripts/check_frontmatter_strict.py skills
           python skills/skill-creation-workflow/scripts/check_skill_lint.py --selftest
           python skills/skill-creation-workflow/scripts/check_skill_lint.py --strict skills

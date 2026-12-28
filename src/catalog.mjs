@@ -89,7 +89,7 @@ export async function openCatalog(skillsDir) {
     const terms = (meaningful.length ? meaningful : words).map(matcher);
     const scored = [];
     for (const skill of list()) {
-      const disclaimers = /\bnot for\b[^.]*\./g;
+      const disclaimers = /\bnot (?:for|here)\b[^.]*\./g;
       const description = skill.description.toLowerCase().replace(disclaimers, " ");
       // The front matter repeats the description, so it is cut before the body is scored.
       const body = (await read(skill.name, "SKILL.md"))

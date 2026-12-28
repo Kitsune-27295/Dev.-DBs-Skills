@@ -15,10 +15,10 @@ after(() => rmSync(tmp, { recursive: true, force: true }));
 test("install is idempotent, never overwrites without force, and honours dry run", () => {
   const target = path.join(tmp, "host");
   const installed = () => installSkills(SKILLS_DIR, target, {});
-  assert.equal(installSkills(SKILLS_DIR, target, { dryRun: true }).installed.length, 2);
+  assert.equal(installSkills(SKILLS_DIR, target, { dryRun: true }).installed.length, 3);
   assert.equal(existsSync(target), false);
-  assert.equal(installed().installed.length, 2);
-  assert.equal(installed().upToDate.length, 2);
+  assert.equal(installed().installed.length, 3);
+  assert.equal(installed().upToDate.length, 3);
   const edited = path.join(target, "agent-rules-authoring", "SKILL.md");
   writeFileSync(edited, "local edit");
   assert.deepEqual(installed().skipped, ["agent-rules-authoring"]);
@@ -67,6 +67,6 @@ test("sync fast-forwards, refuses a dirty clone, and fails when the clone's chec
 test("doctor passes on this checkout", () => {
   const run = spawnSync(process.execPath, [path.join(ROOT, "bin", "cli.mjs"), "doctor"], { encoding: "utf8" });
   assert.equal(run.status, 0, run.stdout + run.stderr);
-  assert.match(run.stdout, /2 skill\(s\)/);
+  assert.match(run.stdout, /3 skill\(s\)/);
   assert.match(run.stdout, /mcpServers/);
 });

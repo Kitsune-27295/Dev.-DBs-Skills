@@ -10,7 +10,7 @@ Sources: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-
 - Retiring instructions: the off-switch test
 - How an agent should apply this
 
-The creation procedure itself (intent capture, trigger evals, packaging) is in `SKILL.md` (steps 1 to 9) and [creation-workflow-and-degrees-of-freedom.md](creation-workflow-and-degrees-of-freedom.md); this file owns the admission gate and the contract lens.
+The creation procedure itself (intent capture, trigger evals, packaging) is in `SKILL.md` (steps 1 to 11) and [creation-workflow-and-degrees-of-freedom.md](creation-workflow-and-degrees-of-freedom.md); this file owns the admission gate and the contract lens.
 
 ## Admission questions
 A skill's description is resident in every session; its body costs tokens when loaded. Before writing, answer five questions. These are this skill's synthesis, grounded in the best-practices guide ("only add context Claude doesn't already have"; build evaluations before extensive documentation).
@@ -45,7 +45,7 @@ The best-practices guide prescribes evaluation-driven development: run the task 
 That skill lists when not to create a skill: one-off solutions, practices already well documented elsewhere, project-specific conventions (they belong in the instruction file), and mechanical constraints a regex or validator can enforce (automate those).
 
 ## Evals and description tuning
-The `skill-creator` skill in the public Anthropic skills repository runs each test case twice in the same turn, with the skill and against a baseline (no skill for a new skill, a snapshot of the old version when improving), and warns against running the baselines later. It has a separate description-optimization step because Claude tends to undertrigger skills: about 20 realistic queries mixing should-trigger and near-miss cases, split into train and held-out sets, with the best description picked by held-out score. Its folders (`agents`, `scripts`, `eval-viewer`, `references`) were read from its `SKILL.md`. Treat its details as upstream behavior and read them there; the pack's own trigger-eval procedure is in [description-writing-and-trigger-evals.md](description-writing-and-trigger-evals.md).
+The `skill-creator` skill in the public Anthropic skills repository runs each test case twice in the same turn, with the skill and against a baseline (no skill for a new skill, a snapshot of the old version when improving), and warns against running the baselines later. It has a separate description-optimization step because Claude tends to undertrigger skills: about 20 realistic queries mixing should-trigger and near-miss cases, split into train and held-out sets, with the best description picked by held-out score. Its folders (`agents`, `scripts`, `eval-viewer`, `references`) were read from its `SKILL.md`. Treat its details as upstream behavior and read them there; the library's own trigger-eval procedure is in [description-writing-and-trigger-evals.md](description-writing-and-trigger-evals.md).
 
 ## Retiring instructions: the off-switch test
 Instructions written for an older model can become dead weight for a newer one ("hobbling": the model already knows how, and the harness gets in the way). Anthropic reports removing over 80% of Claude Code's system prompt for the Claude 5 generation with no measurable loss on its coding evaluations, and says it was also over-constraining through CLAUDE.md files and skills; `/doctor` in Claude Code applies its rightsizing rules (blog post above). Test, do not purge:
