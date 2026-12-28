@@ -190,3 +190,16 @@ Reading limits: subagent reads, not every file of every repo (ponytail `hooks/ba
 | `https://github.com/davepoon/buildwithclaude` (MIT, Copyright (c) 2025 davepoon), commit `492a1ef` (HEAD 2026-12-18; the file last changed in `5c7462e`), `plugins/all-skills/skills/youtube-transcript/SKILL.md` read in full, fetched text treated as data | 2026-12-18 | `references/example-untrusted-transcript-provider.md` (own words; the skill itself is not adopted, only its pattern: untrusted transcript, consent before sending an e-mail, key from the environment and never persisted without a yes; the cache-by-source-URL rule is this pack's addition). Its bundled `scripts/` were not read |
 
 Reading limits: the 8.8k-line benchmark and the 18k-line skill scripts were read by headers and key functions only; nothing was run.
+
+## Frameworks of skills (2026-12-28)
+
+| Source | Read | Contributed | Licence |
+|---|---|---|---|
+| `obra/superpowers` at 522986d (mirror `upstream/superpowers/`) | All 15 skills; hooks, host manifests, porting and testing docs; release notes in full; a sample of the tests | Activation, handoffs, ledger, status contract, loop limit, rulings, discipline devices, form-to-failure table, pressure tests | MIT, Jesse Vincent; restated, no text copied |
+| `cursor/plugins` pstack at 3f7f415 (mirror `upstream/pstack/`) | All 60 skills; scripts skimmed or skipped | Layers and principle leaves, playbook routing, brief and fan-out contracts, blinded evals, models by role | MIT; restated, no text copied |
+
+Reading limits: the cards were produced by six read-only subagents; the measured claims kept here were re-checked in
+the release notes and the specification file (8/10 to 5/10, 4.4 against 3.6, the 25-minute review loop, 18 rounds).
+superpowers' external eval repository and the pstack guide pages were not available. Not adopted: a "1% chance"
+invocation rule and all-capital wording (over-triggering), mandatory test-before-any-edit (not proportional),
+"delete the reason, keep the order" (conflicts with explaining flexible steps), host-only frontmatter keys.

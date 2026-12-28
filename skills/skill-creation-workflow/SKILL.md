@@ -1,6 +1,6 @@
 ---
 name: skill-creation-workflow
-description: "Owns the lifecycle of an Agent Skill (SKILL.md) and agentskills.io spec facts: capture intent and a baseline, run admission, design the folder, write a trigger-focused description, validate, evaluate triggers and with-skill vs baseline output, package per host, review pack redundancy, maintain and retire skills, and apply client-implementation, runtime, approval and supply-chain rules. Not for instruction files (`agent-rules-authoring`), context-window curation, skill routing, or model/budget setup. Use when asked to create, write, scaffold, test, tune the description of, package, publish, install or port a skill, prune its wording, keep it in sync with code, retire it, choose its kind or output format, whether something should be a skill, what the spec allows (name length, frontmatter keys, 500 lines), why an installer skips a skill (YAML), or how to add skills support to an agent or audit third-party skills."
+description: "Owns the lifecycle of an Agent Skill (SKILL.md), sets of skills that work as one, and agentskills.io spec facts: intent and baseline, admission, folder design, trigger-focused description, validation, trigger and output evals, packaging, redundancy review, maintenance and retirement, client implementation, runtime, approval and supply chain. Not for instruction files (`agent-rules-authoring`), context-window curation, skill routing, or model/budget setup. Use when asked to create, write, scaffold, test, tune the description of, package, publish, install or port a skill, prune its wording, keep it in sync with code, retire it, choose its kind or output format, chain skills into a workflow or agent framework with subagents and handoffs, fix a rule agents skip, decide whether something should be a skill, check what the spec allows (name length, frontmatter keys, 500 lines), explain why an installer skips a skill (YAML), add skills support to an agent, or audit third-party skills."
 ---
 
 # Skill Creation Workflow
@@ -22,6 +22,8 @@ One idea: **a skill is shipped like code: define the behavior it must change, me
 | "Host skills or add skills support to an agent" / "is this third-party skill safe?" | Runtime, client implementation and supply chain (step 10) |
 | "Our skill pack has overlapping rules" | Redundancy review (step 11) |
 | "Keep this skill in sync with the code" / "retire or rename a skill" / "is this lesson worth a skill edit" | Maintain (step 11) and the lifecycle reference |
+| "Make these skills work as a workflow / agent framework", "delegate to subagents", "why doesn't the next stage start?" | [references/skill-frameworks.md](references/skill-frameworks.md) |
+| "The agent knows the rule and skips it" or obeys it the wrong way | [references/discipline-skills.md](references/discipline-skills.md) |
 | "Mode or one-shot report? What shape should its reply have?" | Kind (step 3) and the kinds reference |
 | "What do the public skills repos contain, can I borrow?" | Reference-repos notes (step 9) |
 | "Review the quality of every skill we have" / "save what we learned as a skill" / "lint this skill for portability" / "which skills should our history suggest" | Stocktake reference (steps 1, 9 and 11) |
@@ -50,7 +52,8 @@ Answer five questions before writing; stop at the first honest "no": (1) which t
 ## 3. Design
 
 - **Kind first:** procedure, sticky mode, one-shot report or reference; each has different rules (switch-off and hook, "changes nothing" line, output template): [references/skill-kinds-and-output-contracts.md](references/skill-kinds-and-output-contracts.md) (read in steps 2 and 3).
-- **Agent organization & observable verification:** every pack skill must state its operational role (coordinator, investigator, comparator, executor, clean-context reviewer, or verifier), require observable evidence on real outputs (never trusting "done" or mocks alone, across code and non-code domains alike), and isolate review subagents in a fresh context: [references/agent-organization-and-pstack.md](references/agent-organization-and-pstack.md) (read in steps 3, 5 and when auditing pack compliance).
+- **Role and evidence:** say which role the skill plays and require evidence from the real output, never "done"; subagent reviews start in a fresh context ([references/skill-frameworks.md](references/skill-frameworks.md) section 10, read in steps 3 and 5).
+- **More than one skill** (a chain, a router, delegation): read [references/skill-frameworks.md](references/skill-frameworks.md) before splitting. Handoffs, state, return statuses, loop limits and models per role are design decisions, not wording.
 - **One coherent unit**, like one function: too narrow forces several skills to load for one task; too broad blurs triggering.
 - **Match freedom to fragility.** Open field (many valid paths): state goals and the why. Narrow bridge (fragile, order-critical): exact command, no variations. Calibrate each section on its own.
 - **Provide a default, not a menu**; name the escape hatch.
@@ -68,11 +71,11 @@ Answer five questions before writing; stop at the first honest "no": (1) which t
 
 ## 4. Write the description
 
-The description is the only text the host sees before activating, so it carries the whole trigger burden. Imperative and intent-focused (what the user is trying to achieve, including when they do not name the domain); say what the skill does **and** when to use it; a little pushy about contexts; add the near-miss boundary when a sibling exists; third person; no XML tags. Include the real phrasing of every mode a router skill covers. Length and ending are pack conventions (shared rules above); the spec and vendor caps are in the spec reference. Patterns, the real-limits table, eval-set design and the tuning loop: [references/description-writing-and-trigger-evals.md](references/description-writing-and-trigger-evals.md) (read in steps 4, 7 and 8).
+The description is the only text the host sees before activating, so it carries the whole trigger burden. Imperative and intent-focused (what the user is trying to achieve, including when they do not name the domain); say what the skill does **and** when to use it, but do not summarize its steps (an agent may follow the summary and skip the body); a little pushy about contexts; add the near-miss boundary when a sibling exists; third person; no XML tags. Include the real phrasing of every mode a router skill covers. Length and ending are pack conventions (shared rules above); the spec and vendor caps are in the spec reference. Patterns, the real-limits table, eval-set design and the tuning loop: [references/description-writing-and-trigger-evals.md](references/description-writing-and-trigger-evals.md) (read in steps 4, 7 and 8).
 
 ## 5. Write the body
 
-Lead with the procedure; put the one defining constraint on the first line; give each step a checkable "done when"; add only what the agent would get wrong without you; one term per concept; explain why for flexible steps, exact commands for fragile ones; put gotchas in `SKILL.md` where they are read before the mistake. Size: see the spec reference (recommendation) and the pack cap in the shared rules. A router skill states each shared rule once and keeps one short block per mode. Style: short, concrete sentences; delete what the model already does.
+Lead with the procedure; put the one defining constraint on the first line; give each step a checkable "done when"; add only what the agent would get wrong without you; match the form to the failure (a skipped rule, a wrong output shape and a missing part need different wording: [references/discipline-skills.md](references/discipline-skills.md), read when the baseline shows one of them); one term per concept; explain why for flexible steps, exact commands for fragile ones; put gotchas in `SKILL.md` where they are read before the mistake. Size: see the spec reference (recommendation) and the pack cap in the shared rules. A router skill states each shared rule once and keeps one short block per mode. Style: short, concrete sentences; delete what the model already does.
 
 ## 6. Validate (structure)
 
@@ -153,7 +156,8 @@ One idea: <single sentence>.
 - [ ] Frontmatter valid per the spec reference; description within the pack cap, imperative, "Not for" before a final "Use when ...", boundary stated
 - [ ] Body under the size cap; links one level deep, each with a "read when" condition
 - [ ] Kind and invocation mode chosen; a report skill has an output template and a "changes nothing" line
-- [ ] Agent-organization role stated; observable verification gate on real output and fresh-context line for any subagent review ([references/agent-organization-and-pstack.md](references/agent-organization-and-pstack.md)). Read when applying those detailed rules.
+- [ ] Role stated; evidence gate on real output; fresh-context line for any subagent review
+- [ ] For a set of skills: handoff artifacts, resume, return statuses, loop limits and a whole-chain test ([references/skill-frameworks.md](references/skill-frameworks.md))
 - [ ] Scripts print actionable errors and are labelled run vs read
 - [ ] Local checker and `scripts/check_skill_lint.py` pass; optional spec validator run
 - [ ] Trigger eval run with a held-out validation set; output eval beats the baseline
@@ -212,4 +216,5 @@ One idea: <single sentence>.
 - [references/skill-effect-measurement-harness.md](references/skill-effect-measurement-harness.md): cases with truth and dev/test split, arms and variants, scoring and judges, paired statistics, free pre-run checks, machine-checkable output, cost gates, shipping with tests. Read in steps 8 and 9 for large or costly comparisons. Read when applying those detailed rules.
 - [references/trigger-evals.md](references/trigger-evals.md): should-trigger and near-miss prompts for this skill's description. Read when editing the description.
 - [references/sources.md](references/sources.md): every URL with retrieved status, reading limits and claims not adopted. Read when auditing provenance or reading limits.
-- [references/agent-organization-and-pstack.md](references/agent-organization-and-pstack.md): cross-domain AI agent organization (coordinator, investigator, comparator, reviewer, observable verification) for code and non-code skills. Read when designing, updating, or auditing any pack skill.
+- [references/skill-frameworks.md](references/skill-frameworks.md): layers, activation, handoffs and state, delegation contract, loops and rulings, gates, models per role, testing the chain, roles and evidence. Read for more than one cooperating skill, and in steps 3 and 5.
+- [references/discipline-skills.md](references/discipline-skills.md): form matched to failure, devices and their cost, cheap wording tests, pressure scenarios. Read when the agent skips a known rule or obeys guidance wrongly.

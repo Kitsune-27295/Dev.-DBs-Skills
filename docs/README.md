@@ -12,5 +12,6 @@ Organised by what the reader needs ([Diátaxis](https://diataxis.fr/)).
 | Look up: commands and checks | [CLI and checks](reference/cli.md) |
 | Understand: modules, boundaries, decisions | [Architecture](explanation/architecture.md) |
 | Understand: why it is this way | [Decision records](adr/) |
+| Study: two public skill frameworks, skill by skill | [Framework audit](explanation/agent-framework-audit.md) |
 
 Keep one home per fact: a page links to the owner instead of repeating it. `npm run check` fails on a broken link.

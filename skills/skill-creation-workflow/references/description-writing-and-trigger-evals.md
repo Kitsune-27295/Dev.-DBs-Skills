@@ -29,6 +29,7 @@ The pack's 1,000 is a deliberate margin inside the 1,024 spec cap, not a vendor 
 ## Writing patterns
 
 - Imperative framing: tell the agent when to act ("Use when ...").
+- No step summary: saying what the skill does is not saying how. One project saw agents follow a workflow summary in the description instead of the body (observed, not measured).
 - User intent over implementation: describe what the person wants, including phrasings that do not name the domain.
 - Slightly pushy: list contexts explicitly.
 - Concise: a few sentences; it is paid for on every turn across all skills.

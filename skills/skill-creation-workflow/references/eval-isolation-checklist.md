@@ -25,6 +25,15 @@ When a model acts as the judge, calibrate it against human labels first (true po
 - Make the key resumable: append one row per judged item, so an interrupted run continues without re-randomizing.
 - Unblind only after every verdict is recorded. Strip skill names and tell-tale phrasing from outputs when feasible.
 
+## 3b. Keep the candidate unaware, prove what ran, freeze the decision
+
+- No eval words (test, eval, rubric, baseline) in the candidate's prompts or paths, and no mention of other arms.
+- Prove from the transcript that the treatment opened the skill and the control did not; a self-report is not proof.
+  Report every run as assigned before reporting only the runs that loaded the skill.
+- Pilot once, then freeze tasks, assertions, exclusion rule and promotion threshold before the confirming run.
+- Add one unrelated task that must stay unchanged, and drop parts one at a time when a skill has several.
+- A judge scores both arms in one pass on one scale; swap the order, and check the winner is not merely longer.
+
 ## 4. Release gate
 
 Block the release when either holds:

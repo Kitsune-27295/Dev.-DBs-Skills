@@ -301,3 +301,9 @@ Second pass, same day: tool input limits went to `mcp-server-architect` (`refere
 Reference copies under `upstream/`, not served and not installed: `obra/superpowers` (MIT, Copyright (c) 2025 Jesse
 Vincent), `ChromeDevTools/chrome-devtools-mcp` (BSD-3-Clause, Copyright (c) The Chromium Authors) and
 `microsoft/markitdown` (MIT, Copyright (c) Microsoft Corporation). Each folder keeps the upstream `LICENSE`.
+
+## 22. 2026-12-28 skill frameworks folded into `skill-creation-workflow` (ideas only)
+
+`obra/superpowers` (MIT, Copyright (c) 2025 Jesse Vincent) and `cursor/plugins` pstack (MIT) informed
+`references/skill-frameworks.md` and `references/discipline-skills.md`, restated in new words. Per-skill findings:
+[docs/explanation/agent-framework-audit.md](docs/explanation/agent-framework-audit.md).

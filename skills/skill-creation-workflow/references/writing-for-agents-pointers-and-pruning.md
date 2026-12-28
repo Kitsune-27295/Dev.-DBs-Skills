@@ -68,7 +68,7 @@ Hunt for restatements to retire: a triad spelled out at three sites, a pointer s
 
 You win twice: fewer tokens, and a sharper hook for the agent's thinking.
 
-**Negation** is the failure mode beside this lever: steering by prohibition drags the forbidden behaviour into context and makes it _more_ available, not less (_don't think of an elephant_). Prompt the **positive**: state the target behaviour ("write one-line comments") so the banned one is never spoken. A prohibition earns its place only as a hard guardrail you cannot phrase positively; even then, pair it with the positive target.
+**Negation** is a risk beside this lever (which form fits which failure, and when a prohibition is right: [discipline-skills.md](discipline-skills.md)): steering by prohibition drags the forbidden behaviour into context and makes it _more_ available, not less (_don't think of an elephant_). Prompt the **positive**: state the target behaviour ("write one-line comments") so the banned one is never spoken. A prohibition earns its place only as a hard guardrail you cannot phrase positively; even then, pair it with the positive target.
 
 ## Pruning
 

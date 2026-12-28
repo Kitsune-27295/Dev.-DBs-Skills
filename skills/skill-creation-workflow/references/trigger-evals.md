@@ -68,3 +68,20 @@ Simulated router with only the two active descriptions, small model, 3 independe
 prompts (4 expected for each skill, 4 for neither). Prompts that must pick this skill: make the release procedure loadable, a skill the installer skips, skill or CLAUDE.md line, review a downloaded skill, a deploy skill that fires wrongly. Every run matched the expectation on all 12.
 
 Limits: a roster of two, prompts written by the editor of the descriptions, no held-out set, no real host.
+
+## 2026-12-28: after adding sets of skills and discipline wording
+
+**Trigger.** Simulated router with the two active descriptions, small model, 3 runs of 12 plain-language prompts:
+6 for this skill (chain stages, hand work to subagents, harden a rule skipped under pressure, design a framework,
+installer skips a skill, turn a process into gated skills), 2 for `agent-rules-authoring`, 4 for neither
+(pick a model, refactor a service, run fixes in parallel now, debug CI). All 36 answers matched.
+
+**Output.** One task (design the skills for idea to merged pull request, at most 900 words), previous version
+against this one, 2 fresh runs each on a mid-size model, 9 criteria written before reading any output: entry
+apart from stages, artifact paths and fields, resumable state, return statuses with responses, loop cap, model by
+role, human gates only where needed, no-subagent path, whole-chain test against a baseline. Previous: 5 and 7 of 9.
+This version: 9 and 9. The difference is in return statuses (0 to 2 runs), model by role (0 to 2), artifact paths
+and chain testing (1 to 2); the other five passed in both and do not discriminate.
+
+Limits: the criteria come from the material that was added, one person scored without blinding, 2 runs per arm, no
+no-skill arm, and nothing shows that skills built from these designs behave better.
