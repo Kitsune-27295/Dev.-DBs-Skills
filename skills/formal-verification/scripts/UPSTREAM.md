@@ -11,7 +11,12 @@
 
 ## Verified
 
-See [../references/trigger-evals.md](../references/trigger-evals.md) for what was and was not run.
+2026-12-28, Linux containers, on a copy of `scripts/` with the upstream `test/` corpus beside it:
+
+- `tla2tools.jar` 1.7.4 (checksum matched), Java 17, Lean v4.34.1 (checksum matched), Node 24, under an init that reaps orphans (`tini -s`): 524 of 524 pass, none skipped, vendored and upstream alike. The copy got upstream `references/render.md` (read by the render tests) and dropped the one `lean-deps.test.ts` import and assertion for the removed `mise` helper.
+- Deno 2.9.10 through the statechart launcher: same exit codes and Mermaid and report files as Node on the 33 TLA+ and 10 Lean corpus cases.
+
+Trigger and output evals: [../references/trigger-evals.md](../references/trigger-evals.md).
 
 ## Licence text
 
