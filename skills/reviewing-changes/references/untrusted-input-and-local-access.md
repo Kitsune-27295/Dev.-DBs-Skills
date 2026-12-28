@@ -1,6 +1,6 @@
 # Untrusted repositories, paths, URLs, archives and local servers
 
-Read when the diff, or your own review, runs commands inside a checkout from an untrusted source (downloaded, unpacked, a stranger's), guards a path, fetches a URL someone else can influence, unpacks an archive, or serves on localhost. Each item is a place to probe.
+Read when the diff, or your own review, runs commands inside a checkout from an untrusted source (downloaded, unpacked, a stranger's), guards a path, fetches a URL someone else can influence, unpacks an archive, serves on localhost, or edits review rules or ignore lists. Each item is a place to probe.
 
 ## Commands in an untrusted checkout
 

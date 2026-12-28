@@ -45,10 +45,10 @@ Done when: you saw the failing result, or the report states why you could not an
 ## 4. Measure or drive, when the claim needs it
 
 - The claim contains a number you measured, or you are about to measure one: read [references/trusting-a-number.md](references/trusting-a-number.md) before the first run. It also covers optimizing toward a metric over many attempts.
-- The claim is that an app, CLI or service behaves correctly and there is no scripted way to drive it, or that driver has drifted: read [references/proving-an-app.md](references/proving-an-app.md).
+- The claim is that an app, CLI or service behaves correctly and there is no scripted way to drive it, or that driver has drifted: read [references/proving-an-app.md](references/proving-an-app.md); also read it before judging timing or animation from screenshots.
 - The claim is about a web page (looks right, accessible, faster to load or respond): read [references/web-ui-and-web-performance.md](references/web-ui-and-web-performance.md).
 
-A minimised or covered browser window can yield stale screenshots, so bring it to the front before judging what you see. Against production, drive read-only by default: journeys that pay, delete, send or change many records need another environment, test accounts and an explicit opt-in.
+Against production, drive read-only by default: journeys that pay, delete, send or change many records need another environment, test accounts and an explicit opt-in.
 
 Done when: the matching reference was followed, or no case applies.
 

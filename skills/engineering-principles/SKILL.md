@@ -31,7 +31,7 @@ Done when: the types are written down and each invariant has one enforcer.
 
 Parse external data (arguments, configuration, environment, network, database rows) into domain types where it enters, and handle errors there. Inside, trust the types: a repeated check hides which layer owns the rule. Keep transport and framework types off the public surface. Business logic is pure functions under a thin shell that calls them.
 
-Read [references/failure-handling.md](references/failure-handling.md) when code can fail on I/O, adds a retry, guards a limit or permission, spends money or sends something outside, times out, caches, kills a process, rewrites files in place, or defines the errors a caller sees.
+Read [references/failure-handling.md](references/failure-handling.md) when code can fail on I/O, adds a retry, guards a limit or permission, spends money or sends something outside, times out, caches, kills a process, rewrites or regenerates files, truncates text, or defines the errors a caller sees.
 
 Done when: each check sits where data crosses a boundary, or has a reason.
 

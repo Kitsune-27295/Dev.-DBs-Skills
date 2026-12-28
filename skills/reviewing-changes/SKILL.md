@@ -13,7 +13,7 @@ Entry points: reviewing a diff or design starts at step 1; "what could this brea
 
 ## 1. Fix the scope and the intent
 
-Read [references/untrusted-input-and-local-access.md](references/untrusted-input-and-local-access.md) before running any command, git included, in a checkout from an untrusted source (downloaded, unpacked, a stranger's), and when the diff guards a path, fetches a supplied URL, unpacks an archive or serves on localhost.
+Read [references/untrusted-input-and-local-access.md](references/untrusted-input-and-local-access.md) before running any command, git included, in a checkout from an untrusted source (downloaded, unpacked, a stranger's), and when the diff guards a path, fetches a supplied URL, unpacks an archive, serves on localhost or edits review rules or ignore lists.
 
 Use what the user names; otherwise the branch from its merge base through uncommitted and untracked files. State in your own words what the change is meant to do, from the request, commits and description. Ask when the intent is unclear, because a reviewer judging the wrong goal reports noise. Note whether the request is review only: then report, and do not edit.
 
