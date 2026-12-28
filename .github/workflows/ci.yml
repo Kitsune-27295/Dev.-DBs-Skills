@@ -12,12 +12,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-15-intel]
+        os: [ubuntu-latest, windows-latest]
         node: ["22", "24"]
-        # macOS runners are scarce: the minimum Node is enough to cover the shell scripts.
-        exclude:
-          - os: macos-15-intel
-            node: "24"
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -47,6 +43,20 @@ jobs:
           python scripts/upstream_sync.py --check-lock
           python scripts/upstream_sync.py verify-foundation
           node scripts/parity_drift.mjs
+  # Advisory: macOS runners are scarce and often never pick the job up, so `verify`, the required check, does not wait
+  # for it. It covers the shell scripts bundled with the skills on BSD tools and bash 3.2.
+  macos-advisory:
+    name: macos scripts (advisory)
+    continue-on-error: true
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: node --test test/scripts.smoke.test.mjs
   verify:
     needs: verify-matrix
     if: ${{ !cancelled() }}
