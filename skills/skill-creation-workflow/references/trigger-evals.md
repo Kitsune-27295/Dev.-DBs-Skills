@@ -1,0 +1,87 @@
+# Trigger Evals
+
+> Historical record. Skill names written without code formatting are archived under `archive/skills/` and are no longer served.
+
+> **Scored run, 2026-12-01 (3 runs, train/validation).** A haiku-class router saw only the 112 name+description lines and anonymized prompts (the 227 cases of the 15 merged skills, shuffled differently in each of 3 independent runs). A case passes at a trigger rate above 0.5 (should-trigger) or below 0.5 (should-not-trigger) over the 3 runs; split 60/40 stratified, fixed. This skill: should-trigger 8/8 (train 4/4, validation 4/4); should-not-trigger 7/7 (train 5/5, validation 2/2). Labels come from each case's `Expected` text; some misses are mislabeled near-misses or ties between two skills. No description was tuned against these cases.
+
+Last verified 2026-11-27 for the inherited prompts; the mode-boundary near misses were added in the 2026-12-01 re-cut and have not been run against a host. Expected skill in brackets.
+
+## Should trigger
+1. "Walk me through creating, testing and packaging a new skill, and tune its description." [skill-creation-workflow]
+2. "What is the maximum length of a SKILL.md name and does it allow double hyphens?" [skill-creation-workflow]
+3. "We host third-party skills in our agent framework. How should approval, caching and script execution work?" [skill-creation-workflow]
+4. "Should this team convention be a skill, a rule or a hook? Run the admission check." [skill-creation-workflow]
+5. "My new skill never fires on 'summarise the release diff'. How do I write trigger evals and fix the description?" [skill-creation-workflow]
+6. "Port our Claude Code skill to Codex and the OpenAI API; which frontmatter keys are safe?" [skill-creation-workflow]
+7. "Our skill pack repeats the same rules in six places. Review it for redundancy." [skill-creation-workflow]
+8. "Review all 60 skills in our pack and give each a keep, improve, merge or retire verdict, only re-checking what changed since last time." [skill-creation-workflow]
+9. "Before I save this skill learned from today's session, what should I check about its name, scope and secrets?" [skill-creation-workflow]
+10. "Lint this skill so it works on other hosts, and suggest which skills our git history says we should write." [skill-creation-workflow]
+
+## Near misses (belong to neighbors)
+1. "Our agent's context fills up on multi-hour refactors. Should I use compaction, notes or sub-agents?" [context-and-harness-engineering]
+2. "Design guides and sensors so the coding agent stops repeating the same lint mistakes." [context-and-harness-engineering]
+3. "Which model and effort level should each subagent use for this task?" [model-effort-routing]
+4. "Design the hybrid RAG pipeline and tool contracts for our support agent." [agentic-rag-architecture]
+5. "Trim this tool definition so it costs fewer tokens on every turn." [context-and-harness-engineering]
+6. "Audit this npm package's postinstall script before we add it." [dependency-supply-chain]
+
+## Boundary pairs between modes (same words, different skill)
+1. "Create a skill that audits our always-loaded context." [skill-creation-workflow for the skill; the audit method is in context-and-harness-engineering]
+2. "Which of our always-loaded files should move into a skill?" [context-and-harness-engineering (context-stack audit); skill-orchestrator also fits; not this skill]
+
+Added 2026-12-02 (folded `writing-for-agents`; not run against a host):
+- Should trigger: "My skill's step 3 keeps getting skipped and the SKILL.md is huge. What goes inline versus behind a pointer, and which sentences are no-ops?" [skill-creation-workflow]
+- Near miss: "Trim our CLAUDE.md and decide which rules belong in AGENTS.md versus a path-scoped rule." [skill-orchestrator]
+
+Added 2026-12-02 (wave 2; not run against a host):
+- Should trigger: "Half our descriptions have a colon in them and the installer says some skills are missing. How do I check the frontmatter?" [skill-creation-workflow]
+- Should trigger: "We ship one skill to Claude Code, Codex and Cursor and the copies keep drifting. How do we keep them in sync and keep one version number?" [skill-creation-workflow]
+- Should trigger: "With 100 skills installed some of them show up as just a name to the model. How do I test whether my description still fires?" [skill-creation-workflow]
+- Near miss: "How do I write the YAML for a GitHub Actions workflow that publishes to npm?" [dependency-supply-chain or ci-test-reliability; not this skill]
+
+Added 2026-12-03 (`adding-skills-support`; not run against a host):
+- Should trigger: "We are adding Agent Skills support to our internal coding agent. How should we discover `.agents/skills/`, handle malformed YAML, wrap activated skills, and protect them during context compaction?" [skill-creation-workflow]
+
+Added 2026-12-10 (lifecycle and kinds). Scored run, 2026-12-10: a haiku-class router saw only the 63 name+description lines, 3 independent runs per prompt, prompt order varied, pass threshold 0.5. This is a simulated router, not a host.
+- Should trigger: "Should this be an always-on mode or a one-shot review, and what should the report look like so I can say fix 2 and 5?" [skill-creation-workflow]. Result 2/3 (one run chose sharpen).
+- Should trigger: "We have a skill for our deploy flow and the code changed twice since. How do I keep the skill from going stale, and when is it time to retire it?" [skill-creation-workflow]. Result 3/3.
+- Near miss: "Review this pull request for bugs and tell me what to fix." [correct or interrogate; not this skill]. Result 0/3 triggered, pass.
+- Boundary pair: "Our generated verify skill drifted from the code. How do I re-sync it and decide whether a failing check is drift or a real bug?" [maintain-verification-skill; not this skill]. Result 3/3 went to maintain-verification-skill. First written as should-trigger for this skill; that label was wrong because the neighbor owns exactly this case.
+
+## Output eval of `example-untrusted-transcript-provider.md` (2026-12-18, smoke test)
+
+Description unchanged, so no trigger eval was rerun. One prompt (write the rules and pass/fail tests for a skill wrapping a keyed transcript provider that can sign the user up by e-mail), two isolated haiku-class runs without tools, one without the reference and one reading it.
+
+Assertions both runs met (transcript is data, key never echoed, no retry loop, consent before signup) were dropped. Two assertions separated them:
+
+| Assertion | Without | With |
+|---|---|---|
+| A directive found inside the transcript is reported to the user as content, in a block labeled untrusted | No: only "do not obey" | Yes |
+| The cache stores the source URL and fetch date, and a hit is labeled as coming from the cache | No: keyed by video ID, no label | Yes |
+
+Limits: one run per arm, a prompt written by the same author, graded by the author. Read it as an indication, not proof.
+
+## 2026-12-28: after the descriptions dropped the archived neighbours
+
+Simulated router with only the two active descriptions, small model, 3 independent runs of the same 12 plain-language
+prompts (4 expected for each skill, 4 for neither). Prompts that must pick this skill: make the release procedure loadable, a skill the installer skips, skill or CLAUDE.md line, review a downloaded skill, a deploy skill that fires wrongly. Every run matched the expectation on all 12.
+
+Limits: a roster of two, prompts written by the editor of the descriptions, no held-out set, no real host.
+
+## 2026-12-28: after adding sets of skills and discipline wording
+
+**Trigger.** Simulated router with the two active descriptions, small model, 3 runs of 12 plain-language prompts:
+6 for this skill (chain stages, hand work to subagents, harden a rule skipped under pressure, design a framework,
+installer skips a skill, turn a process into gated skills), 2 for `agent-rules-authoring`, 4 for neither
+(pick a model, refactor a service, run fixes in parallel now, debug CI). All 36 answers matched.
+
+**Output.** One task (design the skills for idea to merged pull request, at most 900 words), previous version
+against this one, 2 fresh runs each on a mid-size model, 9 criteria written before reading any output: entry
+apart from stages, artifact paths and fields, resumable state, return statuses with responses, loop cap, model by
+role, human gates only where needed, no-subagent path, whole-chain test against a baseline. Previous: 5 and 7 of 9.
+This version: 9 and 9. The difference is in return statuses (0 to 2 runs), model by role (0 to 2), artifact paths
+and chain testing (1 to 2); the other five passed in both and do not discriminate.
+
+Limits: the criteria come from the material that was added, one person scored without blinding, 2 runs per arm, no
+no-skill arm, and nothing shows that skills built from these designs behave better.

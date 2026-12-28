@@ -1,0 +1,155 @@
+// Repository validation: the active catalog, its links and its references, and the documentation links.
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { isCache, openCatalog } from "./catalog.mjs";
+
+const MAX_DESCRIPTION = 1000;
+const MAX_LINES = 500;
+const LINK = /\]\(([^)#\s]+)(?:#[^)\s]*)?(?:\s+"[^"]*")?\)/g;
+const SKILL_MENTION = /`\/?([a-z0-9-]+)`/g;
+
+/** Files below `dir`, caches excluded. @param {string} dir @returns {string[]} */
+export function walk(dir) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    if (isCache(entry.name)) return [];
+    const full = path.join(dir, entry.name);
+    return entry.isDirectory() ? walk(full) : [full];
+  });
+}
+
+const posix = (/** @type {string} */ file) => file.split(path.sep).join("/");
+
+/**
+ * Relative links of one Markdown file that are broken or leave `boundary`.
+ * @param {string} file @param {string} label @param {string} [boundary]
+ */
+function linkProblems(file, label, boundary) {
+  const problems = [];
+  // Links inside code are examples, not links.
+  const text = readFileSync(file, "utf8").replace(/```[\s\S]*?```|`[^`\n]*`/g, "");
+  for (const [, target] of text.matchAll(LINK)) {
+    if (/^[a-z][a-z0-9+.-]*:/i.test(target)) continue;
+    const resolved = path.resolve(path.dirname(file), target);
+    if (boundary && path.relative(boundary, resolved).startsWith("..")) {
+      problems.push(`${label}: link \`${target}\` leaves the skill folder`);
+    } else if (!existsSync(resolved)) {
+      problems.push(`${label}: link \`${target}\` does not resolve`);
+    }
+  }
+  return problems;
+}
+
+/**
+ * @param {string} root
+ * @param {{ documents?: boolean }} [options] `documents: false` skips the documentation links: a package install
+ *   ships without `docs/`.
+ * @returns {Promise<string[]>} One line per problem; empty when the repository is sound.
+ */
+export async function checkRepository(root, { documents: withDocuments = true } = {}) {
+  const skillsDir = path.join(root, "skills");
+  const problems = [];
+
+  for (const entry of readdirSync(skillsDir, { withFileTypes: true })) {
+    const folder = path.join(skillsDir, entry.name);
+    if (entry.isDirectory() && walk(folder).length && !existsSync(path.join(folder, "SKILL.md"))) {
+      problems.push(`skills/${entry.name}: no SKILL.md`);
+    }
+  }
+
+  /** @type {import("./catalog.mjs").Catalog | undefined} */
+  let catalog;
+  try {
+    catalog = await openCatalog(skillsDir);
+  } catch (error) {
+    const details = /** @type {{ problems?: { path: string, message: string }[] }} */ (error).problems;
+    problems.push(...(details?.map((p) => `skills/${p.path}: ${p.message}`) ?? [String(error)]));
+  }
+
+  const archived = new Set(
+    walk(path.join(root, "archive", "skills"))
+      .filter((file) => path.basename(file) === "SKILL.md")
+      .map((file) => path.basename(path.dirname(file))),
+  );
+
+  for (const skill of catalog?.list() ?? []) {
+    const folder = path.join(skillsDir, skill.name);
+    if (skill.description.length > MAX_DESCRIPTION) {
+      problems.push(`${skill.name}: description is ${skill.description.length} characters (limit ${MAX_DESCRIPTION})`);
+    }
+    const lines = readFileSync(path.join(folder, "SKILL.md"), "utf8").trimEnd().split("\n").length;
+    if (lines > MAX_LINES) problems.push(`${skill.name}/SKILL.md: ${lines} lines (limit ${MAX_LINES})`);
+    for (const file of walk(folder).filter((f) => f.endsWith(".md"))) {
+      const label = `${skill.name}/${posix(path.relative(folder, file))}`;
+      problems.push(...linkProblems(file, label, folder));
+      const mentions = new Set([...readFileSync(file, "utf8").matchAll(SKILL_MENTION)].map((match) => match[1]));
+      for (const name of mentions) {
+        if (archived.has(name)) problems.push(`${label}: names the archived skill \`${name}\``);
+      }
+    }
+  }
+
+  const documents = [
+    ...readdirSync(root).filter((name) => name.endsWith(".md")),
+    ...walk(path.join(root, "docs")).map((file) => path.relative(root, file)),
+  ].filter((name) => name.endsWith(".md"));
+  for (const name of withDocuments ? documents : []) problems.push(...linkProblems(path.join(root, name), posix(name)));
+
+  const { version } = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
+  const market = JSON.parse(readFileSync(path.join(root, ".claude-plugin", "marketplace.json"), "utf8"));
+  if (market.metadata?.version !== version) {
+    problems.push(`marketplace.json: version ${market.metadata?.version} differs from package.json ${version}`);
+  }
+  return problems;
+}
+
+/** Prose paragraphs long enough to be a rule: no front matter, code, tables, headings or link lists. */
+function paragraphs(/** @type {string} */ text) {
+  return text
+    .replace(/\r\n/g, "\n")
+    .replace(/^---\n[\s\S]*?\n---\n/, "")
+    .replace(/```[\s\S]*?```/g, "")
+    .split(/\n\s*\n/)
+    .map((block) => block.trim())
+    .filter((block) => block.length >= 180 && !/^(\||#|- \[|Sources?:|Last verified)/.test(block));
+}
+
+/** Five-word shingles of a paragraph. */
+function shingles(/** @type {string} */ text) {
+  const words = text.toLowerCase().match(/[a-z0-9]+/g) ?? [];
+  return new Set(words.slice(4).map((_, i) => words.slice(i, i + 5).join(" ")));
+}
+
+/**
+ * First pass of the redundancy review: paragraphs repeated across skills, or restated between a SKILL.md and its
+ * own reference. At 90% overlap it fails; from 55% it is listed for a reviewer.
+ * @param {string} skillsDir
+ */
+export function findRedundancy(skillsDir) {
+  const items = walk(skillsDir)
+    .filter((file) => file.endsWith(".md") && !/(sources|trigger-evals)\.md$/.test(file))
+    .flatMap((file) => {
+      const [skill, ...rest] = posix(path.relative(skillsDir, file)).split("/");
+      return paragraphs(readFileSync(file, "utf8")).map((text) => ({
+        skill,
+        file: rest.join("/"),
+        set: shingles(text),
+        text,
+      }));
+    })
+    .filter((item) => item.set.size >= 20);
+  /** @type {{ failures: string[], findings: string[] }} */
+  const result = { failures: [], findings: [] };
+  for (const [index, a] of items.entries()) {
+    for (const b of items.slice(index + 1)) {
+      const restates = a.skill === b.skill && a.file !== b.file && [a.file, b.file].includes("SKILL.md");
+      if (a.skill === b.skill && !restates) continue;
+      const shared = [...a.set].filter((shingle) => b.set.has(shingle)).length;
+      const overlap = shared / Math.min(a.set.size, b.set.size);
+      if (overlap < 0.55) continue;
+      const line = `${a.skill}/${a.file} <-> ${b.skill}/${b.file}: ${Math.round(overlap * 100)}% repeated (${a.text.slice(0, 70)}...)`;
+      result[overlap >= 0.9 ? "failures" : "findings"].push(line);
+    }
+  }
+  return result;
+}

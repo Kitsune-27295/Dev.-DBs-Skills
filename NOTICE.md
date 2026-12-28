@@ -1,5 +1,8 @@
 # Notice: where these skills come from
 
+> Since v7.0.0 only `skill-creation-workflow` and `agent-rules-authoring` are active, in `skills/`. Everything else
+> below is under `archive/skills/` with its original path; earlier sections describe the layout of their date.
+
 This repository distributes **self-contained engineering and domain skills** across several scoped categories. The current catalog (v6.0.0) is founded on all 60 skills from `cursor/plugins/pstack` (MIT) plus `agent-rules-authoring`, `skill-creation-workflow` and the pack-original `knowledge-map`, with ideas and guardrails synthesized from `dietrichgebert/ponytail` (MIT), `mattpocock/skills` (MIT), Lauren Tan / SpaceXSI (`O_zcc6Xl12g`), and the mined prior `main` (`a13b0d2`) catalog documented in sections 1–6 and 8 below:
 
 ## 1. Software Architecture, Design Principles & Documentation Skills (65 skills)
@@ -279,3 +282,33 @@ The 293 `SKILL.md` files of the pinned mirror `upstream/ecc/skills/` (affaan-m/E
 
 
 Second pass (2026-12-22): the 4 deferred complements above were folded in as references (see the section 15 row dated 2026-12-22). With the 12 first-pass complements, 16 of the 293 skills are now absorbed; no new skill folder was created.
+
+## 21. 2026-12-23 external audit folded into existing skills
+
+No new skill and no changed description. Own words; no code or text copied.
+
+| Source | Licence | Home |
+|---|---|---|
+| `mksglu/context-mode` | Elastic License 2.0: ideas only | `principle-guard-the-context-window` (`references/tool-output-offload.md`) |
+| `thedotmack/claude-mem` | Apache-2.0 | `principle-guard-the-context-window` (`references/context-harness-and-rag.md`); the system itself not adopted |
+| `pbakaus/impeccable` | Apache-2.0 | `ui-design-system` (`references/visual-verification-checklist.md`); engine not adopted |
+| `obra/superpowers` | MIT | `poteto-mode` (`references/implementer-reviewer-handoff.md`) |
+
+Second pass, same day: tool input limits went to `mcp-server-architect` (`references/evidence-returning-tools.md`), index invariants to `ai-evals` (`references/components-and-agents.md`), outbound request and archive contracts to `interrogate` (`references/security-attack-classes.md`), and the shared-workspace observations, from our own container trial, to `docker-and-podman` (`references/dockerfile-and-compose.md`). The defects behind them were seen in `openclaw`, `firecrawl-mcp`, `context-mode`, `blinko` and `open-notebook` (ideas only).
+
+## 21. 2026-12-28 upstream mirrors: superpowers, chrome-devtools-mcp, markitdown
+
+Reference copies under `upstream/`, not served and not installed: `obra/superpowers` (MIT, Copyright (c) 2025 Jesse
+Vincent), `ChromeDevTools/chrome-devtools-mcp` (BSD-3-Clause, Copyright (c) The Chromium Authors) and
+`microsoft/markitdown` (MIT, Copyright (c) Microsoft Corporation). Each folder keeps the upstream `LICENSE`.
+
+## 22. 2026-12-28 skill frameworks folded into `skill-creation-workflow` (ideas only)
+
+`obra/superpowers` (MIT, Copyright (c) 2025 Jesse Vincent) and `cursor/plugins` pstack (MIT) informed
+`references/skill-frameworks.md` and `references/discipline-skills.md`, restated in new words. Per-skill findings:
+[docs/explanation/agent-framework-audit.md](docs/explanation/agent-framework-audit.md).
+
+## 23. 2026-12-28 unlicensed source as a submodule
+
+`MarinaWyss/evaluating-ai-systems` has no licence. `upstream/evaluating-ai-systems` is a git submodule pointer to the GitHub
+fork `Kitsune-27295/evaluating-ai-systems`: this repository contains its address and commit, and none of its content.

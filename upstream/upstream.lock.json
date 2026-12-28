@@ -4,19 +4,29 @@
     "affaan-m-ecc": {
       "url": "https://github.com/affaan-m/ECC.git",
       "ref": "v2.2.3",
-      "distribution": "public-mit",
+      "distribution": "public",
       "commit": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
       "committed_at": "2026-10-01T17:50:41-05:00",
       "dest": "upstream/ecc",
       "file_count": 587,
       "tree_sha256": "80be850eadc67e5bc981172fd453b92959b24f42be56f83d7f1466807375fb78"
     },
+    "chromedevtools-mcp": {
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp.git",
+      "ref": "main",
+      "distribution": "public",
+      "commit": "f9851abe672a26947f293597b1841e24dcfadfdb",
+      "committed_at": "2026-12-28T02:19:05-08:00",
+      "dest": "upstream/chrome-devtools-mcp",
+      "file_count": 249,
+      "tree_sha256": "ed30812289b434760ca19413a2319e3fb0b362a22520f0cd383e8865c1f2d2db"
+    },
     "cursor-pstack": {
       "url": "https://github.com/cursor/plugins.git",
       "ref": "main",
-      "distribution": "public-mit",
-      "commit": "559923e0c8236ab1ca43d0ccf56a634248053548",
-      "committed_at": "2026-12-22T00:10:23-08:00",
+      "distribution": "public",
+      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "committed_at": "2026-12-24T13:41:33+05:30",
       "dest": "upstream/pstack",
       "file_count": 607,
       "tree_sha256": "ba9dce920f768323ae5a9f091c9ce8dc51ac51c3039880890f14afb5e867537c"
@@ -24,7 +34,7 @@
     "dietrichgebert-ponytail": {
       "url": "https://github.com/dietrichgebert/ponytail.git",
       "ref": "main",
-      "distribution": "public-mit",
+      "distribution": "public",
       "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
       "committed_at": "2026-12-14T18:44:57+01:00",
       "dest": "upstream/ponytail",
@@ -34,7 +44,7 @@
     "ink-q-agy-fast": {
       "url": "https://github.com/INK-Q/agy-fast.git",
       "ref": "v0.4.0",
-      "distribution": "public-mit",
+      "distribution": "public",
       "commit": "256e4344d716b05d18ad6efd001b4bd69973fd22",
       "committed_at": "2026-12-18T10:34:12+08:00",
       "dest": "upstream/agy-fast",
@@ -42,24 +52,44 @@
       "tree_sha256": "9a2b7fa832d3e86b49850e269ae572556e8cc0f2fd733ed174202ce03c0b5cc3"
     },
     "marina-wyss-evaluating-ai-systems": {
-      "url": "https://github.com/MarinaWyss/evaluating-ai-systems.git",
+      "url": "https://github.com/Kitsune-27295/evaluating-ai-systems.git",
       "ref": "main",
-      "distribution": "local-only-no-license",
+      "distribution": "submodule",
       "commit": "6fb332e5d6205f48414bf25bb905054be780b4c5",
       "committed_at": "2026-11-21T11:05:02-08:00",
-      "dest": ".upstream-local/evaluating-ai-systems",
+      "dest": "upstream/evaluating-ai-systems",
       "private_mirror": "Kitsune-27295/evaluating-ai-systems-mirror",
-      "local_note": "Stored only inside git-ignored .upstream-local/ (and optional private GitHub mirror); omitted from public tree_sha256"
+      "local_note": "No licence: a submodule pointer only, no file of it is committed here"
     },
     "mattpocock-skills": {
       "url": "https://github.com/mattpocock/skills.git",
       "ref": "main",
-      "distribution": "public-mit",
+      "distribution": "public",
       "commit": "349eb107553f051004ac8fb48323ba4e0e804193",
       "committed_at": "2026-12-18T14:01:09Z",
       "dest": "upstream/mattpocock-skills",
       "file_count": 122,
       "tree_sha256": "47ffe8266b94b3f1e649280c3c14554a23ace2ad361bb4fbfadd839d917deaa8"
+    },
+    "microsoft-markitdown": {
+      "url": "https://github.com/microsoft/markitdown.git",
+      "ref": "main",
+      "distribution": "public",
+      "commit": "3ad018d01cdd2227f8e0942c18b199df547503b5",
+      "committed_at": "2026-12-14T00:12:44-08:00",
+      "dest": "upstream/markitdown",
+      "file_count": 74,
+      "tree_sha256": "a8e5f4816df64453689520efe49ca65aa1884e57195cea4a10107f2c5d810dc0"
+    },
+    "obra-superpowers": {
+      "url": "https://github.com/obra/superpowers.git",
+      "ref": "main",
+      "distribution": "public",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "committed_at": "2026-12-11T16:00:15-08:00",
+      "dest": "upstream/superpowers",
+      "file_count": 225,
+      "tree_sha256": "0b2beed0c6834c3631828dff3332ac1621b4ed5a936e2d0c05d5fb8018cbe5b7"
     }
   }
 }
