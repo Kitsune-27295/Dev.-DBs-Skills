@@ -6,6 +6,8 @@ An MCP server for Agent Skills. Layout and boundaries: `docs/explanation/archite
 - Before every push: `npm run verify`, plus the Python steps of `.github/workflows/ci.yml` when you touch
   `skills/`, `upstream/` or `scripts/`.
 - Never merge a PR while `gh pr checks <n>` shows a failed or pending check. A red `main` blocks every other change.
+  One exception: `macos scripts (advisory)` may be pending or cancelled for lack of a runner. A test failure in it is
+  still investigated before merging.
 - Commit by path (`git add -- <paths>`), never `git add -A`; never push to `main` directly; one logical change per
   PR.
 - `skills/` is the served catalog. A skill change follows the `skill-creation-workflow` skill and
