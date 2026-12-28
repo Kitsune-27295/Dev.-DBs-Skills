@@ -45,6 +45,8 @@ dotnet test --collect:"XPlat Code Coverage"
 dotnet test --filter "FullyQualifiedName~OrderService"
 ```
 
+These `--collect` and `--filter` flags are for the VSTest runner. If `global.json` sets the test runner to `Microsoft.Testing.Platform` (.NET 10+), or the framework uses it, filter and coverage flags differ: take them from `dotnet test --help` in the project.
+
 `-warnaserror` may surface old warnings; record the baseline first. A filter that matches nothing can still look green, so read the test count. Coverage collection needs the `coverlet.collector` package.
 
 Done when: build and tests ran, and the count of executed tests is what you expected.
@@ -54,6 +56,7 @@ Done when: build and tests ran, and the count of executed tests is what you expe
 - `FluentAssertions` 8 and later (2025) needs a paid Xceed licence for commercial use; 7.x stays Apache-2.0. Do not upgrade across it without the user's decision; check the current licence.
 - `dotnet watch test` is for the developer's loop, not for an agent run: it never exits.
 - A record holding a `List` compares that member by reference, not by content.
+- Applying EF migrations to a shared or production database (`dotnet ef database update`), `dotnet nuget push` and deploys need the user's authorization.
 - `IOptions<T>` is read once; `IOptionsSnapshot<T>` is scoped; singletons that need reloads use `IOptionsMonitor<T>`.
 
 ## Quick Decision Checklist

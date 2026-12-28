@@ -62,5 +62,6 @@ Capture per VRF and address family, not just global IPv4: `show bgp ipv4 unicast
 
 Requires a configuration archive (`archive`, then `path <location>`, set up beforehand and approved).
 `configure terminal revert timer <minutes>` reverts unless `configure confirm` is entered in time;
-`configure replace <file> time <minutes>` does the same for a full replace. `reload in` reverts only if the change was
+`configure replace <file> time <minutes>` does the same for a full replace (the form varies by release, some use
+`revert trigger timer`: confirm with `?` on the device). `reload in` reverts only if the change was
 not saved.

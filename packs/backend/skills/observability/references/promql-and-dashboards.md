@@ -23,7 +23,9 @@ histogram_quantile(0.95, sum by (service) (rate(http_request_duration_seconds[5m
 - A quantile is only as precise as the bucket boundaries: put one at the latency target so the ratio
   "requests under target" is exact.
 - A label filter that matches nothing returns empty, not an error: test each selector.
-- A series absent after a restart disappears from a ratio; use `or vector(0)` only when zero is the truth.
+- A counter series that does not exist yet (no 5xx since start) drops out of a ratio instead of reading zero. Fill it
+  only when zero is the truth: `or vector(0)` for an unlabelled result; after `sum by (service)`, use
+  `or 0 * sum by (service) (rate(http_requests_total[5m]))` on the numerator.
 
 ## Dashboard as code
 

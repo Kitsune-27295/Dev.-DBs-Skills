@@ -47,7 +47,7 @@ for i in range(len(doc)):
   `pdf_y = page_height - top`.
 - Convert pixels with `x_pdf = x_px * page_width_pt / image_width_px` (same for y, then flip).
 - A page may have a non-zero box origin or a `/Rotate` value; add the offset, and rotate coordinates or
-  normalise rotation first (`page.transfer_rotation_to_contents()`).
+  normalise rotation first (`page.transfer_rotation_to_content()`).
 - Get positions from the text and line geometry when a text layer exists; estimate from a rendered image only for
   scans, zooming into each field to confirm.
 - Check boxes against overlaps and height against font size before writing, then render and look.

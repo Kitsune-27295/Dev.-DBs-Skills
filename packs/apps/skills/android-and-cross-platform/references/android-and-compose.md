@@ -48,7 +48,7 @@ Launch in `viewModelScope`, never `GlobalScope`. A new search cancels the previo
 ## Platform behavior by target SDK
 
 - 35: edge-to-edge is enforced; handle insets (`enableEdgeToEdge`, `Scaffold` padding). The Accompanist system UI controller is deprecated.
-- 36: the edge-to-edge opt-out is gone, predictive back is on by default, and large screens ignore orientation and resize locks.
+- 36: the edge-to-edge opt-out is gone, predictive back is on by default, and screens of `sw600dp` or more ignore orientation and resize locks (the temporary opt-out stops working at target 37).
 
 ## KMP UI
 

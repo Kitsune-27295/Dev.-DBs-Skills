@@ -20,7 +20,7 @@ Reframing per platform: 1920x1080 (16:9), 1080x1920 (9:16), 1080x1080 (1:1). Che
 
 A flat MP4 freezes pacing and grade. When someone will keep editing, ship a timeline too:
 
-- **FCPXML** (1.9 is widely imported, Resolve: File > Import > Timeline): carries media references, offsets and format.
+- **FCPXML** (pick a version the target imports, such as 1.9; check current docs; Resolve: File > Import > Timeline): carries media references, offsets and format.
 - **CMX3600 EDL**: cut points only, relinked by clip name; the universal fallback.
 
 After writing either, import it and compare event count, total frames and media links.

@@ -75,8 +75,8 @@ secrets:
 - Probe the database over TCP (`-h 127.0.0.1`): during first initialization the server answers only on the socket, so
   a socket probe can report healthy too early.
 - File-based secrets appear under `/run/secrets/`. The file on the host is still plain text: restrict it and keep it
-  out of git. An environment variable is visible in `docker inspect`.
-- `cap_add: [NET_BIND_SERVICE]` only when a non-root process must bind below 1024.
+  out of git, and list `secrets/` in `.dockerignore`, or `COPY . .` bakes it into the image. An environment variable
+  is visible in `docker inspect`.
 - Never mount `/var/run/docker.sock` into a workload, and avoid `privileged` and `network_mode: host`: each gives the
   container control of the host or removes its network boundary.
 - `docker-compose.override.yml` is loaded automatically. Keep bind mounts and debug ports there and deploy with explicit

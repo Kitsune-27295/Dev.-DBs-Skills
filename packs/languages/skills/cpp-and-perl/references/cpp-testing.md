@@ -31,7 +31,7 @@ Fetching is a download; use the project's package manager if it has one. `ASSERT
 ```bash
 ctest --test-dir build -R '^UserStoreTest\.' --output-on-failure --no-tests=error
 ./build/unit_tests --gtest_filter=UserStoreTest.FindsExistingUser
-./build/unit_tests --gtest_filter=Clamp* --gtest_repeat=100 --gtest_shuffle
+./build/unit_tests --gtest_filter='Clamp*' --gtest_repeat=100 --gtest_shuffle
 ```
 
 A `--gtest_filter` that matches nothing still exits 0; read the count.
@@ -40,7 +40,7 @@ A `--gtest_filter` that matches nothing still exits 0; read the count.
 
 - Address plus undefined in one build: `-fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all`, for compile and link. Without the last flag, undefined behavior prints a message and the test still passes.
 - Thread sanitizer needs its own build; it cannot be combined with address.
-- MSVC offers `/fsanitize=address` only.
+- MSVC has `/fsanitize=address` but no undefined-behavior or thread sanitizer.
 - Instrument all code under test, not just the test target.
 
 ## Coverage

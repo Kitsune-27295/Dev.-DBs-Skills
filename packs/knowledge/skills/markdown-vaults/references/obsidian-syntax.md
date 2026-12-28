@@ -28,4 +28,4 @@ Standard Markdown is assumed. Version-specific behavior: check current docs.
 - `==highlight==`; inline math `$x$`, block math `$$` on own lines; footnotes `[^1]` or `^[inline]`.
 - Diagrams: fenced `mermaid`; quote labels with spaces or parentheses, `A["Label (detail)"]`.
 - A table needs a blank line before its header row.
-- Colored highlight markers exist only in recent versions (reported as 1.14.1 or later; unverified).
+- A colour emoji right after the opening marker colours a highlight: `==🔴text==` (red, orange, yellow, green, blue, purple). Older app versions may show the emoji (check current docs).

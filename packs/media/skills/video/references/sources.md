@@ -18,3 +18,7 @@ Rewritten by task; no file or paragraph copied. `ecc` means `upstream/ecc/skills
 FFmpeg statements marked as tested were run locally on 9.0.2 (2026-12).
 
 Added from general knowledge, not from these sources: the Remotion licence note and FFmpeg `-nostdin` and filter-path escaping advice.
+
+Review pass, 2026-12-28: Remotion trim, loop, pitch and licence rules from `remotion.dev/docs/media/video`,
+`.../media/audio` and the licence pricing page; VideoDB legacy indexing note from `pypi.org/project/videodb`;
+the still-overlay rule corrected after running it on FFmpeg 9.0.2.

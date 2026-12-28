@@ -15,7 +15,7 @@
 ```python
 import csv
 
-RISKY = ("=", "+", "-", "@", "\t", "\r", "\n")
+RISKY = ("=", "+", "-", "@", "\t", "\r", "\n", "\uff1d", "\uff0b", "\uff0d", "\uff20")  # last four: full-width
 
 def safe(cell):
     # Only text is neutralised, so negative numbers stay numbers.

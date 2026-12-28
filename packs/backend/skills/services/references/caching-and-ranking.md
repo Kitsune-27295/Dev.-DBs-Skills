@@ -9,6 +9,8 @@
 Use when the same file bytes are processed repeatedly (parsing, OCR, extraction).
 
 ```python
+import hashlib, json
+
 def cache_key(path, processor_version, options):
     h = hashlib.sha256()
     with open(path, "rb") as f:

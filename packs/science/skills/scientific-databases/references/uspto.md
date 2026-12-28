@@ -15,8 +15,9 @@ so check current docs. Data gathering only, not legal advice.
 
 - **PatentsView search and APIs paused on 2026-03-20** with the move to ODP; the notice gave no restart date and
   downloads are on ODP. Do not write code against `search.patentsview.org` without confirming it is back.
-- ODP APIs need an API key, and since 2026-06-18 the portal requires a USPTO.gov account. Creating one is the user's
-  act. Confirm the base URL, key header and limits in the ODP getting-started page.
+- ODP APIs need an API key, sent in the `x-api-key` header. Since 2026-06-18 the portal requires a USPTO.gov account
+  with MFA, and the key requires ID.me identity verification: both are the user's acts. Keys of accounts with an
+  incomplete profile were deactivated in October 2026. Confirm the base URL and limits in the ODP documentation.
 - TSDR: key in the `USPTO-API-KEY` header. Published limits: 60 requests per minute per key, 4 per minute for PDF,
   ZIP and multi-case downloads; one USPTO guide also shows other figures, so read the current page.
 - Use bulk data for large pulls, not page scraping.

@@ -16,6 +16,8 @@ Uploading sends the user's media to a third party, and generation, dubbing, tran
 ## Ingest and index
 
 - `coll = conn.get_collection()`; `coll.upload(url=...)` or `coll.upload(file_path=...)`.
+- The `index_*` calls below are the legacy indexing API: the SDK's package page tells new applications to use
+  `video.understand(...)` then `video.index(...)` (read 2026-12-28 for 0.5.5; check current docs).
 - `video.index_spoken_words(force=True)` is safe to repeat.
 - `video.index_scenes(...)` has no `force`; it raises if an index exists, and the message carries the existing ID.
 - `conn.transcode(source_url, callback_url=..., ...)` is asynchronous and requires the callback.
@@ -39,7 +41,7 @@ Uploading sends the user's media to a third party, and generation, dubbing, tran
 ## Live streams and desktop capture
 
 - RTSP/RTMP: `coll.connect_rtstream(url, name, store=True)`, `start()`, `stop()`, `generate_stream(start, end)` with Unix timestamps, `export()`.
-- Desktop capture is documented for macOS only. It records screen, microphone and system audio: tell everyone recorded and get consent.
+- Check current docs for which platforms desktop capture supports. It records screen, microphone and system audio: tell everyone recorded and get consent.
 - The process holding the capture client must stay alive; if it exits, recording stops silently. Stop capture, wait for the exported event, only then stop the event listener.
 - Real-time results arrive over a WebSocket; persist events privately (they contain transcripts and screen descriptions) and reconnect with bounded retries. Authentication errors are fatal, not retryable.
 - Alerts: create an event, attach it to an index; `callback_url` is required (empty string when only the WebSocket is used).

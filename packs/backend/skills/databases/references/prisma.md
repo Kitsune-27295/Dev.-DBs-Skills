@@ -5,7 +5,7 @@ Majors differ (client output path, driver adapters, config file, CLI flags): run
 ## Query traps
 - `undefined` in `where` means no filter: `deleteMany({ where: { authorId: undefined } })` targets every row. Validate inputs, or enable `strictUndefinedChecks` (preview from 5.20.0) with `Prisma.skip`.
 - `updateMany` and `deleteMany` return `{ count }`, not rows. `deleteMany()` with no filter empties the table.
-- Soft delete: every read must filter `deletedAt: null`; recent versions allow it beside a unique field in `findUnique` (type exposes all fields from 4.5.0), else `findFirst`.
+- Soft delete: every read must filter `deletedAt: null`; `findUnique` accepts that filter beside a unique field since 5.0.0 (preview from 4.5.0); older versions need `findFirst`.
 - `@updatedAt` is set by the client, not the database: raw SQL and other writers leave it stale. An empty update leaves it unchanged. Test bulk writes on your version.
 - Interactive `$transaction` times out after 5 s by default: no HTTP or e-mail inside; use only `tx`, never the outer client.
 - Cursor pagination needs a unique final `orderBy` field; take one extra row.

@@ -16,3 +16,6 @@ Rewritten by task; no file or paragraph copied. `anime` means `archive/skills/07
 | `upstream/ecc/skills/fal-ai-media/SKILL.md` | Generation flow and cost check. Model ID and parameter tables not adopted (they age) | MIT |
 
 The art rules inherit the sources' own confidence: mostly teaching convention, not measurement.
+
+Review pass, 2026-12-28: fal MCP setup and tool names from `fal.ai/docs/model-apis/mcp`; `--sw` and `--no`
+from Midjourney's docs, FLUX.2 from `docs.bfl.ml`; Niji 8 and Imagen retirement from search results only.

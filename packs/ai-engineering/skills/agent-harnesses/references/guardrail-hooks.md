@@ -6,7 +6,7 @@ Facts below are Claude Code's hook documentation as read on 2026-12-28; check cu
 
 - `PreToolUse`: exit 2 blocks and stderr is shown to the model; or exit 0 with JSON `hookSpecificOutput` containing `hookEventName`, `permissionDecision: "deny"` and `permissionDecisionReason`.
 - Exit 1 is a non-blocking error: the call proceeds.
-- A command hook that times out on `PreToolUse` does not block by default. For a must-hold policy configure the failure behaviour to block, or use a permission rule.
+- A command hook that times out on `PreToolUse` does not block by default. For a must-hold policy set `"onFailure": "block"` on the hook (Claude Code 2.1.295 or later), or use a permission rule.
 - Matchers test the tool name. A matcher with only letters, digits, `_ - , |` and spaces is an exact list; anything else is an unanchored regex.
 - A `Stop` hook that refuses to stop can loop: exit early when the input says a stop hook is already continuing (`stop_hook_active`).
 

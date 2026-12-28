@@ -1,6 +1,6 @@
 # SQL Server
 
-Version first: `SERVERPROPERTY('ProductMajorVersion')` 15 = 2019, 16 = 2022, 17 = 2025. DMV permission: 2019 `VIEW SERVER STATE`; 2022+ `VIEW SERVER PERFORMANCE STATE` (and security-state for some). Note `sqlserver_start_time` from `sys.dm_os_sys_info`; most counters accumulate since then. As read 2026-11-27, 2019 is out of mainstream support (extended to 2030-01-09): check the lifecycle page.
+Version first: `SERVERPROPERTY('ProductMajorVersion')` 15 = 2019, 16 = 2022, 17 = 2025. DMV permission: 2019 `VIEW SERVER STATE`; 2022+ `VIEW SERVER PERFORMANCE STATE` (and security-state for some). Note `sqlserver_start_time` from `sys.dm_os_sys_info`; most counters accumulate since then. As read 2026-11-27, 2019 is out of mainstream support (extended to 2030-01-08): check the lifecycle page.
 
 ## Where to look
 | Question | Source | Caveat |
@@ -16,7 +16,7 @@ Version first: `SERVERPROPERTY('ProductMajorVersion')` 15 = 2019, 16 = 2022, 17 
 
 ## Judgment
 - FULL recovery with no log backups: high. No restorable chain inside the RPO, or suspect pages: critical; protect backups before anything, restore before repair.
-- Max server memory unset limits nothing and bounds only the buffer pool when set. MAXDOP follows Microsoft's NUMA table, not 0 by habit.
+- The default max server memory is effectively unlimited: set it, and leave headroom, since thread stacks, extended procedures, linked-server providers and other allocations fall outside it. MAXDOP follows Microsoft's NUMA table, not 0 by habit.
 - Fragmentation percentages (5/30) are tool defaults; a rebuild's gain is often the statistics update. Auto-shrink on is a finding. A secondary replica is not a backup.
 - 2025 upgrades: linked servers on OLE DB 19 default to `Encrypt=Mandatory`; check the breaking-changes page.
 

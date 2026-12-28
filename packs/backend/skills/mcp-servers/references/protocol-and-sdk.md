@@ -7,7 +7,8 @@ Revision 2026-07-28, changelog read 2026-12-28. Check the current spec and SDK d
 - `ping`, `logging/setLevel` and `resources/subscribe` are gone; change notifications use `subscriptions/listen`.
 - Every result has `resultType`; `input_required` replaces server-initiated elicitation, sampling and roots requests (multi round-trip: the client retries with `inputResponses`).
 - List and resource-read results carry `ttlMs` and `cacheScope` (`public` only if safe for every user).
-- Streamable HTTP POSTs need `Mcp-Method` and `Mcp-Name` headers; no stream resumption; a dropped response stream cancels the request.
+- Streamable HTTP POSTs need `MCP-Protocol-Version` and `Mcp-Method`, plus `Mcp-Name` on `tools/call`,
+  `resources/read` and `prompts/get`; no stream resumption; a dropped response stream cancels the request.
 - Tasks moved to an extension. Roots, Sampling and Logging are deprecated; HTTP+SSE is deprecated; Dynamic Client Registration gives way to Client ID Metadata Documents.
 - Resource not found is now `-32602`.
 

@@ -30,7 +30,8 @@ Use the project's Ethereum library (`ethers` `keccak256`/`id`, `viem` `keccak256
 
 - Hash the right bytes: a hex string as text differs from the bytes it encodes.
 - Selector: first 4 bytes of the hash of the canonical signature, no spaces or parameter names, `uint256` not `uint`.
-- Mapping slot: hash of the ABI-encoded (not packed) key and slot.
+- Mapping slot: `keccak256(h(k) . slot)`. A value-type key is padded to 32 bytes; a `string` or `bytes` key is
+  used as its raw bytes, unpadded. The slot is always 32 bytes.
 - Address: last 20 bytes of the hash of the 64-byte public key (drop the `0x04` prefix).
 - Packed encoding of two dynamic values can collide.
 - For signatures use typed data with chain id and contract address, and guard against replay with nonces.

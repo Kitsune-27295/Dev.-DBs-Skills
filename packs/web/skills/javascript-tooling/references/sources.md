@@ -26,6 +26,7 @@ Text is rewritten.
 
 - https://vite.dev/guide/migration
 - https://nextjs.org/blog/next-16
+- https://nextjs.org/docs/app/guides/upgrading/version-16 (custom `webpack` config fails the build)
 - https://bun.com/docs/pm/lifecycle
 - https://playwright.dev/docs/api/class-page#page-wait-for-load-state
 

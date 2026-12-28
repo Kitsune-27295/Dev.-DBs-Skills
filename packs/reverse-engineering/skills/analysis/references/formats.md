@@ -28,7 +28,7 @@ Also search UTF-16LE strings (`rb"(?:[ -~]\x00){6,}"`) in Windows binaries.
 ## Packaged applications
 
 - **Electron:** `resources/app.asar` holds JavaScript. Header: little-endian u32 fields, JSON length at byte 12, JSON from byte 16, file data after `8 + u32 at byte 4`; offsets in the JSON are strings. `npx @electron/asar extract` does it, but that downloads a package: ask first. Source maps may reveal original files. Unpacked companions sit in `app.asar.unpacked`. Static IPC, preload and window settings show wiring, not runtime behavior; a disabled inspect fuse means `--inspect` is ignored.
-- **Android:** manifest, resources (Apktool) and code (JADX). With a release `mapping.txt`, check it matches the build. JNI registered at runtime is invisible statically. Patch Apktool before decoding untrusted APKs: old versions had path traversal advisories (before 2.9.2, 2.9.3 on Windows, and 3.0.0 to 3.0.1; check current advisories).
+- **Android:** manifest, resources (Apktool) and code (JADX). With a release `mapping.txt`, check it matches the build. JNI registered at runtime is invisible statically. Update Apktool before decoding untrusted APKs: path traversal advisories were fixed in 2.9.2, in 2.9.3 (Windows) and in 3.0.2 (regression in 3.0.1); check current advisories.
 - **.NET:** metadata and IL decompile well unless obfuscated; NativeAOT is native code. Serialized resources must not be deserialized.
 - **PyInstaller, Bun `--compile`, Deno `compile`:** the native executable only boots; the application is in an embedded archive. Extract, then analyze the scripts. `.pyc` headers name the interpreter version.
 - **Go:** module list and build settings are embedded; strings are not NUL-terminated (pointer and length pairs).

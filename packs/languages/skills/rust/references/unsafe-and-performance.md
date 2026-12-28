@@ -13,7 +13,7 @@
 - Release profile levers: `lto`, `codegen-units = 1`, `panic = "abort"` (changes unwinding behaviour), `strip`. `-C target-cpu=native` makes a binary that may crash on other CPUs.
 
 ## PGO, after the cheaper levers
-`llvm-profdata` ships in the `llvm-tools-preview` rustup component (installing it is the user's call). Use an absolute profile directory and the same source and flags in both builds.
+`llvm-profdata` ships in the `llvm-tools-preview` rustup component (installing it is the user's call), under `$(rustc --print sysroot)/lib/rustlib/<host>/bin`, not on `PATH`. Use an absolute profile directory and the same source and flags in both builds.
 
 ```bash
 RUSTFLAGS="-Cprofile-generate=/abs/pgo" cargo build --release --target <triple>

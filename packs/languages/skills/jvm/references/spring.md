@@ -31,7 +31,7 @@
 - Deny by default: end the rules with `anyRequest().authenticated()` or `denyAll()`.
 - `@PreAuthorize` needs `@EnableMethodSecurity` and an intercepted call. SpEL `#id` needs compilation with `-parameters`.
 - A role check is not ownership: check the object (`@authz.canEdit(#id, authentication)`) or filter the query by the caller.
-- CSRF: keep it on whenever the browser attaches the credential by itself (session or cookie, including a JWT in a cookie). Disable it only for APIs no browser cookie can authenticate. Current Spring Security docs offer `csrf.spa()` for single-page apps.
+- CSRF: keep it on whenever the browser attaches the credential by itself (session or cookie, including a JWT in a cookie). Disable it only for APIs no browser cookie can authenticate. Spring Security 7 adds `csrf.spa()` (Java DSL) for single-page apps; check the pinned version.
 - CORS is configured in the security chain; `*` with credentials is rejected, so list origins.
 - Passwords: the `PasswordEncoder` bean (BCrypt or Argon2), cost chosen by measuring on the target hardware. BCrypt reads at most 72 bytes.
 - `X-XSS-Protection: 1; mode=block` is obsolete; Spring Security sends `0` by default. Leave it.

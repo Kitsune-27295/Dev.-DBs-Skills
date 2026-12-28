@@ -1,6 +1,7 @@
 # Remotion
 
-React video. APIs move quickly (the media components and several packages are recent): check the installed version and current docs before trusting a prop name. Remotion also has its own licence terms; larger companies need a paid licence (check current terms).
+React video. APIs move quickly (the media components and several packages are recent): check the installed version and current docs before trusting a prop name. Remotion also has its own licence: free for individuals, non-profits and for-profit organisations of up to 3
+people; larger ones need a paid Company License (read 2026-12-28; check current terms).
 
 ## Contents
 - Determinism
@@ -30,10 +31,11 @@ React video. APIs move quickly (the media components and several packages are re
 
 ## Media and assets
 
-- `trimBefore` and `trimAfter` are in frames (one upstream note says seconds and contradicts its own example).
+- `trimBefore` is in frames. `trimAfter` is deprecated: use `durationInFrames` on the media component.
 - Delay audio or video by wrapping it in a `Sequence`. In a `volume={(f) => ...}` callback, `f` starts when the media starts, not at composition frame 0.
-- `playbackRate` changes speed; reverse is not supported. `toneFrequency` (pitch) applies only in server rendering, not in Studio or Player.
-- Looped volume curves restart each loop unless `loopVolumeCurveBehavior="extend"`.
+- `playbackRate` changes speed; reverse is not supported. `toneFrequency` changes pitch and is lost when the preview
+  falls back to the HTML5 media element.
+- Looped volume curves restart each loop unless `loopBehavior="extend"` (older name `loopVolumeCurveBehavior`).
 - Animated GIF, APNG, AVIF, WebP: `AnimatedImage` (not in every browser), else `Gif` from `@remotion/gif`.
 - Duration, dimensions, decodability and frame extraction: Mediabunny (`Input`, `computeDuration()`, `getPrimaryVideoTrack()`, `canDecode()`, `VideoSampleSink`). Set `getRetryDelay: () => null` to fail fast, and give extraction an `AbortSignal`.
 

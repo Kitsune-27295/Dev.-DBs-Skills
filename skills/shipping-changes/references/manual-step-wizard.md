@@ -14,11 +14,13 @@ A short bash script, kept in a scratch or `scripts/` path, one focused task per 
 set -euo pipefail
 ENV_FILE="${ENV_FILE:-.env}"
 write_env() { # KEY VALUE: replace the line, never append a duplicate
-  local key="$1" value="$2" sq="'\\''" tmp
+  local key="$1" value="$2" tmp
+  # Single quotes are literal for shells and dotenv readers; neither reads an escaped one alike.
+  [[ "$value" != *\'* && "$value" != *$'\n'* ]] || { echo "$key: quote or newline in value, set it by hand." >&2; return 1; }
   [[ -e "$ENV_FILE" ]] || (umask 077 && : > "$ENV_FILE")
   tmp=$(mktemp)
   grep -v "^${key}=" "$ENV_FILE" > "$tmp" || true
-  printf "%s='%s'\n" "$key" "${value//\'/$sq}" >> "$tmp"
+  printf "%s='%s'\n" "$key" "$value" >> "$tmp"
   cat "$tmp" > "$ENV_FILE"   # keeps the file mode and follows a symlink
   rm -f "$tmp"
 }

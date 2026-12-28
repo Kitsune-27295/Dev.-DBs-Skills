@@ -9,6 +9,7 @@ flowchart LR
   L[bin/cli.mjs] --> CK[check, doctor, install, sync]
   CK --> K
   K --> D[(skills/)]
+  K -. --packs .-> P[(packs/*/skills/)]
 ```
 
 ## Boundaries

@@ -1,7 +1,9 @@
 # Migrate from v6
 
 v7 serves 18 skills instead of 150. `poteto-mode` and the two `principle-*` names that instruction files usually require
-are served, rewritten and shorter. Do this **before** the v7 branch reaches the `main` your clients follow.
+are served, rewritten and shorter. v7 is on `main`: a client that follows it, or an installed clone you `sync`, gets
+it on its next update. Domain knowledge from the old catalog came back, rewritten, as opt-in
+[domain packs](../../packs/README.md).
 
 ## If anything still depends on an archived skill
 
@@ -13,8 +15,8 @@ git -C <clone> fetch --tags
 git -C <clone> checkout legacy-v6.0.0
 ```
 
-The tag must exist on the remote (`git push origin legacy-v6.0.0`). To run v7 next to it, clone v7 into a second
-folder and register it under another server name.
+The tag is on the remote. To run v7 next to it, clone v7 into a second folder and register it under another server
+name.
 
 ## What changed for clients
 
@@ -29,4 +31,4 @@ folder and register it under another server name.
 | `install_skills.py`, `check_skills.py`, `sync_mcp.py` | `node bin/cli.mjs install`, `check`, `sync` |
 | `install --agent` for 16 hosts | `claude`, `agents`, `antigravity`, or `--target PATH` |
 | Node 18 or later | Node 22 or later |
-| Plugins `dev-dbs-all`, `dev-dbs-<scope>`, ... | One plugin, `dev-dbs-authoring` |
+| Plugins `dev-dbs-all`, `dev-dbs-<scope>`, ... | `dev-dbs-authoring` (core) and one `dev-dbs-pack-<name>` per pack |

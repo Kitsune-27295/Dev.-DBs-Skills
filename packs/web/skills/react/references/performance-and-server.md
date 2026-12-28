@@ -62,7 +62,7 @@ return { profile, posts: await posts };
 - Long lists: virtualize, or `content-visibility: auto` with `contain-intrinsic-size`. Virtualizing hides rows from
   find-in-page and can break screen reader counts.
 - Server and client first render must match: no `Date.now()`, random values or `localStorage` during render. Read them
-  after mount, or with `use(browser())` under Suspense (19.3). `suppressHydrationWarning` covers one element's own
+  after mount, or with `use(browser())` (`browser` from `react-dom`, 19.3) under Suspense. `suppressHydrationWarning` covers one element's own
   text and attributes, not its descendants.
 - Theme flash: a small inline script before hydration; under a Content Security Policy it needs a nonce or hash.
 - Passive listeners for `scroll`, `touchstart`, `wheel` unless the handler must call `preventDefault()`.

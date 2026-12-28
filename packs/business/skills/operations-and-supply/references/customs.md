@@ -26,7 +26,10 @@ points checked 2026-12-28. Check current law and use a licensed broker or counse
 
 - **De minimis ($800) is suspended for all countries** since August 2025 (CBP interim rules, June 2026); the statute
   ends it from 1 July 2027. Do not advise splitting shipments.
-- Importer Security Filing is due 24 hours before vessel loading; late or wrong filings carry liquidated damages.
+- **IEEPA tariffs are void:** the Supreme Court held on 20 February 2026 that IEEPA does not authorize tariffs
+  (Learning Resources v. Trump). Replacement duties and refund steps have moved since: check CBP before quoting a
+  rate or a refund. The de minimis suspension above was continued on another legal basis.
+- Importer Security Filing (ocean) is due 24 hours before vessel loading; late or wrong filings carry liquidated damages.
 - Records: generally 5 years (19 U.S.C. 1508). Drawback: up to 99%, claim within 5 years of import.
 
 ## Penalties (19 U.S.C. 1592, maximums)

@@ -53,11 +53,14 @@ ffmpeg -i in.mp4 -vf "subtitles=subs.srt" -c:a copy subbed.mp4
 ffmpeg -ss 12.5 -i in.mp4 -frames:v 1 frame.png
 ```
 
+- These commands keep the source pixel format; add `-pix_fmt yuv420p` when the source may not be 4:2:0.
 - A centre crop can lose the subject; look at frames, and set the crop `x` per shot if needed.
 - Windows drive letters and colons inside filter arguments need escaping; running from the file's folder with a relative name avoids it.
 - Partial grade: `split=2[a][b];[b]lut3d=file=look.cube[g];[a][g]blend=all_mode=normal:all_opacity=0.5`.
 - Screen or add blends: `format=gbrp` on both inputs before `blend`. Screening black over grey in YUV gave RGB (240,59,255); in gbrp it stayed grey.
-- A still image overlaid on video needs `-loop 1` on the image input and `shortest=1`, or it ends after one frame.
+- A single still image used as the overlay input stays on screen for the whole video (`overlay` repeats its last
+  frame by default). Add `-loop 1` only when the still needs its own timeline (a fade, a moving expression), and
+  then `shortest=1`, or the output never ends.
 
 ## Audio
 

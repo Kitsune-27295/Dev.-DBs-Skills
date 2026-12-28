@@ -4,7 +4,7 @@ Applies to compute quotes and bookings, paid serving or training jobs, and any s
 
 ## Quote and accept
 
-1. Install the vendor client from its canonical, pinned source; point to it by explicit path, not a name lookup, since it carries credentials.
+1. Install the vendor client, with the user's approval, from its canonical, pinned source; point to it by explicit path, not a name lookup, since it carries credentials.
 2. Collect every hard constraint from the buyer (hardware, count and per-node topology, duration, ceiling rate, region, interconnect, start window, contract type, partial fill). Check arithmetic; do not derive what they did not say; "any" only if they say so.
 3. Submit a request for quote only with authority to do so. Inventory prices are indicative; a rate is fixed only when a firm quote says so.
 4. Accept only on explicit approval of that quote, and say what acceptance does (human desk review, reservation or charge).

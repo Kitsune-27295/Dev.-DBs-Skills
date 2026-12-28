@@ -14,6 +14,9 @@ Breaking. See [Migrate from v6](docs/how-to/migrate-from-v6.md).
 
 ### Added
 
+- 49 domain skills in 13 opt-in packs, synthesised from the sources left out of the core (ADR 0008);
+  `--packs` on the server, `--pack` on the installer, one marketplace plugin per pack.
+
 - Every rule of `upstream/pstack` and `upstream/superpowers` is carried, with a parity ledger held by a test (ADR 0007).
 - Skills `formal-verification` and `session-diagnosis`, references and portable scripts in the other skills.
 

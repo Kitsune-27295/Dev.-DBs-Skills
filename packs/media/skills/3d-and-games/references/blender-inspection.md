@@ -17,7 +17,8 @@ Not run here (Blender was not installed). API names change across releases (acti
 6. Check model integrity before blaming retargeting: an unexplained blob or crushed body is often an import or selection error.
 
 ## Reading state correctly
-- Run with `blender --background scene.blend --python inspect.py`; write JSON and keep the file unsaved.
+- Run with `blender --background scene.blend --python inspect.py`; write JSON and keep the file unsaved. For a file
+  from a stranger put `--disable-autoexec` before the file name (check current docs).
 - Move time with `scene.frame_set(f)`, so constraints and drivers update.
 - Bone positions in world space: `armature.matrix_world @ pose_bone.head`.
 - Deformed vertices come from the evaluated object (`obj.evaluated_get(bpy.context.evaluated_depsgraph_get())`, then `to_mesh()`); `obj.data` is the undeformed mesh.

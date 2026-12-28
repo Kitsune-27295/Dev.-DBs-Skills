@@ -20,6 +20,8 @@ Rewritten; no text copied. Upstream licence: MIT (`upstream/ecc/LICENSE`); archi
 - https://docs.x.com/x-api/getting-started/pricing
 - https://docs.x.com/x-api/posts/manage-tweets/introduction
 - https://docs.x.com/x-api/media/quickstart/media-upload-chunked
+- https://docs.x.com/updates/changelog
+- https://developers.facebook.com/docs/threads/overview
 - https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information
 - https://support.google.com/googleplay/android-developer/answer/9859348
 - X automation rules and the FTC rule (https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465): search summaries only.

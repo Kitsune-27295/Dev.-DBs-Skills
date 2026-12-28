@@ -5,7 +5,7 @@
 2. Secrets: keys and URLs in client bundles, `NEXT_PUBLIC_`/`VITE_`/`EXPO_PUBLIC_` variables and git history. Anything published is rotated, not just deleted.
 3. Per table reachable through an API: who can read, insert, update, delete. Flag `using (true)`, `with check (true)`, row security off, Firebase `allow read, write: if true`, and unauthenticated write access.
 
-Supabase: grants decide whether a role touches a table, row-level policies decide which rows; a missing grant fails with 42501 before any policy. Name the role with `to` (otherwise `public`, including `anon`); anonymous sign-ins count as `authenticated`; the service key bypasses policies. New `public` tables stop being exposed to the Data API without an explicit grant (changelog 45329: new projects from 30 May 2026, existing from 30 October 2026, as read 2026-11-27; check it). Old tables keep their grants, so audit them.
+Supabase: grants decide whether a role touches a table, row-level policies decide which rows; a missing grant fails with 42501 before any policy. Name the role with `to` (otherwise `public`, including `anon`); anonymous sign-ins count as `authenticated`; the service key bypasses policies. New `public` tables stop being exposed to the Data API without an explicit grant (changelog 45329: new projects from 30 May 2026, existing from 30 October 2026, read 2026-12-28; check it). Old tables keep their grants, so audit them.
 
 Fix one item at a time; never disable a protection to make something work. Test policies from an anonymous client on a non-production database.
 

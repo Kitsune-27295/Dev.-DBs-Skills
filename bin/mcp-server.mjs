@@ -12,10 +12,15 @@ const packs = (packsAt < 0 ? (process.env.DEVDBS_PACKS ?? "") : (args.splice(pac
   .map((name) => name.trim())
   .filter(Boolean);
 if (args.length === 0) {
-  const catalog = await openCatalog(skillRoots(ROOT, packs));
-  serveStdio(() => createServer(catalog, VERSION), {
-    onerror: (error) => console.error(`[dev-dbs-skills] ${error.message}`),
-  });
+  try {
+    const catalog = await openCatalog(skillRoots(ROOT, packs));
+    serveStdio(() => createServer(catalog, VERSION), {
+      onerror: (error) => console.error(`[dev-dbs-skills] ${error.message}`),
+    });
+  } catch (error) {
+    console.error(`[dev-dbs-skills] ${/** @type {Error} */ (error).message}`);
+    process.exitCode = 1;
+  }
 } else if (args.length === 1 && args[0] === "--version") {
   console.log(`dev-dbs-skills ${VERSION}`);
 } else {

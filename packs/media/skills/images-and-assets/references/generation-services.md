@@ -9,13 +9,17 @@ Example provider: fal.ai through its MCP server or SDK. Model IDs, parameters, t
 - Code around a paid API
 
 ## Setup and gates
-- The user configures the server and its `FAL_KEY`; never write a key into a config file you create or commit, a prompt or a log.
-- A third-party MCP package runs code on the user's machine: installing it needs their agreement, a pinned version and a look at its publisher.
-- Before each paid run: model, count, resolution, duration and an estimated cost (`estimate_cost` where offered), then authorization. Video costs far more per run than stills.
+- fal hosts its own MCP server at `https://mcp.fal.ai/mcp-relay` and signs in through the browser (OAuth), billing
+  that account (read 2026-12-28; check current docs). The SDK uses `FAL_KEY`, which the user sets; never write a
+  key into a file you create or commit, a prompt or a log.
+- Prefer the vendor's server. A third-party MCP package runs code on the user's machine: installing it needs their
+  agreement, a pinned version and a look at its publisher.
+- Before each paid run: model, count, resolution, duration and an estimated cost (`get_pricing`), then authorization. Video costs far more per run than stills.
 - Uploading a source image, video or voice sample sends it to the provider: authorize that too.
 
 ## Calling
-- Discover (`search`, `find`), upload inputs, `generate`, then poll `result` or `status` for long jobs.
+- Discover (`search_models`, `get_model_schema`), `upload_file` for inputs, then `run_model`, or `submit_job` with
+  `check_job` and `get_job_result` for long jobs.
 - Set and record the `seed` to iterate on a prompt; draft on a cheap model, finish on a better one.
 - A timeout or lost reply may still have created a billed job. Check job status before submitting again; do not retry automatically.
 - Parse the response by its documented key: a thumbnail URL downloads fine when you expected the asset.

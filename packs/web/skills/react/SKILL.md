@@ -61,7 +61,7 @@ Done when: the flow works by keyboard alone and the new test failed before the f
 - `key={index}` moves state to the wrong row after insert, delete or sort.
 - `<Activity mode="hidden">` keeps state and DOM but runs effect cleanups. A `<video>` or `<audio>` keeps playing unless a layout-effect cleanup pauses it.
 - `React.cache` lasts one server request and compares arguments by identity, so a fresh object literal never hits.
-- Server Actions dispatched from one client run one after another: `Promise.all` over actions does not parallelize (check current docs).
+- Next.js dispatches Server Actions from one client one after another: `Promise.all` over actions does not parallelize (check current docs).
 
 ## Quick Decision Checklist
 

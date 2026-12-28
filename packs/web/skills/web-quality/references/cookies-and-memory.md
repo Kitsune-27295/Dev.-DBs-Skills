@@ -20,7 +20,7 @@ In a fresh isolated context, before touching the banner, record cookies, storage
 ## Memory leaks
 
 1. Snapshot at baseline, repeat the suspect action about 10 times, return to the start state, snapshot again. One-off growth from caches is not a leak.
-2. Compare snapshots with the tools (`compare_heapsnapshots`, then retaining paths or dominators for the growing class). Do not read the raw file into context.
+2. Compare snapshots with the tools (`compare_heapsnapshots`, needs `--memoryDebugging`; then retaining paths or dominators for the growing class). Do not read the raw file into context.
 3. Follow the retaining path to application code.
 
 | Cause | Fix |

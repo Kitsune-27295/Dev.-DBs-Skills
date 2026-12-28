@@ -10,7 +10,7 @@ On-device model on Apple Intelligence devices, iOS / macOS 26 and later. The API
 
 - Instructions are developer text; never interpolate user or web content into them. Put it in the prompt.
 - One request at a time per session (`isResponding`); use separate sessions for parallel work.
-- The window holds instructions, prompts, tool definitions, tool results, schemas and responses. The on-device model has about 4,096 tokens. Read `contextSize` and `tokenCount(for:)` (26.4+) instead of hard-coding.
+- The window holds instructions, prompts, tool definitions, tool results, schemas and responses. Apple's TN3193 gives 4,096 tokens for the on-device model; other devices and OS versions may differ. Read `contextSize` and `tokenCount(for:)` (26.4 SDK) instead of hard-coding.
 - Overflow ends the session. Catch it, start a new session seeded with a summary or the instructions plus the last turns.
 - Error types: 26 SDKs use `LanguageModelSession.GenerationError` (for example `.exceededContextWindowSize`); 27 docs use `LanguageModelError` (`.contextSizeExceeded`), `SystemLanguageModel.Error` and `LanguageModelSession.Error`. Also handle guardrail refusals and rate limits (background work).
 

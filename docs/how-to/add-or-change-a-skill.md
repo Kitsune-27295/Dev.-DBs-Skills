@@ -7,7 +7,8 @@ adds to it.
 ## Layout
 
 `skills/<name>/SKILL.md`, with `references/`, `scripts/` and `assets/` as needed. The folder name equals the `name`
-in the front matter.
+in the front matter. A domain skill goes in `packs/<pack>/skills/<name>/` instead
+([ADR 0008](../adr/0008-domain-packs.md)): a new pack also needs a plugin in `.claude-plugin/marketplace.json`.
 
 ## Steps
 

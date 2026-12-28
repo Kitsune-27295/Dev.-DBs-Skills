@@ -9,7 +9,7 @@ Write in the user's own voice, taken from their past messages when available. Do
 | Direct message | their specific post or decision, reason, ask | about 40 words |
 | After a meeting | what was discussed, the promised answer, one new fact, next step |
 
-Lengths are house defaults. Choose one channel: warm intro, then email, then professional network, then social DM. X allows automated DMs only to people who messaged first.
+Lengths are house defaults. Choose one channel: warm intro, then email, then professional network, then social DM. X's automation rules bar unsolicited automated DMs: automate only toward people who asked or wrote first (check current rules).
 
 Cadence default: day 0; day 4 or 5 with one new data point; day 10 to 12 close. Then stop unless asked. A "no" or opt-out ends it at once.
 

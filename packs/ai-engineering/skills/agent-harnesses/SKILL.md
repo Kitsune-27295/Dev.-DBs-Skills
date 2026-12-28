@@ -69,7 +69,7 @@ Done when: the user approved the draft and the written files were read back.
 
 ## Gotchas
 
-- Events caused by GitHub Actions' built-in `GITHUB_TOKEN` start no new workflow run (except dispatch events), so a chain silently stops; use an app identity (check current docs).
+- Events caused by GitHub Actions' built-in `GITHUB_TOKEN` start no new workflow run, so a chain silently stops. Exceptions: dispatch events run; a pull request it opens or updates gets runs that wait for approval. Use an app identity (check current docs).
 - A hook that exits 1 usually does not block (Claude Code: exit 2 blocks; check current docs).
 - A scheduler built into an interactive session stops with it; use the OS scheduler, CI or the vendor's scheduled agent, and confirm the headless command from the installed `--help`.
 - Installing a tool is not consent to its telemetry, and installing is not proof the service behind it runs.

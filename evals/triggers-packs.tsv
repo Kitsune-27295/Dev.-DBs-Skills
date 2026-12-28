@@ -1,0 +1,56 @@
+# pack	id	expected skill (or none)	prompt
+ai-engineering	p01	agent-harnesses	Set up hooks and parallel agent sessions so two coding agents can work on this repo without stepping on each other.
+ai-engineering	p02	llm-apps	Our LLM bill doubled this month, cut the token cost of the summarisation feature.
+ai-engineering	p03	machine-learning	The PyTorch training loss goes to NaN after a few epochs and the validation score looks too good.
+apps	p04	apple-platforms	Our SwiftUI list stutters when the model updates from a background task.
+apps	p05	android-and-cross-platform	The Flutter app loses its login token after an Android update.
+backend	p06	services	Design the REST endpoints and error format for an orders service.
+backend	p07	databases	This Postgres query takes 9 seconds on the orders table, make it fast.
+backend	p08	containers-and-deploy	Write a Dockerfile for this Node app that runs as non-root and shuts down cleanly.
+backend	p09	networking	I want to put my IoT devices on a separate VLAN at home without losing access to them.
+backend	p10	observability	Build a dashboard that tells us when checkout is failing.
+backend	p11	mcp-servers	Expose our internal ticket API as an MCP server.
+business	p12	marketing-content	Turn this release into posts for X and LinkedIn.
+business	p13	sales-and-investors	Draft a one-page memo to send to seed investors.
+business	p14	office-and-billing	A customer was charged twice for the subscription, work out the refund.
+business	p15	operations-and-supply	Forecast how many units to reorder for next quarter from this sales history.
+business	p16	healthcare-compliance	Can we store patient notes in our analytics database?
+documents	p17	word-documents	Generate a contract as a Word file with tracked changes.
+documents	p18	spreadsheets	Build an Excel model with live formulas for this budget.
+documents	p19	presentations	Make a 10 slide PowerPoint deck from these notes.
+documents	p20	pdf-documents	Extract the tables from this scanned PDF.
+documents	p21	deliverables	I need a one-page visual handout with a consistent theme for the workshop.
+knowledge	p22	markdown-vaults	Create an Obsidian base that lists my open projects by status.
+knowledge	p23	capture-and-mapping	Turn this messy meeting transcript into decisions and action items.
+languages	p24	python	A Django view is making hundreds of queries, fix it.
+languages	p25	go	Our Go service leaks goroutines under load.
+languages	p26	rust	The borrow checker rejects this cache struct, restructure it.
+languages	p27	jvm	Secure this Spring Boot endpoint so users only see their own records.
+languages	p28	dotnet	Write xUnit tests for this C# service with the database mocked properly.
+languages	p29	cpp-and-perl	Set up GoogleTest and sanitizers for this C++ library.
+languages	p30	php-and-ruby	Add a migration and a policy to this Laravel app.
+media	p31	video	Cut this recording to 60 seconds vertical with captions using ffmpeg.
+media	p32	images-and-assets	Generate icon-sized raster variants of this artwork for the app.
+media	p33	3d-and-games	My Phaser sprite animation stutters when it loops.
+reverse-engineering	p34	analysis	I own this old binary and lost the source; work out how its license file is parsed.
+reverse-engineering	p35	rebuild	Rebuild this discontinued internal tool from its observed behavior.
+science	p36	research	Do a systematic review of the evidence on spaced repetition.
+science	p37	scientific-databases	Pull the PubMed records about this gene from the last five years.
+web	p38	react	This React form re-renders on every keystroke and feels slow.
+web	p39	vue-and-angular	Migrate this Angular component to signals.
+web	p40	javascript-tooling	The Vite build works locally and fails in CI.
+web	p41	ui-design	Make this settings page look less generic and more intentional.
+web	p42	motion	Add a smooth staggered entrance animation to these cards with GSAP.
+web	p43	web-quality	Our Core Web Vitals are red, find out why the page is slow.
+web3	p44	contracts-and-wallets	Review this Solidity vault contract before we deploy it.
+web3	p45	markets-and-trading	Build a bot that reads prediction market odds and places orders.
+writing	p46	fiction-drafting	Draft the next chapter of my novel from these scene notes.
+writing	p47	fiction-canon	Where did we establish that the queen is left-handed? Check my story bible.
+writing	p48	fiction-review	Read chapter three as a first-time reader and tell me where you lost interest.
+writing	p49	essays-and-articles	I have a pile of raw fragments about remote work, help me shape them into an article.
+languages	n01	none	What is the capital of Australia?
+web	n02	none	Rename this variable to userCount.
+backend	n03	none	What does HTTP status 418 mean?
+documents	n04	none	Summarize this sentence in five words.
+business	n05	none	What is 15% of 240?
+media	n06	none	What does the acronym FPS stand for?

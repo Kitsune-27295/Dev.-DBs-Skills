@@ -52,8 +52,9 @@ local smoke test, not a production server.
 ## Next.js with Turbopack (16.x, check current docs)
 
 - Default for `next dev` and `next build`. `--webpack` opts out per command.
-- A custom `webpack` config is not applied by Turbopack: move it to the top-level `turbopack` key (formerly
-  `experimental.turbopack`) or keep `--webpack` explicitly and say why.
+- With a custom `webpack` config (a plugin may add one), `next build` fails on purpose. Move it to the top-level
+  `turbopack` key (formerly `experimental.turbopack`) or keep `--webpack` and say why. `next build --turbopack`
+  builds anyway and ignores the `webpack` config, so check what it did before using that.
 - `next lint` was removed; run ESLint or Biome directly, `next build` does not lint.
 - Node 20.9 or newer. Dev and build use separate output directories.
 - `proxy.ts` replaces `middleware.ts` whatever the bundler; see `react`.

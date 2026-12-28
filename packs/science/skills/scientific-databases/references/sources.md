@@ -9,5 +9,5 @@ Rules were restated, not copied. Web and live checks dated 2026-12-28.
 | `upstream/ecc/skills/scientific-pkg-gget/SKILL.md` | modules, environment isolation, reproducibility log | MIT |
 
 Checked: E-utilities (queries, paging limit, rate header, efetch format, run live); gget release notes and docs
-(search, setup, blast, cosmic); USPTO notice on the PatentsView migration, ODP registration notice and TSDR bulk
-download material. 35 U.S.C. 122(b) is from general knowledge, not fetched.
+(search, setup, blast, cosmic); USPTO notice on the PatentsView migration, ODP account and API key pages (search
+summaries) and TSDR bulk download material. 35 U.S.C. 122(b) is from general knowledge, not fetched.

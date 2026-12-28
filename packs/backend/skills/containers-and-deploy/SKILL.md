@@ -18,7 +18,7 @@ Done when: the runtime, the target context and the current rollback path are wri
 ## 2. Build the image
 
 - Multi-stage; the last stage holds runtime files only. `USER` counts only in that last stage.
-- Copy manifests and lockfiles and install before copying source; add `.dockerignore` (`.git`, `.env`, keys, local dependency folders).
+- Copy manifests and lockfiles and install before copying source; add `.dockerignore` (`.git`, `.env`, keys, `secrets/`, local dependency folders).
 - A secret in `ARG`, `ENV` or a copied file stays in the image. Use `RUN --mount=type=secret,id=...` (BuildKit).
 - Pin the base by tag, and by digest where builds must repeat; then plan how the digest gets updated, or patches stop arriving.
 - Use the exec form (`CMD ["app"]`). The shell form makes a shell PID 1, which may not forward `SIGTERM`, so every stop waits out the grace period and is killed.
