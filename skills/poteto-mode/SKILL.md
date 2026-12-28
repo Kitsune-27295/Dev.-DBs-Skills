@@ -90,3 +90,7 @@ Done when: a reader who saw only the reply knows the outcome and can make each p
 - [ ] Nothing outside the authorization gates was done
 - [ ] Each unit was checked before the next
 - [ ] The reply separates proven, inferred and pending
+
+## Evidence
+
+Read before changing the description: [references/trigger-evals.md](references/trigger-evals.md) and [references/sources.md](references/sources.md).

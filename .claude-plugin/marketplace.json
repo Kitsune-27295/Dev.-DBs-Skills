@@ -5,13 +5,13 @@
     "url": "https://github.com/Kitsune-27295"
   },
   "metadata": {
-    "description": "Skills for authoring Agent Skills and instruction files and for evaluating AI apps, served over MCP.",
+    "description": "Agent Skills for software delivery, quality and authoring, served over MCP.",
     "version": "7.0.0"
   },
   "plugins": [
     {
       "name": "dev-dbs-authoring",
-      "description": "skill-creation-workflow, agent-rules-authoring and ai-evals.",
+      "description": "A delivery and quality foundation plus skill, instruction-file and eval authoring.",
       "source": "./",
       "strict": false,
       "skills": ["./skills"]

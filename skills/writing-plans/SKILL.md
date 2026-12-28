@@ -89,3 +89,7 @@ Done when: the user has the path and a recommendation, or prior authorization is
 - [ ] No placeholder lines
 - [ ] Design coverage and unlisted inputs reviewed
 - [ ] User go-ahead or prior authorization before implementation
+
+## Evidence
+
+Read before changing the description: [references/trigger-evals.md](references/trigger-evals.md) and [references/sources.md](references/sources.md).

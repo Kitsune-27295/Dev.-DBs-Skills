@@ -75,3 +75,7 @@ Read [references/test-quality.md](references/test-quality.md) when you write or 
 - [ ] Test would fail on broken behavior and survive an internal rewrite
 - [ ] Project suite run; failures named
 - [ ] No user code deleted to restage the cycle
+
+## Evidence
+
+Read before changing the description: [references/trigger-evals.md](references/trigger-evals.md) and [references/sources.md](references/sources.md).

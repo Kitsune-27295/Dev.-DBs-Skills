@@ -94,3 +94,7 @@ Done when: approval, or the delegation that replaces it, is recorded with the de
 - [ ] Alternatives compared, or the single option justified
 - [ ] Contract, failure modes and first tests written
 - [ ] Approval or delegation recorded
+
+## Evidence
+
+Read before changing the description: [references/trigger-evals.md](references/trigger-evals.md) and [references/sources.md](references/sources.md).

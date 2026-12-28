@@ -81,3 +81,7 @@ Done when: the repeatable part is a runnable artifact or the reason it is not is
 - [ ] Shared writes separated or structurally serialized
 - [ ] Retries and crashes converge
 - [ ] Repeated work or lesson turned into a tool or check
+
+## Evidence
+
+Read before changing the description: [references/trigger-evals.md](references/trigger-evals.md) and [references/sources.md](references/sources.md).

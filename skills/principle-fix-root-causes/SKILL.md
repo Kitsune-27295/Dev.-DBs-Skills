@@ -82,3 +82,7 @@ If the evidence shows a real external or timing cause, handle it deliberately (e
 - [ ] Premise tested after 2 failures; escalated after 3
 - [ ] Original reproduction passes on the original surface
 - [ ] Siblings and recurrence handled
+
+## Evidence
+
+Read before changing the description: [references/trigger-evals.md](references/trigger-evals.md) and [references/sources.md](references/sources.md).

@@ -77,3 +77,7 @@ Done when: no sentence in the report claims more than its listed evidence shows.
 - [ ] Has the check been seen to fail, or is the substitute named?
 - [ ] For a number: run count, spread and limiter attached?
 - [ ] Does the status match what was covered, with gaps named?
+
+## Evidence
+
+Read before changing the description: [references/trigger-evals.md](references/trigger-evals.md) and [references/sources.md](references/sources.md).

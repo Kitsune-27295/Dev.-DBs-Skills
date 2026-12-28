@@ -86,3 +86,7 @@ Done when: what was removed and what was kept, with reasons, is reported.
 - [ ] Pull request text states only checks that ran
 - [ ] Merge read back from the forge, no failed or pending check
 - [ ] Uncommitted files shown before any removal
+
+## Evidence
+
+Read before changing the description: [references/trigger-evals.md](references/trigger-evals.md) and [references/sources.md](references/sources.md).

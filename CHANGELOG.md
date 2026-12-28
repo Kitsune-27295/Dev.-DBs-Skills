@@ -16,6 +16,8 @@ Breaking. See [Migrate from v6](docs/how-to/migrate-from-v6.md).
 
 - `skill-creation-workflow` covers sets of skills and skills that must hold under pressure.
 - `upstream/evaluating-ai-systems` as a submodule pointer to an unlicensed source (no file is committed).
+- A foundation of 13 skills synthesised from `pstack` and `superpowers` (ADR 0006), and a 5,000 character budget for
+  descriptions.
 - `ai-evals` is served again, with lessons from a second audit of its course source.
 - `check` enforces rules the skills state about themselves: size, a done condition per step, a declared kind,
   front matter first in examples.

@@ -100,3 +100,7 @@ Done when: the combined result passes its check and the summary is in your own w
 - [ ] Workers start in a fresh context with a model chosen by role
 - [ ] Every status handled, gaps named
 - [ ] Artifacts checked and combined result tested
+
+## Evidence
+
+Read before changing the description: [references/trigger-evals.md](references/trigger-evals.md) and [references/sources.md](references/sources.md).

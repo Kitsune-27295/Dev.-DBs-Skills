@@ -93,3 +93,7 @@ Done when: the suite is green on the final tree and the report lists all rulings
 - [ ] Deviations recorded as rulings
 - [ ] Final review done in a fresh context, or reported as self-review
 - [ ] Report lists rulings and deferred items
+
+## Evidence
+
+Read before changing the description: [references/trigger-evals.md](references/trigger-evals.md) and [references/sources.md](references/sources.md).

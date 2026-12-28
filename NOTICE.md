@@ -312,3 +312,9 @@ Vincent), `ChromeDevTools/chrome-devtools-mcp` (BSD-3-Clause, Copyright (c) The 
 
 `MarinaWyss/evaluating-ai-systems` has no licence. `upstream/evaluating-ai-systems` is a git submodule pointer to the GitHub
 fork `Kitsune-27295/evaluating-ai-systems`: this repository contains its address and commit, and none of its content.
+
+## 24. 2026-12-28 foundation skills
+
+Thirteen skills in `skills/` were synthesised, in new words, from `obra/superpowers` (MIT, Copyright (c) 2025 Jesse
+Vincent) and `cursor/plugins` pstack (MIT, Copyright (c) 2026 Lauren Tan). Each skill lists its sources in
+`references/sources.md`.

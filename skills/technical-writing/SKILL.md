@@ -106,3 +106,7 @@ Done when: each checkable claim was checked or is marked as unchecked.
 - [ ] One thought per sentence, one name per thing
 - [ ] Generated-text tells removed
 - [ ] Claims checked against the real thing
+
+## Evidence
+
+Read before changing the description: [references/trigger-evals.md](references/trigger-evals.md) and [references/sources.md](references/sources.md).

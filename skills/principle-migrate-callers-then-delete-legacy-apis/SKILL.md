@@ -81,3 +81,7 @@ Done when: the full verification passes and its output is recorded, with anythin
 - [ ] Zero live references shown before deletion
 - [ ] Destructive or live-data actions authorized
 - [ ] Full verification run on the end state
+
+## Evidence
+
+Read before changing the description: [references/trigger-evals.md](references/trigger-evals.md) and [references/sources.md](references/sources.md).

@@ -81,3 +81,7 @@ Done when: critical and important findings are resolved or explicitly left open 
 - [ ] Is each finding labelled proven or by reading?
 - [ ] Was each comment checked against the code before editing?
 - [ ] Are posting, pushing and merging left to authorization?
+
+## Evidence
+
+Read before changing the description: [references/trigger-evals.md](references/trigger-evals.md) and [references/sources.md](references/sources.md).
