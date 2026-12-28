@@ -1,0 +1,34 @@
+# Changelog
+
+Format: [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
+
+## [7.0.0] - unreleased
+
+Breaking. See [Migrate from v6](docs/how-to/migrate-from-v6.md).
+
+### Changed
+
+- The server is built on the official MCP TypeScript SDK and serves legacy and `2026-07-28` clients.
+- Node 22 or later. Dependencies are pinned and locked.
+- Skills live in `skills/<name>/`.
+
+### Added
+
+- `bin/cli.mjs` (`doctor`, `check`, `install`, `sync`), the MCP skills extension, `docs/`, `LICENSE`.
+
+### Removed
+
+- 148 skills, moved to `archive/`.
+- Numbered scopes, per-scope servers, `install_skills` and `check_installed_skills`, the Python tooling for the
+  catalog, `MANIFEST.sha256` and the generated catalog table.
+
+### Fixed
+
+- The server advertised `2026-07-28` without implementing it.
+- Catalog listings could be stale after an update.
+- The upstream mirror workflow failed when its branch already existed, and would then have reused a merged pull
+  request.
+
+## [6.0.0]
+
+The last version with the full catalog, tagged `legacy-v6.0.0`.

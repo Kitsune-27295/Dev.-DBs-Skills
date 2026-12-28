@@ -1,0 +1,16 @@
+# Documentation
+
+Organised by what the reader needs ([Diátaxis](https://diataxis.fr/)).
+
+| Need | Page |
+|---|---|
+| Learn: first run, from clone to a served skill | [Getting started](tutorials/getting-started.md) |
+| Do: add or change a skill, or restore an archived one | [Add or change a skill](how-to/add-or-change-a-skill.md) |
+| Do: release, update an installed clone, roll back | [Release and sync](how-to/release-and-sync.md) |
+| Do: move from the 150-skill catalog | [Migrate from v6](how-to/migrate-from-v6.md) |
+| Look up: MCP tools, prompts, resources, protocol | [MCP interface](reference/mcp.md) |
+| Look up: commands and checks | [CLI and checks](reference/cli.md) |
+| Understand: modules, boundaries, decisions | [Architecture](explanation/architecture.md) |
+| Understand: why it is this way | [Decision records](adr/) |
+
+Keep one home per fact: a page links to the owner instead of repeating it. `npm run check` fails on a broken link.
