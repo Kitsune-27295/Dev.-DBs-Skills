@@ -20,7 +20,10 @@ One idea: **a skill is shipped like code: define the behavior it must change, me
 | "Does it beat no skill?" / compare two versions | Step 8 |
 | Package, install, port to another host | Step 9 |
 | Host skills in an agent / "is this third-party skill safe?" | Step 10 |
-| Overlapping rules, keep in sync, retire | Step 11 |
+| Overlapping rules, keep in sync, retire, audit agent-facing prose | Step 11 |
+| Build a skill or catalog from other repositories, or claim coverage of them | [references/building-from-source-corpora.md](references/building-from-source-corpora.md) |
+| "Automate me", capture my working style as a mode skill | [references/personal-mode-skill.md](references/personal-mode-skill.md) |
+| "Reflect": turn this session's lessons into skill edits | [references/stocktake-and-learned-skills.md](references/stocktake-and-learned-skills.md) |
 | Several skills as one workflow, subagents, "the next stage never starts" | [references/skill-frameworks.md](references/skill-frameworks.md) |
 | "The agent knows the rule and skips it" or obeys it wrongly | [references/discipline-skills.md](references/discipline-skills.md) |
 
@@ -37,6 +40,8 @@ One idea: **a skill is shipped like code: define the behavior it must change, me
 2. One line in scope, one line out of scope; the second becomes the "Not for" boundary.
 3. Run those requests **without** the skill and record what went wrong or was missing. That list is the whole content budget. Prefer a real task, runbook or failure over general best practice.
 4. Name the expected output (format, files).
+
+Building from other repositories or skill packs: read [references/building-from-source-corpora.md](references/building-from-source-corpora.md) before the first source file; no coverage statement without its ledger and test.
 
 Candidates can also come from the repository history or a saved session lesson: [references/stocktake-and-learned-skills.md](references/stocktake-and-learned-skills.md). For intent capture and content placement in depth, with a worked example: [references/creation-workflow-and-degrees-of-freedom.md](references/creation-workflow-and-degrees-of-freedom.md) (read if steps 1 to 5 stall).
 
@@ -74,7 +79,7 @@ Done when: the description passes the checker and names what it is not for.
 
 ## 5. Write the body
 
-Procedure first, the defining constraint on the first line; each step a checkable "Done when:"; only what the agent would get wrong without you; one term per concept; reasons for flexible steps, exact commands for fragile ones; gotchas where they are read before the mistake. Match the form to the failure: a skipped rule, a wrong output shape and a missing part need different wording ([references/discipline-skills.md](references/discipline-skills.md)). To cut a long body or description, or when an agent rushes part of it: [references/writing-for-agents-pointers-and-pruning.md](references/writing-for-agents-pointers-and-pruning.md).
+Procedure first, the defining constraint on the first line; each step a checkable "Done when:"; only what the agent would get wrong without you; one term per concept; state the action, with a reason for flexible steps and confusing rules; exact commands for fragile ones; gotchas where they are read before the mistake. Match the form to the failure: a skipped rule, a wrong output shape and a missing part need different wording ([references/discipline-skills.md](references/discipline-skills.md)). To cut a long body or description, or when an agent rushes part of it: [references/writing-for-agents-pointers-and-pruning.md](references/writing-for-agents-pointers-and-pruning.md). Read [references/body-content-and-examples.md](references/body-content-and-examples.md) when writing examples, names, trigger words, cross-references or a skill that writes config, and [references/flowcharts.md](references/flowcharts.md) before adding or changing a flowchart.
 
 Done when: deleting any section would change behavior, and every reference has a condition for reading it.
 
@@ -99,13 +104,15 @@ Done when: held-out results, the model used and the limits are recorded in the s
 
 ## 8. Output eval: is the result better?
 
-Two or three realistic prompts; each **with** and **without** the skill (or the previous version too), fresh context, the same model; record tokens and duration. Write assertions, then freeze them before the confirming run; grade with quoted evidence, blind to the arm; drop assertions both arms pass; keep the candidate unaware it is being tested. Read [references/eval-isolation-checklist.md](references/eval-isolation-checklist.md) for any comparison, and [references/skill-effect-measurement-harness.md](references/skill-effect-measurement-harness.md) when it is large, costly or scripted. Grading that needs a rubric, reviewer agreement or a model judge follows `ai-evals`.
+Two or three realistic prompts; each **with** and **without** the skill (or the previous version too), fresh context, the same model; record tokens and duration. Write assertions, then freeze them before the confirming run; grade with quoted evidence, blind to the arm; drop assertions both arms pass; keep the candidate unaware it is being tested. Read [references/eval-isolation-checklist.md](references/eval-isolation-checklist.md) for any comparison, and [references/skill-effect-measurement-harness.md](references/skill-effect-measurement-harness.md) when it is large, costly or scripted. Read [references/testing-by-skill-type.md](references/testing-by-skill-type.md) before writing the prompts: technique, pattern, reference and discipline skills are tested differently. Grading that needs a rubric, reviewer agreement or a model judge follows `ai-evals`.
 
 Done when: the comparison, its cost and what it does not show are recorded, or the skill is not shipped.
 
 ## 9. Package, install, record provenance
 
 Ship the folder. Install paths and limits differ per host and surfaces mostly do not sync: [references/validation-packaging-and-host-paths.md](references/validation-packaging-and-host-paths.md). For several hosts or a plugin marketplace keep one canonical body and one version: [references/multi-host-distribution.md](references/multi-host-distribution.md). For a library with docs pages and a router: [references/library-maintenance-invariants.md](references/library-maintenance-invariants.md) and [references/docs-page-per-skill-template.md](references/docs-page-per-skill-template.md). Turning an existing repository or workflow into a skill: [references/harness-skill-bootstrap.md](references/harness-skill-bootstrap.md). Record in `references/sources.md` each URL, its real retrieval status, what it contributed, what was not read or adopted, and the licence. Reuse third-party text only under a confirmed licence; otherwise restate ideas. Before borrowing from public skill repositories: [references/reference-repos-audit-notes.md](references/reference-repos-audit-notes.md).
+
+After authoring, reply with a summary of the skill, the key design decisions and the validation notes. For a skill others will use, have teammates try it: does it fire when expected, is it clear, what is missing; an unexpected file reading order means the structure is not intuitive.
 
 Done when: the install was exercised on the target host, or the report says it was not.
 

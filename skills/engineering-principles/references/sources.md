@@ -15,8 +15,11 @@
 | `principle-build-the-lever/SKILL.md` | rerunnable tool for non-trivial work |
 | `principle-encode-lessons-in-structure/SKILL.md` | recurring correction becomes a mechanism |
 | `poteto-mode/playbooks/refactoring.md` | `references/refactoring.md` |
+| `poteto-mode/playbooks/feature.md` | surgical edits, re-reading the source of derived files, porting shared primitives to consumers |
+| `principle-sequence-verifiable-units/SKILL.md` | check each unit even when a tool edits |
+| `typescript-best-practices/SKILL.md`, `references/patterns.md` | `references/typescript.md` |
 
-Not adopted: links to a language-specific skill, host-specific model ids for delegation, routing to other upstream playbooks, and the demand that any non-trivial work produce a tool file without exception (a stated reason is accepted).
+Not adopted: host-specific model ids for delegation and routing to other upstream playbooks. Work with no scriptable part may state the reason instead of producing a tool file.
 
 Licence: the upstream repository is MIT; its copyright notice is in `upstream/pstack/LICENSE`. Text here is rewritten.
 

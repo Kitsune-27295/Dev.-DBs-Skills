@@ -51,6 +51,31 @@ Patterns seen in practice:
 - A new skill passes the admission check and names its neighbors and what each keeps.
 - The pre-publish checklist includes the redundancy pass; a near-verbatim copy fails the check.
 
+## 6. Auditing agent-facing prose against enforcement
+
+For an audit that replaces prose with checks and proves what is left (source: `cursor/plugins` pstack no-prose, MIT).
+
+- Scope: the repository root, or the files and directories the caller names.
+- Inventory every agent-facing file in scope: `AGENTS.md`, `CLAUDE.md`, rules, skills, architecture and spec docs.
+- Record bytes per file and in total, before and after the edits.
+- Classify each claim: restates code or types, mechanically enforceable, or judgment. Delete the first; turn the
+  second into a check that fails on a real violation, then delete the prose.
+- Never delete an operational, runtime or security rule for a sketched check or uninspected code; keep the guardrail
+  until real enforcement exists and passes.
+- If nothing survives, or one short file holds only concise unencodable guardrails, stop and reply briefly, with no
+  ablation section or byte ceremony.
+- Asked only to audit and prune several files, end with a short pointer to ablation as the next step, not an unrun plan.
+- A reference file with no new content is deleted, not left as a stub.
+
+**Ablation of the surviving prose** (blinding and grading: [eval-isolation-checklist.md](eval-isolation-checklist.md)).
+Fix the prune rule before any run; compare full instructions, domain-only and minimal root, three fresh runs each.
+Use one or two real tasks, each with an objective rubric and automated probes.
+The minimal root arm has root instructions only: no skills and no extra docs.
+
+- Report a scorecard per arm with medians, replicate spread, probe pass rates and byte sizes before and after.
+- Also list the docs and skills never opened, leaks or blinding defects, and cases where extra text helped or hurt.
+- Delete what fails the prune rule; turn each recurring failure into a test, type or lint, not more prose.
+
 ## How an agent should apply this
 
 - Run the script, then review by cluster; apply only decisions whose owner text you opened.

@@ -8,6 +8,7 @@ Read when code calls something that can fail (network, disk, database, another p
 - Retry only reads, idempotent operations, or writes protected by an idempotency key: after a timeout the write may already have happened.
 - Capped exponential backoff with random jitter (for a call a user waits on, a few short retries), a maximum attempt
   count and a total time limit. Prevents: many clients retrying in lockstep, and waits that never end. When the server sends `Retry-After`, do not retry sooner.
+- A wait never sleeps past the deadline, and a timeout reports what it was still waiting for.
 - Retry at one layer. Three attempts inside three attempts is nine calls.
 - Check that your client raises on the failures you mean to retry; some return an error status as a normal result (see its docs).
 
@@ -16,6 +17,8 @@ Read when code calls something that can fail (network, disk, database, another p
 - One typed shape for expected failures (stable code, safe message, optional field details), mapped to responses in one place. Clients branch on the code, never on message text. Every code a client can receive is documented.
 - User-facing text carries no stack, query or internal name; the full context goes to the server log with a request id.
 - Wrap with context and keep the original cause.
+- A parse error at a boundary names the path of the field that failed.
+- A reference to a name that was never declared is an error, not something to drop.
 
 ## No silent catch
 

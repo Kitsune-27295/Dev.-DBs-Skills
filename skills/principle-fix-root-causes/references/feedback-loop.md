@@ -29,7 +29,7 @@ Write several candidates, ranked, before testing the first, so the first plausib
 ## Temporary instrumentation
 
 - Each probe tests one prediction. A debugger or REPL comes before logs.
-- Tag every temporary log with one unique prefix (such as `[DEBUG-7c1e]`) and search for it before finishing; untagged logs get shipped.
+- Tag every temporary log with one unique prefix (such as `[DEBUG-7c1e]`) and search for it before finishing; untagged logs get shipped. Filter the captured run output by that prefix.
 - Redact secrets in everything you show, including captured traffic, which carries authorization headers. Keep credentials in environment variables and quote only the lines that carry the signal.
 - For a slowdown, measure a baseline (timer, profiler, query plan) and bisect; added logs rarely explain it.
 

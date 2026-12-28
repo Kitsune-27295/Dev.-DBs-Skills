@@ -14,6 +14,9 @@ Breaking. See [Migrate from v6](docs/how-to/migrate-from-v6.md).
 
 ### Added
 
+- Every rule of `upstream/pstack` and `upstream/superpowers` is carried, with a parity ledger held by a test (ADR 0007).
+- Skills `formal-verification` and `session-diagnosis`, references and portable scripts in the other skills.
+
 - `skill-creation-workflow` covers sets of skills and skills that must hold under pressure.
 - `upstream/evaluating-ai-systems` as a submodule pointer to an unlicensed source (no file is committed).
 - References in 11 foundation skills from the other upstream repositories and the archive

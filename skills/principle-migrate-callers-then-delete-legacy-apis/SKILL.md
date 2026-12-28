@@ -18,6 +18,8 @@ Write the old contract, the new contract, and what counts as done. Then answer t
 - All three no, and the change can absorb a coordinated break: **one wave** (step 3).
 - Any yes, or unknown after checking: **expand, migrate, contract** (step 4).
 
+The one-wave rule serves a replacement made to simplify or refactor.
+
 Done when: the three answers, their evidence and the chosen path are written.
 
 ## 2. Inventory every caller

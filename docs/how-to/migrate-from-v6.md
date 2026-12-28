@@ -1,6 +1,6 @@
 # Migrate from v6
 
-v7 serves 16 skills instead of 150. `poteto-mode` and the two `principle-*` names that instruction files usually require
+v7 serves 18 skills instead of 150. `poteto-mode` and the two `principle-*` names that instruction files usually require
 are served, rewritten and shorter. Do this **before** the v7 branch reaches the `main` your clients follow.
 
 ## If anything still depends on an archived skill

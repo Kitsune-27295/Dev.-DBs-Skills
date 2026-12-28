@@ -1,7 +1,7 @@
 # Dev.-DBs-Skills
 
 A small MCP server that delivers [Agent Skills](https://agentskills.io/) to coding agents, and the repository that
-checks them. It serves 16 skills. Start at [`poteto-mode`](skills/poteto-mode/SKILL.md), which routes to the others.
+checks them. It serves 18 skills. Start at [`poteto-mode`](skills/poteto-mode/SKILL.md), which routes to the others.
 
 | Area | Skills |
 |---|---|

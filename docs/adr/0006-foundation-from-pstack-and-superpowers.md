@@ -1,6 +1,6 @@
 # ADR 0006: A compact foundation from pstack and superpowers
 
-- Status: accepted (2026-12-28)
+- Status: accepted (2026-12-28), amended by [ADR 0007](0007-foundation-parity-with-pstack-and-superpowers.md)
 
 ## Context
 

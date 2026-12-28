@@ -157,3 +157,19 @@
 432	none	foundation-fresh	which node version do i have installed on this machine?
 433	none	foundation-fresh	tira esse console.log que esqueci no header.tsx
 434	none	foundation-fresh	is http 409 or 422 the usual one for a duplicate email?
+501	formal-verification	parity-fresh	Can you prove that two workers can never both claim the same job in this queue design?
+502	formal-verification	parity-fresh	Model-check our retry and lock protocol before we build it.
+503	formal-verification	parity-fresh	Write a Lean proof that this merge function never drops an element.
+504	formal-verification	parity-fresh	Our TLA+ spec of the handoff is stale after the refactor, bring it back in line.
+505	formal-verification	parity-fresh	Draw the state chart of the path that leads to the double payment.
+506	session-diagnosis	parity-fresh	Why did you ignore my plan and redo the whole migration yesterday? Look at the session.
+507	session-diagnosis	parity-fresh	That last run took two hours and burned a lot of tokens, find out where it went.
+508	session-diagnosis	parity-fresh	What did we decide about the cache key in our earlier conversation?
+509	session-diagnosis	parity-fresh	The agent kept repeating the same command over and over today. What happened?
+510	session-diagnosis	parity-fresh	My skill did not fire in yesterday's session, figure out why from the transcript.
+511	principle-fix-root-causes	parity-fresh	The export job crashes with a null pointer every night, fix it.
+512	verifying-work	parity-fresh	Is the upload actually working now? Prove it.
+513	none	parity-fresh	What is the difference between a mutex and a semaphore?
+514	none	parity-fresh	Rename this variable to userCount.
+515	test-driven-development	parity-fresh	Add a discount rule to the cart, test first.
+516	ai-evals	parity-fresh	Our chatbot answers are inconsistent, how do we measure that?

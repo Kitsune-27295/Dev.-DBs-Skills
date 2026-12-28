@@ -346,3 +346,11 @@ Every file was read. The additions restate mechanisms in this library's own word
 `upstream/chrome-devtools-mcp` (BSD-3-Clause), `upstream/markitdown` (MIT, Microsoft), `upstream/pstack`,
 `upstream/superpowers`, `upstream/ponytail`, `upstream/mattpocock-skills` (MIT) and `archive/`. Nothing was taken from
 `upstream/evaluating-ai-systems`. Sources per skill: each `references/sources.md`.
+
+## 28. 2026-12-28 full parity with pstack and superpowers (MIT)
+
+Every rule of the two sources was carried into `skills/` in this library's own words. Scripts were vendored, with
+changes, where portable: `skills/designing-changes`, `executing-plans`, `formal-verification`, `poteto-mode`,
+`principle-fix-root-causes`, `shipping-changes` and `skill-creation-workflow`, each with `scripts/UPSTREAM.md` holding
+the source path, the changes and the licence text. Copyright (c) 2025 Jesse Vincent (superpowers), 2026 Lauren Tan
+(pstack). Rule-by-rule record: `docs/parity/ledger.tsv`.

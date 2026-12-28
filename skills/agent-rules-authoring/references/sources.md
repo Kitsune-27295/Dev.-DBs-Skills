@@ -37,3 +37,10 @@ Mechanisms restated in own words.
 - `archive/skills/01-dev/cloud-native-ai/agent-harness-setup/` (MIT (repository `LICENSE`))
 - `archive/skills/01-dev/principles/principle-guard-the-context-window/references/tool-output-offload.md` (MIT (repository `LICENSE`))
 - `archive/skills/01-dev/reverse-engineering/clean-room-reimplementation/references/licence-triage-and-modes.md` (MIT (repository `LICENSE`))
+
+## Parity with pstack and superpowers (2026-12-28)
+
+MIT. Restated in own words.
+
+- `upstream/pstack/skills/correct/SKILL.md` (MIT)
+- `upstream/superpowers/skills/writing-skills/references/CLAUDE_MD_TESTING.md` (MIT)

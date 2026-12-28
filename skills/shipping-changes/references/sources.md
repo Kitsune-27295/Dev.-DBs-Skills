@@ -23,3 +23,15 @@ Mechanisms restated in own words.
 - `upstream/mattpocock-skills/skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md` (MIT)
 - `upstream/pstack/skills/poteto-mode/scripts/watch-pr/github.ts` (MIT)
 - `archive/skills/01-dev/workflow-mattpocock/git-branch-and-pull-requests/references/pr-review-loop.md` (MIT (repository `LICENSE`))
+
+## Foundation parity (2026-12-28)
+
+MIT. Restated in own words; the watcher is vendored (see `scripts/UPSTREAM.md`).
+
+- `upstream/pstack/skills/poteto-mode/SKILL.md`, `worker.md`, `playbooks/` (autopilot-full, autopilot-stack, shipping, babysit, feature, opening-a-pr), `references/bugbot-triage.md`, `scripts/watch-pr/`
+- `upstream/pstack/skills/benchmark-checklist/SKILL.md`, `principle-foundational-thinking/SKILL.md`, `principle-sequence-verifiable-units/SKILL.md`
+- `upstream/superpowers/skills/finishing-a-development-branch/SKILL.md`
+
+Upstream behaviors that commit, push, merge or post unprompted are written with authorization required. The watcher and
+forge rows adopted here supersede "not adopted" entries above.
+

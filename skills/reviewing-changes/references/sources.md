@@ -3,7 +3,7 @@
 | Upstream path | Contributed | Not adopted, and why |
 |---|---|---|
 | `upstream/superpowers/skills/requesting-code-review/SKILL.md` | precise brief instead of session history, when to review, severity handling | mandatory review triggers and "never" lists: made proportional; revision-selection commands |
-| `upstream/superpowers/skills/requesting-code-review/code-reviewer.md` | read-only rule, no nested reviewers, declined-to-judge list, spec silence, check areas, verdict | persona framing, required praise section, long worked example: no effect on defects found |
+| `upstream/superpowers/skills/requesting-code-review/code-reviewer.md` | read-only rule, no nested reviewers, declined-to-judge list, spec silence, check areas, verdict | persona framing, long worked example: no effect on defects found (the strengths section is carried since foundation parity) |
 | `upstream/superpowers/skills/receiving-code-review/SKILL.md` | clarify all items first, check against the code, unused-feature check, reasoned pushback, fix order, reply in thread | phrase bans and discomfort signal: absolute or host-specific |
 | `upstream/pstack/skills/interrogate/SKILL.md` | run-to-break brief, rerun each finding, count dropped, review-only does not fix | host model configuration, the upstream fan-out procedure it borrows, dropping reading findings in every mode: both review styles are valid when labelled |
 | `upstream/pstack/skills/blast-radius/SKILL.md` | where search stops, the one safety fact, evidence ladder, risks versus cleared | companion skill names, writing-style pass |
@@ -41,3 +41,12 @@ Mechanisms restated in own words.
 - `upstream/superpowers/skills/brainstorming/scripts/server.cjs` (MIT)
 - `upstream/superpowers/docs/superpowers/specs/2026-06-10-visual-companion-auth-hardening-design.md` (MIT)
 - `archive/skills/01-dev/engineering-security/interrogate/references/` (MIT (repository `LICENSE`))
+
+## Foundation parity (2026-12-28)
+
+Restated in own words.
+
+- MIT: `upstream/pstack/skills/poteto-mode/SKILL.md`, `worker.md`, `playbooks/autopilot-full.md`, `references/bugbot-triage.md`
+- MIT: `upstream/pstack/skills/no-comments/SKILL.md`, `blast-radius/SKILL.md`, `interrogate/SKILL.md`
+- MIT: `upstream/superpowers/skills/subagent-driven-development/` (`SKILL.md` and reviewer prompts), `requesting-code-review/`, `receiving-code-review/SKILL.md`
+

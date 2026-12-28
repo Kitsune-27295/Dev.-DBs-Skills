@@ -62,5 +62,6 @@ Treat a rule as a hypothesis. Run one realistic task twice in fresh contexts, on
 
 - Restating the same rule in a brief, a rule file and a skill: one home, the others point to it.
 - Describing the method step by step when the goal and the check would do; the model then returns your average solution.
+- Listing skills or steps the reader's procedure already has: the list drops or reorders them. Name a skill only to override one choice.
 - Verification missing: "done" with no test, command or screenshot named.
 - Saying it twice in chat: the second time it is a rule candidate (`SKILL.md` section 1a, update step 3).

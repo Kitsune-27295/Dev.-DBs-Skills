@@ -1,6 +1,6 @@
 # Reviewer brief
 
-Fill the common part, then add one mode. Choose the model by role (the strongest available for subtle or risky changes), not by habit.
+Fill the common part, then add one mode. Choose the model by role (the strongest available for subtle or risky changes), not by habit. Scale it with the diff's size, complexity and risk; a small mechanical diff does not need the strongest.
 
 ## Common part
 
@@ -15,9 +15,9 @@ Fill the common part, then add one mode. Choose the model by role (the strongest
 
 ## Mode: review by reading
 
-Check: requirements all present and deviations justified; error handling, edge cases, types; design fit with surrounding code, security, performance, concurrency; tests assert real behavior rather than mocks; schema or format changes have a migration path and existing consumers are handled.
+Check: requirements all present and deviations justified; separation of concerns, no repetition and no premature abstraction; error handling, edge cases, types; design fit with surrounding code, security, performance, concurrency; tests assert real behavior rather than mocks, integration tests exist where they matter and all tests pass; documentation is complete; schema or format changes have a migration path and existing consumers are handled.
 
-For each issue give file and line, what is wrong, why it matters, and a fix if not obvious. Group as critical, important, minor. Only comment on code you read. End with a verdict, ready, ready with fixes, or not ready, and one or two sentences of reason.
+State first, briefly and specifically, what was done well, so the author knows what to keep. For each issue give file and line, what is wrong, why it matters, and a fix if not obvious. Group as critical, important, minor. Only comment on code you read. Add a Recommendations section for improvements to quality, architecture or process that are not defects. End with a verdict, ready, ready with fixes, or not ready, and one or two sentences of reason.
 
 ## Mode: break it by running
 

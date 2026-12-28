@@ -28,11 +28,25 @@ When a model acts as the judge, calibrate it against human labels first (true po
 ## 3b. Keep the candidate unaware, prove what ran, freeze the decision
 
 - No eval words (test, eval, rubric, baseline) in the candidate's prompts or paths, and no mention of other arms.
+- Name directories and slugs as a user would name a real project.
+- The candidate prompt reads like an organic user request: it states the goal, not what is being measured.
+- Do not ask the candidate which skills or files it applied; grade chain-following from the output shape.
+- Plant the context an organic task would have (a project skeleton, the skills it would naturally read).
+- Scale the design to the change: no eval for a mechanical fix; only controls that can change the merge decision.
+- Pilot the baseline once before scaling, to rule out a ceiling or floor effect.
+- Confirm from the transcript that the control never read sibling variants, git history or other runs.
 - Prove from the transcript that the treatment opened the skill and the control did not; a self-report is not proof.
   Report every run as assigned before reporting only the runs that loaded the skill.
 - Pilot once, then freeze tasks, assertions, exclusion rule and promotion threshold before the confirming run.
 - Add one unrelated task that must stay unchanged, and drop parts one at a time when a skill has several.
 - A judge scores both arms in one pass on one scale; swap the order, and check the winner is not merely longer.
+
+## 3c. Read and report
+
+- Read every candidate output yourself; disagreement with the judge means a biased model or an ambiguous rubric.
+- For prose or judgment outputs, give the user blinded baseline-versus-variant pairs to judge.
+- Report: the variant, checks and rubric, per-candidate notes, the judge's verdict, the blinded pairs, your
+  synthesis, and a recommendation to promote, trim or reject.
 
 ## 4. Release gate
 

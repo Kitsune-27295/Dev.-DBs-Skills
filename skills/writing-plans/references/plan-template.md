@@ -1,11 +1,15 @@
 # Plan template
 
-Save the plan where the project keeps plans; the user's preference wins.
+Save the plan where the project keeps plans; the user's preference wins. With no convention, use a dated file name: `docs/plans/YYYY-MM-DD-<feature>.md`.
 
 ## Header
 
+The title names the feature the plan delivers.
+
 ```markdown
 # <Feature> plan
+
+> **For agentic workers:** run this plan with the `executing-plans` skill.
 
 Goal: <one sentence>
 Architecture: <two or three sentences>
@@ -16,7 +20,7 @@ Design: <path to the design; implementers read both>
 <one line each, exact values copied from the design; every task inherits them>
 
 ## Review focus
-<up to five inputs or failure modes and the expected behavior, most likely first>
+<up to five inputs or failure modes and the expected behavior, most likely first; or "checked, found none">
 
 ## Order
 <task or pull request ids, what each waits for, which run in parallel>
@@ -42,7 +46,7 @@ Where no cheap test exists, replace the first two boxes with the substitute chec
 
 ## Plans delivered as several pull requests
 
-Open with what changes, the pull request ids in landing order and the dependency graph: which branch from the main line, which wait, and the files each may touch. One pull request is one change with its own evidence. Each section has boxes for:
+Open with what changes, the pull request ids in landing order and the dependency graph: which branch from the main line, which wait, and the files each may touch. One pull request is one change with its own evidence. Independent ones run in parallel from the main line, not stacked, so each lands on its own. Each section has boxes for:
 
 - what it depends on, files edited, the one change, the result you can see
 - unit check

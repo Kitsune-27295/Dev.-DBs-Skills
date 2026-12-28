@@ -46,9 +46,13 @@ Done when: you saw the failing result, or the report states why you could not an
 
 - The claim contains a number you measured, or you are about to measure one: read [references/trusting-a-number.md](references/trusting-a-number.md) before the first run. It also covers optimizing toward a metric over many attempts.
 - The claim is that an app, CLI or service behaves correctly and there is no scripted way to drive it, or that driver has drifted: read [references/proving-an-app.md](references/proving-an-app.md); also read it before judging timing or animation from screenshots.
+- You write or follow the map of features a driver proves: read [references/feature-map.md](references/feature-map.md).
+- The claim is that something looks the same as before or as another implementation: read [references/visual-parity.md](references/visual-parity.md) before changing any code.
 - The claim is about a web page (looks right, accessible, faster to load or respond): read [references/web-ui-and-web-performance.md](references/web-ui-and-web-performance.md).
 
 Against production, drive read-only by default: journeys that pay, delete, send or change many records need another environment, test accounts and an explicit opt-in.
+
+While setting up a project, check for a way to drive the real app for proof. If there is none, offer once to create a project-local driver, and likewise a formal check (model checker or proof) if the project has none. Drop a declined offer.
 
 Done when: the matching reference was followed, or no case applies.
 
@@ -61,7 +65,9 @@ Use one status, with the checks that actually ran:
 - **Unverified:** nothing validated it.
 - **Blocked:** a check could not run; name what is missing.
 
-Put the evidence next to the claim (command, result, artifact path). State failures with their output. If a stand-in replaced the real target (local stack for a remote one, container for a fresh machine), list what the stand-in did not exercise.
+Put the evidence next to the claim (command, result, artifact path). State failures with their output. If a stand-in replaced the real target (local stack for a remote one, container for a fresh machine), list what the stand-in did not exercise. Include the setup steps the stand-in did that the target will not; those stay unverified. For a model check or proof, state the bounds, what the model leaves out and any steps the view hid.
+
+Before handing work to other agents, verify the state you are about to describe, so that no brief carries an unproven "done".
 
 Done when: no sentence in the report claims more than its listed evidence shows.
 
@@ -70,7 +76,7 @@ Done when: no sentence in the report claims more than its listed evidence shows.
 - "It passed a moment ago" stops counting after any edit, merge or dependency change.
 - A dry-run or test mode may still write files or reach the network; observe what it skips instead of trusting its name.
 - A worker reporting success is a claim to check, because it can be wrong about what it changed.
-- Weakening an assertion or skipping a failing case changes the claim; say so or keep the check.
+- Weakening an assertion or skipping a failing case changes the claim; say so or keep the check. Never weaken a rule, property or model to make a check pass; report the counterexample.
 - Fast results are suspicious: rejections, cache hits and work that never ran are all quick.
 
 ## Quick Decision Checklist

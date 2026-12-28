@@ -31,3 +31,18 @@ Mechanisms restated in own words.
 - `upstream/superpowers/docs/plans/2025-11-28-skills-improvements-from-user-feedback.md` (MIT)
 - `archive/skills/01-dev/reverse-engineering/clean-room-reimplementation/references/lessons-from-real-failures.md` (MIT (repository `LICENSE`))
 - `archive/skills/01-dev/reverse-engineering/reverse-engineer-anything/references/runtime-observation.md` (MIT (repository `LICENSE`))
+
+## Rule parity with pstack and superpowers (2026-12-28)
+
+MIT. Restated in own words.
+
+- `upstream/pstack/skills/poteto-mode/playbooks/hillclimb.md`
+- `upstream/pstack/skills/poteto-mode/playbooks/perf-issue.md`
+- `upstream/pstack/skills/poteto-mode/playbooks/visual-parity.md`
+- `upstream/pstack/skills/benchmark-checklist/SKILL.md`
+- `upstream/pstack/skills/create-verification-skill/SKILL.md`
+- `upstream/pstack/skills/create-verification-skill/references/feature-map-example/README.md`
+- `upstream/pstack/skills/maintain-verification-skill/SKILL.md`
+- `upstream/pstack/skills/setup-pstack/SKILL.md`
+- `upstream/pstack/skills/principle-build-the-lever/SKILL.md`
+- `upstream/superpowers/skills/verification-before-completion/SKILL.md`

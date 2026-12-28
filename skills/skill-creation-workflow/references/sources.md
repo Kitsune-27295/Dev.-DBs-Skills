@@ -220,3 +220,12 @@ Mechanisms restated in own words.
 - `upstream/superpowers/skills/writing-skills/SKILL.md` (MIT)
 - `upstream/superpowers/tests/sdd-helper-paths/test-sdd-helper-paths.sh` (MIT)
 - `upstream/superpowers/docs/superpowers/specs/2026-07-06-sdd-plan-scoped-workspace-eval-results.md` (MIT)
+
+## Parity with pstack and superpowers (2026-12-28)
+
+MIT. Restated in own words; `scripts/render-graphs.mjs` is vendored (see `scripts/UPSTREAM.md`).
+
+- `upstream/superpowers/skills/writing-skills/` (SKILL.md, every reference, render-graphs.js) (MIT)
+- `upstream/pstack/skills/automate-me/SKILL.md`, `reflect/SKILL.md`, `no-prose/SKILL.md`, `setup-pstack/SKILL.md` (MIT)
+- `upstream/pstack/skills/poteto-mode/playbooks/authoring-a-skill.md`, `eval.md`, `scripts/bootstrap.ts` (MIT)
+- `upstream/pstack/skills/correct/SKILL.md`, `principle-subtract-before-you-add/SKILL.md` (MIT)

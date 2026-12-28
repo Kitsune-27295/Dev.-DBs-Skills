@@ -1,0 +1,47 @@
+# ADR 0007: The foundation carries every pstack and superpowers rule, and a test holds it
+
+- Status: accepted (2026-12-28). Amends [ADR 0006](0006-foundation-from-pstack-and-superpowers.md).
+
+## Context
+
+ADR 0006 synthesised the foundation by mechanism, deferred some capabilities and recorded what was not adopted per
+source file. Nothing showed, rule by rule, what had been kept. Coverage was stated from judgment ("assessed",
+"covered"), twice without every file having been read, and the owner requires the foundation to come from all and each
+skill of `upstream/pstack` and `upstream/superpowers`.
+
+## Decision
+
+1. Every rule, step, gate and output contract of the 75 upstream skills has a home in `skills/`, including the
+   capabilities point 6 of ADR 0006 deferred. The owning skill takes it, in a reference when it is branch detail. A new
+   skill only when no skill can own it and the listing budget holds it.
+2. What is not carried as written is one of two cases, each recorded: **changed**, when it would act without the user's
+   authorization (publish, commit, push, message, delete work), breaks a standing rule of the owner (for example a
+   guard for a state that cannot happen) or contradicts another carried rule, and the chosen form is carried; **host**,
+   when it only works on one product, and its transferable mechanism is carried.
+2a. A behavior that upstream implements as a portable script is carried with the script, vendored under its licence with
+    an `UPSTREAM.md` and run once before it counts.
+3. A parity ledger (`docs/parity/ledger.tsv`) has one row per upstream rule: source, status, catalog file and an exact
+   phrase of that file.
+4. A test fails when an upstream skill has no row, or when a row's phrase is no longer in its catalog file. Removing a
+   carried rule therefore needs the ledger edited in the same change, which a reviewer sees.
+5. Upstream updates do not fail CI: a drift report lists the sources whose content changed since their rows were
+   written, so the mirror bot cannot turn `main` red.
+
+## Consequences
+
+- Catalog references grow; `SKILL.md` limits and the description budget still apply.
+- "Carried" is checkable by anyone. Whether a carried rule changes behaviour is a separate question, answered only by
+  evals.
+
+## Rejected
+
+- One ported skill per upstream skill: 75 descriptions exceed the listing budget (ADR 0006).
+- A coverage statement in a document: it is what failed.
+- Failing CI on upstream drift: it would block every change until someone re-audits.
+
+## Outcome (2026-12-28)
+
+3,208 rows: 1,474 already present, 1,545 added, 104 changed, 85 host only. Two new skills,
+`formal-verification` and `session-diagnosis`. Every non-host row was read against its source once for meaning; that
+pass found about 7% wrong anchors or missing rules, so expect some error to remain. The test proves that a phrase
+exists, not that it still says the rule: a change to a carried line needs a reader.

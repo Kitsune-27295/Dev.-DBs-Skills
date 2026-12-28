@@ -72,7 +72,7 @@ For a router plus specialists, a handoff is a span like a tool call (`transfer_t
 
 ## 7. Repeated runs: pass@k and pass^k
 
-Outputs vary, so run each case several times (3 to 5 to start). **pass@k**: at least one of k tries passes, rises with k, fits cases where one success is enough (code a developer will review). **pass^k**: all k tries pass, falls with k, fits customer-facing apps where every user needs it to work. If success is 75 percent per try, at least one of three passes about 98 percent of the time but three in a row only about 42 percent. From n runs with c passes use the unbiased estimators: `python <skill-dir>/scripts/eval_stats.py passk --n 5 --c 4 --k 3`.
+Outputs vary, so run each case several times (3 to 5 to start). **pass@k**: at least one of k tries passes, rises with k, fits cases where one success is enough (code a developer will review). **pass^k**: all k tries pass, falls with k, fits customer-facing apps where every user needs it to work. If success is 75 percent per try, at least one of three passes about 98 percent of the time but three in a row only about 42 percent. Report the spread or pass^k, and call a gap between variants that sits inside the run-to-run noise inconclusive. From n runs with c passes use the unbiased estimators: `python <skill-dir>/scripts/eval_stats.py passk --n 5 --c 4 --k 3`.
 
 **Read-only end-state trap:** on read-only queries where expected database mutations are empty, checking only the final store state passes trivially even when the agent hallucinates facts or denies existing records — always pair end-state checks with answer/claim verification against retrieved records.
 

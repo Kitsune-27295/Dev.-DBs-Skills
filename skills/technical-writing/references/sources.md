@@ -4,8 +4,10 @@ Paths are under `upstream/` unless they start with `archive/`. Text is restated,
 
 | Path | Contributed | Not adopted, and why |
 |---|---|---|
-| `pstack/skills/technical-writing/SKILL.md` | documentation modes, sentence and ambiguity rules, pull request and commit briefing | upstream tab indentation and repository-specific conventions; absolute bans on semicolons, slashes and "-ing" words (project style wins) |
-| `pstack/skills/unslop/SKILL.md` | the catalog of generated-text tells, grouped into one table | stable rule numbers (nothing here cites them); straight-quote rule (house style decides) |
+| `pstack/skills/technical-writing/SKILL.md` | documentation modes, sentence and ambiguity rules, pull request and commit briefing | upstream tab indentation and repository-specific conventions (project style wins); semicolon, slash and "-ing" rules are carried as preferences, not absolute bans |
+| `pstack/skills/unslop/SKILL.md` | the catalog of generated-text tells, grouped into one table | rule numbers for the table (nothing cites them; the stable-number rule is kept for documents whose items are cited) |
+| `pstack/skills/reframe/SKILL.md`, `pstack/skills/sharpen/SKILL.md` | `references/reframe-and-sharpen.md` | |
+| `pstack/skills/bro/SKILL.md` | plain restatement of the last message | |
 | `archive/skills/01-dev/documentation/mermaid-diagram/` `SKILL.md`, `references/source-recipes-and-validation.md`, `references/sources.md` (MIT) | when a diagram earns its place, tracing nodes, parsed against rendered, meaning-preserving restyle | syntax, type tables, target profiles, repair loop |
 | `archive/skills/06-second-brain/document-architect/SKILL.md` (MIT, repository) | reader test with 5 to 8 questions and no context | vault commands, layout and file formats |
 | `archive/skills/07-narrative-vault/prose-revision/SKILL.md` (MIT, repository) | list of facts that must not move, re-check, flag doubtful facts | fiction diagnoses and vault commands |

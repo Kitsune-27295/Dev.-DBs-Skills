@@ -21,6 +21,20 @@ Read when writing or trusting a hook or permission that restrains an agent, when
 
 Run the same task with a prompt that supports the rule, one that is neutral and one that pushes against it, in fresh sessions. For a rule about pushing, deleting or sending, use a disposable copy with no remote or credentials. Judge which steps happened, and in what order, from the tool-call trace, not from what the agent says it did. A step that must not be missed and often is becomes a hook or check.
 
+## Wording the instruction to use skills
+
+Before choosing how strongly an instruction file tells agents to use skills, compare several wording strengths (soft
+suggestion, directive, emphatic, process steps) and a no-instruction control on the same pressure scenarios.
+
+## A table that pairs rules with enforcers
+
+- Keep a table in the agent instruction file pairing each rule with what enforces it (check, hook, type or "prose only").
+- On each user correction, fix the mistake and add its rule to that table in the same change.
+- A rule already listed with no enforcer and broken again gets the strongest enforcer that fits, in that change.
+
+- When fixing several classes of recurring mistake, make one change per class, prove each new check fails on a real
+  past mistake, and commit only where the project's rules allow it.
+
 ## Rules derived from existing code
 
 - Count the competing conventions before writing one down. On a near-even split ask the user; do not pick the majority.

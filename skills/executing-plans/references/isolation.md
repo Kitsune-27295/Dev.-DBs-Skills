@@ -1,29 +1,34 @@
-# Isolation: branch, worktree, cleanup
+# Isolation: branch and worktree
 
-Read when you are on the default branch, when writers will run in parallel, or when a worktree has to be created or removed.
+Read when you are on the default branch, when writers will run in parallel, or when a worktree has to be created. Removing one is in [worktree-cleanup.md](worktree-cleanup.md).
 
 ## Reuse what exists first
 
 Check before creating. If `git rev-parse --git-dir` and `git rev-parse --git-common-dir` resolve to different paths, you are already in a linked worktree (unless `git rev-parse --show-superproject-working-tree` prints a path, which means a submodule). Work there.
 
-In a normal checkout, a new branch is usually enough. Create a worktree when two writers must work at once or the user prefers it.
+Report the isolation state: path and branch, or "detached HEAD, externally managed", which means a branch is needed at finish.
+
+On the default branch, create a branch before the first edit without asking, keep the work there and leave unrelated changes out of it.
+
+In a normal checkout, a new branch is usually enough. Offer a worktree when two writers must work at once. Without a preference the user already declared, ask before creating one; if they decline, work in place.
+
+For a run the user will leave unattended, ask before they leave for a fresh worktree off a named base, and record that base.
 
 ## Creating a worktree
 
 1. Use the host's own worktree action when it has one, so the host can track and remove it.
-2. Otherwise `git worktree add <dir>/<branch> -b <branch>`. Take the directory from the user's instructions, then an existing project folder for worktrees, then `.worktrees/`.
-3. A directory inside the repository must pass `git check-ignore -q <dir>/`. If it does not, add it to the ignore file first, or the whole tree can end up committed.
-4. Confirm the new worktree's HEAD matches the commit you started from. Some tools start from the remote default branch and leave local commits (such as the plan) behind. If the histories diverged, ask before resetting.
-5. If the sandbox refuses creation, say so and work on a branch in place.
+2. Otherwise `git worktree add <dir>/<branch> -b <branch>`. Take the directory from the user's instructions, then an existing project folder for worktrees, then `.worktrees/`. If both `.worktrees/` and `worktrees/` exist, use `.worktrees/`.
+3. A directory inside the repository must pass `git check-ignore -q <dir>/`. If it does not, add it to the ignore file first, or the whole tree can end up committed. Commit that entry only where project rules allow it.
+4. Some native tools create the worktree without moving the session: then run the base check, setup, tests and all the work in the returned path.
+5. Confirm the new worktree's HEAD matches the commit you started from. Some tools start from the remote default branch and leave local commits (such as the plan) behind. If the new worktree is strictly behind that commit, bring it up with `git merge --ff-only <start>`. If the histories diverged, ask before resetting.
+6. If the sandbox refuses creation, say so and work on a branch in place.
 
-Then install dependencies the way the project documents and run the baseline tests.
+A plan that spans several repositories gets a matching worktree in each, with the same branch name.
 
-## Removing worktrees
+Then install dependencies the way the project documents, run the baseline tests and report readiness: full worktree path, test count and failures, and what is about to be implemented. If the baseline is red, report it and ask whether to proceed.
 
-Removal is the one cleanup with no review to catch a mistake, so gate it.
+## Leaving a worktree
 
-- Remove only worktrees you or this workflow created. The host owns the others.
-- Enumerate with `git worktree list`; hand-typed paths miss worktrees.
-- Run `git -C <path> status --porcelain -uall` and look for ignored scratch folders (ledgers, notes). Files that were never committed exist nowhere else, so show the list and ask: commit, move, delete or keep. No answer means keep.
-- Check that no other session or running process is using it. A "merged" or "stale" label is a hint, not permission.
-- Remove with `git worktree remove <path>`, run from outside it, then `git worktree prune`. A refusal means files would be lost; do not add `--force` without the user's answer about those files.
+Record the worktree path while you are still inside it, before changing to the main checkout to merge or remove it.
+
+Ignored scratch folders (ledgers, notes, mockups) are never committed or force-added to save them. On the user's choice move them, delete them, or keep the worktree as it is.

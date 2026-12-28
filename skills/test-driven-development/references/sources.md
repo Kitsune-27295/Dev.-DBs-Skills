@@ -22,3 +22,14 @@ Mechanisms restated in own words.
 - `upstream/agy-fast/scripts/test.mjs` (MIT)
 - `upstream/superpowers/tests/brainstorm-server/server.test.js` (MIT)
 - `archive/skills/01-dev/engineering-security/github-actions-security-and-ci/references/three-role-signing.md` (MIT (repository `LICENSE`))
+
+## Rule parity with pstack and superpowers (2026-12-28)
+
+MIT. Restated in own words.
+
+- `upstream/pstack/skills/tdd/SKILL.md`
+- `upstream/pstack/skills/principle-test-behavior-not-implementation/SKILL.md`
+- `upstream/superpowers/skills/test-driven-development/SKILL.md`
+- `upstream/superpowers/skills/test-driven-development/writing-good-tests.md`
+- `upstream/superpowers/skills/writing-skills/SKILL.md`
+- `upstream/superpowers/skills/subagent-driven-development/implementer-prompt.md`
