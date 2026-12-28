@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Trigger eval on a real host: which active skill does Claude Code load for a plain request?
-// Spends model calls on your account. Usage: node scripts/trigger_eval.mjs [--runs 2] [--split fresh] [--skills DIR]
+// Spends model calls on your account. Usage: node scripts/trigger_eval.mjs [--runs 2] [--split fresh] [--model sonnet] [--skills DIR]
 import { spawn } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
@@ -10,7 +10,12 @@ import { parseArgs } from "node:util";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { values } = parseArgs({
-  options: { runs: { type: "string", default: "2" }, split: { type: "string" }, skills: { type: "string" } },
+  options: {
+    runs: { type: "string", default: "2" },
+    split: { type: "string" },
+    model: { type: "string", default: "sonnet" },
+    skills: { type: "string" },
+  },
 });
 const LETTERS = { "agent-rules-authoring": "A", "skill-creation-workflow": "B", "ai-evals": "C" };
 
@@ -41,7 +46,7 @@ const blocked =
   "Bash PowerShell Read Write Edit Glob Grep Agent Task WebFetch WebSearch NotebookEdit ToolSearch AskUserQuestion";
 const args = [
   ...["-p", "--setting-sources", "project", "--strict-mcp-config", "--no-session-persistence"],
-  ...["--output-format", "stream-json", "--verbose", "--model", "sonnet", "--max-turns", "2"],
+  ...["--output-format", "stream-json", "--verbose", "--model", values.model, "--max-turns", "2"],
   ...["--max-budget-usd", "0.5", "--allowedTools", "Skill", "--disallowedTools", ...blocked.split(" ")],
 ];
 

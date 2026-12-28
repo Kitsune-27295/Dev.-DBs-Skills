@@ -53,3 +53,39 @@
 122	N	fresh	Write release notes from the last ten commits.
 123	N	fresh	Which database index would help this lookup?
 124	N	fresh	Summarise this meeting transcript.
+201	A	independent	the agent keeps using npm in this repo even tho we're on pnpm, how do i make it remember that for good
+202	A	independent	can you write up the project conventions so any coding agent that opens this repo knows how we work
+203	A	independent	our CLAUDE.md is like 900 lines now and I think it just ignores half of it, help me trim it
+204	A	independent	half the stuff we tell the agent about this codebase is outdated, we moved off webpack ages ago. can you check what's still true
+205	A	independent	I want claude to never touch the migrations folder unless I say so, where do I put that
+206	A	independent	we use cursor and claude code and copilot on the same project, how do i avoid keeping three copies of the same guidance
+207	A	independent	the instructions in the frontend folder contradict the ones at the root, which one wins and can you sort it out
+208	A	independent	só quero que o agente siga nosso padrão de commit nesse projeto sem eu ter que repetir toda vez, como deixo isso fixo?
+209	B	independent	i keep explaining the same release notes process to you every week, can we package it so you just know how to do it next time in any project
+210	B	independent	that pdf thing I made for you never kicks in when I ask about invoices, can you fix how it gets picked up
+211	B	independent	turn what we just did into something reusable my teammates can install
+212	B	independent	I've got two of these add-on capabilities that do almost the same thing, should I merge them or keep both?
+213	B	independent	found a cool SKILL.md on github, can you adapt it to how we do things and add it to my collection
+214	B	independent	the playbook you load for db reviews is way too long, split it up so the details only get read when needed
+215	B	independent	quero criar uma habilidade nova pra você saber montar proposta comercial do nosso jeito
+216	B	independent	my custom one for writing changelogs fires on literally everything, even when im just asking about git. make it less trigger happy
+217	C	independent	our support bot sounds confident but i have no clue if its answers are actually right, how do we check
+218	C	independent	we swapped the model behind the assistant last week and people say it got worse. how can I prove it either way
+219	C	independent	need a set of test questions for our docs chatbot, maybe 50, with what a good answer looks like
+220	C	independent	can i use one LLM to grade another one's replies or is that dumb
+221	C	independent	como eu sei se o nosso assistente de atendimento tá inventando coisa? queria um número pra acompanhar
+222	C	independent	the search part of our RAG might be the problem, or maybe it's the generation, how do I tell which one is failing
+223	C	independent	I changed the prompt for the summarizer and it looks better on 3 examples, is that enough to ship?
+224	C	independent	two of us scored the same bot conversations and we disagree on like a third of them, what now
+225	N	independent	write unit tests for the discount calculator, it breaks on negative amounts
+226	N	independent	set up eslint so it blocks default exports across the project
+227	N	independent	add a chatbot widget to our landing page, bottom right corner, just needs to call our api
+228	N	independent	can you write a README so new devs can get this running locally
+229	N	independent	the bot's replies take like 12 seconds to show up, can we stream them or something
+230	N	independent	make a github action that runs the tests on every PR and blocks merging if they fail
+231	N	independent	what should I learn to get better at backend stuff? I'm mostly a frontend person
+232	N	independent	check if this endpoint returns the right answer when the user has no orders
+233	N	independent	we need validation on the signup form, password min 10 chars and no disposable emails
+234	N	independent	preciso medir quanto tempo cada consulta no banco tá levando, a tela de relatórios tá lenta
+235	N	independent	make a reusable date picker component, we've copy pasted it in like five places
+236	N	independent	write an onboarding guide for our new support agents, the human ones, on how to handle refunds

@@ -150,3 +150,8 @@ USD 0.08 against 0.10. All runs missed "owner, date and a verifiable completion 
 
 **Description wording.** Six samples per wording, same task: the previous guidance ("do not summarize its steps")
 produced a step summary in 6 of 6; the three-part recipe now in step 4, in 0 of 6.
+
+**Prompts written by someone else, two models.** 36 prompts (rows `independent` of `evals/triggers.tsv`, 12 of them
+for none, some in Portuguese) from a model that had seen neither the skills nor their descriptions; nothing was tuned
+afterwards. `claude-sonnet-5-6`, 2 runs: 69 of 72. `haiku`, 1 run: 29 of 36. No false positive on either. The smaller
+model mostly misses by loading nothing, on requests phrased without the word "skill".

@@ -20,5 +20,6 @@ A simulated router has to choose, so it cannot show this.
 
 ## Limits
 
-One host and one model. The prompts were written by the descriptions' editor. A held-out set stops counting once
-its misses have been read: write a new one.
+One host. 36 prompts written by a model that saw no description, never tuned against: 69 of 72 on Sonnet, 29 of 36
+on Haiku, no false positive. The earlier sets were written by the descriptions' editor. A held-out set stops counting
+once its misses have been read: write a new one.
