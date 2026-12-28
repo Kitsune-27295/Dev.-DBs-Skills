@@ -1,8 +1,8 @@
 # Redundancy Review: Keeping a Skill Pack Free of Needless Repetition
 
-Sources: this pack's own review of 131 skills (2026-11-27: detector run, then eight cluster reviewers, 71 decisions); the single-owner rule (fix a duplicate at its source); the admission checklist in [skill-admission-and-baseline-first.md](skill-admission-and-baseline-first.md) · Last verified 2026-11-27
+Sources: this library's own review of 131 skills (2026-11-27: detector run, then eight cluster reviewers, 71 decisions); the single-owner rule (fix a duplicate at its source); the admission checklist in [skill-admission-and-baseline-first.md](skill-admission-and-baseline-first.md) · Last verified 2026-11-27
 
-A pack stays small and trustworthy when each rule has one owner. This file is the procedure for finding and removing repetition, and the guard that keeps it from coming back. It is the owner of the procedure.
+A library stays small and trustworthy when each rule has one owner. This file is the procedure for finding and removing repetition, and the guard that keeps it from coming back. It is the owner of the procedure.
 
 ## 1. Two passes, because repetition has two forms
 
@@ -47,7 +47,7 @@ Patterns seen in practice:
 
 ## 5. Keeping it from coming back
 
-- Before writing a rule, search the pack for its owner (`npm run check` after drafting; `grep` the key terms before).
+- Before writing a rule, search the library for its owner (`npm run check` after drafting; `grep` the key terms before).
 - A new skill passes the admission check and names its neighbors and what each keeps.
 - The pre-publish checklist includes the redundancy pass; a near-verbatim copy fails the check.
 

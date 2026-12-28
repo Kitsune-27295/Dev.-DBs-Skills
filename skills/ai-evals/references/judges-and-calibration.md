@@ -47,6 +47,10 @@ Ask for JSON only: `{"reasoning": "<one to three sentences>", "judgment": "PASS"
 4. When dev is good, run test **once**. If it holds, the judge generalizes; if not, you overfit the dev examples. A case used to revise the prompt is no longer a clean test.
 5. Spot-check again after launch and whenever the judge model or prompt changes.
 
+- **Give the judge the domain facts its rule depends on.** Read its reasoning also where the verdict matches the label: a right verdict reasoned from invented facts will be wrong on the next case.
+- **Delimit the judged text as data.** It can carry instructions, and ordinary words in it or in the judge's prose ("did not fail") fool a parser that falls back to searching for PASS or FAIL.
+- Parse types strictly: the string "false" is truthy, and an empty list of claims is not a grounded answer.
+
 ## 6. TPR, TNR and the correction
 
 `python eval_stats.py judge --csv test.csv --human human --judge judge` returns:
@@ -72,6 +76,9 @@ To report an honest pass rate on production traffic, correct the observed rate f
 - **Confidence bias**: a confident, specific-sounding answer passes even when it assumed a fact; look for this pattern in the disagreements.
 - **Numbers**: judges miss rules that depend on arithmetic (an order that is 40 days old); give them the computed value or use code.
 - A small judge trained on a large model's verdicts inherits its biases; check it against human labels as well.
+
+- **A forced choice needs a tie.** Without one, a judge on two equal answers shows only its position habit, and that habit can hide a length bias: probe each separately.
+- Some model APIs drop a temperature setting silently; repeat runs instead of assuming determinism.
 
 ## 9. Cost and versioning
 

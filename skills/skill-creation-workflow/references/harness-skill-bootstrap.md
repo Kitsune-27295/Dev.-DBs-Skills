@@ -56,7 +56,7 @@ Add more only against a concrete consumer:
 | more references | the first one has split into independent topics, each with its own "read when" |
 | a host wrapper folder | the host reads a different path and the plugin shares the workflow (section 5) |
 | host UI metadata (for example an `agents/openai.yaml`) | the host needs display metadata or an invocation policy; it never owns behaviour |
-| validation gates | expressed as target-owned commands or portable Node or Python checks, not Unix-only `grep` and `find` one-liners (this machine's shell is PowerShell and Git Bash side by side) |
+| validation gates | expressed as target-owned commands or portable Node or Python checks, not Unix-only `grep` and `find` one-liners (the target's shell is PowerShell and Git Bash side by side) |
 
 Do not add install, network, server, migration or dependency-changing commands unless the user asked for them and the source evidence supports them.
 

@@ -192,6 +192,10 @@ def main(argv: list[str]) -> int:
         return 0 if argv else 2
     errors = warns = 0
     files = skill_files(argv)
+    missing = [arg for arg in argv if not skill_files([arg]) or not pathlib.Path(arg).exists()]
+    if missing:
+        print(f"ERROR: no SKILL.md found at: {', '.join(missing)}", file=sys.stderr)
+        return 2
     for f in files:
         try:
             text = f.read_text(encoding="utf-8")

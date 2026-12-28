@@ -61,6 +61,14 @@ Changelog: 1.0 initial; 1.1 <what changed and why>
 
 The list of failure modes is a fixed vocabulary: a reviewer who finds something new puts it on a discussion list instead of inventing a category mid-labeling.
 
+Rules that keep the labels usable:
+
+- **A ruling made while labeling goes into the rubric**, not only into the row's note: the judge is built from the rubric, so a ruling kept in notes is one the judge will get wrong on every such case.
+- **Say which mode wins** when two could claim one failure, or reviewers and judge split it differently.
+- **Spread each kind of hard case across train, dev and test**, and split by scenario or source, not by row: near-copies on both sides make the held-out score look far better than it is.
+- **Offer "none" or "unsure" where it is a valid answer**, and report results per class; a high overall rate can hide that the ambiguous inputs are always forced into a class.
+- A tool that rewrites label sheets must never overwrite labels a person entered.
+
 ## 7. Agreement and versioning
 
 1. Two people label the same 10 to 20 traces, independently, without talking.

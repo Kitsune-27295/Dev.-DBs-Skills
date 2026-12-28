@@ -1,12 +1,13 @@
 ---
 name: agent-rules-authoring
-description: "Creates, audits and keeps lean the instruction files agents read: `CLAUDE.md`, `AGENTS.md` (agents.md format), `GEMINI.md` and `.agents/rules/*.md` or `.claude/rules`. Covers one home per fact between them, nested precedence, Karpathy-style behavior rules merged with project facts, rule triggers and globs, size budgets, and what must be enforced by permissions, hooks, or lints instead of prose. Not for creating Agent Skills (`skill-creation-workflow`), skill routing, or context budgets. Use when writing, updating, trimming, splitting or auditing `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` or rule files, adding `AGENTS.md` to a repo or monorepo, fixing a rule that is ignored, or promoting a recurring preference into a rule."
+description: "Creates, audits and keeps lean the instruction files agents read: `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` and `.agents/rules/*.md` or `.claude/rules`: one home per fact, nested precedence, rule triggers and globs, size budgets, and what permissions, hooks or lints must enforce instead of prose. Not for Agent Skills (`skill-creation-workflow`), evaluating an LLM app (`ai-evals`), skill routing, or context budgets. Use when writing, updating, trimming, splitting or auditing those files, adding `AGENTS.md` to a repo or monorepo, fixing an instruction-file rule that is ignored, or promoting a recurring preference into a rule."
 ---
 
 # Agent Rules Authoring (`CLAUDE.md`, `AGENTS.md`, rules & Multi-IDE)
 
 One idea: **keep passive rules short, properly triggered, and inside the host's byte and token budgets; put hard security boundaries in `Deny`/`Ask` permissions or hooks, and delegate multi-step procedures to `.agents/skills/`.**
 
+> **Kind:** procedure, model-invoked; the audit mode is a report that changes nothing. **Role:** executor, or reviewer when auditing.
 > **Scope boundary:** `SKILL.md` authoring and `agentskills.io` spec facts: `skill-creation-workflow`.
 
 ## 1. Choose the right artifact before writing
@@ -18,11 +19,13 @@ One idea: **keep passive rules short, properly triggered, and inside the host's 
 | Multi-step procedure, checklist, or bundled scripts | `.agents/skills/<name>/SKILL.md` (progressive disclosure; see `skill-creation-workflow`) | Advisory |
 | Zero-exception security or destructive-command block | Permissions (`Deny` / `Ask`) or lifecycle hooks (`hooks.json`) | **Enforced** |
 
+Done when: each new or moved rule has one artifact type and one home.
+
 ## 1a. Manage `CLAUDE.md` and `AGENTS.md`
 
 **`AGENTS.md`** ([agents.md](https://agents.md/)) is a README for agents: plain Markdown, no required fields, any headings, at the repository root. Usual content: project overview, build and test commands, code style, testing, security, commit and PR rules. A subproject may carry its own: the file nearest to the edited one wins, and an explicit user prompt overrides every file. It complements `README.md` and does not replace it. The [examples](https://agents.md/#examples) are short: headings such as setup commands, code style, testing instructions and PR instructions, each a terse imperative bullet with the exact command in backticks and `<placeholder>` names. Write that way: a command to run, not a description of the project.
 
-**`CLAUDE.md`** holds what only Claude Code needs. Tool-neutral facts live in `AGENTS.md` and `CLAUDE.md` imports it (`@AGENTS.md`) or links it; never hand-edit two copies. Instruction files concatenate rather than override, so remove contradictions instead of relying on order.
+**`CLAUDE.md`** holds what only Claude Code needs. Tool-neutral facts live in `AGENTS.md` and `CLAUDE.md` imports it (`@AGENTS.md`) or links it; never hand-edit two copies. Where a host concatenates the files instead of choosing the nearest, both texts reach the model, so remove contradictions rather than rely on order.
 
 **Behavior rules** (Karpathy-style, one line each, merged with the project's facts): think before coding (state assumptions, ask when a wrong guess is costly); simplicity first (only what was asked); surgical changes (touch only what the request needs); goal-driven execution (name the check that proves done; turn a bug into a failing test first). Merge them with project facts and keep the trade-off note: trivial edits skip the ritual.
 
@@ -34,6 +37,8 @@ One idea: **keep passive rules short, properly triggered, and inside the host's 
 5. Move anything a command can check into a hook, permission, lint, type, or CI, then delete the duplicate prose.
 6. For each new line name the failure or recurring need it prevents.
 7. Run the project's own instruction checks (budgets, link and rule tests).
+
+Done when: every command and path in the file was run or found, and the file is inside its budget.
 
 ## 2. Pick the trigger and write valid YAML frontmatter
 
@@ -49,12 +54,16 @@ Standalone `AGENTS.md` and `GEMINI.md` files take **no frontmatter**. Modular fi
 - **Strict YAML:** quote any `description` or `globs` value containing `: `, `*`, or commas. An invalid trigger spelling or missing required field (`description` for `model_decision`, `globs` for `glob`) causes Antigravity to **skip the rule silently**.
 - Discovery order, precedence (workspace CWD→root > declared JSON > `~/.gemini/config/` > built-in), and cross-IDE mapping (`.claude/rules/` `paths:`, `.cursor/rules/`): [references/triggers-budgets-and-permissions.md](references/triggers-budgets-and-permissions.md) (read when scoping rules across directories, monorepos, or multiple IDEs).
 
+Done when: the front matter is the first line, parses, and has the field its trigger requires.
+
 ## 3. Respect byte limits, token budgets, and deduplication
 
-- **Per-file cap (`24,000` bytes):** measured *after* expanding `@`-include references; files over the cap are truncated on line boundaries.
-- **Aggregate rules budget (`20,000` tokens):** `always_on` and global rules share `defaultRulesBudget` (separate from the skills/tools budget). Over-budget rules are **demoted from inline text to file-path pointers** for on-demand reading. Built-in plugin rules are exempt.
+- **Antigravity per-file cap (`24,000` bytes):** measured *after* expanding `@`-include references; files over the cap are truncated on line boundaries.
+- **Antigravity aggregate rules budget (`20,000` tokens):** `always_on` and global rules share `defaultRulesBudget` (separate from the skills/tools budget). Over-budget rules are **demoted from inline text to file-path pointers** for on-demand reading. Built-in plugin rules are exempt.
 - **Deduplication:** Antigravity deduplicates rules by resolved file path, so a rule is injected at most once per turn even if discovered via multiple paths.
 - **Keep rules lean:** state concrete, verifiable constraints (paths, commands, forbidden APIs); cut generic advice the model already knows, and move long workflows into `.agents/skills/`. Before adding or pruning a rule, tool or hook because the model changed, measure accuracy and cost per task first.
+
+Done when: the size after includes was measured and no constraint is stated twice.
 
 ## 4. Separate advisory rules from `Deny > Ask > Allow` permissions
 
@@ -68,6 +77,8 @@ Text rules guide judgment; they cannot guarantee a block. A correction becomes a
 
 Detailed permission conflict examples and multi-IDE layout: [references/triggers-budgets-and-permissions.md](references/triggers-budgets-and-permissions.md) (read when writing permission tiers or debugging unexpected prompts).
 
+Done when: each must-never rule is a permission, hook or check, tried on an allowed and a denied case.
+
 ## 5. Scaffold or validate a rule file
 
 Ready-to-use `.agents/rules/rule-authoring.md` meta-rule template and valid frontmatter examples for all four triggers: [references/rule-authoring-template.md](references/rule-authoring-template.md) (read when creating a new rule file or installing a self-checking meta-rule in a project).
@@ -78,6 +89,12 @@ Validate every new or edited rule before shipping:
 3. Expanded file size is well under `24,000` bytes, and `always_on` rules stay tiny to protect the `20,000`-token shared pool.
 4. No rule is duplicated between `AGENTS.md`, `GEMINI.md`, and `.agents/rules/*.md` (use pointers instead; single source of truth).
 5. LF line endings, forward-slash paths, no secrets or machine-specific paths.
+
+Done when: the host shows the rule loaded for a task it should match, or the report says this was not checked.
+
+## Audit report
+
+When asked to audit, change nothing and report, worst first: file and line, what an agent would do wrong because of it, the smallest fix. End with what was not checked (for example whether a host really loads a rule).
 
 ## Gotchas
 

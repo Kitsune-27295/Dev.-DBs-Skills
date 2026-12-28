@@ -79,7 +79,7 @@ From the page's comparison (read up to its truncated last bullet): a skill lets 
 
 ## Security checklist
 Anthropic's article and overview and Microsoft's page agree: a skill is instructions plus code, so a malicious one can inject prompts, exfiltrate data, or run unintended actions.
-1. Install only from trusted, versioned sources. (Typosquatting is this pack's own caution, not stated by the sources.)
+1. Install only from trusted, versioned sources. (Typosquatting is this library's own caution, not stated by the sources.)
 2. Read `SKILL.md`, scripts, dependencies and bundled resources before enabling; look for unexpected network calls and instructions that connect to external sources. Anthropic adds that fetched external content can carry malicious instructions and that dependencies can change under a trusted skill.
 3. Treat MCP skill servers as untrusted input; connect only to vetted ones.
 4. Sandbox script execution; limit filesystem and network.

@@ -1,6 +1,6 @@
 # Sources — `agent-rules-authoring`
 
-> Historical record. Skill names written without code formatting are archived under `archive/skills/` and are no longer served.
+> Historical record. Skill names here belong to earlier versions of the library: archived under `archive/skills/` or since renamed. None of them is served.
 
 Verified 2026-12-03.
 
@@ -10,8 +10,7 @@ Verified 2026-12-03.
 | `https://antigravity.google/docs/rules/` & `https://www.antigravityskills.org/antigravity-rules` | Grounded web search 2026-12-03 | Four `snake_case` triggers (`always_on`, `model_decision` + `description`, `glob` + `globs`, `manual`), silent-skip behavior on invalid trigger spelling or missing companion fields, CLI unavailability of `manual` rules |
 | `https://antigravity.google/docs/permissions/` | Grounded web search 2026-12-03 | Strict permission precedence `Deny > Ask > Allow`, including `Ask` wildcard outranking narrower `Allow` entries |
 | `https://agentskills.io/home` | Read verbatim 2026-12-03 | Separation between passive rules and modular on-demand Agent Skills (`SKILL.md`, `scripts/`, `references/`, `assets/`) |
-| Pack owners (poteto-help, `context-and-harness-engineering`) | Cross-referenced locally 2026-12-03 | Deterministic enforcement vs advisory prose, `.claude/rules/` (`paths:`) via poteto-help, `.cursor/rules/*.mdc` mapping via `context-and-harness-engineering` |
-
+| Owners in the earlier 150-skill library, now archived (poteto-help and a context skill) | Cross-referenced locally 2026-12-03 | Deterministic enforcement vs advisory prose, `.claude/rules/` (`paths:`) via poteto-help, `.cursor/rules/*.mdc` mapping via `context-and-harness-engineering` |
 | `https://agents.md/` and `#examples` | Read 2026-12-04 (HTTP 200) | Purpose, no required fields, suggested sections, nearest-file precedence, relation to README, shape of the example file |
 | `https://github.com/multica-ai/andrej-karpathy-skills` (`CLAUDE.md`) | Read 2026-12-04 (HTTP 200) | Four behavior principles, trade-off note, in own wording |
 | tinh2/skills-hub-registry `prompt-engineering` | Read 2026-12-18 from a pasted copy; no LICENSE, ideas only | Topics only (specific requests, context, structure, pitfalls, verification), rewritten from scratch in `references/prompt-patterns.md`; no text copied |

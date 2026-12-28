@@ -1,5 +1,7 @@
 # Trigger Evals: ai-evals
 
+> Historical record. Skill names here belong to earlier versions of the library: archived under `archive/skills/` or since renamed. None of them is served.
+
 Prompts for the description. Expected skill in brackets. Not run against a host; see the run note at the end.
 
 ## Should trigger
@@ -38,3 +40,25 @@ Description unchanged, so no trigger eval was rerun. Should-trigger prompt for t
 
 - Limits: one prompt per skill and one run per arm; arms were `sonnet` at medium effort, graded by one reader who did not know which arm was which (labels were randomized) using assertions taken from the new reference, so this measures how closely the answer follows the new content, not general quality. Assertions that both arms met were dropped.
 
+## 2026-12-28: three skills, with a held-out split and an output eval against no skill
+
+**Trigger.** Simulated router that saw only the three active descriptions, alias `haiku`, 3 independent runs of 30
+plain-language prompts: 8 per skill and 6 for none; 18 train, 12 held out; nothing was tuned after the runs. All 90
+answers matched, 36 of them held out. Prompts that must load this skill:
+
+| # | Split | Prompt |
+|---|---|---|
+| 3 | train | Our bot gives wrong refund answers; how often is that really happening? |
+| 7 | train | How do I know the LLM grader I wrote can be trusted? |
+| 11 | train | Two of us rated the same chat answers and disagree a lot. What now? |
+| 15 | train | Block the release if the assistant starts inventing policies again. |
+| 21 | held | Our retrieval chatbot sounds confident and is wrong. Where is the fault? |
+| 25 | held | We changed the system prompt. Did answers get better or worse? |
+| 29 | held | Monitor the quality of our AI support agent in production. |
+
+**Output, against no skill.** Task: plan how to measure and gate invented policies in a support chatbot. 7 criteria, 2 runs per arm.
+With the skill 7 and 6; without 4 and 6. The runs without it missed reading traces first, a versioned rubric with an
+agreement measure in one run.
+Criteria frozen before any output was read, workers on alias `sonnet`, one judge on alias `opus` that saw anonymised
+files. Limits: 2 runs per arm, one task, criteria written by the skill's editor, a judge that can be influenced by
+style, no real host and no repeat after a model change.

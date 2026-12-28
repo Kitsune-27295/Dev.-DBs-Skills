@@ -34,6 +34,9 @@ python eval_stats.py gate --csv checks.csv --suite 0.9 --check no_invented_tool=
 
 Regression checks usually need (nearly) 100 percent; capability checks may start lower.
 
+- **Checks that only forbid things pass a useless app.** "No invented policy" and "no false claim" both pass on "Happy to help!". Pair each with a check that the task was done.
+- A gate over recorded outputs cannot turn red when the code or prompt changes: run the live suite on a schedule, several times per case.
+
 ## 5. The improvement loop
 
 1. **What to improve:** read the reviewers' and judges' explanations for the pattern under the failed scores. Targets can also be things the app cannot do yet; write that eval first so it fails now (a **capability eval**), and keep **regression evals** for what must keep working.

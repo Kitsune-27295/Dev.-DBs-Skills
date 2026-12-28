@@ -9,6 +9,16 @@ Dates are when the material was really read. Nothing here was copied; ideas are 
 | affaan-m/ECC v2.2.3 `skills/agent-architecture-audit` (MIT, Copyright (c) 2026 Affaan Mustafa; mirror `upstream/ecc/`, commit `c05b2d6`; its frontmatter names `oh-my-agent-check` as origin, not read and licence not checked) | 2026-12-22, read in full | `agent-stack-layer-audit.md`: the layer table, five failure patterns, audit and fix order, severity scale, quick questions, restated in own words | The JSON report schema, the ripgrep patterns, ECC skill cross-links, and "mandatory before release" wording |
 | Standard statistics (Cohen's kappa 1960, exact McNemar test, Wilson interval, Rogan-Gladen correction, unbiased pass@k estimator) | formulas | `scripts/eval_stats.py`, checked by `--selftest` against hand-computed values | None |
 
+## Second reading, 2026-12-28
+
+`MarinaWyss/evaluating-ai-systems` at 6fb332e (submodule `upstream/evaluating-ai-systems`, still no licence: ideas only,
+own words, no code, text or data copied). Four read-only subagents read the library and tests, all notebooks and
+scripts, every data file, the docs, rubric and images. Added: rulings and mode precedence in the rubric, splits by
+scenario and hard-case type, an abstain class, judge domain facts and injection, parser traps, forced-choice ties, three
+separate agent scores with a permissive resettable fake, stale retrieval labels, absence-only gates.
+Not adopted: its heuristic code checks, several of which a probe showed to misfire, and its same-provider judge default.
+The code was not run.
+
 ## Claims to treat with caution
 
 - The repo's traces, the production log and the judge example runs are hand-made or recorded from one judge: its rates (for example 8 of 25 failures falling to 4, exact McNemar p = 0.125) illustrate the method and say nothing about real model behavior.

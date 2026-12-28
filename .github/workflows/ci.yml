@@ -28,10 +28,12 @@ jobs:
       - run: npm ci
       - name: Lint, typecheck, repository checks and tests
         run: npm run verify
-      - name: Checks bundled with skill-creation-workflow
+      - name: Checks bundled with the skills
         # pwsh, the Windows default, only reports the last command of a step.
         shell: bash
         run: |
+          python skills/ai-evals/scripts/eval_stats.py --selftest
+          python skills/skill-creation-workflow/scripts/check_frontmatter_strict.py --selftest
           python skills/skill-creation-workflow/scripts/check_frontmatter_strict.py skills
           python skills/skill-creation-workflow/scripts/check_skill_lint.py --selftest
           python skills/skill-creation-workflow/scripts/check_skill_lint.py --strict skills

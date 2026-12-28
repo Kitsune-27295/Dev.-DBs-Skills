@@ -5,7 +5,7 @@
     python check_skill_lint.py --strict <folder> ...        # exit 1 on any finding, not only on errors
     python check_skill_lint.py --selftest                   # built-in good and bad skills, run before trusting a result
 
-Complements `check_frontmatter_strict.py` (YAML) and the pack's `check_skills.py` (names, size, links, indexes).
+Complements `check_frontmatter_strict.py` (YAML) and the repository's own checker (names, size, links).
 Output: `path:line: ERROR|WARN code message`. Exit 1 on any ERROR (or any finding with --strict).
 
 Codes:
@@ -16,7 +16,7 @@ Codes:
   W02 the skill spawns or launches a subagent but never says "fresh context" (a harness may fork the parent conversation)
   W03 a reference file over 100 lines has no contents list in its first 15 lines (a partial preview misses the rest)
   W04 a user-reachable dependency written as a bare `/name` slash mention in a step (ambiguous; name the Skill tool)
-  W05 non-foundation, non-vendored skill has no `- [ ]` decision checklist gate (Quick Decision Checklist)
+  W05 non-vendored skill has no `- [ ]` decision checklist gate (Quick Decision Checklist)
 A vendored folder (it has an `UPSTREAM.md`) is checked for E01 and E02 only, so upstream text stays byte-identical.
 This is a pre-filter for the common cases; a finding is a question for the author, not a verdict.
 """
@@ -33,18 +33,6 @@ TAG = re.compile(r"</?[A-Za-z][\w-]*[^<>]*>")
 RESERVED = ("anthropic", "claude")
 DISPATCH = re.compile(r"\b(Spawn|Launch|Dispatch|Fan[- ]?out|Delegate|Run|Parallelize)\b[^.\n]{0,80}\b(sub-?agents?|workers?|runners?)\b")
 SLASH = re.compile(r"(?<![\w/.:`-])/[a-z][a-z0-9]+(?:-[a-z0-9]+)+(?![\w/.-])")
-
-
-def _foundation_names(start: pathlib.Path) -> set[str]:
-    for parent in (start, *start.parents):
-        lock = parent / "FOUNDATION.sha256"
-        if lock.is_file():
-            return {
-                line.split("  ", 1)[1].strip()
-                for line in lock.read_text(encoding="utf-8").splitlines()
-                if "  " in line
-            }
-    return set()
 
 
 def frontmatter(text: str) -> tuple[dict[str, str], int]:
@@ -99,8 +87,8 @@ def lint(skill_md: pathlib.Path) -> list[tuple[pathlib.Path, int, str, str]]:
     whole = "\n".join(p.read_text(encoding="utf-8") for p in docs)
     if DISPATCH.search(text) and not re.search(r"fresh[- ](context|sub-?agent)", whole, re.I):
         out.append((skill_md, 1, "WARN", "W02 dispatches a subagent but never says to start it with a fresh context window"))
-    if folder.name not in _foundation_names(folder) and "- [ ]" not in text:
-        out.append((skill_md, 1, "WARN", "W05 non-foundation skill is missing a `- [ ]` Quick Decision Checklist gate"))
+    if "- [ ]" not in text:
+        out.append((skill_md, 1, "WARN", "W05 skill is missing a `- [ ]` Quick Decision Checklist gate"))
     return out
 
 
@@ -147,10 +135,15 @@ def main(argv: list[str]) -> int:
     if argv == ["--selftest"]:
         return selftest()
     strict = "--strict" in argv
-    paths = targets([a for a in argv if a != "--strict"])
-    if not paths:
+    given = [a for a in argv if a != "--strict"]
+    if not given or given[0] in ("-h", "--help"):
         print(__doc__)
+        return 0 if given else 2
+    missing = [a for a in given if not pathlib.Path(a).exists() or not targets([a])]
+    if missing:
+        print(f"ERROR: no SKILL.md found at: {', '.join(missing)}", file=sys.stderr)
         return 2
+    paths = targets(given)
     findings = [f for p in paths for f in lint(p)]
     for path, line, level, msg in findings:
         print(f"{path}:{line}: {level} {msg}")

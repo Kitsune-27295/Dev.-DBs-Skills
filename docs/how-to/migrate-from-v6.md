@@ -1,6 +1,6 @@
 # Migrate from v6
 
-v7 serves 2 skills instead of 150. Do this **before** the v7 branch reaches the `main` your clients follow.
+v7 serves 3 skills instead of 150. Do this **before** the v7 branch reaches the `main` your clients follow.
 
 ## If anything still depends on an archived skill
 

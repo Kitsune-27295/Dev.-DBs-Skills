@@ -1,6 +1,6 @@
 # Strict frontmatter check: a skill that fails to parse is skipped silently
 
-Read in step 6 (Validate), after any bulk edit of descriptions (an em-dash sweep, a character replace, a reformat), and before publishing a pack to an installer. Sources and reading limits: `sources.md` (section "Wave 2: frontmatter, library upkeep, distribution, activation"). Wording is original.
+Read in step 6 (Validate), after any bulk edit of descriptions (an em-dash sweep, a character replace, a reformat), and before publishing a library to an installer. Sources and reading limits: `sources.md` (section "Wave 2: frontmatter, library upkeep, distribution, activation"). Wording is original.
 
 ## The rule
 
@@ -27,17 +27,17 @@ Every `SKILL.md` frontmatter block must parse as YAML under a **strict** parser 
 
 ## The script
 
-`scripts/check_frontmatter_strict.py` (**run**, standard library only, Python 3.9+). It re-implements the common cases above without a YAML library, so it works anywhere Python runs.
+`<skill-dir>/scripts/check_frontmatter_strict.py` (**run**, standard library only, Python 3.9+). It re-implements the common cases above without a YAML library, so it works anywhere Python runs.
 
 ```bash
-python scripts/check_frontmatter_strict.py skills            # walk a folder for SKILL.md
-python scripts/check_frontmatter_strict.py path/to/SKILL.md  # one file
-python scripts/check_frontmatter_strict.py --selftest        # built-in good and bad samples
+python <skill-dir>/scripts/check_frontmatter_strict.py <skills>           # walk a folder; fails if it holds no SKILL.md
+python <skill-dir>/scripts/check_frontmatter_strict.py path/to/SKILL.md  # one file
+python <skill-dir>/scripts/check_frontmatter_strict.py --selftest        # built-in good and bad samples
 ```
 
 Output is `path:line: ERROR|WARN code message`, one summary line, exit 1 when any ERROR is found. Codes: E01 no or unclosed block (or BOM), E02 tab or control character, E03 duplicate key, E04 missing or empty `name` or `description`, E05 unquoted `: ` or trailing `:`, E06 plain value starts with an indicator, E07 bad double-quoted value, E08 bad single-quoted value, E09 `name` or `description` is a collection, E10 stray line that is not `key: value`; W01 ` #` silently cuts a plain value.
 
-**Test report (2026-12-02).** `--selftest`: 7 good and 18 bad samples, 0 failures. The same samples run through PyYAML agreed on every case except duplicate keys (PyYAML keeps the last; the upstream parser, and this script, reject) and ` #` (a valid comment, hence only a warning here). Run over this pack's 131 `SKILL.md` files it reported 5 real errors, all E05 and all confirmed by PyYAML ("mapping values are not allowed here"): `event-driven-architecture`, `architecture-decision-trees-tradeoffs`, `postgres-diagnostics`, technical-writing (twice). The line-by-line checker the pack had then did not catch this, because it reads frontmatter line by line with a regex that tolerates `: `. Run over the upstream repo's 40 skills: 0 errors.
+**Test report (2026-12-02).** `--selftest`: 7 good and 18 bad samples, 0 failures. The same samples run through PyYAML agreed on every case except duplicate keys (PyYAML keeps the last; the upstream parser, and this script, reject) and ` #` (a valid comment, hence only a warning here). Run over this library's 131 `SKILL.md` files it reported 5 real errors, all E05 and all confirmed by PyYAML ("mapping values are not allowed here"): `event-driven-architecture`, `architecture-decision-trees-tradeoffs`, `postgres-diagnostics`, technical-writing (twice). The line-by-line checker the library had then did not catch this, because it reads frontmatter line by line with a regex that tolerates `: `. Run over the upstream repo's 40 skills: 0 errors.
 
 ## Limits
 

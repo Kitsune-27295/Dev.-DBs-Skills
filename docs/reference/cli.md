@@ -13,7 +13,9 @@
 ## What `check` rejects
 
 - A folder in `skills/` without `SKILL.md`, invalid front matter, or a `name` that differs from the folder.
-- A description over 1,000 characters or a `SKILL.md` over 500 lines.
+- A description over 1,000 characters, or a `SKILL.md` over 500 lines or 20,000 bytes.
+- A numbered step without "Done when:", a stepped skill without a "Kind:" line, or an example whose front matter
+  is not the first line of its code block.
 - A relative link that does not resolve, or that leaves the skill folder.
 - A skill file that names an archived skill in code formatting.
 - A broken relative link in the root Markdown files or in `docs/`.

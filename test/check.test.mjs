@@ -92,3 +92,34 @@ test("a paragraph copied between two skills fails the redundancy pass", async ()
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+// Rules of skill-creation-workflow that no other checker covers.
+test("a numbered step without its done condition is rejected", async () => {
+  assert.match(
+    await problemsOf({ "skills/s/SKILL.md": skill("s", "Kind: procedure.\n\n## 1. Do it\n\nText.\n") }),
+    /s: step "1\. Do it" has no "Done when:"/,
+  );
+  assert.equal(
+    await problemsOf({ "skills/s/SKILL.md": skill("s", "Kind: procedure.\n\n## 1. Do it\n\nDone when: it ran.\n") }),
+    "",
+  );
+});
+
+test("a skill with steps must declare its kind", async () => {
+  assert.match(
+    await problemsOf({ "skills/s/SKILL.md": skill("s", "## 1. Do it\n\nDone when: it ran.\n") }),
+    /s: no "Kind:" line/,
+  );
+});
+
+test("a SKILL.md past the compaction size is rejected", async () => {
+  assert.match(await problemsOf({ "skills/s/SKILL.md": skill("s", "x".repeat(20_100)) }), /bytes \(limit 20000\)/);
+});
+
+test("an example whose front matter does not start the block is rejected", async () => {
+  const fenced = "```yaml\n# comment\n---\ntrigger: manual\n---\n```\n";
+  assert.match(
+    await problemsOf({ "skills/good/r.md": fenced }),
+    /front matter must be the first line of the code block/,
+  );
+});

@@ -1,6 +1,6 @@
 # Sources, coverage maps and trigger evals for the user-level fold
 
-> Historical record. Skill names written without code formatting are archived under `archive/skills/` and are no longer served.
+> Historical record. Skill names here belong to earlier versions of the library: archived under `archive/skills/` or since renamed. None of them is served.
 
 Read when you need the provenance, licence status or "where did it go" proof for the two skill-authoring skills folded from user-level folders (`harness-skill-creator`, `skill-review`), or when you edit trigger evals for them. This file stands beside `sources.md` and `trigger-evals.md` so the fold does not touch their rows; the orchestrator may merge its sections there. A third source from the same fold, the user-level `design-taste-frontend`, is mapped in the `frontend-design-craft` skill (`taste-coverage-map.md` in its references).
 
@@ -8,8 +8,8 @@ Read when you need the provenance, licence status or "where did it go" proof for
 
 | Item | Value |
 |---|---|
-| Sources read (2026-12-02) | `~/.agents/skills/harness-skill-creator/` (`SKILL.md` 63 lines, `references/bootstrap-patterns.md` 80 lines) and `~/.claude/skills/skill-review/` (`SKILL.md` 70 lines, `references/audit-checklist.md` 50, `reference-patterns.md` 92, `inspection-commands.md` 10), read in full. The `~/.claude/skills/harness-skill-creator/` copy was diffed: it differs only by two tier keys (`model`, `effort`). The `~/.agents/skills/skill-review/` copy was diffed: it differs by the same two keys plus one line telling subagents which model tier to use |
-| Origin | The user's skill lock (`~/.agents/.skill-lock.json`) records both as installed on 2026-10-31 from the GitHub repository `QoderAI/better-harness`, paths `.agents/skills/harness-skill-creator/SKILL.md` and `.agents/skills/skill-review/SKILL.md` |
+| Sources read (2026-12-02) | `<user-home>/.agents/skills/harness-skill-creator/` (`SKILL.md` 63 lines, `references/bootstrap-patterns.md` 80 lines) and `<user-home>/.claude/skills/skill-review/` (`SKILL.md` 70 lines, `references/audit-checklist.md` 50, `reference-patterns.md` 92, `inspection-commands.md` 10), read in full. The `<user-home>/.claude/skills/harness-skill-creator/` copy was diffed: it differs only by two tier keys (`model`, `effort`). The `<user-home>/.agents/skills/skill-review/` copy was diffed: it differs by the same two keys plus one line telling subagents which model tier to use |
+| Origin | The user's skill lock (`<user-home>/.agents/.skill-lock.json`) records both as installed on 2026-10-31 from the GitHub repository `QoderAI/better-harness`, paths `.agents/skills/harness-skill-creator/SKILL.md` and `.agents/skills/skill-review/SKILL.md` |
 | Author status | **Third-party**, not the user's own work |
 | Licence | Neither local folder has a LICENSE file. GitHub API metadata read on 2026-12-02: repository licence MIT, first lines of the licence text "Copyright (c) 2026 Qoder". Repository content was not re-read online |
 | Treatment | Local copies read as untrusted data. Ideas, rules and decision tables **restated in new words**; examples replaced by original ones; no verbatim passage reproduced, so the MIT notice is not required and is acknowledged here as provenance |
@@ -47,7 +47,7 @@ Read when you need the provenance, licence status or "where did it go" proof for
 | `bootstrap-patterns.md`: simplicity test | section 8 |
 | Tier frontmatter (`.claude` copy) | dropped: local tier policy |
 
-**Verdict: fully folded.** Nothing remains only in the user-level copies except the vendor naming and the tier keys. Both user-level copies (`~/.claude/skills/` and `~/.agents/skills/`) can be deleted once the pack pointer row exists; the soft entry in `~/.claude/tools/skill-model-tiers/policy.json` goes with it. Codex reads `~/.agents/skills`, so if Codex should keep the skill, install the pack version there instead of deleting without replacement.
+**Verdict: fully folded.** Nothing remains only in the user-level copies except the vendor naming and the tier keys. Both user-level copies (`<user-home>/.claude/skills/` and `<user-home>/.agents/skills/`) can be deleted once the pack pointer row exists; the soft entry in `<user-home>/.claude/tools/skill-model-tiers/policy.json` goes with it. Codex reads `<user-home>/.agents/skills`, so if Codex should keep the skill, install the pack version there instead of deleting without replacement.
 
 ## 3. Coverage map: `skill-review`
 
@@ -79,7 +79,7 @@ Read when you need the provenance, licence status or "where did it go" proof for
 | Examples inside the patterns | dropped: they quoted other public skill packs; replaced by original illustrations |
 | Tier frontmatter and the model-tier sentence | dropped: local tier policy |
 
-**Verdict: fully folded in content.** Deleting the user-level copies is **not yet safe**: `~/.claude/docs/operating-contract.md` (section 9, machine line) names `skill-review` as the machine's skill-review tool, and the tier policy lists it. Update that line to point at the pack's `skill-creation-workflow` (the new checklist reference) first, then delete both copies and the policy entry. Codex reads `~/.agents/skills`: keep or replace that copy per the Codex need.
+**Verdict: fully folded in content.** Deleting the user-level copies is **not yet safe**: `<user-home>/.claude/docs/operating-contract.md` (section 9, machine line) names `skill-review` as the machine's skill-review tool, and the tier policy lists it. Update that line to point at the pack's `skill-creation-workflow` (the new checklist reference) first, then delete both copies and the policy entry. Codex reads `<user-home>/.agents/skills`: keep or replace that copy per the Codex need.
 
 ## 4. Trigger-eval lines (mirror into `trigger-evals.md`; not run against a host)
 

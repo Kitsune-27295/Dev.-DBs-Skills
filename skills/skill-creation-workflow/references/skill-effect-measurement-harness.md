@@ -1,5 +1,9 @@
 # Measuring a skill's effect: harness patterns
 
+Grading by rubric, reviewer agreement or a model judge is owned by `ai-evals`. Its lessons apply to skills too:
+read the transcripts before choosing metrics, keep outcome and process apart, offer "none" in routing sets, and
+check that a useless answer cannot pass a gate made only of prohibitions.
+
 Read in step 8 (output eval) and step 9 (packaging) when a skill must be compared against alternatives at scale, when a comparison costs real money, or when the skill ships scripts and validators. Complements `eval-isolation-checklist.md` (isolation, pinned model, blind judge). Patterns restated from the MIT-licensed `cloudflare/security-audit-skill` benchmark harness (read 2026-12-10, see `sources.md`); its security-specific parts are not generalized and its published numbers are not reproduced.
 
 ## Contents

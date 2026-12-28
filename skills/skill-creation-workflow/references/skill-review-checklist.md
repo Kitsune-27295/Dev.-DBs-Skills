@@ -43,7 +43,7 @@ Base templates own structure, runtime templates own runtime rules, style templat
 ## 3. Audit checklist
 
 **Trigger contract**
-- [ ] The description states when to use the skill, not the workflow; words a user would type appear in it.
+- [ ] The description states what the skill is for and when to use it, not its steps; words a user would type appear in it.
 - [ ] The name is short, hyphenated, action-oriented and discoverable.
 - [ ] The body does not rely on a "when to use" section to repair weak metadata.
 
@@ -70,7 +70,7 @@ Base templates own structure, runtime templates own runtime rules, style templat
 
 | Lens | Use when the skill... | What to recommend | Illustration |
 |---|---|---|---|
-| **Trigger and protocol split** | describes its method in the description, so the agent acts on the summary | description = observable trigger only; the body owns the protocol | "Use when a build fails after a dependency bump" in the description; the diagnosis phases in the body |
+| **Trigger and protocol split** | describes its method in the description, so the agent acts on the summary | description = purpose and observable triggers, no steps; the body owns the protocol | "Use when a build fails after a dependency bump" in the description; the diagnosis phases in the body |
 | **Iron law with a rationalisation firewall** | is a discipline an agent may knowingly skip under pressure | one non-negotiable rule, no-exception wording, a table of common excuses with the answer to each, red flags | "No release note without the diff read" with excuse rows such as "it is a small change" |
 | **Step 0 state detection** | creates, deletes or delegates before looking at the environment | detect the current state first (branch, existing files, running processes) and branch on it | check whether the folder already exists before scaffolding |
 | **Gate function** | makes completion claims | name what proves the claim, run it now, read the output, state only what it shows | run the full relevant test command and quote the result before saying "passes" |
@@ -97,6 +97,8 @@ Evidence: <quoted phrase, command result or linked resource>
 Fix: <smallest change in the owning file>
 Validation: <command or smoke run that would prove it>
 ```
+
+Report at most ten findings. Close with a "Not checked" line. A review changes nothing unless asked.
 
 After the findings: open questions only if they block a safe change; if edits were made, the changed files and the validation results. Default to the user's language. If nothing is wrong, say what was checked rather than inventing a finding.
 

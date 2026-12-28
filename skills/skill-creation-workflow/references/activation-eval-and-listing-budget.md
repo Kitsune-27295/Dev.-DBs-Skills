@@ -1,6 +1,6 @@
 # Activation eval, listing budget and token-budget caps
 
-Read when a description changes, when a pack is large enough that its descriptions may not all be visible to the model, when a skill never fires although its description is right, or when you want a CI gate on what a skill costs in context. Source: a design-skill project's activation eval, behaviour-test notes and token-budget test (impeccable, Apache-2.0, repo pbakaus/impeccable, Copyright 2025 Paul Bakaus; see `sources.md`), restated in original words. Every figure is the vendor's own measurement on one roster and a few models: a **regression gate and a way to compare drafts, not a prediction of production activation rates**. Trigger-eval basics (20 prompts, 60/40 split, 3 runs): `description-writing-and-trigger-evals.md`.
+Read when a description changes, when a library is large enough that its descriptions may not all be visible to the model, when a skill never fires although its description is right, or when you want a CI gate on what a skill costs in context. Source: a design-skill project's activation eval, behaviour-test notes and token-budget test (impeccable, Apache-2.0, repo pbakaus/impeccable, Copyright 2025 Paul Bakaus; see `sources.md`), restated in original words. Every figure is the vendor's own measurement on one roster and a few models: a **regression gate and a way to compare drafts, not a prediction of production activation rates**. Trigger-eval basics (20 prompts, 60/40 split, 3 runs): `description-writing-and-trigger-evals.md`.
 
 ## 1. The activation eval (selection step only)
 
@@ -37,7 +37,7 @@ Vendor measurement on Claude Code 2.1.281 (2026-11-05); **not confirmed against 
 - Measured by shortening one description in that session: up to **about 220 characters survives; 225 did not**. The vendor ships a separate short description only for that host (188 characters, build fails above 200) and keeps the longer shared one elsewhere, because other hosts have no such budget.
 - Cost of the fallback: on the model that decides at the first action, the bare name recalled 0/102 and the 188-character text 51/102 against 58/102 for the long description (vendor, 3 samples; false positives 0/60 each). On another model the bare name recalled 33% and the short text 65% against 86%.
 
-**What it means for a large pack.** The cap applies to the whole listing, not one skill. This pack's descriptions run to hundreds of characters each (the pack cap is 1,000), so installing many skills at once can push the listing over budget and degrade some to bare names. Consequences: install the subset a project needs; keep the first sentence of each description the strongest, since a host may truncate; measure with the bare-name variant instead of assuming every description is visible; do not shorten a shared description for one host's budget without measuring recall (the vendor's answer was a host-specific copy, see `multi-host-distribution.md`).
+**What it means for a large pack.** The cap applies to the whole listing, not one skill. This library's descriptions run to hundreds of characters each (the library cap is 1,000), so installing many skills at once can push the listing over budget and degrade some to bare names. Consequences: install the subset a project needs; keep the first sentence of each description the strongest, since a host may truncate; measure with the bare-name variant instead of assuming every description is visible; do not shorten a shared description for one host's budget without measuring recall (the vendor's answer was a host-specific copy, see `multi-host-distribution.md`).
 
 ## 3. Token-budget caps as a CI test
 
@@ -50,7 +50,7 @@ Bytes stand in for tokens (about 4 bytes per token for prose). The test has four
 | Per-use cap | Each common use names the files it loads before its first edit and a maximum total; the check sums them. The per-use cap catches creep that per-file caps miss |
 | CLI output caps | What a tool prints back to the agent (a context command, a targeted context command, a clean hook pass) has a byte cap, tested by running the tool on a fixture project |
 
-Raise a cap only with the reason in the change. Test the checker itself with a fixture tree: a file over its cap, a file with no cap, a use over its cap. A one-command printout of current sizes against caps keeps authors honest. Translate to this pack by line count and token estimate for references, and add an output cap to any script that prints (`scripts-for-agents.md`).
+Raise a cap only with the reason in the change. Test the checker itself with a fixture tree: a file over its cap, a file with no cap, a use over its cap. A one-command printout of current sizes against caps keeps authors honest. Translate to this library by line count and token estimate for references, and add an output cap to any script that prints (`scripts-for-agents.md`).
 
 ## 4. Behaviour-test hygiene (the same project's notes)
 

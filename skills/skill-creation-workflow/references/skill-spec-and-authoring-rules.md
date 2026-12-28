@@ -12,7 +12,7 @@ Sources: https://agentskills.io/specification · https://agentskills.io/home (ve
 - Anti-patterns
 - How an agent should apply this
 
-**This file is the single owner of the agentskills.io specification facts** (field table, limits, layout, progressive-disclosure numbers, `skills-ref`). Every other file in this pack, including `SKILL.md` and its sibling references, points here instead of repeating a number. Host install paths, packaging and per-host limits are in `validation-packaging-and-host-paths.md`; Claude Code-only frontmatter keys belong in a host-specific copy.
+**This file is the single owner of the agentskills.io specification facts** (field table, limits, layout, progressive-disclosure numbers, `skills-ref`). Every other file in this library, including `SKILL.md` and its sibling references, points here instead of repeating a number. Host install paths, packaging and per-host limits are in `validation-packaging-and-host-paths.md`; Claude Code-only frontmatter keys belong in a host-specific copy.
 
 ## Spec: mandatory vs recommended
 The open standard (code Apache-2.0, docs CC-BY-4.0, "originally developed by Anthropic" per the repository page) requires a directory with `SKILL.md`: YAML frontmatter plus a Markdown body.
@@ -31,7 +31,7 @@ Body: no format restrictions. Suggested content: step-by-step instructions, inpu
 Validation: `skills-ref validate ./my-skill` checks that the frontmatter is valid and follows the naming rules. The `skills-ref` README documents `validate`, `read-properties` and `to-prompt` (emits the `<available_skills>` XML), and says the library is "intended for demonstration purposes only" and "not meant to be used in production". It does not validate the body. The spec's wording of unicode in `name` is the strict reading: ASCII `a-z` and digits are the safe choice for portability.
 
 ## Pack conventions that are stricter than the spec
-These are this pack's rules, not the specification's; do not present them as spec requirements.
+These are this library's rules, not the specification's; do not present them as spec requirements.
 
 | Pack rule | Spec position |
 |---|---|
@@ -73,7 +73,7 @@ Build evaluations before extensive prose (baseline-first method: `skill-admissio
 Windows backslash paths (use forward slashes); five libraries offered instead of one default plus an escape hatch; assuming a package is installed; generic file names; deeply nested links; explaining what the model already knows.
 
 ## How an agent should apply this
-- Check frontmatter against the table: no leading, trailing or double hyphen, name equals folder, description at most 1,024 characters (this pack: 1,000, ending "Use when ...", a pack convention), third person.
+- Check frontmatter against the table: no leading, trailing or double hyphen, name equals folder, description at most 1,024 characters (this library: 1,000, ending "Use when ...", a library convention), third person.
 - Before adding a paragraph, apply the token-cost test; move detail to a one-level-deep reference with a table of contents if over 100 lines.
 - Choose the freedom level per step: exact command for fragile steps, heuristics elsewhere.
 - Require at least three eval scenarios and a no-skill baseline before declaring a skill done.
