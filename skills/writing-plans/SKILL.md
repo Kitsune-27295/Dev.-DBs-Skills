@@ -49,7 +49,7 @@ A step is one action with a result you can check.
 Each step must allow exactly one reasonable result, and carry no more than that:
 
 - **Test step:** test name and assertions as code, with the design's exact values.
-- **Code step:** file and exact signature. Write a body only for an algorithm the signature and tests do not determine, or for copy the design fixes.
+- **Code step:** file and exact signature. Write a body only for an algorithm the signature and tests do not determine, or for copy the design fixes. State the values the design pins for that code.
 - **Check step:** command and the output that means it passed.
 - **Cross-task use:** name it in an interfaces block (what the task consumes and produces), since its implementer may see only that task. Do not repeat the other task's code there.
 
@@ -62,7 +62,7 @@ Done when: the plan file exists with header and tasks, linked to the design.
 Run this yourself, with the design open:
 
 1. **Coverage:** every requirement maps to a task.
-2. **Empty lines:** "handle edge cases", "add validation", "write tests for the above" or an undefined name decide nothing; replace them.
+2. **Empty lines:** "handle edge cases", "add validation", "write tests for the above" or an undefined name decide nothing; replace them. Cut any body the signature and tests already determine.
 3. **Consistency:** names, types and signatures match across tasks.
 4. **Unlisted inputs:** name up to five inputs or failures the design implies but no test exercises, most likely first, with the behavior a user would expect; add each test to the task that owns the code. The design's silence on an input is not permission to break on it. If you find none, write that you checked, so an empty section does not look skipped.
 5. **Proportion:** a plan several times the design's length has written the program; reduce bodies to signatures and assertions. A plan longer than the code it describes has written that code.

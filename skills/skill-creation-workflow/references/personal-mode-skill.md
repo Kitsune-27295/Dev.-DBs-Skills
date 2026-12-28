@@ -33,6 +33,7 @@ specific, then one free-form question. Never a long questionnaire.
 
 - Sections, only those that apply: style, autonomy, understanding before changing, subagents, discipline, verify,
   process, skills. Skip any category where the user has no rules.
+- Add a section only when the user has a specific, non-default rule for it.
 - Use an existing mode skill to calibrate granularity without copying its rules.
 - Keep an existing mode skill's category folder. A new one goes in the project skills folder, or the user folder when
   the user wants it personal.

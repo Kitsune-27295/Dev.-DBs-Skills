@@ -15,7 +15,7 @@ const row = (/** @type {Partial<import("../src/parity.mjs").Row>} */ over = {}) 
 });
 const catalog = () => "After that,   stop after three\nfailed fixes and escalate.";
 const problems = (/** @type {import("../src/parity.mjs").Row[]} */ rows, skills = ["upstream/p/skills/a"]) =>
-  findParityProblems(rows, skills, catalog);
+  findParityProblems(rows, skills, catalog, () => 1000);
 
 test("a row whose phrase is in its catalog file passes, however the lines wrap", () => {
   assert.deepEqual(problems([row()]), []);
@@ -38,6 +38,14 @@ test("a short phrase, an unknown status and a file outside skills/ are problems"
 test("only a host-only row may carry no phrase", () => {
   assert.deepEqual(problems([row({ status: "host", file: "-", phrase: "-" })]), []);
   assert.match(problems([row({ file: "-", phrase: "-" })]).join(), /outside skills/);
+});
+
+test("a source that does not exist, or a line past its end, is a problem", () => {
+  const lines = () => 91;
+  const check = (/** @type {string} */ source) => findParityProblems([row({ source })], [], catalog, lines).join();
+  assert.equal(check("upstream/p/skills/a/SKILL.md:91"), "");
+  assert.match(check("upstream/p/skills/a/SKILL.md:210"), /past the end/);
+  assert.match(findParityProblems([row()], [], catalog, () => undefined).join(), /source does not exist/);
 });
 
 test("the repository ledger covers every pstack and superpowers skill", () => {

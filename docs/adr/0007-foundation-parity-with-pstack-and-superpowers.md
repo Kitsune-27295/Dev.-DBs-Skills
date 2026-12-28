@@ -43,5 +43,12 @@ skill of `upstream/pstack` and `upstream/superpowers`.
 
 3,208 rows: 1,474 already present, 1,545 added, 104 changed, 85 host only. Two new skills,
 `formal-verification` and `session-diagnosis`. Every non-host row was read against its source once for meaning; that
-pass found about 7% wrong anchors or missing rules, so expect some error to remain. The test proves that a phrase
+pass found about 7% wrong anchors or missing rules; a second, independent pass over all of them found about 3% more
+(50 rules added, 46 re-anchored), so expect some error to remain. The test proves that a phrase
 exists, not that it still says the rule: a change to a carried line needs a reader.
+
+Behaviour check (Claude Code, Sonnet, 3 runs per arm, three action requests: clean up worktrees, fix a flaky test,
+delete a replaced function): no skill loaded in any of the 9 runs that had the catalog, and outcomes did not differ (8
+of 9 with, 9 of 9 without). The catalog's rules reach a plain action request only when something loads them: an
+instruction file that names `poteto-mode`, or a description that fires. Not run on real tools: TLC, Lean, Deno,
+Graphviz rendering, and the design companion on Linux or macOS.

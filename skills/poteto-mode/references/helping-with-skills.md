@@ -28,6 +28,7 @@ Read when asked how to use these skills, which one fits, how to word a request, 
 
 ## Wording a request
 
+- Give a done check that can pass or fail; "make it better" and a duration are not checks.
 - Leave the user's theory of the cause out until the agent has restated the problem, since a stated guess narrows the search.
 - In a fresh chat on a known topic, recover the earlier work on it first.
 - Ask the agent to argue its choice, for example that it fixes the cause, since a case is easier to check than a summary.

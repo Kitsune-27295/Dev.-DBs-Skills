@@ -33,7 +33,7 @@ Done when: you can name the file and decision where it first goes wrong, and cit
 
 ## 3. Judge whether the state is legitimate
 
-If the state that triggered the symptom can happen in correct operation, handle it where the code broke. If it should never exist, a check at that point hides the bug, so change what produced it. Guards, retries, sleeps, swallowed errors, clamped values, weaker assertions, discarded state and loosened lint, type or test configuration (or a new suppression) are the usual disguises; a configuration change that silences a finding is called out and reviewed on its own.
+If the state that triggered the symptom can happen in correct operation, handle it where the code broke. If it should never exist, a check at that point hides the bug, so change what produced it. Guards, retries, sleeps, swallowed errors, clamped values, weaker assertions, discarded state and loosened lint, type or test configuration (or a new suppression) are the usual disguises; a configuration change that silences a finding is called out and reviewed on its own. A brief that hands the failure to another agent asks for the real cause and forbids masking it, such as by raising a timeout.
 
 For a test that passes or fails with timing, read [references/waiting-on-conditions.md](references/waiting-on-conditions.md). Read it too when a test sleeps a fixed time, times out under load or parallel runs, or waits on asynchronous work.
 

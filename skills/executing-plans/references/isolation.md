@@ -16,6 +16,8 @@ For a run the user will leave unattended, ask before they leave for a fresh work
 
 ## Creating a worktree
 
+Record the starting commit (`git rev-parse HEAD`) before creating anything.
+
 1. Use the host's own worktree action when it has one, so the host can track and remove it.
 2. Otherwise `git worktree add <dir>/<branch> -b <branch>`. Take the directory from the user's instructions, then an existing project folder for worktrees, then `.worktrees/`. If both `.worktrees/` and `worktrees/` exist, use `.worktrees/`.
 3. A directory inside the repository must pass `git check-ignore -q <dir>/`. If it does not, add it to the ignore file first, or the whole tree can end up committed. Commit that entry only where project rules allow it.

@@ -66,6 +66,7 @@ Done when: the chosen shape and each rejected one have a stated reason.
 Write it so a capable builder could plan from it without returning to the user:
 
 - intent, goals, non-goals, constraints (exact values copied, not paraphrased)
+- anti-goals: what would make it a failure even if it technically works
 - approaches considered, the choice and why
 - the parts of the how the user decided, as they decided them
 - the contract: data shape, invariants, interfaces

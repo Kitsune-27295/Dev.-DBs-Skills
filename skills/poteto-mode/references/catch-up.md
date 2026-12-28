@@ -33,6 +33,8 @@ Read when the user asks what changed, to be caught up, or returns to a long run.
 ## The calls
 
 - State your pick, including any step you would take first and any prerequisite.
+- A call is only what the user alone can do (a product choice, an approval, an irreversible step, access you lack);
+  work you can still do yourself is not one.
 - Give the number or link of every pull request, issue or agent a call concerns.
 - When items share a call, state it once, then one bullet per item, riskiest first, naming a per-item pick only where it differs.
 - Say what waiting costs only when it is more than delay.

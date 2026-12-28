@@ -60,6 +60,7 @@ For an audit that replaces prose with checks and proves what is left (source: `c
 - Record bytes per file and in total, before and after the edits.
 - Classify each claim: restates code or types, mechanically enforceable, or judgment. Delete the first; turn the
   second into a check that fails on a real violation, then delete the prose.
+- "Restates" also covers package scripts and rules an existing linter or compiler already enforces.
 - Never delete an operational, runtime or security rule for a sketched check or uninspected code; keep the guardrail
   until real enforcement exists and passes.
 - If nothing survives, or one short file holds only concise unencodable guardrails, stop and reply briefly, with no
@@ -71,6 +72,7 @@ For an audit that replaces prose with checks and proves what is left (source: `c
 Fix the prune rule before any run; compare full instructions, domain-only and minimal root, three fresh runs each.
 Use one or two real tasks, each with an objective rubric and automated probes.
 The minimal root arm has root instructions only: no skills and no extra docs.
+Score with the automated probes plus a separate judge (another model family when possible), swapping pairwise order.
 
 - Report a scorecard per arm with medians, replicate spread, probe pass rates and byte sizes before and after.
 - Also list the docs and skills never opened, leaks or blinding defects, and cases where extra text helped or hurt.

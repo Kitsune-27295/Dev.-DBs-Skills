@@ -21,7 +21,7 @@ Done when: the target shape is stated, with what differs from today.
 
 Read [references/typescript.md](references/typescript.md) whenever you read or edit a `.ts` or `.tsx` file.
 
-Define the core types and structures before the logic, tracing every access path, so the common paths are direct. Keep one home for each fact and derive the rest.
+Define the core types and structures before the logic, tracing every access path, so the common paths are direct. Keep one home for each fact and derive the rest. Settle before the logic what concurrent actors will share (step 6).
 
 - Encode the domain in a structure instead of scattered conditionals: a state machine instead of related booleans, a tagged union or lookup table instead of branches repeated across files, a reducer instead of ad hoc mutation, an index or queue where access calls for one, a typed model instead of loose parameters. A new branch on an if chain, or a second flag that must stay in step with the first, is the sign.
 - Keep plain code where the shape is clear, local and unlikely to grow; an abstraction that removes no branch or invalid state only adds indirection.
@@ -53,6 +53,8 @@ Done when: every added part traces to the requirement, and removable parts are g
 ## 5. Lower the reader's load
 
 Two costs: layers to trace and state to remember. Collapse wrappers with one caller and pass-throughs; keep an interface only where it has a real second use or marks a boundary. Prefer return values to mutation, locals to fields, fields to globals. State an invariant once, at the boundary. Give each file one clear responsibility behind a small, well-defined interface.
+
+Apply this step when reviewing or shaping code that is hard to trace.
 
 Done when: a new reader can quickly answer "where does this come from?" and "what can change it?".
 

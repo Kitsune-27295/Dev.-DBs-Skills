@@ -19,9 +19,9 @@ A capable model plans, explores a repository and reasons without coaxing. Wordin
 
 For anything open to misreading, cover four things, in this order:
 
-1. **Situation:** the current state the reader cannot see (the file, the symptom, what is already ruled out).
+1. **Situation:** the current state the reader cannot see (the file, the symptom, what is already ruled out). Include any repro step, log or link you already have.
 2. **Task:** what must change, and why it matters.
-3. **Approach:** only a preference that is real (a pattern to reuse, a limit); otherwise leave the method open.
+3. **Approach:** only a preference that is real (a pattern to reuse, a limit); otherwise leave the method open. State the process constraints too: reproduce first, no code yet, no behavior change, or review before proceeding.
 4. **Result:** the observable end state, ideally a command whose output proves it.
 
 Skip the structure when the request is unambiguous (delete one unused import). Before sending, ask: could someone without my screen act on this, would two very different outputs both pass, and did I say what success looks like?
@@ -49,7 +49,7 @@ If a constraint is a hard boundary, it belongs in a permission, hook or lint (`S
 When the result feeds another reader or a parser, name its shape:
 - The fields or sections, in order, and what an empty one looks like ("none found", not blank).
 - The length cap and the language.
-- What to do when the answer is unknown: say so and name what was not checked, never fill the gap.
+- What to do when the answer is unknown: say so and name what was not checked, never fill the gap. A "none found" also lists what was checked.
 - For a brief to a subagent: it returns text only, opens with what it loaded, and separates observed facts from assumptions.
 
 Put long inputs first and the question last; for a review, ask for the quoted passage before the verdict.

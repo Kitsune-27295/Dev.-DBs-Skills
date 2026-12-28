@@ -7,7 +7,7 @@ Use it only when tasks are mostly independent. Tightly coupled tasks stay in one
 ## Per task
 
 1. Record the base (**run** `scripts/task-start <plan> <N>`, which also writes the brief).
-2. Complete the dispatch: the brief path as "read this first, it is your requirements", interfaces and rulings from earlier tasks, pointers to parked findings in the area, your resolution of any ambiguity, the report-file path, the report contract, and the authority and standing rules `delegating-work` puts in every brief. Exact values live in the brief only. Do not hand over the whole plan or the session history.
+2. Complete the dispatch: the brief path as "read this first, it is your requirements", interfaces and rulings from earlier tasks, pointers to parked findings in the area, your resolution of any ambiguity, the report-file path, the report contract, and the authority and standing rules `delegating-work` puts in every brief. Exact values live in the brief only. Do not hand over the whole plan or the session history. Scripts write the brief and the diff to files: hand over those paths instead of pasting, since pasted text stays in your context for the rest of the session.
 3. Name the report after its brief (`task-N-brief.md` gives `task-N-report.md`), so it survives a resume and can be found.
 4. Start an implementer in a fresh context with that dispatch, on a model you name. Record its agent identity. It does not start subagents or reviewers of its own; one that did is a defect to report, and that approval counts for nothing.
 5. It writes the detail to the report file and returns a status (`DONE`, `DONE_WITH_CONCERNS`, `NEEDS_CONTEXT`, `BLOCKED`). `delegating-work` says how to handle each.

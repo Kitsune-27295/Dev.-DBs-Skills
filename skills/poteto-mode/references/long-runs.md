@@ -30,6 +30,8 @@ Then add the steps to the task list and run them under the loop below; a design 
 
 Each iteration is an experiment: state the hypothesis, make the smallest change, measure on the real artifact, keep it if it advanced, otherwise take your own edit back out. Undo only the lines you added, never with a checkout, restore or stash of files that may hold the user's edits. Commit kept work only where the project's rules allow it. Changes that "might help" do not stay.
 
+The done predicate of an unattended loop must be able to pass or fail and be runnable at every iteration; "make it better" or a duration is not one.
+
 Before an unattended loop, set a hard cap on iterations, wall clock and spend, stop on whichever comes first and hand back. Keep the counters in a file, so a rerun or "try again" does not reset them; if a spend cap was set and spend cannot be read, say so before starting and bound the run by iterations and wall clock. Write into the predicate the moves that do not count, such as deleting or weakening a test, or a loop will find them.
 
 A verdict is verified, not verified or inconclusive, and inconclusive is not a pass. When something passes too easily, suspect the way it was observed. Report a negative result as plainly as a pass; never hide one. A plateau is a reason to change approach. A hypothesis that was measured and taken back out under a fixed stop condition is an experiment, not one of the failed fixes that trigger the retry limit.

@@ -173,3 +173,11 @@
 514	none	parity-fresh	Rename this variable to userCount.
 515	test-driven-development	parity-fresh	Add a discount rule to the cart, test first.
 516	ai-evals	parity-fresh	Our chatbot answers are inconsistent, how do we measure that?
+517	formal-verification	formal-fresh	Show for certain that this token bucket can never go negative.
+518	formal-verification	formal-fresh	Is there any interleaving where both replicas become leader? Check it exhaustively.
+519	formal-verification	formal-fresh	I need a machine-checked proof that decode(encode(x)) == x.
+520	formal-verification	formal-fresh	Verify this two-phase commit design has no deadlock before we write code.
+521	formal-verification	formal-fresh	Prove this binary search terminates and returns the right index.
+522	none	formal-fresh	What does the CAP theorem say?
+523	test-driven-development	formal-fresh	Fix the rounding bug in the invoice total, starting with a failing test.
+524	verifying-work	formal-fresh	You said the migration is done. Prove it on the database.

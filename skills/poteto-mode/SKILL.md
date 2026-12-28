@@ -43,7 +43,7 @@ Load the skill for the stage you are in, not all of them. Process skills come be
 
 Questions about code need no other stage: how it works, why it is that way, or teaching it to someone. Read [references/understanding-code.md](references/understanding-code.md) for those; they are read-only.
 
-When no stage fits a large or cross-cutting task, design the phases yourself before any code: see [references/long-runs.md](references/long-runs.md).
+When no stage fits a large or cross-cutting task, design the phases yourself before any code: see [references/long-runs.md](references/long-runs.md). Large, cross-cutting or unattended work gets that design even when a stage fits; the stages then run inside its phases.
 
 Read [references/outside-research.md](references/outside-research.md) when the answer depends on sources outside the project.
 

@@ -49,14 +49,19 @@ export function contentHash(file) {
  * @param {Row[]} rows
  * @param {string[]} skills
  * @param {(file: string) => string | undefined} read catalog file content, undefined when it does not exist
+ * @param {(file: string) => number | undefined} lineCount lines of a source file, undefined when it does not exist
  */
-export function findParityProblems(rows, skills, read = readFromRoot) {
+export function findParityProblems(rows, skills, read = readFromRoot, lineCount = linesFromRoot) {
   const problems = skills
     .filter((skill) => !rows.some((row) => row.source.startsWith(`${skill}/`)))
     .map((skill) => `no row for ${skill}`);
   for (const row of rows) {
     const where = `${row.source}:`;
     if (!STATUSES.has(row.status)) problems.push(`${where} unknown status "${row.status}"`);
+    const total = lineCount(sourceFile(row));
+    const last = Math.max(0, ...(/:([\d-]+)$/.exec(row.source)?.[1]?.split("-").map(Number) ?? []));
+    if (total === undefined) problems.push(`${where} source does not exist`);
+    else if (last > total) problems.push(`${where} line past the end of a ${total}-line source`);
     if (row.status === "host" && row.file === "-") continue;
     if (!row.file.startsWith("skills/")) problems.push(`${where} catalog file outside skills/: ${row.file}`);
     else if (squash(row.phrase).length < MIN_PHRASE) problems.push(`${where} phrase too short: "${row.phrase}"`);
@@ -64,6 +69,11 @@ export function findParityProblems(rows, skills, read = readFromRoot) {
       problems.push(`${where} phrase not in ${row.file}: "${row.phrase}"`);
   }
   return problems;
+}
+
+/** @param {string} file */
+function linesFromRoot(file) {
+  return readFromRoot(file)?.split("\n").length;
 }
 
 /** @param {string} file */

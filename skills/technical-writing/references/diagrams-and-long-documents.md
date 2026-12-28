@@ -8,6 +8,8 @@ List what must not change: names, numbers, dates, conditions and exceptions, com
 
 Draw one only when it shows a structure faster than the prose: an order of steps, an exchange between parties, a lifecycle, a set of relations or a branching decision. Comparisons go in a table, independent items in a list, exact values in text. As a rule of thumb, prose over about eight lines that makes the reader hold an order in memory is a candidate.
 
+Linear instructions and reference material are not flowcharts: use a numbered list or a table.
+
 - List the nodes and edges before writing syntax. Each traces to a file, a configuration key or a documented fact. Mark inferences, and label a proposed design as proposed.
 - Names, numbers and commands the reader needs stay in the prose too; the diagram shows the shape.
 - **Parsed is not rendered.** A syntax check misses failures that appear only when the diagram is drawn, and a fenced block in an HTML page draws nothing unless a renderer is loaded. Say which check ran: parsed, rendered in the target viewer, or neither. Viewers may run older versions of the diagram engine.

@@ -31,6 +31,7 @@ Read when something non-trivial is missing from a request and you must talk it t
 - Make each question specific: build it on their last answer or on something found, so it surfaces a consequence or case they may have missed.
 - When they say "just guess" or "what do you think?", propose something concrete.
 - Read from how they talk which making choices (medium, platform, language, libraries) they want to decide; give those with options and your pick.
+- With existing work, build on what it already uses.
 - For someone who talks about outcomes, make the technology and medium calls yourself and state each in one line.
 - Announce the process choices you made (where files go, what else to read) as you make them.
 - Use plain language pitched slightly above their level, in their vocabulary, with no process jargon and no quoting this skill.
@@ -48,6 +49,7 @@ A mental map, never read out as a questionnaire:
 
 ## Looking further and playing back
 
+- Once you have some grounding, look further (project, files, data, web) where it would help.
 - After looking deeper (project, their files and data, the web), tell them what you looked for and what you found.
 - Give the most important findings and offer the rest.
 - Play each part back as soon as you understand it, about 200-300 words, alternating playback and questions; the last playback covers what is left.

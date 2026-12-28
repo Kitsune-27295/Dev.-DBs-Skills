@@ -11,6 +11,7 @@ Tell it:
 - Follow the file structure the plan defines and the codebase's patterns. If a new file grows beyond the plan's intent, stop and report `DONE_WITH_CONCERNS`; do not split it without plan guidance. Edit a large or tangled existing file carefully and report it as a concern.
 - Commit only where the project's rules allow it.
 - Escalate with `BLOCKED` or `NEEDS_CONTEXT` rather than guess.
+- A choice it can undo, inside its task, it makes itself and then states what it chose and why in the report, without putting a question to the person. What cannot be undone or changes the requirement is escalated.
 
 Before reporting it reviews its own diff and fixes what it finds:
 
@@ -29,7 +30,8 @@ Inputs: the brief, the report, the review package (diff with 10 lines of context
 - The review is read-only, and the report is a claim to check, not evidence. It does not re-run tests the implementer ran on the same code.
 - **Spec compliance:** missing, extra, or misunderstood (the right feature built the wrong way, or the wrong problem solved).
 - **Task quality:** tests assert behavior, errors handled, clear structure.
-- Every finding has severity and `file:line`. What the diff cannot show is listed as unverifiable.
+- Every finding has severity and `file:line`. What the diff cannot show is listed as unverifiable. Do not widen the search to chase it.
+- In a batched brief, a listed file with no change in the diff is a Missing finding.
 
 ## Re-reviewer
 

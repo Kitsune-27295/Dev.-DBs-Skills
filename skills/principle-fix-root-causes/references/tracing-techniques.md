@@ -38,6 +38,8 @@ Fix the source first. Add a further check only where bad input can still legitim
 
 Before placing one, map every checkpoint the bad value passes through, including paths that skip the entry point (other callers, test doubles, other platforms). Test each guard you keep by bypassing the outer one and showing that the inner one still catches the value.
 
+At a guarded or destructive operation, keep one lasting log of its arguments, working directory and stack trace, without secret values, so that a recurrence shows its caller at once.
+
 ## A control does nothing although each call works
 
 For every action the handler runs over shared state (store, context, cache), list what it sets and what it resets. Then trace the calls and effects in order and look for a later one undoing an earlier one. Compare the final state with what the control's label promises.

@@ -33,7 +33,7 @@ Name any unresolved load-bearing finding when presenting the options.
 
 On a detached head, offer only 2 (as a new branch) and 3. Discarding is never on the menu; do it only when the user asks for it, after listing the branch, commits and worktree that would be lost and receiving the exact word `discard`. A casual "yeah, get rid of it" is not confirmation.
 
-Push, merge, publish and messages need authorization. Without an answer, keep the branch, prepare the pull request text and report what is waiting.
+Push, merge, publish and messages need authorization. Without an answer, keep the branch, prepare the pull request text and report what is waiting. When a change would also help the upstream project it came from, offer to contribute it back.
 
 Done when: the chosen option is authorized, or the branch is kept and the pending decision is stated.
 

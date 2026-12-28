@@ -15,7 +15,7 @@ Fill the common part, then add one mode. Choose the model by role (the strongest
 
 ## Mode: review by reading
 
-Check: requirements all present and deviations justified; separation of concerns, no repetition and no premature abstraction; error handling, edge cases, types; design fit with surrounding code, security, performance, concurrency; tests assert real behavior rather than mocks, integration tests exist where they matter and all tests pass; documentation is complete; schema or format changes have a migration path and existing consumers are handled.
+Check: requirements all present and deviations justified; separation of concerns, no repetition and no premature abstraction; error handling, edge cases, types; design fit with surrounding code, security, performance, concurrency; tests assert real behavior rather than mocks, integration tests exist where they matter and all tests pass; documentation is complete; schema or format changes have a migration path and existing consumers are handled. Flag each significant deviation from the plan, so the author can say whether it was intended.
 
 State first, briefly and specifically, what was done well, so the author knows what to keep. For each issue give file and line, what is wrong, why it matters, and a fix if not obvious. Group as critical, important, minor. Only comment on code you read. Add a Recommendations section for improvements to quality, architecture or process that are not defects. End with a verdict, ready, ready with fixes, or not ready, and one or two sentences of reason.
 

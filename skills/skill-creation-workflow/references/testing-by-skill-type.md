@@ -60,6 +60,7 @@ Skip pressure scenarios for pure reference skills and for skills with no rule an
 
 ## 6. When it still fails, ask the agent
 
+When the skill was available and never opened, ask why it was not consulted.
 Ask how the skill should have read, then act on the kind of answer:
 
 | Reply | Problem | Fix |

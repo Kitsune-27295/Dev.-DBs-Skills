@@ -25,7 +25,7 @@ Listing callers is the easy part. Look where text search stops: library source, 
 
 Then find the one fact the change is safe because of (for example, "this call only drops entries already dead") and push it as far as is cheap: asserted, pointed at in code, shown unreachable step by step, executed by a script calling the real code, reproduced in the running app. Say where it stopped; an unexecuted fact is unproven. That script imports the library the app ships, calls the real code and fails loudly if you are wrong. Spend the effort on this fact, not on a long list of maybes.
 
-For each risk give how it breaks, location, likelihood, cost and the cheapest check. List separately what you checked and cleared. Hand back a "before you merge" item: the cheapest test or reproduction that catches the real bug, including any script you wrote. An empty search is an answer; an invented caller is not.
+For each risk give how it breaks, location, likelihood, cost and the cheapest check. List separately what you checked and cleared. Hand back a "before you merge" item: the cheapest test or reproduction that catches the real bug, including any script you wrote. An empty search is an answer; an invented caller or API is not.
 
 Done when: the safety fact is stated with its evidence level and risks are separated from cleared items.
 
@@ -48,7 +48,7 @@ Label every finding by what supports it:
 - **Proven:** a command shows the wrong behavior and you reran it.
 - **By reading:** a location and a reasoning chain, not executed. Real and worth fixing when the chain holds, but never presented as proven.
 
-For a run-to-break review, keep only proven findings and count what you dropped and why. Merge findings with one root cause. Rule on everything a reviewer set aside as out of scope, so nothing disappears silently. Rank by effect on the user: critical (data loss, security, broken behavior), important (missing requirement, poor error handling, test gap), minor. Hold or block a change only for a failing run at this head, a bug a user would hit, a failed gate or a shipped doc the change made wrong; the rest is a follow-up. A problem already in the base is reported in one line and does not block, unless the change copies it or newly reaches it. A reviewer's severity labels are advice; the ranking is yours.
+For a run-to-break review, keep only proven findings and count what you dropped and why. Merge findings with one root cause. Every proven finding from every reviewer stays; no reviewer's list wins over another's. Rule on everything a reviewer set aside as out of scope, so nothing disappears silently. Rank by effect on the user: critical (data loss, security, broken behavior), important (missing requirement, poor error handling, test gap), minor. Hold or block a change only for a failing run at this head, a bug a user would hit, a failed gate or a shipped doc the change made wrong; the rest is a follow-up. A problem already in the base is reported in one line and does not block, unless the change copies it or newly reaches it. A reviewer's severity labels are advice; the ranking is yours.
 
 For each proven finding report the command, its output, how it breaks the intent and which reviewers found it. Report how many findings you dropped, per reviewer, with reasons.
 
@@ -62,7 +62,7 @@ This applies to your reviewers, human reviewers and automated ones. A comment is
 2. Do not announce an implementation before checking it. Check each against the code: is it right here, would it break something, why is the current form this way, does the code it wants improved have any caller, does the suggestion work on every supported platform and version. Unused code calls for removal, proposed to the user when outside the task.
 3. Disagree with a reason and evidence when it is wrong. Say when you cannot verify it. If it conflicts with a decision the user made, take it to the user. If you are reluctant to push back, say so and still report the problem you see. If your pushback proves wrong, state what you checked and fix it, without a long apology or defence. A legacy or compatibility constraint is a valid ground to decline. When you cannot verify, name what is missing and ask how to proceed.
 4. Fix blockers first, then simple items, then complex ones, one at a time with its check. For a bug, `principle-fix-root-causes` and `test-driven-development` apply. After the last one, check for regressions.
-5. Answer with what changed or why not; thanks and agreement phrases add nothing. Posting replies is outward-facing, so it needs the user's authorization unless already granted; answer inside the comment's own thread.
+5. Answer with what changed or why not; thanks and agreement phrases add nothing. Posting replies is outward-facing, so it needs the user's authorization unless already granted; answer inside the comment's own thread. For a fix, say where it is.
 
 For bot and automated review comments, read [references/bot-findings.md](references/bot-findings.md) before dismissing any.
 

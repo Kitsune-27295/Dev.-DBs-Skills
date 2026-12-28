@@ -47,6 +47,7 @@ Run when the app has moved or a recipe fails. Edit only the driver and map, not 
    - A health check that fails because the driver drifted: fix it and retry once, restarting only what the fix invalidated, before reporting blocked.
    - A prerequisite the map does not mention is drift to fix.
    - Tear down after the last drive, re-proofs included.
+   - After every cleanup, check that the evidence captured so far is still at its named location.
 4. Sort each mismatch: wrong description (fix the map), behavior the harness cannot reach (fix the harness and drive it again), broken app behavior (report it; do not rewrite the map to hide it).
 5. End with one outcome, clean, changed or blocked, and what was not covered. A clean or blocked pass opens no pull request; report its coverage as it is. Keep run notes (features covered, unreachable prerequisites, drift, outcome) in a scratch place, uncommitted. Opening a pull request for the corrections follows `shipping-changes`.
 

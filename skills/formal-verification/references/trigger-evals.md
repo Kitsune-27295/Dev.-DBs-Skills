@@ -12,3 +12,8 @@
 ## Trigger and output evals
 
 Not run. The description has not been measured on a real host, and no comparison against no skill exists.
+
+## 2026-12-28: a "Use before proving anything, even one function" rewrite was rejected
+
+Prompts 517 to 524 (split `formal-fresh`), 2 runs each, same day and model. The current description loaded this skill in
+8 of 10 should-trigger runs; the rewrite in 4 of 10. Kept the current one.

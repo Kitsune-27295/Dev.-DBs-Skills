@@ -21,11 +21,11 @@ A skill that generates another skill (a verify skill, a mode skill) ends by offe
 
 ## 3. Maintenance pass with a sync marker
 
-1. The generated skill records the commit at which it was last confirmed. If it has none, use the last commit that changed its files and say so.
+1. The generated skill records the commit at which it was last confirmed. If it has none, use the last commit that changed its files and say so. Move that marker forward only after confirming the skill describes the code at the new commit.
 2. Run it as it stands first, for a baseline.
 3. List what changed in the code since the marker and classify each change: no effect, description stale, promise changed on purpose (cite the evidence), promise may be broken.
 4. Update from the code, never from the result of the run.
-5. Report one typed outcome: **in sync**, **updated**, **bug found** (can accompany updated), or **blocked**. Never advance the marker on blocked. Say explicitly when a check still passes but covers stale text.
+5. Report one typed outcome: **in sync**, **updated**, **bug found** (can accompany updated), or **blocked**. Never advance the marker on blocked. Say explicitly when a check still passes but covers stale text. Say which failures were drift in the skill and which were bugs in the code. For a check that passed before the update and fails after it, say the old pass was on stale text.
 6. Fence the edit scope: the pass edits the skill, never the product code; ship it as its own change.
 
 ## 4. Admission filter for lessons

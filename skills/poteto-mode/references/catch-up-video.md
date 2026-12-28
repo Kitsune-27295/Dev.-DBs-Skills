@@ -18,6 +18,8 @@ Read when the user asks for the catch-up as a video. Everything in [catch-up.md]
 - Use minimal plain-word labels on the thing named; no caption of what is already shown, and no fact twice.
 - Never show as done what still waits on the user; show bugs found and fixed.
 - Say when a visible change has no screenshot; never draw an uncaptured screen.
+- Show what came of each thing the user asked for, and whether it is done, still running, failed or not checked;
+  never invent a number or a result.
 
 ## Subtitles and render
 

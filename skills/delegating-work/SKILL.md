@@ -85,7 +85,7 @@ Done when: every worker is running with its own output location.
 
 A concern that is only an observation is noted and does not hold the review.
 
-A retry or follow-up goes to a new worker with the brief, later decisions and the prior report, not to a resumed one, unless the state that matters lives only in that worker (uncommitted changes, a running process). After 2 failed attempts test the premise they share; after 3 stop and escalate.
+A retry or follow-up goes to a new worker with the brief, later decisions and the prior report, not to a resumed one, unless the state that matters lives only in that worker (uncommitted changes, a running process). The next item of a queue starts in a new worker the same way. After 2 failed attempts test the premise they share; after 3 stop and escalate.
 
 A worker that drops out or omits the commit or method it was asked to record gets one replacement. After a second miss, report the gap; a gap does not count as a pass. A report you reject is redone once with the failure named; a second rejection is reported open and that pass fails.
 
