@@ -10,7 +10,7 @@ Commands:
 Standard library only (invokes git over HTTPS).
 License gate: targets marked `public` are refused unless a valid LICENSE file
 exists in the upstream tree; `local-only-no-license` targets are refused unless
-their destination sits inside `.upstream-local/` and is ignored by `.gitignore`.
+git ignores their destination folder (`.upstream-local/` or their own folder under `upstream/`).
 """
 
 from __future__ import annotations
@@ -92,7 +92,7 @@ DEFAULT_SOURCES: tuple[SourceSpec, ...] = (
         url="https://github.com/MarinaWyss/evaluating-ai-systems.git",
         ref="main",
         distribution="local-only-no-license",
-        dest_rel=".upstream-local/evaluating-ai-systems",
+        dest_rel="upstream/evaluating-ai-systems",
         paths=(".",),
         license_rel=None,
         private_mirror_slug="Kitsune-27295/evaluating-ai-systems-mirror",
@@ -180,15 +180,18 @@ def _assert_safe_dest(repo_root: pathlib.Path, spec: SourceSpec) -> pathlib.Path
         if not dest.is_relative_to((repo_root / "upstream").resolve()):
             raise PermissionError(f"Public MIT mirror must live inside upstream/: {spec.dest_rel}")
     elif spec.distribution == "local-only-no-license":
+        # Publishing an unlicensed source is not allowed, so wherever it lands git must ignore that folder.
         local_root = (repo_root / LOCAL_BACKUP_DIRNAME).resolve()
-        if not dest.is_relative_to(local_root):
-            raise PermissionError(
-                f"Unlicensed source '{spec.source_id}' MUST reside under {LOCAL_BACKUP_DIRNAME}/, got {spec.dest_rel}"
-            )
+        if dest.is_relative_to(local_root):
+            needed = LOCAL_BACKUP_DIRNAME
+        elif dest.parent == (repo_root / "upstream").resolve():
+            needed = f"upstream/{dest.name}"
+        else:
+            raise PermissionError(f"Unlicensed source '{spec.source_id}' cannot live at {spec.dest_rel}")
         gi = repo_root / ".gitignore"
         ignored_entries = gi.read_text(encoding="utf-8").splitlines() if gi.is_file() else []
-        if not any(line.strip().rstrip("/") == LOCAL_BACKUP_DIRNAME for line in ignored_entries):
-            raise PermissionError(f".gitignore must list '{LOCAL_BACKUP_DIRNAME}/' before syncing unlicensed sources")
+        if not any(line.strip().rstrip("/") == needed for line in ignored_entries):
+            raise PermissionError(f".gitignore must list '{needed}/' before syncing unlicensed source '{spec.source_id}'")
     else:
         raise ValueError(f"Unknown distribution mode: {spec.distribution}")
     return dest
@@ -389,7 +392,7 @@ def sync_sources(
                     _sync_private_mirror(spec, tmp_root / f"{spec.source_id}-bare.git")
                 if spec.private_mirror_slug:
                     entry["private_mirror"] = spec.private_mirror_slug
-                entry["local_note"] = "Stored only inside git-ignored .upstream-local/ (and optional private GitHub mirror); omitted from public tree_sha256"
+                entry["local_note"] = "No licence: cloned into a git-ignored folder (and optional private GitHub mirror), never committed here"
             results[spec.source_id] = entry
 
     lock_data = {
@@ -551,6 +554,17 @@ def selftest() -> int:
         )
         assert _assert_safe_dest(root, local_ok).is_relative_to((root / ".upstream-local").resolve())
 
+        # An unlicensed source may sit beside the mirrors only while git ignores that exact folder.
+        beside = SourceSpec("beside", "x", "main", "local-only-no-license", "upstream/beside", (".",), None)
+        try:
+            _assert_safe_dest(root, beside)
+        except PermissionError:
+            pass
+        else:
+            raise AssertionError("Expected PermissionError for an unlicensed folder git would track")
+        (root / ".gitignore").write_text(".upstream-local/\nupstream/beside/\n", encoding="utf-8")
+        assert _assert_safe_dest(root, beside) == (root / "upstream" / "beside").resolve()
+
         src_no_lic = root / "src_no_lic"
         src_no_lic.mkdir()
         (src_no_lic / "SKILL.md").write_text("hi\n", encoding="utf-8")
@@ -630,7 +644,7 @@ def main(argv: list[str]) -> int:
     sync_p = sub.add_parser("sync", help="Fetch latest upstream commits into upstream/ (and optional .upstream-local/)")
     sync_mode = sync_p.add_mutually_exclusive_group()
     sync_mode.add_argument("--public-only", action="store_true", help="Sync public sources into upstream/ (default)")
-    sync_mode.add_argument("--include-local", action="store_true", help="Also sync local-only-no-license repos into .upstream-local/")
+    sync_mode.add_argument("--include-local", action="store_true", help="Also sync local-only-no-license repos into their git-ignored folders")
     sync_p.add_argument("--only", action="append", default=[], metavar="SOURCE_ID", help="Sync just these sources")
     sync_p.add_argument("--mirror-private", action="store_true", help="With --include-local, mirror local-only repos to configured private GitHub mirror")
 

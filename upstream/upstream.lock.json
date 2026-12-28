@@ -57,9 +57,9 @@
       "distribution": "local-only-no-license",
       "commit": "6fb332e5d6205f48414bf25bb905054be780b4c5",
       "committed_at": "2026-11-21T11:05:02-08:00",
-      "dest": ".upstream-local/evaluating-ai-systems",
+      "dest": "upstream/evaluating-ai-systems",
       "private_mirror": "Kitsune-27295/evaluating-ai-systems-mirror",
-      "local_note": "Stored only inside git-ignored .upstream-local/ (and optional private GitHub mirror); omitted from public tree_sha256"
+      "local_note": "No licence: cloned into a git-ignored folder (and optional private GitHub mirror), never committed here"
     },
     "mattpocock-skills": {
       "url": "https://github.com/mattpocock/skills.git",

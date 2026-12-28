@@ -13,7 +13,7 @@ Read-only mirror of permissively licensed upstream repositories (skills and the 
   - [`superpowers/`](superpowers/) — `obra/superpowers` (skills, hooks, host plugins, tests, docs; MIT; `assets/` logos left out)
   - [`chrome-devtools-mcp/`](chrome-devtools-mcp/) — `ChromeDevTools/chrome-devtools-mcp` (skills, docs, sources, manifests; **BSD-3-Clause**; tests left out)
   - [`markitdown/`](markitdown/) — `microsoft/markitdown` (package sources and READMEs; MIT; tests and their binary documents left out)
-- **`.upstream-local/` (git-ignored, never committed publicly):** local offline backup of `MarinaWyss/evaluating-ai-systems`, because that repository carries **no `LICENSE` file** (`all rights reserved`) and cannot be redistributed in this public MIT repository. A private cloud backup is also maintained at `Kitsune-27295/evaluating-ai-systems-mirror` (`private: true`), while clean-room theoretical notes live in [`skills/01-dev/cloud-native-ai/ai-evals/references/`](../archive/skills/01-dev/cloud-native-ai/ai-evals/references/).
+- **`evaluating-ai-systems/` (git-ignored, never committed):** `MarinaWyss/evaluating-ai-systems` carries **no `LICENSE` file** (all rights reserved), so this public repository cannot redistribute it. It is cloned here for local reading only, and the script refuses to sync it unless `.gitignore` lists the folder. The folder is absent on a fresh clone: run `python scripts/upstream_sync.py sync --include-local --only marina-wyss-evaluating-ai-systems`. A private backup is kept at `Kitsune-27295/evaluating-ai-systems-mirror` (`private: true`); clean-room notes live in the archived [`ai-evals/references/`](../archive/skills/01-dev/cloud-native-ai/ai-evals/references/).
 - This folder is isolated from [`archive/skills/`](../archive/skills/), [`package.json`](../package.json) `files`, and the MCP server.
 
 ## Commands (run)
@@ -21,7 +21,7 @@ Read-only mirror of permissively licensed upstream repositories (skills and the 
 ```bash
 python scripts/upstream_sync.py --selftest
 python scripts/upstream_sync.py sync --public-only                      # refresh upstream/ from the public remotes
-python scripts/upstream_sync.py sync --include-local                    # also back up unlicensed repo into .upstream-local/
+python scripts/upstream_sync.py sync --include-local                    # also clone the unlicensed repo into its ignored folder
 python scripts/upstream_sync.py sync --include-local --mirror-private   # also sync private GitHub mirror (fails if not private)
 python scripts/upstream_sync.py sync --only <source_id>              # refresh one source, keep the rest of the lock
 python scripts/upstream_sync.py --check-lock                            # verify lockfile matches files on disk
