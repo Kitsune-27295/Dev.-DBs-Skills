@@ -5,7 +5,7 @@ Read when writing to or auditing a decision log. The columns and row rules are i
 ## Writing
 
 - Keep exactly one canonical log per run. Default path: `decisions.tsv` in the work directory, or `.audit/<task-slug>.tsv` when several efforts run at once.
-- Run `sh scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <result>` from this skill's folder, or pass the full path to the script. It stamps the UTC time, writes the header on first use, creates the directory, cleans each cell and refuses a wrong argument count.
+- Run `bash scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <result>` from this skill's folder, or pass the full path to the script. It stamps the UTC time, writes the header on first use, creates the directory, cleans each cell and refuses a wrong argument count.
 - Appending by hand, write the header by appending, never truncating: a network mount can report an existing log as empty, and `>` would wipe the rows.
 - Treat cells from generated or user-supplied text (pull request titles, filenames) as hostile, also when appending with plain `printf`.
 - The why column is in plain words; state a driving principle plainly, not as a jargon tag.

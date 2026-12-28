@@ -50,5 +50,6 @@ exists, not that it still says the rule: a change to a carried line needs a read
 Behaviour check (Claude Code, Sonnet, 3 runs per arm, three action requests: clean up worktrees, fix a flaky test,
 delete a replaced function): no skill loaded in any of the 9 runs that had the catalog, and outcomes did not differ (8
 of 9 with, 9 of 9 without). The catalog's rules reach a plain action request only when something loads them: an
-instruction file that names `poteto-mode`, or a description that fires. Not run on real tools: TLC, Lean, Deno,
-Graphviz rendering, and the design companion on Linux or macOS.
+instruction file that names `poteto-mode`, or a description that fires. Later the same day, in Linux containers:
+statechart with real TLC and Lean 524 of 524, Deno matching Node, Graphviz rendering and the shell scripts run; the Pele
+renderer, `watch-pr` against a live stack and macOS remain unrun.

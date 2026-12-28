@@ -439,7 +439,7 @@ function broadcast(msg) {
 
 // Best-effort: open the user's browser the first time a screen is actually ready
 // to show. Skips when disabled, on a non-loopback (remote) bind, or when a
-// browser is already connected. Override the launcher with COMPANION_OPEN_CMD.
+// browser is already connected.
 let browserOpened = false;
 function maybeOpenBrowser() {
   if (browserOpened) return;

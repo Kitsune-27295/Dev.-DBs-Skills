@@ -7,11 +7,14 @@
 - Twelve test files: upstream 250 pass, 26 fail, 2 cancelled, 62 skipped of 340; vendored 240, 27, 2, 62 of 331.
 - The whole difference is `lean-deps.test.ts`, which imports the removed `mise` helper. With that import dropped, 9 of 10 pass; the tenth asserts the removed helper. The other failures have the same names in both runs (POSIX symlinks, launcher and executable stubs, among others not diagnosed).
 - Smoke run: a missing `tla2tools.jar` and a missing Lean both stop with exit 2, a message and no output folder.
-- Not run: TLC and Lean for real (neither jar nor toolchain was available), the renderer, Deno, the `differential`, `lean-attribute`, `lean-render`, `lean-live` and `render` tests.
+- Not run on Windows: TLC and Lean for real, Deno and the renderer. Real TLC, Lean and Deno ran later in Linux containers
+  (`scripts/UPSTREAM.md`).
 
-## Trigger and output evals
+## Trigger evals
 
-Not run. The description has not been measured on a real host, and no comparison against no skill exists.
+Prompts 501 to 505 (split `parity-fresh`), 2 runs each: the description loaded for the model check, the stale TLA+ spec and
+the state chart; it missed "prove two workers can never claim the same job" both times and the Lean proof once. No
+comparison of output against no skill exists.
 
 ## 2026-12-28: a "Use before proving anything, even one function" rewrite was rejected
 
