@@ -51,8 +51,8 @@ e090381fd085c9a539887cd429d167111946b844259d7c97174c44e418af8616  skills/01-dev/
 d2e9497cee0f9dc2a0d565f3fb0e810a5457f804e5f958671d616b043985f4c3  skills/01-dev/cloud-native-ai/agent-harness-setup/references/model-gates.md
 eff26c59162cc5e781956eb09a3f43e8c8fdf6bb5fc7681bbf77538dfc4dfc06  skills/01-dev/cloud-native-ai/agent-harness-setup/references/sources.md
 279d16e4c91ee2c9d6f1f7e5edb19b23c0a12d10c21f03d6719127f8ec0ac177  skills/01-dev/cloud-native-ai/agent-harness-setup/references/trigger-evals.md
-2b9d2109063958797a85732dae16520a40e674ecf32ac025636428e10f4d1ae8  skills/01-dev/cloud-native-ai/agent-harness-setup/scripts/harness_guard.py
-9678e5e5e9367e1fa5b6c162dc10f8a1d2ce888ea73df5cce14bb1669a221182  skills/01-dev/cloud-native-ai/agent-harness-setup/SKILL.md
+42ed096978a448d678b4bdbf4f49671bc52d12189554b08aad350c283f88b5e4  skills/01-dev/cloud-native-ai/agent-harness-setup/scripts/harness_guard.py
+492fe6558e80cb5b399f69f8a3dc1191bcbf236a0800cd0842d984e8c7419684  skills/01-dev/cloud-native-ai/agent-harness-setup/SKILL.md
 bd9667afdd1b62191c26d90139ac6e39fe0ff896490c6095ee0a3a77028f7641  skills/01-dev/cloud-native-ai/agent-rules-authoring/references/prompt-patterns.md
 1926ea5acf64c16d74ea05ee1228200f3c8837dfed42243ba6fccc36be2d5332  skills/01-dev/cloud-native-ai/agent-rules-authoring/references/rule-authoring-template.md
 aca0649b9b5e520c44611375aac600aceb0821e64cdf8db79dacf10981049607  skills/01-dev/cloud-native-ai/agent-rules-authoring/references/sources.md

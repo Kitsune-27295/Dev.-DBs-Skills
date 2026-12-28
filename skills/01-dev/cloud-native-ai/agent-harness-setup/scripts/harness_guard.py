@@ -34,6 +34,19 @@ ALWAYS_PROTECTED = (
     ".claude/**",
     ".agents/hooks.json",
     ".agents/harness/**",
+    ".mcp.json",
+)
+# Root files that decide what an agent may do; a shell command may not name them either.
+CONTROL_FILES = ("CLAUDE.md", "AGENTS.md")
+# git forms that rewrite or delete across the whole tree, so no protected path appears in
+# them. Each is a verb and the argument that widens it, looked up once per command segment.
+TREE_WIDE_GIT = (
+    (re.compile(r"\sclean\b"), re.compile(r"\s(?:-[a-z]*f|--force)")),
+    (re.compile(r"\s(?:checkout|restore)\b"), re.compile(r"\s\.(?=$|\s)")),
+    (re.compile(r"\sreset\b"), re.compile(r"\s--(?:hard|merge|keep)\b")),
+    (re.compile(r"\s(?:checkout|switch)\b"), re.compile(r"\s(?:-[a-z]*f|--force|--discard-changes)\b")),
+    # Anchored on the verb position, so a commit message that says "stash" is not one.
+    (re.compile(r"^(?:\s+-c\s+\S+|\s+--[\w-]+(?:=\S+)?)*\s+stash\b(?!\s+(?:list|show)\b)"), re.compile("")),
 )
 HOSTS = ("claude", "antigravity")
 MATCHERS = {
@@ -109,13 +122,28 @@ def literal_prefix(pattern: str) -> str:
     return re.split(r"[*?\[]", pattern, maxsplit=1)[0].rstrip("/")
 
 
+def tree_wide_git(text: str) -> bool:
+    for segment in re.split(r"[|;&\n]", text):
+        if not (git := re.search(r"\bgit\b", segment)):
+            continue
+        arguments = segment[git.end() :]
+        for verb, widening in TREE_WIDE_GIT:
+            found = verb.search(arguments)
+            if found and widening.search(arguments, found.end()):
+                return True
+    return False
+
+
 def check_command(command: object, protected: list[str]) -> None:
-    """Refuse a shell command that names a protected path. It catches the plain case only:
-    globs, variables, scripts and parent folders get through."""
+    """Refuse a shell command that names a protected path or control file, or a git form that
+    rewrites the tree. It catches the plain case only: globs, variables, scripts and parent
+    folders get through."""
     if not isinstance(command, str):
         raise Blocked("harness.input.invalid")
     text = command.replace("\\", "/").casefold()
-    for pattern in protected:
+    if tree_wide_git(text):
+        raise Blocked("harness.shell.tree_wide_git")
+    for pattern in (*ALWAYS_PROTECTED, *CONTROL_FILES, *protected):
         name = literal_prefix(pattern).casefold()
         if name and re.search(rf"(?<![\w.-]){re.escape(name)}(?![\w-])", text):
             raise Blocked("harness.shell.protected_path")
@@ -375,6 +403,44 @@ def selftest() -> int:
             ("shell elsewhere", claude("Bash", command="ls unsealed-notes"),
              agy("run_command", CommandLine="dir unsealed-notes"), True),
         ]
+        refused = (
+            "git reset --hard HEAD~1",
+            "git stash",
+            "git checkout -f main",
+            "git checkout .",
+            "git restore .",
+            "git clean -fdx",
+            "cd sub && git -c core.pager=cat stash pop",
+            "echo {} > .mcp.json",
+            "echo x > CLAUDE.md",
+            "sed -i s/a/b/ AGENTS.md",
+            "rm .claude/settings.local.json",
+            "rm -rf .git",
+            "rm .agents/harness/harness.json",
+        )
+        passed = (
+            "git reset --soft HEAD~1",
+            "git stash list",
+            "git checkout main",
+            "git commit -m 'drop the stash'",
+            "git add .gitignore",
+            "git clone https://example.test/repo.git",
+            "cat .github/workflows/ci.yml",
+        )
+        for allowed, commands in ((False, refused), (True, passed)):
+            cases += [
+                (
+                    line,
+                    claude("Bash", command=line),
+                    agy("run_command", CommandLine=line),
+                    allowed,
+                )
+                for line in commands
+            ]
+        cases.append(
+            ("mcp config", claude("Write", file_path=".mcp.json"),
+             agy("write_file", Path=".mcp.json"), False)
+        )
         failures = []
         for name, claude_payload, agy_payload, allowed in cases:
             code, _ = call("claude", claude_payload)
