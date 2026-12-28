@@ -32,7 +32,7 @@ jobs:
           if [ "$HAS_PAT" = "true" ]; then
             gh auth setup-git
           fi
-      - name: Sync MIT upstream mirrors (plus private mirror when PAT is configured)
+      - name: Sync public upstream mirrors (plus private mirror when PAT is configured)
         env:
           GH_TOKEN: ${{ env.EFFECTIVE_TOKEN }}
         run: |
@@ -40,7 +40,7 @@ jobs:
           if [ "$HAS_PAT" = "true" ]; then
             python scripts/upstream_sync.py sync --include-local --mirror-private
           else
-            echo "UPSTREAM_SYNC_TOKEN not configured: syncing public MIT mirrors only (skipping private mirror)."
+            echo "UPSTREAM_SYNC_TOKEN not configured: syncing public mirrors only (skipping private mirror)."
             python scripts/upstream_sync.py sync --public-only
           fi
           python scripts/upstream_sync.py --check-lock
@@ -60,7 +60,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B chore/sync-upstream
           git add -- upstream/
-          git commit -m "chore(upstream): sync MIT skill mirrors and lockfile"
+          git commit -m "chore(upstream): sync upstream mirrors and lockfile"
           # The bot branch outlives its merged PR and this checkout only knows main, so the lease names the remote head.
           lease="$(git ls-remote origin refs/heads/chore/sync-upstream | cut -f1)"
           git push --force-with-lease="chore/sync-upstream:${lease}" origin chore/sync-upstream
@@ -70,7 +70,7 @@ jobs:
             {
               echo "## Automated Upstream Mirror Sync"
               echo ""
-              echo "Refreshes MIT-licensed upstream snapshots under \`upstream/\` and runs \`verify-foundation\` parity diagnostics."
+              echo "Refreshes upstream snapshots under \`upstream/\` and runs \`verify-foundation\` parity diagnostics."
               echo ""
               echo '```json'
               cat parity_report.json
@@ -79,7 +79,7 @@ jobs:
             gh pr create \
               --base main \
               --head chore/sync-upstream \
-              --title "chore(upstream): sync MIT skill mirrors" \
+              --title "chore(upstream): sync upstream mirrors" \
               --body-file pr_body.md
           fi
           PR_NUM="$(open_pr)"

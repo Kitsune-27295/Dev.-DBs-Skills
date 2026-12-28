@@ -295,3 +295,9 @@ No new skill and no changed description. Own words; no code or text copied.
 | `obra/superpowers` | MIT | `poteto-mode` (`references/implementer-reviewer-handoff.md`) |
 
 Second pass, same day: tool input limits went to `mcp-server-architect` (`references/evidence-returning-tools.md`), index invariants to `ai-evals` (`references/components-and-agents.md`), outbound request and archive contracts to `interrogate` (`references/security-attack-classes.md`), and the shared-workspace observations, from our own container trial, to `docker-and-podman` (`references/dockerfile-and-compose.md`). The defects behind them were seen in `openclaw`, `firecrawl-mcp`, `context-mode`, `blinko` and `open-notebook` (ideas only).
+
+## 21. 2026-12-28 upstream mirrors: superpowers, chrome-devtools-mcp, markitdown
+
+Reference copies under `upstream/`, not served and not installed: `obra/superpowers` (MIT, Copyright (c) 2025 Jesse
+Vincent), `ChromeDevTools/chrome-devtools-mcp` (BSD-3-Clause, Copyright (c) The Chromium Authors) and
+`microsoft/markitdown` (MIT, Copyright (c) Microsoft Corporation). Each folder keeps the upstream `LICENSE`.

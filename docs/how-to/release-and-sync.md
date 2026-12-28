@@ -28,5 +28,5 @@ restart the server.
 
 ## Upstream mirrors
 
-[`upstream/`](../../upstream/README.md) holds pinned copies of the MIT sources the skills came from. The
+[`upstream/`](../../upstream/README.md) holds pinned copies of the sources the skills came from or study. The
 `sync-upstream` workflow refreshes them daily and opens a pull request.
