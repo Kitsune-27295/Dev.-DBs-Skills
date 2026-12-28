@@ -53,3 +53,10 @@ of 9 with, 9 of 9 without). The catalog's rules reach a plain action request onl
 instruction file that names `poteto-mode`, or a description that fires. Later the same day, in Linux containers:
 statechart with real TLC and Lean 524 of 524, Deno matching Node, Graphviz rendering and the shell scripts run; the Pele
 renderer, `watch-pr` against a live stack and macOS remain unrun.
+
+Follow-up (2026-12-28). `pele` 1.9.0 rendered all 55 corpus charts to well-formed SVG with the catalog's theme (not
+inspected by eye). The shell scripts now run on macOS and Linux in CI (`test/scripts.smoke.test.mjs`). In real sessions
+(global instructions that require three standing skills, the installed server, 9 runs of three action requests) the
+three loaded every time. Rewording the line to say "with your first call, before any command" and to name
+`verifying-work` before saying done moved the three-before-first-command count from 1 to 7 of 9, and `verifying-work`
+from 0 to 5 of 9. All 9 outcomes were correct in both rounds, so no outcome gain is shown.
