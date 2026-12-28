@@ -16,6 +16,7 @@ Organised by what the reader needs ([Diátaxis](https://diataxis.fr/)).
 | Study: all 293 ECC skills, with the verdict for each | [ECC triage](explanation/ecc-triage.md) |
 | Study: every other file of upstream and archive, with its verdict | [Full-read verdicts](explanation/full-read-verdicts.tsv) |
 | Study: where each pstack and superpowers rule lives in the catalog | [Parity ledger](parity/ledger.tsv) |
+| Study: whether the inherited rules change outcomes | [Rules effect eval](explanation/rules-effect-eval.md) |
 | Study: two public skill frameworks, skill by skill | [Framework audit](explanation/agent-framework-audit.md) |
 
 Keep one home per fact: a page links to the owner instead of repeating it. `npm run check` fails on a broken link.
