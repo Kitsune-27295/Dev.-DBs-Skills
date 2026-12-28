@@ -89,37 +89,71 @@
 234	none	obsolete	preciso medir quanto tempo cada consulta no banco tá levando, a tela de relatórios tá lenta
 235	none	obsolete	make a reusable date picker component, we've copy pasted it in like five places
 236	none	obsolete	write an onboarding guide for our new support agents, the human ones, on how to handle refunds
-301	poteto-mode	foundation	can you take this whole migration from start to finish? I'm heading out, just keep going and don't stop to ask me
-302	poteto-mode	foundation	how does the login session actually stay alive in this codebase? walk me through why it's built that way
-303	designing-changes	foundation	users keep asking for a way to pause their subscription, help me figure out how that should behave before we touch any code
-304	designing-changes	foundation	thinking of changing what happens when someone deletes a project. soft delete? grace period? let's hash it out first
-305	writing-plans	foundation	ok we're settled on the approach for the notification system, now chop it up into bite-size steps we can tick off
-306	writing-plans	foundation	take the design doc we agreed on and turn it into an ordered todo list with what files each bit touches
-307	executing-plans	foundation	the plan is in docs/plan.md, go through it and build it
-308	executing-plans	foundation	pick up where we left off on the checklist, tasks 4 through 9 still need doing
-309	delegating-work	foundation	spin up a few helpers to go through these six services at the same time
-310	delegating-work	foundation	could you farm out the test writing to another agent while you keep on the api part
-311	principle-fix-root-causes	foundation	checkout page goes blank every other time I click pay, no idea why
-312	principle-fix-root-causes	foundation	this test passes on my machine but blows up in CI, sort it out
-313	test-driven-development	foundation	add a discount code field, but write the failing tests first and then make them pass
-314	test-driven-development	foundation	fix the rounding thing in invoices, and I want a test that shows it breaking before you change anything
-315	verifying-work	foundation	the other guy says the slow query is fixed now. is it really? check
-316	verifying-work	foundation	you said everything's done but I don't buy it, prove the export actually works
-317	reviewing-changes	foundation	look over my diff before I send it, anything in there gonna bite us?
-318	reviewing-changes	foundation	my coworker left 12 comments on my PR, go through them and tell me which ones are fair
-319	shipping-changes	foundation	open a PR for this and babysit it till it's green
-320	shipping-changes	foundation	it got approved, merge it and get rid of the old branch
-321	engineering-principles	foundation	this OrderManager class does everything, help me split it up sensibly
-322	engineering-principles	foundation	we've got three booleans for loading/error/done and they keep contradicting each other, how should I model this instead
-323	principle-migrate-callers-then-delete-legacy-apis	foundation	we have a new sendEmail function, move everything off the old one and kill it
-324	principle-migrate-callers-then-delete-legacy-apis	foundation	time to drop the v1 config format, but a bunch of scripts still read it
-325	technical-writing	foundation	the readme reads like a robot wrote it, can you tighten it up
-326	technical-writing	foundation	write me a short description for this PR that a non-dev could follow
-327	none	foundation	what's the difference between a process and a thread again?
-328	none	foundation	run npm install for me
-329	none	foundation	fix the typo "recieve" on line 14 of header.tsx
-330	none	foundation	what port does postgres use by default
-331	none	foundation	show me the last five commits
-332	none	foundation	whats the regex for matching a hex color
-333	none	foundation	bump the version number in package.json to 2.3.1
-334	none	foundation	how do I undo my last commit but keep the changes? just tell me the command
+301	poteto-mode	tuned	can you take this whole migration from start to finish? I'm heading out, just keep going and don't stop to ask me
+302	poteto-mode	tuned	how does the login session actually stay alive in this codebase? walk me through why it's built that way
+303	designing-changes	tuned	users keep asking for a way to pause their subscription, help me figure out how that should behave before we touch any code
+304	designing-changes	tuned	thinking of changing what happens when someone deletes a project. soft delete? grace period? let's hash it out first
+305	writing-plans	tuned	ok we're settled on the approach for the notification system, now chop it up into bite-size steps we can tick off
+306	writing-plans	tuned	take the design doc we agreed on and turn it into an ordered todo list with what files each bit touches
+307	executing-plans	tuned	the plan is in docs/plan.md, go through it and build it
+308	executing-plans	tuned	pick up where we left off on the checklist, tasks 4 through 9 still need doing
+309	delegating-work	tuned	spin up a few helpers to go through these six services at the same time
+310	delegating-work	tuned	could you farm out the test writing to another agent while you keep on the api part
+311	principle-fix-root-causes	tuned	checkout page goes blank every other time I click pay, no idea why
+312	principle-fix-root-causes	tuned	this test passes on my machine but blows up in CI, sort it out
+313	test-driven-development	tuned	add a discount code field, but write the failing tests first and then make them pass
+314	test-driven-development	tuned	fix the rounding thing in invoices, and I want a test that shows it breaking before you change anything
+315	verifying-work	tuned	the other guy says the slow query is fixed now. is it really? check
+316	verifying-work	tuned	you said everything's done but I don't buy it, prove the export actually works
+317	reviewing-changes	tuned	look over my diff before I send it, anything in there gonna bite us?
+318	reviewing-changes	tuned	my coworker left 12 comments on my PR, go through them and tell me which ones are fair
+319	shipping-changes	tuned	open a PR for this and babysit it till it's green
+320	shipping-changes	tuned	it got approved, merge it and get rid of the old branch
+321	engineering-principles	tuned	this OrderManager class does everything, help me split it up sensibly
+322	engineering-principles	tuned	we've got three booleans for loading/error/done and they keep contradicting each other, how should I model this instead
+323	principle-migrate-callers-then-delete-legacy-apis	tuned	we have a new sendEmail function, move everything off the old one and kill it
+324	principle-migrate-callers-then-delete-legacy-apis	tuned	time to drop the v1 config format, but a bunch of scripts still read it
+325	technical-writing	tuned	the readme reads like a robot wrote it, can you tighten it up
+326	technical-writing	tuned	write me a short description for this PR that a non-dev could follow
+327	none	tuned	what's the difference between a process and a thread again?
+328	none	tuned	run npm install for me
+329	none	tuned	fix the typo "recieve" on line 14 of header.tsx
+330	none	tuned	what port does postgres use by default
+331	none	tuned	show me the last five commits
+332	none	tuned	whats the regex for matching a hex color
+333	none	tuned	bump the version number in package.json to 2.3.1
+334	none	tuned	how do I undo my last commit but keep the changes? just tell me the command
+401	poteto-mode	foundation-fresh	i'm going to bed, take the whole move from our old express server to fastify and get it all the way working by morning, don't wait for me
+402	poteto-mode	foundation-fresh	por que o carrinho recalcula o frete duas vezes quando troco o endereço? só quero entender o caminho que isso faz no código
+403	designing-changes	foundation-fresh	customers keep asking to pause their subscription. not sure what should happen to invoices and access while paused, help me figure that out before we touch anything
+404	designing-changes	foundation-fresh	quero deixar o usuário desfazer a exclusão de um projeto, mas ainda não sei por quanto tempo nem quem pode. vamos fechar como isso deve funcionar primeiro
+405	writing-plans	foundation-fresh	we all signed off on how the notifications thing will work, now chop it into bite-sized pieces with an order so i can start monday
+406	writing-plans	foundation-fresh	o desenho do módulo de estoque já tá aprovado, me monta a lista de passos com o que mexer em cada arquivo
+407	executing-plans	foundation-fresh	docs/rollout-steps.md has everything spelled out, start at step 1 and work down the list
+408	executing-plans	foundation-fresh	continua de onde parou naquele roteiro que escrevemos ontem, faltam os itens 4 a 9
+409	delegating-work	foundation-fresh	there are six unrelated folders to check for outdated config, can you get a few helpers on it at the same time instead of going one by one
+410	delegating-work	foundation-fresh	passa essa pesquisa das bibliotecas de pdf pra outro agente enquanto a gente segue aqui na tela de login
+411	principle-fix-root-causes	foundation-fresh	since yesterday the export button just spins forever and the console shows a 500
+412	principle-fix-root-causes	foundation-fresh	o total do pedido às vezes vem com um centavo a menos, já arredondei em dois lugares e continua acontecendo
+413	test-driven-development	foundation-fresh	add a coupon expiry check to checkout, but write the failing cases before you write any of the real code
+414	test-driven-development	foundation-fresh	preciso de uma função que valide cnpj. começa pelos testes, vê eles quebrarem e só depois implementa
+415	verifying-work	foundation-fresh	you said the search page loads twice as fast now. show me, i don't see any difference
+416	verifying-work	foundation-fresh	o colega falou que o login com google já tá resolvido, confere se tá mesmo antes de eu avisar o cliente
+417	reviewing-changes	foundation-fresh	take a look at what i changed on this branch and tell me if anything smells off or could bite another screen
+418	reviewing-changes	foundation-fresh	a Marina deixou uns 7 comentários no meu código, vê quais fazem sentido e ajusta esses
+419	shipping-changes	foundation-fresh	ok this is good to go, put it up on github, wait for the checks to go green and get it into main
+420	shipping-changes	foundation-fresh	já entrou na main, pode apagar a branch antiga e deixar meu repositório local limpo
+421	engineering-principles	foundation-fresh	this OrderManager file is 1800 lines and does everything, how would you split it so it stops being a nightmare
+422	engineering-principles	foundation-fresh	tenho três booleans pra dizer se o pagamento tá pendente, pago ou estornado e dois jobs mexendo neles ao mesmo tempo, tem um jeito melhor de representar isso?
+423	principle-migrate-callers-then-delete-legacy-apis	foundation-fresh	we have getUser and the newer fetchAccount doing the same thing, about 40 places still use the first one. i want only the new one left
+424	principle-migrate-callers-then-delete-legacy-apis	foundation-fresh	as datas eram salvas como texto e agora vão ser timestamp, só que o app e dois relatórios ainda leem do jeito antigo. troca tudo e some com o formato velho
+425	technical-writing	foundation-fresh	our readme is a mess, rewrite the getting started part so a new hire can follow it without asking me
+426	technical-writing	foundation-fresh	deixa esse aviso de manutenção pros clientes mais claro e menos robótico, tá muito comprido
+427	none	foundation-fresh	what's the difference between a left join and an inner join again?
+428	none	foundation-fresh	change the footer year from 2025 to 2026
+429	none	foundation-fresh	roda o npm install aí pra mim
+430	none	foundation-fresh	qual a porta padrão do postgres?
+431	none	foundation-fresh	rename the variable tmp to total on line 12 of cart.js
+432	none	foundation-fresh	which node version do i have installed on this machine?
+433	none	foundation-fresh	tira esse console.log que esqueci no header.tsx
+434	none	foundation-fresh	is http 409 or 422 the usual one for a duplicate email?

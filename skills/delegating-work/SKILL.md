@@ -1,6 +1,6 @@
 ---
 name: delegating-work
-description: "Use before handing work to a subagent or running several in parallel. Covers briefs, return statuses, fan-out, comparing candidate solutions and models by role. Not for choosing the design."
+description: "Use before starting any helper agent or splitting work to run in parallel, even a simple split. Covers briefs, return statuses, fan-out, comparing candidates, models by role. Not for choosing the design."
 ---
 
 # Delegating Work
@@ -32,7 +32,7 @@ One brief per worker, standing alone, in a file when it is long:
 - scope: what to change or read, and what stays untouched;
 - what you already know and ruled out, as pointers to files rather than pasted content, without your preferred answer when you want an independent one;
 - the bar: the check that decides done (the worker adds no gate above it);
-- authority: what it may do, and that pushing, publishing, deploying, deleting data and messaging stay with you and the user's authorization;
+- authority: what it may do, and that committing outside the project's rules, pushing, merging, publishing, deploying, deleting data, discarding changes in the working tree and messaging stay with you and the user's authorization;
 - the standing rules it must follow (project instructions, commit policy), because a worker does not inherit your conversation;
 - output: where to write the full report and the short form to return;
 - that it does not start further subagents unless the brief says so.

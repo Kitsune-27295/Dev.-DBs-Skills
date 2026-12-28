@@ -1,6 +1,6 @@
 ---
 name: verifying-work
-description: "Use before saying something is done, fixed, passing or faster. Covers claim-to-evidence checks, whether a measurement can be trusted, and a driver that proves an app works. Not for hunting defects."
+description: "Use before confirming or doubting that something is done, fixed, passing or faster, even a quick check. Covers claim-to-evidence, trusting measurements, driving an app to prove it. Not for hunting defects."
 ---
 
 # Verifying Work

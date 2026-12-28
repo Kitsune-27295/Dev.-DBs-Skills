@@ -1,6 +1,6 @@
 ---
 name: engineering-principles
-description: "Use before restructuring or refactoring code, or when choosing data types, boundaries or shared state. Covers data shape, simplicity, concurrency and idempotency. Not for debugging."
+description: "Use before splitting up, restructuring or remodeling code, types or state, even a small piece. Covers data shape, boundaries, simplicity, concurrency, idempotency. Not for debugging."
 ---
 
 # Engineering principles

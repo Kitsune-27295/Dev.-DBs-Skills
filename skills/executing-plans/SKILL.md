@@ -44,7 +44,7 @@ Done when: the mode and its reason are in the ledger.
 
 ## 4. Run one task at a time
 
-1. Record the base (the current commit, or the list of changed files when the project's rules do not let you commit).
+1. Record the base as content you can diff against: the current commit, or, when the project's rules do not let you commit, a copy of the tree as it is now, untracked files included.
 2. Re-read the task's own text, including tasks you remember; memory keeps the gist and loses exact values, signatures and test cases.
 3. Work the steps in order under `test-driven-development`: failing test first where a cheap test path exists, else the named substitute check.
 4. Compare each command's output with what the plan expects. When the code is wrong, use `principle-fix-root-causes`. When the plan is wrong, make a ruling (below).
@@ -72,7 +72,7 @@ Finish any checks the plan lists after its last task. Then start a reviewer in a
 
 Grade each finding by what a user would experience if it shipped, not by whether the spec mentions the input. Fix the serious ones in one pass, each proven by a test or substitute check, then run the whole suite. A finding you leave is a ruling; minor ones are listed as deferred.
 
-The final report carries every ruling and every deferred item from the ledger, because the user reviews your decisions there. Use `verifying-work` before claiming completion and `shipping-changes` to integrate. Delete the plan's scratch folder only after the review is clean and the report holds those lists.
+The final report carries every ruling and every deferred item from the ledger, because the user reviews your decisions there. Use `verifying-work` before claiming completion and `shipping-changes` to integrate. Keep the plan's scratch folder: it was never committed, so deleting it cannot be undone. `shipping-changes` removes it after the work has landed.
 
 Done when: the suite is green on the final tree and the report lists all rulings and deferred items.
 

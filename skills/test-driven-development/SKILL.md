@@ -51,7 +51,7 @@ Done when: the suite result and both outputs are in the report.
 
 ## Code that already exists
 
-When production code was written before its test, do not delete it on your own, especially code that belongs to the user. Write the test from the requirement, then show it can fail: disable or revert your change temporarily, or break the behavior on purpose, run, and restore. Check that the tree is back to the intended state. Say in the report that the test came after the code, because such a test is shaped by what was built and may miss cases the requirement has.
+When production code was written before its test, do not delete it on your own, especially code that belongs to the user. Write the test from the requirement, then show it can fail in a throwaway copy of the tree (see `verifying-work`): remove your change there, or break the behavior on purpose, and run. Undo only the lines you added, never with a checkout, restore or stash of files that may hold the user's edits. Say in the report that the test came after the code, because such a test is shaped by what was built and may miss cases the requirement has.
 
 ## Judging a test
 

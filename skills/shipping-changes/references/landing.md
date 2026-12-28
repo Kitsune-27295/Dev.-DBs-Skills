@@ -5,7 +5,7 @@ Read when merging a pull request, and always for a stack of dependent ones. Merg
 ## Before any merge
 
 - No check is failed or pending, and required approvals exist.
-- The verification covers the current head. A rebase changes the commits without failing any check; compare `git patch-id` of the verified patch and the current one, and verify again if the change differs.
+- The verification covers the current head. A rebase changes the commits without failing any check; run the checks again on the new head whenever the patch or its base changed. An equal `git patch-id` only says the review verdict carries over, not that the merged code still works.
 - For behavior a user can see, prefer a verdict from someone who did not write the code and ran it the way a user would, base against head. Green CI alone does not run the product. A reviewer subagent for this starts in a fresh context.
 
 ## Stacks

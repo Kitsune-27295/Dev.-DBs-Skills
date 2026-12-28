@@ -1,6 +1,6 @@
 ---
 name: technical-writing
-description: "Use when writing or editing prose for people: docs, readmes, pull request text, commit messages and reports. Covers structure, plain sentences and tells of generated text. Not for skills or agent rules."
+description: "Use before writing or rewriting any prose a person will read, even a short one: readmes, docs, PR descriptions, commit messages, reports. Covers structure, plain sentences, machine-text tells. Not for skills or agent rules."
 ---
 
 # Technical writing

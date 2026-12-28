@@ -5,10 +5,10 @@ Read when a subagent implements each task. The controller coordinates and keeps 
 ## Per task
 
 1. Record the base.
-2. Write the brief to a file: the plan's binding constraints, the task's full text, interfaces and rulings from earlier tasks, the report-file path and the report contract. Exact values live in the brief only. Do not hand over the whole plan or the session history.
+2. Write the brief to a file: the plan's binding constraints, the task's full text, interfaces and rulings from earlier tasks, the report-file path, the report contract, and the authority and standing rules `delegating-work` puts in every brief. Exact values live in the brief only. Do not hand over the whole plan or the session history.
 3. Start an implementer in a fresh context with that brief. It does not start subagents or reviewers of its own.
 4. It writes the detail to the report file and returns a status (`DONE`, `DONE_WITH_CONCERNS`, `NEEDS_CONTEXT`, `BLOCKED`), the commits or changed files, a one-line test summary and concerns. `delegating-work` says how to handle each.
-5. Write a review package to a file: commit list, change summary and full diff from the recorded base. Include new untracked files when nothing was committed.
+5. Write a review package to a file: commit list, change summary and full diff of this task only, against the base recorded before it started, so earlier tasks' edits are not reported as extra work. Include new untracked files.
 6. Start a task reviewer in a fresh context with the brief, the report, the package and the binding constraints copied verbatim. It returns two verdicts: matches the request (nothing missing, nothing extra) and is well built (tests assert behavior, errors handled, clear structure), with file and line per finding. The report is a claim to check, not evidence.
 
 Do not tell the reviewer what to ignore or how severe something is; if you expect a false positive, let it be raised and rule on it. Items the reviewer could not verify from the diff are yours to check before closing the task.

@@ -7,7 +7,7 @@ The structure changes and the behavior does not. A missing feature or real bug f
 3. **Subtract first.** Delete dead code, one-caller wrappers, duplicate validators and orphan references.
 4. **Move in small steps,** each keeping the pin green. Change an interface and all its callers in the same wave (`principle-migrate-callers-then-delete-legacy-apis`). Check renames against the files: usages in strings, configuration and docs are easy to miss. Mechanical edits may go to a subagent in a fresh context, briefed with the file paths, the names being moved and the behavior to hold; review its diff.
 5. **Prove equivalence on the real artifact:** run it, and for larger reshapes replay a recorded baseline or diff old and new outputs.
-6. **Keep it only if reader load fell.** Otherwise revert.
+6. **Keep it only if reader load fell.** Otherwise undo your own edits. Undo only the lines you added, never with a checkout, restore or stash of files that may hold the user's edits.
 7. **Order the history** as removal, reshape, follow-on, each green on its own, committing only where the project's rules allow it.
 
 Report the structure that changed, the pin used, the evidence of equivalence, what reads more easily now and what was reverted.

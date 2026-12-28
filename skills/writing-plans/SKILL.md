@@ -1,6 +1,6 @@
 ---
 name: writing-plans
-description: "Use when an agreed design has to become tasks before coding. Covers task slices, the interfaces between them, a check per task and dependency order. Not for choosing the approach."
+description: "Use before turning an agreed design into a task list, checklist or steps, even a short one. Covers task slices, files and interfaces per task, a check each, dependency order. Not for choosing the approach."
 ---
 
 # Writing plans
@@ -13,7 +13,7 @@ Write for an implementer who knows the language but has seen neither this codeba
 
 ## 1. Check that a plan is due
 
-If the approach is still open, go to `designing-changes`. One or two files with an obvious approach need no plan: say so and go to implementation. A design covering independent subsystems becomes one plan each, and each plan must leave working, testable software.
+If the approach is still open, go to `designing-changes`. One or two files with an obvious approach need no plan: say so and implement them with `test-driven-development`. A design covering independent subsystems becomes one plan each, and each plan must leave working, testable software.
 
 Done when: the design it implements is named, or you have said why no plan is needed.
 

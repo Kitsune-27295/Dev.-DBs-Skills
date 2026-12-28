@@ -13,7 +13,7 @@ Deploying is outside this skill. Judging the diff belongs to `reviewing-changes`
 
 ## 1. Prove the tree you are about to integrate
 
-Run the project's checks on the current tree; an earlier green run proves an earlier tree (`verifying-work`). Read the final diff: each changed line traces to the request, and unrelated work is left out. Commit only where the project's rules allow it, adding files by path. If checks fail, report the failures and stop here.
+Run the project's checks on the current tree; an earlier green run proves an earlier tree (`verifying-work`). Read the final diff: each changed line traces to the request, and unrelated work is left out. Commit only where the project's rules allow it, adding files by path. If checks fail, report the failures and stop here. If the change is not committed, a push or a merge would not contain it: offer only to keep it, prepare the commit message and request text, and ask.
 
 Done when: the checks passed on this exact tree and `git status --porcelain` shows nothing you cannot explain.
 
@@ -35,7 +35,7 @@ Done when: the chosen option is authorized, or the branch is kept and the pendin
 
 ## 3. Carry out the choice
 
-**Local merge.** Update the base, merge, and run the checks on the merged result. If they fail, stop with branch and worktree intact. Delete the branch only after it is green, with `git branch -d`.
+**Local merge.** It creates a commit, so the project's commit rule applies. Update the base, merge, and run the checks on the merged result. If they fail, stop with branch and worktree intact. Delete the branch only after it is green, with `git branch -d`.
 
 **Pull request.** Push the branch (a rejected push means the remote moved; investigate instead of forcing) and open the request with the forge's tool. Keep the worktree for review fixes.
 
@@ -54,7 +54,7 @@ The project's template and title convention win. Without them, title `type(scope
 - **Blast radius**: what else this can break
 - **Verification**: checks actually run, with results, and what was not checked
 
-Carry over deferred findings and decisions made on the user's behalf, since the request outlives the session. Put long logs in a linked file or comment. `technical-writing` covers the prose.
+Carry over deferred findings and decisions made on the user's behalf, since the request outlives the session. Before pushing, check the diff and any log for secrets and personal data. A separate upload or comment needs its own authorization. `technical-writing` covers the prose.
 
 Done when: every claim under Verification corresponds to a run you can show.
 

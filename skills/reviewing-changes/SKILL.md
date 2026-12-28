@@ -1,6 +1,6 @@
 ---
 name: reviewing-changes
-description: "Use when a diff or design needs review, when review comments arrive, or to learn what a change can break. Covers fresh reviewers, findings proven by running, and impact. Not for merging."
+description: "Use before judging a diff, a design or review comments, even a quick look, or when asked what a change might break. Covers fresh reviewers, findings proven by running, impact. Not for merging."
 ---
 
 # Reviewing Changes
@@ -60,7 +60,7 @@ Done when: every comment is fixed, declined with a reason, or waiting on a named
 
 ## 6. Re-review and close
 
-After substantive fixes, review the new diff with a new reviewer given the brief and the previous report. Stop after 5 rounds at most and escalate what remains; after 2 failed fixes of one finding, test the premise they share.
+After substantive fixes, review the new diff with a new reviewer given the brief and the previous report. Stop after 5 rounds at most and escalate what remains; after 2 failed fixes of one finding, test the premise they share, and after 3 stop and escalate.
 
 Report intent, findings with labels, what was dropped or declined, the safety fact, and what nobody looked at. "No findings" is valid when the scope was covered.
 

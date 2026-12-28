@@ -1,6 +1,6 @@
 ---
 name: poteto-mode
-description: "Use when starting multi-step development work, asked to keep going unattended, or asked how or why code works. Covers choosing the next stage, autonomy, run state, reply shape. Not for trivial edits."
+description: "Use before taking on a whole multi-step job, working on alone without check-ins, or explaining how or why existing code works. Covers the next stage, autonomy, run state, reply shape. Not for trivial edits."
 ---
 
 # Poteto mode
@@ -45,7 +45,7 @@ Done when: the stage is named and its skill loaded, or the reason none applies i
 
 ## 3. Decide what to do without asking
 
-The project's and the user's gates come first. Commit only where the project's rules allow it. Push, publish, merge, deploy, messages and destructive actions need authorization; until then prepare a draft or dry run and state the action, its consequence and the decision needed.
+The project's and the user's gates come first. Commit only where the project's rules allow it. Push, publish, merge, deploy, messages, spending money, access or permission changes, destructive migrations and anything else destructive or irreversible need authorization; until then prepare a draft or dry run and state the action, its consequence and the decision needed.
 
 Inside those gates, proceed on reversible work and show the result, rather than asking "should I do this?": a wrong reversible choice costs less than a stalled run. A question that running code can answer gets a throwaway prototype, not a question to the user. Product direction and preferences that no experiment settles stay with the user.
 
