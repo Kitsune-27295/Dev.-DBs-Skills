@@ -31,3 +31,10 @@ Prompt: rewrite "Be careful with the database. NEVER touch migrations. Write goo
 | The tests rule names a check that proves done | Met ("run the narrowest test that would fail on a regression") | Met, same wording |
 
 Neither assertion separated the arms: the baseline already wrote observable rules. The reference did not change the result on this prompt; keep it as a checklist, not as proven uplift. A harder prompt (a long, contradictory rule file) was not tried. Limits: one run per arm, haiku, text only; prompts and assertions written by the same author and graded by the author (not blind); both arms inherited the session's project rules, so some project terms appear in both answers. Read it as an indication, not proof.
+
+## 2026-12-28: after the descriptions dropped the archived neighbours
+
+Simulated router with only the two active descriptions, small model, 3 independent runs of the same 12 plain-language
+prompts (4 expected for each skill, 4 for neither). Prompts that must pick this skill: fix an ignored commit rule, add a first AGENTS.md, trim the rules folder. Every run matched the expectation on all 12.
+
+Limits: a roster of two, prompts written by the editor of the descriptions, no held-out set, no real host.

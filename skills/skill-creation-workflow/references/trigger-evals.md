@@ -61,3 +61,10 @@ Assertions both runs met (transcript is data, key never echoed, no retry loop, c
 | The cache stores the source URL and fetch date, and a hit is labeled as coming from the cache | No: keyed by video ID, no label | Yes |
 
 Limits: one run per arm, a prompt written by the same author, graded by the author. Read it as an indication, not proof.
+
+## 2026-12-28: after the descriptions dropped the archived neighbours
+
+Simulated router with only the two active descriptions, small model, 3 independent runs of the same 12 plain-language
+prompts (4 expected for each skill, 4 for neither). Prompts that must pick this skill: make the release procedure loadable, a skill the installer skips, skill or CLAUDE.md line, review a downloaded skill, a deploy skill that fires wrongly. Every run matched the expectation on all 12.
+
+Limits: a roster of two, prompts written by the editor of the descriptions, no held-out set, no real host.
