@@ -1,6 +1,6 @@
 # Security and limit checks for a reviewer
 
-Read when the diff touches an externally callable entry point, a record addressed by an id, a CI workflow, or a numeric, size, time or rate limit. Each item is a place to probe, not a finding by itself.
+Read when the diff touches an externally callable entry point, automation that writes to a repository or forge, a record addressed by an id, a CI workflow, or a numeric, size, time or rate limit. Each item is a place to probe, not a finding by itself.
 
 ## Entry points
 
@@ -10,6 +10,9 @@ List every way into the changed code from outside: routes, server actions, RPC a
 - **Authentication, authorization and input validation run inside each entry point**, or in a layer you have confirmed covers it. A check in the screen, or in middleware whose path matcher misses the route, protects nothing. Prevents: calling the handler directly to skip the check.
 - **The second door.** When one path gained a check, look for bulk, export, admin, legacy and background paths to the same data. Prevents: a fix that holds on one path only.
 - **Rate limit keys** must not be values the caller can rotate (a forwarded-address header not set by your own proxy, an e-mail in the body). Prevents: a limit that resets on demand.
+
+- **Webhooks and queue consumers:** a webhook's signature (for a queue, who may publish to it) is verified before the payload is trusted; the same event delivered twice has one effect; an older event arriving late does not overwrite newer state.
+- **Self-triggering automation:** a job that pushes, opens pull requests or comments must not be started again by its own events.
 
 Probe: call with a second user's id, with no credential, and with a body of the wrong shape. Expect refusal and no state change.
 

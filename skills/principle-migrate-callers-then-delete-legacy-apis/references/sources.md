@@ -10,3 +10,9 @@
 Added by this library, not from upstream: the three-way zero-reference check, expand, migrate, contract for live data, running instances or external consumers, and authorization before destructive steps.
 
 Licence: MIT (copyright 2026; holder named in the upstream LICENSE). Restated in own words.
+
+## ECC full read (2026-12-28)
+
+MIT, Copyright (c) 2026 Affaan Mustafa. Restated in own words.
+
+- `upstream/ecc/skills/living-docs-governance/SKILL.md`: record deliberate removals.

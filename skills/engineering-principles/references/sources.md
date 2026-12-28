@@ -31,3 +31,12 @@ Ideas restated in new words; no text or code copied.
 | `upstream/ecc/skills/error-handling/SKILL.md` | retriable errors only, backoff with cap and jitter, error contract, no silent catch (`references/failure-handling.md`) | MIT |
 | `archive/skills/01-dev/architecture/backend-and-api-engineering/references/rate-limiting.md` | `Retry-After`, idempotent-only retries, total time limit | MIT (repository `LICENSE`) |
 | `archive/skills/01-dev/architecture/codebase-migration-protocol/` | `references/port-parity.md` | MIT (repository `LICENSE`) |
+
+## ECC full read (2026-12-28)
+
+MIT, Copyright (c) 2026 Affaan Mustafa. Restated in own words.
+
+- `upstream/ecc/skills/taste-application/scripts/taste/falapi.py`: live opt-in for paid calls.
+- `upstream/ecc/skills/agent-payment-x402/SKILL.md`: fail-closed limit checks.
+- `upstream/ecc/skills/operator-approval-loop/SKILL.md`: claim before dispatch, approval bound to payload.
+- `upstream/ecc/skills/autonomous-agent-harness/SKILL.md`: verify a package before adding it.

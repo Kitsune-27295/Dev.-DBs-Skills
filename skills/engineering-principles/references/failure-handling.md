@@ -22,3 +22,9 @@ Read when code calls something that can fail (network, disk, database, another p
 - Every catch handles, rethrows or logs. Prevents: a failure that surfaces later as wrong data.
 - Turning an error into a default value, an empty list or `null` is swallowing it, unless that value is a documented outcome.
 - Fire-and-forget async work needs its own failure path.
+
+## Guards and external effects
+
+- **A limit or permission check fails closed.** If it throws, is unreachable, returns an unexpected shape or compares against `NaN` or infinity (every comparison with `NaN` is false, so `amount > limit` lets it through), the answer is deny, unless a recorded decision says that guard fails open (some rate limiters do).
+- **Spending needs its own opt-in.** In code that tests, scripts or agents can run, a call that costs money or reaches real people requires an explicit live switch besides the credential, checked where the request leaves. Prevents: a test or an agent spending because a key happened to be set.
+- **A non-idempotent effect is claimed before it is dispatched.** When the outcome is unknown (timeout, crash), hold the claim and reconcile with the other side; no lease expiry or automatic retry, and if it cannot be reconciled, hand it to a person. An approval names the exact payload (hash or version), so an edit voids it. Prevents: the same payment, message or deploy twice.

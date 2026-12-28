@@ -12,3 +12,11 @@
 Return status names come from `superpowers/skills/subagent-driven-development`.
 
 Licence: MIT. `superpowers` copyright 2025 Jesse Vincent; `pstack` copyright 2026 Lauren Tan. Text is rewritten; mechanisms are credited above.
+
+## ECC full read (2026-12-28)
+
+MIT, Copyright (c) 2026 Affaan Mustafa. Restated in own words.
+
+- `upstream/ecc/skills/continuous-learning-v2/agents/observer-loop.sh`: completion marker, hook recursion.
+- `upstream/ecc/skills/council-multi-model/SKILL.md`: cross-vendor egress.
+- `upstream/ecc/skills/dev-team/SKILL.md`: outside material marked as data.

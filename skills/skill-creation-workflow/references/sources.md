@@ -203,3 +203,10 @@ the release notes and the specification file (8/10 to 5/10, 4.4 against 3.6, the
 superpowers' external eval repository and the pstack guide pages were not available. Not adopted: a "1% chance"
 invocation rule and all-capital wording (over-triggering), mandatory test-before-any-edit (not proportional),
 "delete the reason, keep the order" (conflicts with explaining flexible steps), host-only frontmatter keys.
+
+## ECC full read (2026-12-28)
+
+MIT, Copyright (c) 2026 Affaan Mustafa. Restated in own words.
+
+- `upstream/ecc/skills/skill-scout/SKILL.md`: search published skills first.
+- `upstream/ecc/skills/security-review/SKILL.md`: argument substitution in examples; checked at code.claude.com/docs/en/skills.

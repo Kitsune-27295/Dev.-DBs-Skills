@@ -28,3 +28,7 @@ Confirm the unwanted file or state is absent. Run test files one at a time with 
 ## Guards after the source fix
 
 Fix the source first. Add a further check only where bad input can still legitimately arrive (a public boundary) or where the operation is destructive or irreversible (for example refusing to act outside a temporary folder during tests). Repeating the same validation in every layer hides where the contract is and adds code that no test can reach.
+
+## A control does nothing although each call works
+
+For every action the handler runs over shared state (store, context, cache), list what it sets and what it resets. Then trace the calls and effects in order and look for a later one undoing an earlier one. Compare the final state with what the control's label promises.

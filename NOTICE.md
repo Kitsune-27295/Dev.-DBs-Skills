@@ -333,3 +333,9 @@ Vincent) and `cursor/plugins` pstack (MIT, Copyright (c) 2026 Lauren Tan). Each 
 
 MIT sources: ecc (Affaan Mustafa), ponytail (DietrichGebert), mattpocock/skills (Matt Pocock); licences in `upstream/`.
 What was not adopted: [integration matrix](docs/explanation/integration-matrix.md).
+
+## 26. 2026-12-28 full read of ECC (MIT)
+
+All 293 skills of `upstream/ecc` (MIT, Copyright (c) 2026 Affaan Mustafa) were read. 26 mechanisms were restated in this
+library's own words; no text or script was copied. Sources per skill: each `references/sources.md`; verdicts:
+`docs/explanation/ecc-triage.md`.

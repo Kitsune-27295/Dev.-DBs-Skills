@@ -56,3 +56,7 @@ Run when the app has moved or a recipe fails. Edit only the driver and map, not 
 3. Drive every feature live, even when the source looks fine. One coordinator does the driving.
 4. Sort each mismatch: wrong description (fix the map), behavior the harness cannot reach (fix the harness and drive it again), broken app behavior (report it; do not rewrite the map to hide it).
 5. End with one outcome, clean, changed or blocked, and what was not covered. Opening a pull request for the corrections follows `shipping-changes`.
+
+## Production and real data
+
+Drive production read-only by default. Journeys that pay, delete, send or change many records run outside production, with test accounts and an explicit opt-in. Redact secrets and personal data from screenshots, traces and logs before saving them.

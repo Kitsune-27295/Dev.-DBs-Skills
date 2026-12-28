@@ -33,7 +33,7 @@ Review after a meaningful unit of work and before integration; small, obvious ed
 
 Add reviewers when a mistake would be costly, varying their angle or model role, and keep their work independent. A design can be reviewed too: the reviewer probes the current code or a throwaway prototype. If you cannot start subagents, do a separate pass yourself and say it was not independent. `delegating-work` covers fan-out.
 
-Read [references/security-and-limits.md](references/security-and-limits.md) when the diff touches an externally callable entry point, a record addressed by id, a CI workflow or a limit, and give it to the reviewer with the brief.
+Read [references/security-and-limits.md](references/security-and-limits.md) when the diff touches an externally callable entry point, a record addressed by id, a webhook or queue consumer, a CI workflow or automation that writes to the repository, or a limit, and give it to the reviewer with the brief.
 
 Done when: each reviewer has the scope, intent, requirements and brief, or the report says why there was no independent reviewer.
 

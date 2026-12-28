@@ -18,3 +18,12 @@ Verified 2026-12-03.
 ## Reading limits & claims not adopted
 - User-supplied third-party references (`lytos.org`, `inference.sh`, `medium.com`, `agenticskills.io`, `coreyhaines31/marketingskills`) were not directly fetched; no unverified claims or text were copied from them.
 - CLI unavailability of `manual` rules comes from grounded search commentary rather than the built-in `docs/rules.md`; verify against the target Antigravity CLI version before relying on it.
+
+## ECC full read (2026-12-28)
+
+MIT, Copyright (c) 2026 Affaan Mustafa. Restated in own words.
+
+- `upstream/ecc/skills/delivery-gate/SKILL.md`: what a hook may block on.
+- `upstream/ecc/skills/gateguard/SKILL.md`: denial and parallel calls.
+- `upstream/ecc/skills/inherit-legacy-style/SKILL.md`: rules derived from code.
+- `upstream/ecc/skills/skill-comply/prompts/scenario_generator.md`: testing an ignored rule.

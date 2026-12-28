@@ -75,6 +75,8 @@ Text rules guide judgment; they cannot guarantee a block. A correction becomes a
 - **`Ask`** prompts for approval and **outranks `Allow`**—a broad `command(*)` in `Ask` still prompts even if `command(git)` is in `Allow`.
 - **`Allow`** permits silently only when unmatched by any `Deny` or `Ask` rule.
 
+Read [references/hooks-and-ignored-rules.md](references/hooks-and-ignored-rules.md) when writing a hook that blocks, when a rule is ignored, or when deriving rules from existing code.
+
 Detailed permission conflict examples and multi-IDE layout: [references/triggers-budgets-and-permissions.md](references/triggers-budgets-and-permissions.md) (read when writing permission tiers or debugging unexpected prompts).
 
 Done when: each must-never rule is a permission, hook or check, tried on an allowed and a denied case.

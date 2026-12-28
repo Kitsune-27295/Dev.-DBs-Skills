@@ -35,8 +35,8 @@ Record the baseline first. Then consider remedies from cheapest, stopping when t
 
 ## Climbing toward a target over many attempts
 
-1. Reproduce the user's complaint with a realistic workload. Fix one metric, its direction, and a stop condition pairing a target with a minimum number of attempts, so an early lucky run does not end the work.
-2. Build one command that prints the metric, error count and amount of work done. Show it separates a slow case from an easy one, then freeze it. Record the baseline and a passing regression suite.
+1. Reproduce the user's complaint with a realistic workload. Fix one metric, its direction, and a stop condition pairing a target with a minimum number of attempts, so an early lucky run does not end the work, and a ceiling (variants, time, spend, data touched), so a miss ends it too.
+2. Build one command that prints the metric, error count and amount of work done. Show it separates a slow case from an easy one, then freeze it. Record the baseline and a passing regression suite. Hold back inputs, or a replay, that the attempts never see, and check the final candidate on them: a frozen metric can be overfitted.
 3. Keep a log, one row per attempt: hypothesis, change, before, after, tests, kept or reverted.
 4. One hypothesis per attempt, naming a mechanism. Keep it only if the metric moves past noise and the suite stays green; otherwise revert your own change in full. Commit accepted changes only where the project's rules allow it.
 5. On a plateau change category or re-read the source. Stop at the condition, or when remaining ideas are not worth their cost. Do not relax the condition to meet it.

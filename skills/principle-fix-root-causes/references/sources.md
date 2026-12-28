@@ -15,3 +15,10 @@
 | upstream/mattpocock-skills/skills/engineering/diagnosing-bugs/SKILL.md and scripts/hitl-loop.template.sh (MIT) | Red-capable command before theory, minimising, raising a flake's rate, ranked falsifiable hypotheses, tagged logs, redaction, missing test seam as a finding, checking that a forced failure landed | The script itself, glossary and ADR lookup, fixed hypothesis count (3 to 5), absolute wording |
 
 Licence: MIT for both upstream trees (copyright 2025 and 2026; holders named in each upstream LICENSE). Restated in own words.
+
+## ECC full read (2026-12-28)
+
+MIT, Copyright (c) 2026 Affaan Mustafa. Restated in own words.
+
+- `upstream/ecc/skills/plankton-code-quality/SKILL.md`: loosened configuration as a disguise.
+- `upstream/ecc/skills/click-path-audit/SKILL.md`: actions that undo each other.

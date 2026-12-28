@@ -25,3 +25,9 @@ Ideas restated in new words; no text or code copied.
 | `archive/skills/01-dev/documentation/technical-writing/references/adr-and-living-docs.md` | when a decision earns a record, fields, lifecycle | MIT (repository `LICENSE`) |
 | `upstream/ecc/skills/intent-driven-development/SKILL.md` | acceptance criteria, forbidden side effect, rules not inferred from code | MIT |
 | `upstream/ecc/skills/contract-first/SKILL.md` | one authoritative contract, changed first, both sides verified | MIT |
+
+## ECC full read (2026-12-28)
+
+MIT, Copyright (c) 2026 Affaan Mustafa. Restated in own words.
+
+- `upstream/ecc/skills/documentation-lookup/SKILL.md`: strip secrets from queries.

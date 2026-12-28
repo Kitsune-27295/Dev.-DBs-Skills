@@ -44,7 +44,7 @@ Done when: the three requests, the two scope lines, the baseline gaps and the ou
 
 ## 2. Admission check
 
-Stop at the first honest "no": (1) which task fails without it, shown by the baseline; (2) what existing instructions already cover (about 80% covered means extend the owner); (3) three phrases that should fire it and one that should not; (4) it is not specific to one product (that belongs in the product's docs); (5) the description is worth its cost in every session. Pick the artifact by who decides: path-scoped standard, rule; request-triggered procedure, skill; isolated work returning a summary, subagent; must happen on a tool event, hook; mechanical constraint, a validator. Read [references/skill-admission-and-baseline-first.md](references/skill-admission-and-baseline-first.md) before adding, reviewing or retiring a skill.
+Stop at the first honest "no": (1) which task fails without it, shown by the baseline; (2) what existing instructions already cover (about 80% covered means extend the owner), and whether a published skill already does it (search installed, marketplace and public repositories; vet it as in step 10, with its licence, then use, adapt or write); (3) three phrases that should fire it and one that should not; (4) it is not specific to one product (that belongs in the product's docs); (5) the description is worth its cost in every session. Pick the artifact by who decides: path-scoped standard, rule; request-triggered procedure, skill; isolated work returning a summary, subagent; must happen on a tool event, hook; mechanical constraint, a validator. Read [references/skill-admission-and-baseline-first.md](references/skill-admission-and-baseline-first.md) before adding, reviewing or retiring a skill.
 
 Done when: the five answers are recorded and the owner, new or existing, is named.
 
@@ -152,6 +152,7 @@ Done when: <something another person could check>.
 ## Gotchas
 
 - An unquoted `: ` in a description is invalid YAML; the installer skips the skill with no error.
+- A host can rewrite dollar placeholders in a skill body when the skill is invoked, which corrupts examples such as SQL parameters: [references/skill-spec-and-authoring-rules.md](references/skill-spec-and-authoring-rules.md) (read when an example contains a dollar sign).
 - A validator pass, including `skills-ref`, proves shape, not quality or safety.
 - A repository convention presented as the specification (1,000 characters, 20,000 bytes).
 - Easy negatives only in a trigger eval; tuning and reporting on the same prompts.

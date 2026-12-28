@@ -20,3 +20,10 @@ Ideas restated in new words; no text or code copied.
 | `archive/skills/01-dev/architecture/backend-and-api-engineering/` | owner or tenant check on by-id access, boundary validation, rate limit keys | MIT (repository `LICENSE`) |
 | `upstream/ecc/skills/security-review/` | authorization before sensitive operations, probes for missing credential and bad input | MIT |
 | `upstream/ponytail/skills/ponytail-review/SKILL.md` | assumed load, probes around limits, no concrete case no finding, marked shortcuts | MIT |
+
+## ECC full read (2026-12-28)
+
+MIT, Copyright (c) 2026 Affaan Mustafa. Restated in own words.
+
+- `upstream/ecc/skills/production-audit/SKILL.md`: webhook and queue probes.
+- `upstream/ecc/skills/ecc-tools-cost-audit/SKILL.md`: self-triggering automation.

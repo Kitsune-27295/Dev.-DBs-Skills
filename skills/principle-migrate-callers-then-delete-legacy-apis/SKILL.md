@@ -56,7 +56,7 @@ Done when: each phase has its check and rollback written, and contract has a mea
 
 ## 5. Verify zero references, then delete
 
-Rerun all three searches from step 2 after the migration. Delete only when static, string or configuration, and runtime references are all zero. Remove what the change orphaned: helpers, flags, config, documentation and dependencies. Report unrelated dead code instead of deleting it. Never delete live data as part of code cleanup.
+Rerun all three searches from step 2 after the migration. Delete only when static, string or configuration, and runtime references are all zero. Remove what the change orphaned: helpers, flags, config, documentation and dependencies. Report unrelated dead code instead of deleting it. When an approach is removed on purpose and could be rebuilt by mistake, record the path, the reason, the replacement and what would justify revisiting it, where an agent reads on entry. Never delete live data as part of code cleanup.
 
 Done when: the repeated searches show no live references, or the remaining ones are listed and the old path stays.
 

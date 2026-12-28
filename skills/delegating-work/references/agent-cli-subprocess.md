@@ -41,3 +41,6 @@ Flags, limits and variables differ by tool and version: confirm each on the mach
 - Put generated files (prompt, config, which may hold keys) in a private per-run directory and remove it on success,
   failure and kill. No secrets on the command line or in logs.
 - Test the wrapper against a fake agent that prints canned output, hangs, and ignores termination, before a real run.
+- A worker's input that cannot be recreated (a queue, a log of observations) is consumed or deleted only after exit 0
+  and an explicit completion marker in its output.
+- A tool started from a hook must not fire that hook again in the child, or it loops: disable it there and test once.

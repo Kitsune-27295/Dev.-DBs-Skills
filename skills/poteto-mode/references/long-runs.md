@@ -26,6 +26,8 @@ For a task no stage skill fits, the first deliverable is the workflow.
 
 Each iteration is an experiment: state the hypothesis, make the smallest change, measure on the real artifact, keep it if it advanced, otherwise take your own edit back out. Undo only the lines you added, never with a checkout, restore or stash of files that may hold the user's edits. Commit kept work only where the project's rules allow it. Changes that "might help" do not stay.
 
+Before an unattended loop, set a hard cap on iterations, wall clock and spend, stop on whichever comes first and hand back. Write into the predicate the moves that do not count, such as deleting or weakening a test, or a loop will find them.
+
 A verdict is verified, not verified or inconclusive, and inconclusive is not a pass. When something passes too easily, suspect the way it was observed. A plateau is a reason to change approach. A hypothesis that was measured and taken back out under a fixed stop condition is an experiment, not one of the failed fixes that trigger the retry limit.
 
 Problems found mid-run that block the goal are yours to fix, as separate changes. Return to the predicate after each. If the gate itself is wrong, fix the gate in its own change instead of routing around it. A correction that recurs becomes a test, lint rule or script.

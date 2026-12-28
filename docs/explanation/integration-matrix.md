@@ -3,7 +3,7 @@
 Date: 2026-12-28. Baseline: the foundation in `skills/` ([ADR 0006](../adr/0006-foundation-from-pstack-and-superpowers.md)).
 `pstack` and `superpowers` are already absorbed, as are the 60 archived copies of pstack. Assessed here: the other 87
 archived skills and `mattpocock-skills` (39), `ponytail` (7), `chrome-devtools-mcp` (8), `ecc` (293), `agy-fast` and
-`markitdown` (tools, no skills).
+`markitdown` (tools, no skills). All 293 `ecc` skills were later read in full: [ECC triage](ecc-triage.md).
 
 ## Admission result: no new skill
 
@@ -33,6 +33,26 @@ release went into references of `poteto-mode` and `shipping-changes`; the host a
 
 Each skill's `references/sources.md` lists paths and licences.
 
+## Second pass: every ECC skill read in full
+
+26 mechanisms were missing from the catalog, all added as lines or short references; no skill reached the bar for a
+new one. No description changed, so the trigger results stand.
+
+| Skill | Added |
+|---|---|
+| `engineering-principles` | Limit checks fail closed, live opt-in for paid calls, claim before a non-idempotent effect, verify a package before adding it |
+| `delegating-work` | Cross-vendor egress, outside material marked as data, completion marker, hook recursion |
+| `agent-rules-authoring` | What a hook may block on, parallel calls after a denial, testing an ignored rule, rules derived from code |
+| `verifying-work` | Read-only in production, ceiling and holdout for optimisation loops, remove stale generated output |
+| `reviewing-changes` | Webhook and queue probes, self-triggering automation |
+| `skill-creation-workflow` | Search published skills first, argument substitution in examples |
+| `principle-fix-root-causes` | Loosened configuration as a disguise, actions that undo each other |
+| `poteto-mode` | Hard caps and forbidden moves in loops |
+| `shipping-changes` | Publishing a release artifact |
+| `designing-changes` | Strip secrets from documentation queries |
+| `test-driven-development` | One contract suite for every implementation |
+| `principle-migrate-callers-then-delete-legacy-apis` | Record deliberate removals |
+
 ## Left in the archive
 
 - **Stack or library specific:** .NET, Rust, Spring Boot, React, GSAP, Phaser, FreeCAD, FFmpeg, Docker, MCP servers.
@@ -47,9 +67,8 @@ Each skill's `references/sources.md` lists paths and licences.
 | Item | Revisit when |
 |---|---|
 | Database, security or release skill | A baseline shows the model missing something that a reference does not fix |
-| Hook fail-open guidance for `agent-rules-authoring` | The host behaviour is confirmed in vendor documentation |
 
 ## Limits
 
-`ecc` was triaged by name and first description line; 28 skills were read in full. Bundled scripts and many references
-were not read. The classifications are judgments from reading, except the two admission baselines.
+Each classification is one reader's judgment from reading, except the two admission baselines. The 26 additions of
+the second pass had no with and without comparison: they are short guards, not a measured gain.

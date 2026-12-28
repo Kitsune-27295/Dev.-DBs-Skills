@@ -8,3 +8,9 @@
 | upstream/pstack/skills/principle-test-behavior-not-implementation/SKILL.md | Two imagined edits, observable behavior, error type over message, paired negative case | Nothing |
 
 Licence: MIT for both upstream trees (copyright 2025 and 2026; holders named in each upstream LICENSE). Restated in own words.
+
+## ECC full read (2026-12-28)
+
+MIT, Copyright (c) 2026 Affaan Mustafa. Restated in own words.
+
+- `upstream/ecc/skills/hexagonal-architecture/SKILL.md`: shared contract tests.

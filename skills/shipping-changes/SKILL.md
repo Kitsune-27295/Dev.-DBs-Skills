@@ -62,7 +62,7 @@ Done when: every claim under Verification corresponds to a run you can show.
 
 ## 5. Follow up and land
 
-For CI failures and review comments, read [references/pr-follow-up.md](references/pr-follow-up.md). For merging, especially a stack of dependent requests, read [references/landing.md](references/landing.md). Opening a request does not authorize watching it indefinitely or merging it.
+For CI failures and review comments, read [references/pr-follow-up.md](references/pr-follow-up.md). For merging, especially a stack of dependent requests, or publishing a release artifact, read [references/landing.md](references/landing.md). Opening a request does not authorize watching it indefinitely or merging it.
 
 Done when: the request is merged and read back as merged, or handed back with its state.
 

@@ -9,3 +9,9 @@
 | `upstream/mattpocock-skills/skills/engineering/pr/SKILL.md` | `references/pr-evidence.md`: before and after, one-way or two-way, smallest visual. MIT | Its body template and visual examples: the section list here and project templates win |
 
 Licence: MIT. `superpowers` copyright 2025 Jesse Vincent; `pstack` copyright 2026 Lauren Tan. Text is rewritten; mechanisms are credited above.
+
+## ECC full read (2026-12-28)
+
+MIT, Copyright (c) 2026 Affaan Mustafa. Restated in own words.
+
+- `upstream/ecc/skills/github-ops/references/ecc-release-checklist.md`: publishing a release artifact.

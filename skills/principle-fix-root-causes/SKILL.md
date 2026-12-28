@@ -13,7 +13,7 @@ The root cause is the first point where the system did something it should not d
 
 ## 1. Reproduce the failure
 
-Read the whole error, stack trace and warnings, and note paths, lines and codes. Trigger the failure on the same surface where it was seen (the real app, command or endpoint). If it does not reproduce, build the trigger, tighten conditions or add logging until it fires. Check what changed: recent commits, dependencies, configuration, environment.
+Read the whole error, stack trace and warnings, and note paths, lines and codes. Strip secrets and private data before pasting an error into a search or outside service. Trigger the failure on the same surface where it was seen (the real app, command or endpoint). If it does not reproduce, build the trigger, tighten conditions or add logging until it fires. Check what changed: recent commits, dependencies, configuration, environment.
 
 Read [references/feedback-loop.md](references/feedback-loop.md) when the failure is hard to trigger or intermittent, you are about to theorise or add logs without a command that fails, or no test can reach the fault.
 
@@ -23,13 +23,13 @@ Done when: you have steps or a command that show the failure, with its output sa
 
 Start at the error and ask what supplied the bad value or state, one level at a time, until the answer is a wrong decision in the code or configuration. When the program state is unclear, read it instead of inferring it: log what enters and leaves each component boundary and run once. Keep two or three candidate causes and take the check that eliminates the most. Compare with similar code that works and list every difference.
 
-Read [references/tracing-techniques.md](references/tracing-techniques.md) when the error is deep in a call chain, crosses several components, or a test leaves files or state behind.
+Read [references/tracing-techniques.md](references/tracing-techniques.md) when the error is deep in a call chain, crosses several components, a control has no effect, or a test leaves files or state behind.
 
 Done when: you can name the file and decision where it first goes wrong, and cite the runtime output that shows the mechanism.
 
 ## 3. Judge whether the state is legitimate
 
-If the state that triggered the symptom can happen in correct operation, handle it where the code broke. If it should never exist, a check at that point hides the bug, so change what produced it. Guards, retries, sleeps, swallowed errors, clamped values, weaker assertions and discarded state are the usual disguises.
+If the state that triggered the symptom can happen in correct operation, handle it where the code broke. If it should never exist, a check at that point hides the bug, so change what produced it. Guards, retries, sleeps, swallowed errors, clamped values, weaker assertions, discarded state and loosened lint, type or test configuration (or a new suppression) are the usual disguises; a configuration change that silences a finding is called out and reviewed on its own.
 
 For a test that passes or fails with timing, read [references/waiting-on-conditions.md](references/waiting-on-conditions.md).
 

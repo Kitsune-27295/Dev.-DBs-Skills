@@ -1,6 +1,6 @@
 # Landing
 
-Read when merging a pull request, and always for a stack of dependent ones. Merging needs the user's authorization.
+Read when merging a pull request, always for a stack of dependent ones, and when publishing a release artifact. Merging needs the user's authorization.
 
 ## Before any merge
 
@@ -21,3 +21,10 @@ Read when merging a pull request, and always for a stack of dependent ones. Merg
 Read each request back: state merged, base is the intended branch. A queued or auto-merge request is not merged yet. Arm auto-merge only when the verdict covers the current head, because it lands whatever head turns ready.
 
 Report what landed and how you confirmed it, who gave each verdict, and what the next one needs.
+
+## Publishing a release artifact
+
+When a merge ends in a package, image or binary and the user authorized publishing it:
+
+- Publish the exact file that was tested, not a rebuild (when the pipeline must build inside the publish job, test what it builds), and read its digest or version back from the registry.
+- A published version is never moved or reused (moving aliases such as `latest` or a major tag are meant to move); fix with a new one. Only a definite not-found from the registry shows a version is unused: a timeout or an authentication error does not.

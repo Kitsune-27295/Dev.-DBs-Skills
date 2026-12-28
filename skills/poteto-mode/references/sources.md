@@ -22,3 +22,10 @@ Paths are under `upstream/`. Text is restated, not copied.
 | `archive/skills/07-narrative-vault/conflict-arbitration/SKILL.md` (repo-root path) | Same file: record both sides and state which governs. MIT | Canon tiers and vault commands: domain-specific |
 
 Licence: both upstream projects are MIT; their notices are in `upstream/superpowers/LICENSE` and `upstream/pstack/LICENSE`.
+
+## ECC full read (2026-12-28)
+
+MIT, Copyright (c) 2026 Affaan Mustafa. Restated in own words.
+
+- `upstream/ecc/skills/autonomous-loops/SKILL.md`: hard caps on loops.
+- `upstream/ecc/skills/loop-design-check/SKILL.md`: forbidden moves in the predicate.

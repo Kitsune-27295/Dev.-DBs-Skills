@@ -32,3 +32,7 @@ Each test should catch a specific bug: a wrong branch, a missing side effect, a 
 ## Mutation check
 
 Before finishing, change the production code in your head, or for real and then restore: wrong constant, wrong branch, missing write, empty or default return, missing handling of zero, empty, null, unauthorized or malformed input. At least one test should fail for each realistic one. A change that nothing catches marks an unprotected behavior or a test that cannot fail.
+
+## One contract, several implementations
+
+When a boundary has more than one implementation, including an in-memory fake, run one shared set of contract tests against each. Prevents: a fake that drifts, so tests pass against behavior the real implementation does not have.

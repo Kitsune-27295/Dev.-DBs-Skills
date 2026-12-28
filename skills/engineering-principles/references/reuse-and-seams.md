@@ -22,3 +22,7 @@ A deliberate shortcut gets a comment, `shortcut: <the limit>, <when to upgrade>`
 - **Deletion test:** imagine deleting the module. If the complexity disappears, it was a pass-through; if it reappears across its callers, it earns its place.
 - **One adapter is a hypothetical seam, two are a real one.** Add a port only when something varies across it (typically production plus a test stand-in). A dependency with a faithful local stand-in can stay inside the module, with no port on its public interface.
 - Test through the interface. Once tests exist there, delete the tests on the shallow pieces it absorbed. Prevents: tests that break on every internal change.
+
+## Before adding a package
+
+Confirm in the registry that the exact name, publisher and version exist, including for a one-off `npx -y` or similar. Prevents: a guessed or misremembered name running whatever someone later publishes under it.

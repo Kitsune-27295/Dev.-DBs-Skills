@@ -15,3 +15,11 @@
 | `upstream/chrome-devtools-mcp/skills/` `a11y-debugging`, `chrome-devtools`, `chrome-devtools-cli/references/debugging-and-network.md`, `debug-optimize-lcp` (BSD-3-Clause) | preserved console and network entries, accessibility tree, keyboard walk, LCP parts | tool call syntax and snippets: host-specific |
 
 Licence: both upstreams are MIT (Jesse Vincent 2025; Lauren Tan 2026). Text here is restated in new words.
+
+## ECC full read (2026-12-28)
+
+MIT, Copyright (c) 2026 Affaan Mustafa. Restated in own words.
+
+- `upstream/ecc/skills/browser-qa/SKILL.md`: read-only in production.
+- `upstream/ecc/skills/benchmark-optimization-loop/SKILL.md`: ceiling and holdout.
+- `upstream/ecc/skills/master-agreement-generator/SKILL.md`: remove stale generated output.
