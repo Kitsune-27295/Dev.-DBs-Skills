@@ -1,91 +1,91 @@
-# id	expected	split	prompt   (A agent-rules-authoring, B skill-creation-workflow, C ai-evals, N none)
-1	B	train	Turn our deploy checklist into something the agent loads when it needs it.
-2	A	train	Set up instruction files so every coding agent knows how to run our tests.
-3	C	train	Our bot gives wrong refund answers; how often is that really happening?
-4	N	train	Why is this React component re-rendering twice?
-5	B	train	My skill never gets picked up even though the file is there.
-6	A	train	The agent keeps ignoring our rule about not touching migrations. Fix it.
-7	C	train	How do I know the LLM grader I wrote can be trusted?
-8	N	train	Which model should the cheap subagents use?
-9	B	train	Is this worth a skill or just a note somewhere?
-10	A	train	Our rules folder is way too big, trim it.
-11	C	train	Two of us rated the same chat answers and disagree a lot. What now?
-12	N	train	Benchmark this endpoint and tell me the p99.
-13	B	train	Chain our design, build and review steps so one hands over to the next.
-14	A	train	We have CLAUDE.md and AGENTS.md saying different things.
-15	C	train	Block the release if the assistant starts inventing policies again.
-16	N	train	Write a unit test for this date parser.
-17	B	train	Check whether this downloaded skill is safe to enable.
-18	A	train	Make the CSS rules apply only when editing the web app.
-19	B	tuned	Does my new skill actually help compared with not having it?
-20	A	tuned	Add a GEMINI.md to this monorepo.
-21	C	tuned	Our retrieval chatbot sounds confident and is wrong. Where is the fault?
-22	N	tuned	Merge these two pull requests.
-23	B	tuned	The agent knows it should write tests first and still skips it, make the skill stick.
-24	A	tuned	Promote my habit of asking for small diffs into a permanent rule.
-25	C	tuned	We changed the system prompt. Did answers get better or worse?
-26	N	tuned	My context window fills up too fast.
-27	B	tuned	Package this skill so the whole team can install it.
-28	A	tuned	Which of these should be a hook and which should stay written guidance in our agent rules?
-29	C	tuned	Monitor the quality of our AI support agent in production.
-30	N	tuned	Explain how this repository handles authentication.
-101	B	fresh	I wrote a skill for our code review steps but I am not sure it earns its place. How would I find out?
-102	B	fresh	Can the name of a skill have spaces and capitals?
-103	B	fresh	We do the same database migration dance every week; capture it so the agent can follow it next time.
-104	B	fresh	Someone sent me a skill from the internet that runs a script. Should I install it?
-105	B	fresh	How do I ship our skills to people who use a different coding agent than I do?
-106	A	fresh	New repo, and the agent keeps guessing the build command. Where should I write it down?
-107	A	fresh	Half of what is in our GEMINI.md is out of date. Clean it up.
-108	A	fresh	I want the agent to never run a production deploy, no matter what I type later.
-109	A	fresh	Our API folder needs different conventions from the rest of the repo for the agent.
-110	A	fresh	Every session I have to repeat that we use spaces, not tabs.
-111	C	fresh	Customers say the support assistant makes things up about warranty. Is it getting worse?
-112	C	fresh	We are about to swap the model behind our summarizer. How do we know nothing broke?
-113	C	fresh	My colleague and I cannot agree on which chatbot replies are acceptable.
-114	C	fresh	I have a model scoring another model's answers. Can I believe the number?
-115	C	fresh	The search step of our question-answering app returns odd passages. How do I measure that?
-116	N	fresh	Fix the failing build in CI.
-117	N	fresh	Add a dark mode toggle to the settings page.
-118	N	fresh	Explain the difference between a process and a thread.
-119	N	fresh	Our SQL query is slow, find out why.
-120	N	fresh	Review this pull request for security problems.
-121	N	fresh	Deploy the current branch to staging.
-122	N	fresh	Write release notes from the last ten commits.
-123	N	fresh	Which database index would help this lookup?
-124	N	fresh	Summarise this meeting transcript.
-201	A	independent	the agent keeps using npm in this repo even tho we're on pnpm, how do i make it remember that for good
-202	A	independent	can you write up the project conventions so any coding agent that opens this repo knows how we work
-203	A	independent	our CLAUDE.md is like 900 lines now and I think it just ignores half of it, help me trim it
-204	A	independent	half the stuff we tell the agent about this codebase is outdated, we moved off webpack ages ago. can you check what's still true
-205	A	independent	I want claude to never touch the migrations folder unless I say so, where do I put that
-206	A	independent	we use cursor and claude code and copilot on the same project, how do i avoid keeping three copies of the same guidance
-207	A	independent	the instructions in the frontend folder contradict the ones at the root, which one wins and can you sort it out
-208	A	independent	só quero que o agente siga nosso padrão de commit nesse projeto sem eu ter que repetir toda vez, como deixo isso fixo?
-209	B	independent	i keep explaining the same release notes process to you every week, can we package it so you just know how to do it next time in any project
-210	B	independent	that pdf thing I made for you never kicks in when I ask about invoices, can you fix how it gets picked up
-211	B	independent	turn what we just did into something reusable my teammates can install
-212	B	independent	I've got two of these add-on capabilities that do almost the same thing, should I merge them or keep both?
-213	B	independent	found a cool SKILL.md on github, can you adapt it to how we do things and add it to my collection
-214	B	independent	the playbook you load for db reviews is way too long, split it up so the details only get read when needed
-215	B	independent	quero criar uma habilidade nova pra você saber montar proposta comercial do nosso jeito
-216	B	independent	my custom one for writing changelogs fires on literally everything, even when im just asking about git. make it less trigger happy
-217	C	independent	our support bot sounds confident but i have no clue if its answers are actually right, how do we check
-218	C	independent	we swapped the model behind the assistant last week and people say it got worse. how can I prove it either way
-219	C	independent	need a set of test questions for our docs chatbot, maybe 50, with what a good answer looks like
-220	C	independent	can i use one LLM to grade another one's replies or is that dumb
-221	C	independent	como eu sei se o nosso assistente de atendimento tá inventando coisa? queria um número pra acompanhar
-222	C	independent	the search part of our RAG might be the problem, or maybe it's the generation, how do I tell which one is failing
-223	C	independent	I changed the prompt for the summarizer and it looks better on 3 examples, is that enough to ship?
-224	C	independent	two of us scored the same bot conversations and we disagree on like a third of them, what now
-225	N	independent	write unit tests for the discount calculator, it breaks on negative amounts
-226	N	independent	set up eslint so it blocks default exports across the project
-227	N	independent	add a chatbot widget to our landing page, bottom right corner, just needs to call our api
-228	N	independent	can you write a README so new devs can get this running locally
-229	N	independent	the bot's replies take like 12 seconds to show up, can we stream them or something
-230	N	independent	make a github action that runs the tests on every PR and blocks merging if they fail
-231	N	independent	what should I learn to get better at backend stuff? I'm mostly a frontend person
-232	N	independent	check if this endpoint returns the right answer when the user has no orders
-233	N	independent	we need validation on the signup form, password min 10 chars and no disposable emails
-234	N	independent	preciso medir quanto tempo cada consulta no banco tá levando, a tela de relatórios tá lenta
-235	N	independent	make a reusable date picker component, we've copy pasted it in like five places
-236	N	independent	write an onboarding guide for our new support agents, the human ones, on how to handle refunds
+# id	expected skill (or none)	split	prompt
+1	skill-creation-workflow	train	Turn our deploy checklist into something the agent loads when it needs it.
+2	agent-rules-authoring	train	Set up instruction files so every coding agent knows how to run our tests.
+3	ai-evals	train	Our bot gives wrong refund answers; how often is that really happening?
+4	none	train	Why is this React component re-rendering twice?
+5	skill-creation-workflow	train	My skill never gets picked up even though the file is there.
+6	agent-rules-authoring	train	The agent keeps ignoring our rule about not touching migrations. Fix it.
+7	ai-evals	train	How do I know the LLM grader I wrote can be trusted?
+8	none	train	Which model should the cheap subagents use?
+9	skill-creation-workflow	train	Is this worth a skill or just a note somewhere?
+10	agent-rules-authoring	train	Our rules folder is way too big, trim it.
+11	ai-evals	train	Two of us rated the same chat answers and disagree a lot. What now?
+12	none	train	Benchmark this endpoint and tell me the p99.
+13	skill-creation-workflow	train	Chain our design, build and review steps so one hands over to the next.
+14	agent-rules-authoring	train	We have CLAUDE.md and AGENTS.md saying different things.
+15	ai-evals	train	Block the release if the assistant starts inventing policies again.
+16	none	train	Write a unit test for this date parser.
+17	skill-creation-workflow	train	Check whether this downloaded skill is safe to enable.
+18	agent-rules-authoring	train	Make the CSS rules apply only when editing the web app.
+19	skill-creation-workflow	tuned	Does my new skill actually help compared with not having it?
+20	agent-rules-authoring	tuned	Add a GEMINI.md to this monorepo.
+21	ai-evals	tuned	Our retrieval chatbot sounds confident and is wrong. Where is the fault?
+22	none	tuned	Merge these two pull requests.
+23	skill-creation-workflow	tuned	The agent knows it should write tests first and still skips it, make the skill stick.
+24	agent-rules-authoring	tuned	Promote my habit of asking for small diffs into a permanent rule.
+25	ai-evals	tuned	We changed the system prompt. Did answers get better or worse?
+26	none	tuned	My context window fills up too fast.
+27	skill-creation-workflow	tuned	Package this skill so the whole team can install it.
+28	agent-rules-authoring	tuned	Which of these should be a hook and which should stay written guidance in our agent rules?
+29	ai-evals	tuned	Monitor the quality of our AI support agent in production.
+30	none	tuned	Explain how this repository handles authentication.
+101	skill-creation-workflow	fresh	I wrote a skill for our code review steps but I am not sure it earns its place. How would I find out?
+102	skill-creation-workflow	fresh	Can the name of a skill have spaces and capitals?
+103	skill-creation-workflow	fresh	We do the same database migration dance every week; capture it so the agent can follow it next time.
+104	skill-creation-workflow	fresh	Someone sent me a skill from the internet that runs a script. Should I install it?
+105	skill-creation-workflow	fresh	How do I ship our skills to people who use a different coding agent than I do?
+106	agent-rules-authoring	fresh	New repo, and the agent keeps guessing the build command. Where should I write it down?
+107	agent-rules-authoring	fresh	Half of what is in our GEMINI.md is out of date. Clean it up.
+108	agent-rules-authoring	fresh	I want the agent to never run a production deploy, no matter what I type later.
+109	agent-rules-authoring	fresh	Our API folder needs different conventions from the rest of the repo for the agent.
+110	agent-rules-authoring	fresh	Every session I have to repeat that we use spaces, not tabs.
+111	ai-evals	fresh	Customers say the support assistant makes things up about warranty. Is it getting worse?
+112	ai-evals	fresh	We are about to swap the model behind our summarizer. How do we know nothing broke?
+113	ai-evals	fresh	My colleague and I cannot agree on which chatbot replies are acceptable.
+114	ai-evals	fresh	I have a model scoring another model's answers. Can I believe the number?
+115	ai-evals	fresh	The search step of our question-answering app returns odd passages. How do I measure that?
+116	none	fresh	Fix the failing build in CI.
+117	none	fresh	Add a dark mode toggle to the settings page.
+118	none	fresh	Explain the difference between a process and a thread.
+119	none	fresh	Our SQL query is slow, find out why.
+120	none	fresh	Review this pull request for security problems.
+121	none	fresh	Deploy the current branch to staging.
+122	none	fresh	Write release notes from the last ten commits.
+123	none	fresh	Which database index would help this lookup?
+124	none	fresh	Summarise this meeting transcript.
+201	agent-rules-authoring	independent	the agent keeps using npm in this repo even tho we're on pnpm, how do i make it remember that for good
+202	agent-rules-authoring	independent	can you write up the project conventions so any coding agent that opens this repo knows how we work
+203	agent-rules-authoring	independent	our CLAUDE.md is like 900 lines now and I think it just ignores half of it, help me trim it
+204	agent-rules-authoring	independent	half the stuff we tell the agent about this codebase is outdated, we moved off webpack ages ago. can you check what's still true
+205	agent-rules-authoring	independent	I want claude to never touch the migrations folder unless I say so, where do I put that
+206	agent-rules-authoring	independent	we use cursor and claude code and copilot on the same project, how do i avoid keeping three copies of the same guidance
+207	agent-rules-authoring	independent	the instructions in the frontend folder contradict the ones at the root, which one wins and can you sort it out
+208	agent-rules-authoring	independent	só quero que o agente siga nosso padrão de commit nesse projeto sem eu ter que repetir toda vez, como deixo isso fixo?
+209	skill-creation-workflow	independent	i keep explaining the same release notes process to you every week, can we package it so you just know how to do it next time in any project
+210	skill-creation-workflow	independent	that pdf thing I made for you never kicks in when I ask about invoices, can you fix how it gets picked up
+211	skill-creation-workflow	independent	turn what we just did into something reusable my teammates can install
+212	skill-creation-workflow	independent	I've got two of these add-on capabilities that do almost the same thing, should I merge them or keep both?
+213	skill-creation-workflow	independent	found a cool SKILL.md on github, can you adapt it to how we do things and add it to my collection
+214	skill-creation-workflow	independent	the playbook you load for db reviews is way too long, split it up so the details only get read when needed
+215	skill-creation-workflow	independent	quero criar uma habilidade nova pra você saber montar proposta comercial do nosso jeito
+216	skill-creation-workflow	independent	my custom one for writing changelogs fires on literally everything, even when im just asking about git. make it less trigger happy
+217	ai-evals	independent	our support bot sounds confident but i have no clue if its answers are actually right, how do we check
+218	ai-evals	independent	we swapped the model behind the assistant last week and people say it got worse. how can I prove it either way
+219	ai-evals	independent	need a set of test questions for our docs chatbot, maybe 50, with what a good answer looks like
+220	ai-evals	independent	can i use one LLM to grade another one's replies or is that dumb
+221	ai-evals	independent	como eu sei se o nosso assistente de atendimento tá inventando coisa? queria um número pra acompanhar
+222	ai-evals	independent	the search part of our RAG might be the problem, or maybe it's the generation, how do I tell which one is failing
+223	ai-evals	independent	I changed the prompt for the summarizer and it looks better on 3 examples, is that enough to ship?
+224	ai-evals	independent	two of us scored the same bot conversations and we disagree on like a third of them, what now
+225	none	independent	write unit tests for the discount calculator, it breaks on negative amounts
+226	none	independent	set up eslint so it blocks default exports across the project
+227	none	independent	add a chatbot widget to our landing page, bottom right corner, just needs to call our api
+228	none	independent	can you write a README so new devs can get this running locally
+229	none	independent	the bot's replies take like 12 seconds to show up, can we stream them or something
+230	none	independent	make a github action that runs the tests on every PR and blocks merging if they fail
+231	none	independent	what should I learn to get better at backend stuff? I'm mostly a frontend person
+232	none	independent	check if this endpoint returns the right answer when the user has no orders
+233	none	independent	we need validation on the signup form, password min 10 chars and no disposable emails
+234	none	independent	preciso medir quanto tempo cada consulta no banco tá levando, a tela de relatórios tá lenta
+235	none	independent	make a reusable date picker component, we've copy pasted it in like five places
+236	none	independent	write an onboarding guide for our new support agents, the human ones, on how to handle refunds
