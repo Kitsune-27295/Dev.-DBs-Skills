@@ -310,5 +310,5 @@ Vincent), `ChromeDevTools/chrome-devtools-mcp` (BSD-3-Clause, Copyright (c) The 
 
 ## 23. 2026-12-28 unlicensed source as a submodule
 
-`MarinaWyss/evaluating-ai-systems` has no licence. `upstream/evaluating-ai-systems` is a git submodule pointer: this
-repository contains its address and commit, and none of its content.
+`MarinaWyss/evaluating-ai-systems` has no licence. `upstream/evaluating-ai-systems` is a git submodule pointer to the GitHub
+fork `Kitsune-27295/evaluating-ai-systems`: this repository contains its address and commit, and none of its content.

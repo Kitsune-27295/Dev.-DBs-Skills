@@ -52,7 +52,7 @@
       "tree_sha256": "9a2b7fa832d3e86b49850e269ae572556e8cc0f2fd733ed174202ce03c0b5cc3"
     },
     "marina-wyss-evaluating-ai-systems": {
-      "url": "https://github.com/MarinaWyss/evaluating-ai-systems.git",
+      "url": "https://github.com/Kitsune-27295/evaluating-ai-systems.git",
       "ref": "main",
       "distribution": "submodule",
       "commit": "6fb332e5d6205f48414bf25bb905054be780b4c5",

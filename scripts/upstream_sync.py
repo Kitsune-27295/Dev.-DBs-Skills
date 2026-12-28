@@ -45,6 +45,7 @@ class SourceSpec:
     private_mirror_slug: str | None = None
     strip_prefix: str = ""
     license_id: str = "MIT"  # what a public source must prove: a key of LICENSE_MARKS
+    fork_of: str | None = None  # "owner/repo" that the fork in `url` follows
 
 
 DEFAULT_SOURCES: tuple[SourceSpec, ...] = (
@@ -87,7 +88,8 @@ DEFAULT_SOURCES: tuple[SourceSpec, ...] = (
     ),
     SourceSpec(
         source_id="marina-wyss-evaluating-ai-systems",
-        url="https://github.com/MarinaWyss/evaluating-ai-systems.git",
+        url="https://github.com/Kitsune-27295/evaluating-ai-systems.git",
+        fork_of="MarinaWyss/evaluating-ai-systems",
         ref="main",
         distribution="submodule",
         dest_rel="upstream/evaluating-ai-systems",
@@ -334,6 +336,15 @@ def _git(repo: pathlib.Path, *args: str) -> str:
     return run.stdout.strip()
 
 
+def _refresh_fork(fork_slug: str, source_slug: str, run: Any = subprocess.run) -> None:
+    """A fork does not follow its source by itself. It outlives a deleted source, so failing here is not fatal."""
+    result = run(["gh", "repo", "sync", fork_slug, "--source", source_slug], capture_output=True, text=True,
+                 encoding="utf-8", errors="replace")
+    if result.returncode != 0:
+        print(f"  [WARN] could not refresh {fork_slug} from {source_slug}: {(result.stderr or result.stdout).strip()}",
+              file=sys.stderr)
+
+
 def _sync_submodule(repo_root: pathlib.Path, spec: SourceSpec) -> tuple[str, str]:
     """Point the submodule at the tip of `spec.ref` and stage the pointer. Returns (commit, committed_at)."""
     path = spec.dest_rel
@@ -342,6 +353,8 @@ def _sync_submodule(repo_root: pathlib.Path, spec: SourceSpec) -> tuple[str, str
         _git(repo_root, "submodule", "add", "--force", "--name", path, "-b", spec.ref, "--", spec.url, path)
     # `none` keeps recursive clones (npm runs one for git installs) from fetching it, or failing if it disappears.
     _git(repo_root, "config", "-f", ".gitmodules", f"{key}.update", "none")
+    _git(repo_root, "config", "-f", ".gitmodules", f"{key}.url", spec.url)
+    _git(repo_root, "submodule", "sync", "--", path)
     _git(repo_root, "submodule", "update", "--init", "--checkout", "--remote", "--", path)
     _git(repo_root, "add", ".gitmodules", path)
     mirror = repo_root / path
@@ -372,6 +385,8 @@ def sync_sources(
             dest = _assert_safe_dest(repo_root, spec)
             stage = tmp_root / spec.source_id
             if spec.distribution == "submodule":
+                if mirror_private and spec.fork_of:
+                    _refresh_fork(spec.url.removeprefix("https://github.com/").removesuffix(".git"), spec.fork_of)
                 sha, committed_at = _sync_submodule(repo_root, spec)
             else:
                 sha, committed_at = _clone_upstream(spec, stage)
@@ -431,6 +446,10 @@ def check_lock(repo_root: pathlib.Path) -> list[str]:
             run = subprocess.run(["git", "-C", str(repo_root), "config", "-f", ".gitmodules", key], capture_output=True, text=True)
             if run.stdout.strip() != "none":
                 problems.append(f"{sid}: .gitmodules must set update = none for '{dest_rel}'")
+            address = subprocess.run(["git", "-C", str(repo_root), "config", "-f", ".gitmodules",
+                                      f"submodule.{dest_rel}.url"], capture_output=True, text=True).stdout.strip()
+            if address != entry.get("url"):
+                problems.append(f"{sid}: .gitmodules and upstream.lock.json name different addresses")
             continue
         if not dest.is_dir():
             problems.append(f"{sid}: directory '{dest_rel}' is missing")
@@ -602,6 +621,25 @@ def selftest() -> int:
         (author / "secret.py").write_text("two\n", encoding="utf-8")
         run(author, "commit", "-qam", "two")
         assert sync_sources(host, (spec,))["sources"]["closed"]["commit"] != first and not check_lock(host)
+        # Moving a submodule to another address (a fork) reaches the existing checkout too.
+        fork = root / "fork"
+        subprocess.run(["git", "clone", "-q", str(author), str(fork)], check=True)
+        moved = SourceSpec("closed", fork.as_uri(), "main", "submodule", "upstream/closed", (), None)
+        sync_sources(host, (moved,))
+        assert run(host, "config", "-f", ".gitmodules", "submodule.upstream/closed.url").strip() == fork.as_uri()
+        assert run(host / "upstream" / "closed", "remote", "get-url", "origin").strip() == fork.as_uri()
+        run(host, "config", "-f", ".gitmodules", "submodule.upstream/closed.url", author.as_uri())
+        assert any("different addresses" in problem for problem in check_lock(host))
+        run(host, "config", "-f", ".gitmodules", "submodule.upstream/closed.url", fork.as_uri())
+
+        # A fork that can no longer be refreshed (the original is gone) is a warning, not a failed sync.
+        calls = []
+        def gone(command, **_):
+            calls.append(command)
+            return subprocess.CompletedProcess(command, 1, "", "not found")
+        _refresh_fork("me/copy", "them/original", run=gone)
+        assert calls == [["gh", "repo", "sync", "me/copy", "--source", "them/original"]]
+
         run(host, "config", "-f", ".gitmodules", "submodule.upstream/closed.update", "checkout")
         assert any("update = none" in problem for problem in check_lock(host))
         run(host, "update-index", "--force-remove", "upstream/closed")
@@ -645,7 +683,7 @@ def main(argv: list[str]) -> int:
 
     sync_p = sub.add_parser("sync", help="Fetch the latest upstream commits into upstream/")
     sync_p.add_argument("--only", action="append", default=[], metavar="SOURCE_ID", help="Sync just these sources")
-    sync_p.add_argument("--mirror-private", action="store_true", help="Also push unlicensed sources to their private GitHub mirror")
+    sync_p.add_argument("--mirror-private", action="store_true", help="With a token: refresh forks and push unlicensed sources to their private GitHub mirror")
 
     vf_p = sub.add_parser("verify-foundation", help="Check archive/skills/ against archive/FOUNDATION.sha256 and upstream mirrors")
     vf_p.add_argument("--strict-upstream", action="store_true", help="Exit 1 if upstream pstack skill text differs from pinned pack body")
