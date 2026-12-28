@@ -1,0 +1,5 @@
+[submodule "upstream/evaluating-ai-systems"]
+	path = upstream/evaluating-ai-systems
+	url = https://github.com/MarinaWyss/evaluating-ai-systems.git
+	branch = main
+	update = none

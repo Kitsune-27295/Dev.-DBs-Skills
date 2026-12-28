@@ -3,14 +3,13 @@
 
 Commands:
   python scripts/upstream_sync.py --selftest
-  python scripts/upstream_sync.py sync [--public-only | --include-local] [--only SOURCE_ID ...]
+  python scripts/upstream_sync.py sync [--only SOURCE_ID ...] [--mirror-private]
   python scripts/upstream_sync.py --check-lock
   python scripts/upstream_sync.py verify-foundation [--strict-upstream]
 
 Standard library only (invokes git over HTTPS).
-License gate: targets marked `public` are refused unless a valid LICENSE file
-exists in the upstream tree; `local-only-no-license` targets are refused unless
-git ignores their destination folder (`.upstream-local/` or their own folder under `upstream/`).
+License gate: `public` sources are copied only when the LICENSE they declare is in the tree. A source without
+a licence is a `submodule`: this repository records its URL and commit, never its files.
 """
 
 from __future__ import annotations
@@ -32,7 +31,6 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 UPSTREAM_DIR = REPO_ROOT / "upstream"
 LOCK_FILE = UPSTREAM_DIR / "upstream.lock.json"
 FOUNDATION_LOCK = REPO_ROOT / "archive" / "FOUNDATION.sha256"
-LOCAL_BACKUP_DIRNAME = ".upstream-local"
 
 
 @dataclass(frozen=True)
@@ -40,7 +38,7 @@ class SourceSpec:
     source_id: str
     url: str
     ref: str
-    distribution: str  # "public" | "local-only-no-license"
+    distribution: str  # "public" | "submodule"
     dest_rel: str
     paths: tuple[str, ...]
     license_rel: str | None
@@ -91,9 +89,9 @@ DEFAULT_SOURCES: tuple[SourceSpec, ...] = (
         source_id="marina-wyss-evaluating-ai-systems",
         url="https://github.com/MarinaWyss/evaluating-ai-systems.git",
         ref="main",
-        distribution="local-only-no-license",
+        distribution="submodule",
         dest_rel="upstream/evaluating-ai-systems",
-        paths=(".",),
+        paths=(),
         license_rel=None,
         private_mirror_slug="Kitsune-27295/evaluating-ai-systems-mirror",
     ),
@@ -176,24 +174,10 @@ def _assert_safe_dest(repo_root: pathlib.Path, spec: SourceSpec) -> pathlib.Path
     root_resolved = repo_root.resolve()
     if not dest.is_relative_to(root_resolved) or dest == root_resolved:
         raise PermissionError(f"Unsafe destination outside repo root: {spec.dest_rel}")
-    if spec.distribution == "public":
-        if not dest.is_relative_to((repo_root / "upstream").resolve()):
-            raise PermissionError(f"Public MIT mirror must live inside upstream/: {spec.dest_rel}")
-    elif spec.distribution == "local-only-no-license":
-        # Publishing an unlicensed source is not allowed, so wherever it lands git must ignore that folder.
-        local_root = (repo_root / LOCAL_BACKUP_DIRNAME).resolve()
-        if dest.is_relative_to(local_root):
-            needed = LOCAL_BACKUP_DIRNAME
-        elif dest.parent == (repo_root / "upstream").resolve():
-            needed = f"upstream/{dest.name}"
-        else:
-            raise PermissionError(f"Unlicensed source '{spec.source_id}' cannot live at {spec.dest_rel}")
-        gi = repo_root / ".gitignore"
-        ignored_entries = gi.read_text(encoding="utf-8").splitlines() if gi.is_file() else []
-        if not any(line.strip().rstrip("/") == needed for line in ignored_entries):
-            raise PermissionError(f".gitignore must list '{needed}/' before syncing unlicensed source '{spec.source_id}'")
-    else:
+    if spec.distribution not in ("public", "submodule"):
         raise ValueError(f"Unknown distribution mode: {spec.distribution}")
+    if not dest.is_relative_to((repo_root / "upstream").resolve()):
+        raise PermissionError(f"Mirror must live inside upstream/: {spec.dest_rel}")
     return dest
 
 
@@ -343,10 +327,30 @@ def _sync_private_mirror(spec: SourceSpec, stage_bare: pathlib.Path) -> None:
             raise RuntimeError(f"git push {push_flag} failed for {target_url}: {(r_push.stderr or r_push.stdout).strip()}")
 
 
+def _git(repo: pathlib.Path, *args: str) -> str:
+    run = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if run.returncode != 0:
+        raise RuntimeError(f"git {' '.join(args)} failed in {repo}: {(run.stderr or run.stdout).strip()}")
+    return run.stdout.strip()
+
+
+def _sync_submodule(repo_root: pathlib.Path, spec: SourceSpec) -> tuple[str, str]:
+    """Point the submodule at the tip of `spec.ref` and stage the pointer. Returns (commit, committed_at)."""
+    path = spec.dest_rel
+    key = f"submodule.{path}"
+    if not _git(repo_root, "ls-files", "-s", "--", path).startswith("160000 "):
+        _git(repo_root, "submodule", "add", "--force", "--name", path, "-b", spec.ref, "--", spec.url, path)
+    # `none` keeps recursive clones (npm runs one for git installs) from fetching it, or failing if it disappears.
+    _git(repo_root, "config", "-f", ".gitmodules", f"{key}.update", "none")
+    _git(repo_root, "submodule", "update", "--init", "--checkout", "--remote", "--", path)
+    _git(repo_root, "add", ".gitmodules", path)
+    mirror = repo_root / path
+    return _git(mirror, "rev-parse", "HEAD"), _git(mirror, "log", "-1", "--format=%cI")
+
+
 def sync_sources(
     repo_root: pathlib.Path,
     sources: tuple[SourceSpec, ...] = DEFAULT_SOURCES,
-    include_local: bool = False,
     mirror_private: bool = False,
     only: tuple[str, ...] = (),
 ) -> dict[str, Any]:
@@ -365,16 +369,14 @@ def sync_sources(
     with tempfile.TemporaryDirectory(prefix="upstream-sync-") as tmp:
         tmp_root = pathlib.Path(tmp)
         for spec in sources:
-            if spec.distribution == "local-only-no-license" and not include_local:
-                prev = existing.get(spec.source_id)
-                if prev:
-                    results[spec.source_id] = prev
-                continue
             dest = _assert_safe_dest(repo_root, spec)
             stage = tmp_root / spec.source_id
-            sha, committed_at = _clone_upstream(spec, stage)
-            _verify_license(stage, spec)
-            _copy_selected(stage, dest, spec.paths, strip_prefix=spec.strip_prefix)
+            if spec.distribution == "submodule":
+                sha, committed_at = _sync_submodule(repo_root, spec)
+            else:
+                sha, committed_at = _clone_upstream(spec, stage)
+                _verify_license(stage, spec)
+                _copy_selected(stage, dest, spec.paths, strip_prefix=spec.strip_prefix)
             entry: dict[str, Any] = {
                 "url": spec.url,
                 "ref": spec.ref,
@@ -384,15 +386,13 @@ def sync_sources(
                 "dest": spec.dest_rel,
             }
             if spec.distribution == "public":
-                count, tree_sha256 = _tree_digest(dest)
-                entry["file_count"] = count
-                entry["tree_sha256"] = tree_sha256
+                entry["file_count"], entry["tree_sha256"] = _tree_digest(dest)
             else:
                 if mirror_private and spec.private_mirror_slug:
                     _sync_private_mirror(spec, tmp_root / f"{spec.source_id}-bare.git")
                 if spec.private_mirror_slug:
                     entry["private_mirror"] = spec.private_mirror_slug
-                entry["local_note"] = "No licence: cloned into a git-ignored folder (and optional private GitHub mirror), never committed here"
+                entry["local_note"] = "No licence: a submodule pointer only, no file of it is committed here"
             results[spec.source_id] = entry
 
     lock_data = {
@@ -421,15 +421,16 @@ def check_lock(repo_root: pathlib.Path) -> list[str]:
             problems.append(f"{sid}: unsafe 'dest' outside repository root: {dest_rel!r}")
             continue
         if entry.get("distribution") != "public":
-            tracked = subprocess.run(
-                ["git", "-C", str(repo_root), "ls-files", "--error-unmatch", dest_rel],
-                capture_output=True,
-                text=True,
-                encoding="utf-8",
-                errors="replace",
-            )
-            if tracked.returncode == 0:
-                problems.append(f"{sid}: unlicensed local mirror '{dest_rel}' is tracked in git!")
+            staged = _git(repo_root, "ls-files", "-s", "--", dest_rel).splitlines()
+            if len(staged) != 1 or not staged[0].startswith("160000 "):
+                problems.append(f"{sid}: '{dest_rel}' must be a submodule pointer; its files may not be committed here")
+                continue
+            if staged[0].split()[1] != entry.get("commit"):
+                problems.append(f"{sid}: submodule '{dest_rel}' and upstream.lock.json name different commits")
+            key = f"submodule.{dest_rel}.update"
+            run = subprocess.run(["git", "-C", str(repo_root), "config", "-f", ".gitmodules", key], capture_output=True, text=True)
+            if run.stdout.strip() != "none":
+                problems.append(f"{sid}: .gitmodules must set update = none for '{dest_rel}'")
             continue
         if not dest.is_dir():
             problems.append(f"{sid}: directory '{dest_rel}' is missing")
@@ -538,33 +539,6 @@ def verify_foundation(repo_root: pathlib.Path, strict_upstream: bool = False) ->
 def selftest() -> int:
     with tempfile.TemporaryDirectory(prefix="upstream-selftest-") as tmp:
         root = pathlib.Path(tmp)
-        (root / ".gitignore").write_text(".upstream-local/\n", encoding="utf-8")
-        bad_unlicensed = SourceSpec(
-            "bad-eval", "https://example.invalid/x.git", "main", "local-only-no-license", "upstream/leak", (".",), None
-        )
-        try:
-            _assert_safe_dest(root, bad_unlicensed)
-        except PermissionError:
-            pass
-        else:
-            raise AssertionError("Expected PermissionError when placing local-only repo inside upstream/")
-
-        local_ok = SourceSpec(
-            "good-eval", "https://example.invalid/x.git", "main", "local-only-no-license", ".upstream-local/good", (".",), None
-        )
-        assert _assert_safe_dest(root, local_ok).is_relative_to((root / ".upstream-local").resolve())
-
-        # An unlicensed source may sit beside the mirrors only while git ignores that exact folder.
-        beside = SourceSpec("beside", "x", "main", "local-only-no-license", "upstream/beside", (".",), None)
-        try:
-            _assert_safe_dest(root, beside)
-        except PermissionError:
-            pass
-        else:
-            raise AssertionError("Expected PermissionError for an unlicensed folder git would track")
-        (root / ".gitignore").write_text(".upstream-local/\nupstream/beside/\n", encoding="utf-8")
-        assert _assert_safe_dest(root, beside) == (root / "upstream" / "beside").resolve()
-
         src_no_lic = root / "src_no_lic"
         src_no_lic.mkdir()
         (src_no_lic / "SKILL.md").write_text("hi\n", encoding="utf-8")
@@ -609,6 +583,34 @@ def selftest() -> int:
         else:
             raise AssertionError("Expected ValueError for an unknown --only source")
 
+        # An unlicensed source is a submodule pointer: none of its files is ever committed here.
+        os.environ["GIT_ALLOW_PROTOCOL"] = "file"
+        author, host = root / "author", root / "host"
+        def run(repo, *args):
+            return subprocess.run(["git", "-C", str(repo), "-c", "user.email=t@example.com", "-c", "user.name=t", *args],
+                                  check=True, capture_output=True, text=True).stdout
+        for repo in (author, host):
+            repo.mkdir()
+            subprocess.run(["git", "init", "-q", "-b", "main", str(repo)], check=True)
+        (author / "secret.py").write_text("one\n", encoding="utf-8")
+        run(author, "add", "secret.py"); run(author, "commit", "-qm", "one")
+        spec = SourceSpec("closed", author.as_uri(), "main", "submodule", "upstream/closed", (), None)
+        first = sync_sources(host, (spec,))["sources"]["closed"]["commit"]
+        assert run(host, "ls-files", "-s", "upstream/closed").split()[:2] == ["160000", first]
+        assert run(host, "config", "-f", ".gitmodules", "submodule.upstream/closed.update").strip() == "none"
+        assert (host / "upstream" / "closed" / "secret.py").is_file() and not check_lock(host)
+        (author / "secret.py").write_text("two\n", encoding="utf-8")
+        run(author, "commit", "-qam", "two")
+        assert sync_sources(host, (spec,))["sources"]["closed"]["commit"] != first and not check_lock(host)
+        run(host, "config", "-f", ".gitmodules", "submodule.upstream/closed.update", "checkout")
+        assert any("update = none" in problem for problem in check_lock(host))
+        run(host, "update-index", "--force-remove", "upstream/closed")
+        shutil.rmtree(host / "upstream" / "closed", onerror=lambda f, path, _: (os.chmod(path, 0o700), f(path)))
+        (host / "upstream" / "closed").mkdir(parents=True)
+        (host / "upstream" / "closed" / "secret.py").write_text("copied\n", encoding="utf-8")
+        run(host, "add", "upstream/closed/secret.py")
+        assert any("submodule pointer" in problem for problem in check_lock(host))
+
         # Verify foundation parity checker catches body drift cleanly
         (root / "archive" / "skills" / "arch" / "demo").mkdir(parents=True)
         body = "\n\n# Demo\n\nKeep behavior.\n"
@@ -641,12 +643,9 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--selftest", action="store_true", help="Run built-in safety and drift tests")
     parser.add_argument("--check-lock", action="store_true", help="Verify upstream/ mirrors match upstream.lock.json")
 
-    sync_p = sub.add_parser("sync", help="Fetch latest upstream commits into upstream/ (and optional .upstream-local/)")
-    sync_mode = sync_p.add_mutually_exclusive_group()
-    sync_mode.add_argument("--public-only", action="store_true", help="Sync public sources into upstream/ (default)")
-    sync_mode.add_argument("--include-local", action="store_true", help="Also sync local-only-no-license repos into their git-ignored folders")
+    sync_p = sub.add_parser("sync", help="Fetch the latest upstream commits into upstream/")
     sync_p.add_argument("--only", action="append", default=[], metavar="SOURCE_ID", help="Sync just these sources")
-    sync_p.add_argument("--mirror-private", action="store_true", help="With --include-local, mirror local-only repos to configured private GitHub mirror")
+    sync_p.add_argument("--mirror-private", action="store_true", help="Also push unlicensed sources to their private GitHub mirror")
 
     vf_p = sub.add_parser("verify-foundation", help="Check archive/skills/ against archive/FOUNDATION.sha256 and upstream mirrors")
     vf_p.add_argument("--strict-upstream", action="store_true", help="Exit 1 if upstream pstack skill text differs from pinned pack body")
@@ -661,7 +660,7 @@ def main(argv: list[str]) -> int:
         print("OK: upstream lock matches disk" if not probs else f"FAILED: {len(probs)} issue(s)")
         return 1 if probs else 0
     if args.cmd == "sync":
-        data = sync_sources(REPO_ROOT, include_local=bool(args.include_local), mirror_private=bool(args.mirror_private), only=tuple(args.only))
+        data = sync_sources(REPO_ROOT, mirror_private=bool(args.mirror_private), only=tuple(args.only))
         print(json.dumps({k: {"commit": v["commit"], "dest": v["dest"], "distribution": v["distribution"]} for k, v in data["sources"].items()}, indent=2))
         return 0
     if args.cmd == "verify-foundation":

@@ -54,12 +54,12 @@
     "marina-wyss-evaluating-ai-systems": {
       "url": "https://github.com/MarinaWyss/evaluating-ai-systems.git",
       "ref": "main",
-      "distribution": "local-only-no-license",
+      "distribution": "submodule",
       "commit": "6fb332e5d6205f48414bf25bb905054be780b4c5",
       "committed_at": "2026-11-21T11:05:02-08:00",
       "dest": "upstream/evaluating-ai-systems",
       "private_mirror": "Kitsune-27295/evaluating-ai-systems-mirror",
-      "local_note": "No licence: cloned into a git-ignored folder (and optional private GitHub mirror), never committed here"
+      "local_note": "No licence: a submodule pointer only, no file of it is committed here"
     },
     "mattpocock-skills": {
       "url": "https://github.com/mattpocock/skills.git",

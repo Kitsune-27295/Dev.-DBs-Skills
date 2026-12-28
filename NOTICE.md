@@ -307,3 +307,8 @@ Vincent), `ChromeDevTools/chrome-devtools-mcp` (BSD-3-Clause, Copyright (c) The 
 `obra/superpowers` (MIT, Copyright (c) 2025 Jesse Vincent) and `cursor/plugins` pstack (MIT) informed
 `references/skill-frameworks.md` and `references/discipline-skills.md`, restated in new words. Per-skill findings:
 [docs/explanation/agent-framework-audit.md](docs/explanation/agent-framework-audit.md).
+
+## 23. 2026-12-28 unlicensed source as a submodule
+
+`MarinaWyss/evaluating-ai-systems` has no licence. `upstream/evaluating-ai-systems` is a git submodule pointer: this
+repository contains its address and commit, and none of its content.

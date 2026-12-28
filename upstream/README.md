@@ -13,16 +13,15 @@ Read-only mirror of permissively licensed upstream repositories (skills and the 
   - [`superpowers/`](superpowers/) — `obra/superpowers` (skills, hooks, host plugins, tests, docs; MIT; `assets/` logos left out)
   - [`chrome-devtools-mcp/`](chrome-devtools-mcp/) — `ChromeDevTools/chrome-devtools-mcp` (skills, docs, sources, manifests; **BSD-3-Clause**; tests left out)
   - [`markitdown/`](markitdown/) — `microsoft/markitdown` (package sources and READMEs; MIT; tests and their binary documents left out)
-- **`evaluating-ai-systems/` (git-ignored, never committed):** `MarinaWyss/evaluating-ai-systems` carries **no `LICENSE` file** (all rights reserved), so this public repository cannot redistribute it. It is cloned here for local reading only, and the script refuses to sync it unless `.gitignore` lists the folder. The folder is absent on a fresh clone: run `python scripts/upstream_sync.py sync --include-local --only marina-wyss-evaluating-ai-systems`. A private backup is kept at `Kitsune-27295/evaluating-ai-systems-mirror` (`private: true`); clean-room notes live in the archived [`ai-evals/references/`](../archive/skills/01-dev/cloud-native-ai/ai-evals/references/).
+- **[`evaluating-ai-systems`](https://github.com/MarinaWyss/evaluating-ai-systems) (git submodule, no file committed here):** the repository carries **no `LICENSE` file**, so all rights stay with its author. GitHub lets others view and fork it ([terms, D.5](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service)), not republish it. This repository therefore records only its URL and commit. `.gitmodules` sets `update = none`, so no clone or `npm` install fetches it. To read it locally: `git submodule update --init --checkout upstream/evaluating-ai-systems`. A private backup is kept at `Kitsune-27295/evaluating-ai-systems-mirror`. If the author adds a licence, move the source to `public` in the sync script.
 - This folder is isolated from [`archive/skills/`](../archive/skills/), [`package.json`](../package.json) `files`, and the MCP server.
 
 ## Commands (run)
 
 ```bash
 python scripts/upstream_sync.py --selftest
-python scripts/upstream_sync.py sync --public-only                      # refresh upstream/ from the public remotes
-python scripts/upstream_sync.py sync --include-local                    # also clone the unlicensed repo into its ignored folder
-python scripts/upstream_sync.py sync --include-local --mirror-private   # also sync private GitHub mirror (fails if not private)
+python scripts/upstream_sync.py sync                                    # refresh mirrors and submodule pointers
+python scripts/upstream_sync.py sync --mirror-private   # also sync private GitHub mirror (fails if not private)
 python scripts/upstream_sync.py sync --only <source_id>              # refresh one source, keep the rest of the lock
 python scripts/upstream_sync.py --check-lock                            # verify lockfile matches files on disk
 python scripts/upstream_sync.py verify-foundation                       # compare archive/skills/ against upstream/ & archive/FOUNDATION.sha256

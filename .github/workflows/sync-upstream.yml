@@ -32,16 +32,16 @@ jobs:
           if [ "$HAS_PAT" = "true" ]; then
             gh auth setup-git
           fi
-      - name: Sync public upstream mirrors (plus private mirror when PAT is configured)
+      - name: Sync upstream mirrors and submodule pointers (plus the private backup when a PAT is configured)
         env:
           GH_TOKEN: ${{ env.EFFECTIVE_TOKEN }}
         run: |
           python scripts/upstream_sync.py --selftest
           if [ "$HAS_PAT" = "true" ]; then
-            python scripts/upstream_sync.py sync --include-local --mirror-private
+            python scripts/upstream_sync.py sync --mirror-private
           else
-            echo "UPSTREAM_SYNC_TOKEN not configured: syncing public mirrors only (skipping private mirror)."
-            python scripts/upstream_sync.py sync --public-only
+            echo "UPSTREAM_SYNC_TOKEN not configured: skipping the private mirror."
+            python scripts/upstream_sync.py sync
           fi
           python scripts/upstream_sync.py --check-lock
       - name: Check foundation parity

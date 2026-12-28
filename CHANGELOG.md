@@ -15,6 +15,7 @@ Breaking. See [Migrate from v6](docs/how-to/migrate-from-v6.md).
 ### Added
 
 - `skill-creation-workflow` covers sets of skills and skills that must hold under pressure.
+- `upstream/evaluating-ai-systems` as a submodule pointer to an unlicensed source (no file is committed).
 - Upstream mirrors of `obra/superpowers`, `ChromeDevTools/chrome-devtools-mcp` (BSD-3-Clause) and
   `microsoft/markitdown`; `upstream_sync.py sync --only`.
 - `bin/cli.mjs` (`doctor`, `check`, `install`, `sync`), the MCP skills extension, `docs/`, `LICENSE`.
