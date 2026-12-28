@@ -9,7 +9,7 @@ import { connect, initialize, MODERN_META } from "./rpc.mjs";
 export async function doctor() {
   if (Number(process.versions.node.split(".")[0]) < 22)
     throw new Error(`Node 22 or later is required, found ${process.version}`);
-  const problems = await checkRepository(ROOT);
+  const problems = await checkRepository(ROOT, { documents: false });
   if (problems.length) throw new Error(problems.join("\n"));
   const expected = (await openCatalog(SKILLS_DIR)).list().map((skill) => skill.name);
 

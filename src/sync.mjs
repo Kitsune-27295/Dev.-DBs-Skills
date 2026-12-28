@@ -13,6 +13,10 @@ export function syncClone(clone) {
   if (changes) throw new Error(`${clone} has local changes; commit or discard them first:\n${changes}`);
   git("fetch", "--prune", "origin");
   git("merge", "--ff-only", "origin/main");
+  // A branch or commits of its own make the merge a no-op that looks like success.
+  if (git("rev-parse", "HEAD") !== git("rev-parse", "origin/main")) {
+    throw new Error(`${clone} is not at origin/main: it has commits or a branch of its own`);
+  }
 
   if (existsSync(path.join(clone, "package-lock.json"))) {
     execSync("npm ci --omit=dev --no-audit --no-fund", { cwd: clone, stdio: "inherit" });

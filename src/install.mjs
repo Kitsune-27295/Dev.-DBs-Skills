@@ -1,5 +1,5 @@
 // Copy the skills into a host's skills folder.
-import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, renameSync, rmSync } from "node:fs";
+import { cpSync, lstatSync, mkdirSync, readFileSync, renameSync, rmSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { isCache } from "./catalog.mjs";
@@ -35,8 +35,28 @@ function sameTree(a, b) {
 }
 
 /**
- * A skill that exists and differs is left alone unless `force`. Each copy is staged next to its destination and
- * renamed into place, so an interrupted run never leaves half a skill.
+ * Put `source` at `destination`, whole or not at all. The old folder is renamed aside before anything is deleted:
+ * a rename of a locked folder fails as a whole, a recursive delete stops halfway. Staging names start with a dot so
+ * a host never loads an interrupted copy.
+ * @param {string} source @param {string} destination
+ */
+function replace(source, destination) {
+  const parent = path.dirname(destination);
+  const staged = path.join(parent, `.${path.basename(destination)}.new-${process.pid}`);
+  const old = path.join(parent, `.${path.basename(destination)}.old-${process.pid}`);
+  mkdirSync(parent, { recursive: true });
+  try {
+    cpSync(source, staged, { recursive: true, filter: (file) => !isCache(path.basename(file)) });
+    if (lstatSync(destination, { throwIfNoEntry: false })) renameSync(destination, old);
+    renameSync(staged, destination);
+  } finally {
+    rmSync(staged, { recursive: true, force: true });
+  }
+  rmSync(old, { recursive: true, force: true });
+}
+
+/**
+ * A skill that exists and differs is left alone unless `force`.
  * @param {string} skillsDir @param {string} target @param {{ force?: boolean, dryRun?: boolean }} options
  */
 export function installSkills(skillsDir, target, { force = false, dryRun = false }) {
@@ -46,19 +66,15 @@ export function installSkills(skillsDir, target, { force = false, dryRun = false
   for (const name of names) {
     const source = path.join(skillsDir, name);
     const destination = path.join(target, name);
-    const stat = existsSync(destination) ? lstatSync(destination) : undefined;
+    // lstat, not exists: a link to a folder that is missing right now is still the user's.
+    const stat = lstatSync(destination, { throwIfNoEntry: false });
     if (stat?.isDirectory() && sameTree(source, destination)) {
       result.upToDate.push(name);
     } else if (stat && !force) {
       result.skipped.push(name);
     } else {
       result.installed.push(name);
-      if (dryRun) continue;
-      const staged = `${destination}.tmp-${process.pid}`;
-      mkdirSync(target, { recursive: true });
-      cpSync(source, staged, { recursive: true, filter: (file) => !isCache(path.basename(file)) });
-      rmSync(destination, { recursive: true, force: true });
-      renameSync(staged, destination);
+      if (!dryRun) replace(source, destination);
     }
   }
   return result;

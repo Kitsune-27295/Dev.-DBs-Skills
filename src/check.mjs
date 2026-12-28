@@ -5,7 +5,7 @@ import { isCache, openCatalog } from "./catalog.mjs";
 
 const MAX_DESCRIPTION = 1000;
 const MAX_LINES = 500;
-const LINK = /\]\(([^)#\s]+)(?:#[^)]*)?\)/g;
+const LINK = /\]\(([^)#\s]+)(?:#[^)\s]*)?(?:\s+"[^"]*")?\)/g;
 const SKILL_MENTION = /`\/?([a-z0-9-]+)`/g;
 
 /** Files below `dir`, caches excluded. @param {string} dir @returns {string[]} */
@@ -40,8 +40,13 @@ function linkProblems(file, label, boundary) {
   return problems;
 }
 
-/** @param {string} root @returns {Promise<string[]>} One line per problem; empty when the repository is sound. */
-export async function checkRepository(root) {
+/**
+ * @param {string} root
+ * @param {{ documents?: boolean }} [options] `documents: false` skips the documentation links: a package install
+ *   ships without `docs/`.
+ * @returns {Promise<string[]>} One line per problem; empty when the repository is sound.
+ */
+export async function checkRepository(root, { documents: withDocuments = true } = {}) {
   const skillsDir = path.join(root, "skills");
   const problems = [];
 
@@ -88,7 +93,7 @@ export async function checkRepository(root) {
     ...readdirSync(root).filter((name) => name.endsWith(".md")),
     ...walk(path.join(root, "docs")).map((file) => path.relative(root, file)),
   ].filter((name) => name.endsWith(".md"));
-  for (const name of documents) problems.push(...linkProblems(path.join(root, name), posix(name)));
+  for (const name of withDocuments ? documents : []) problems.push(...linkProblems(path.join(root, name), posix(name)));
 
   const { version } = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
   const market = JSON.parse(readFileSync(path.join(root, ".claude-plugin", "marketplace.json"), "utf8"));

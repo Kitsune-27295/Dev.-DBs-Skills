@@ -83,13 +83,19 @@ export async function openCatalog(skillsDir) {
    * @param {number} limit
    */
   async function search(query, limit) {
-    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    // Punctuation is dropped at the ends only, so "claude.md" stays one term.
+    const words = query.toLowerCase().match(/[a-z0-9](?:[a-z0-9._-]*[a-z0-9])?/g) ?? [];
     const meaningful = words.filter((word) => !STOP_WORDS.has(word));
     const terms = (meaningful.length ? meaningful : words).map(matcher);
     const scored = [];
     for (const skill of list()) {
-      const description = skill.description.toLowerCase().replace(/\bnot for\b[^.]*\./g, " ");
-      const body = (await read(skill.name, "SKILL.md")).toLowerCase();
+      const disclaimers = /\bnot for\b[^.]*\./g;
+      const description = skill.description.toLowerCase().replace(disclaimers, " ");
+      // The front matter repeats the description, so it is cut before the body is scored.
+      const body = (await read(skill.name, "SKILL.md"))
+        .replace(/^---\r?\n[\s\S]*?\r?\n---/, "")
+        .toLowerCase()
+        .replace(disclaimers, " ");
       let score = 0;
       for (const matches of terms) {
         if (matches(skill.name)) score += 10;
