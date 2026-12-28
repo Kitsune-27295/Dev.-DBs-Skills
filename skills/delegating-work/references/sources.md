@@ -7,6 +7,7 @@
 | `pstack/skills/arena/SKILL.md` | Rubric before output, separate outputs, cross-judge, pick a base and graft, convergence signals | Fixed runner and judge models: roles only. Links to other upstream skills |
 | `pstack/skills/principle-guard-the-context-window/SKILL.md` | Route bulk to subagents and keep summaries | Turn budgets per phase: no usable figure given |
 | `pstack/skills/poteto-mode/worker.md` | Standing rules travel in the brief, the brief's bar is the whole bar, limits on stopping | Never asking the person, always opening pull requests ready, fixed body headings: user gates win, and pull request text belongs to `shipping-changes` |
+| `archive/skills/01-dev/cloud-native-ai/headless-agent-driving/` (`SKILL.md`, supervision, Claude Code and grants references) | `references/agent-cli-subprocess.md`: no approval skipping, flag confirmation, stdin, deadlines, tree stop, empty turn, bounded retry. MIT | Per-agent tables, ACP, spend ledger, key storage: too large for this skill |
 
 Return status names come from `superpowers/skills/subagent-driven-development`.
 

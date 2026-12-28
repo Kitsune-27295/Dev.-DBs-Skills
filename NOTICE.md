@@ -318,3 +318,18 @@ fork `Kitsune-27295/evaluating-ai-systems`: this repository contains its address
 Thirteen skills in `skills/` were synthesised, in new words, from `obra/superpowers` (MIT, Copyright (c) 2025 Jesse
 Vincent) and `cursor/plugins` pstack (MIT, Copyright (c) 2026 Lauren Tan). Each skill lists its sources in
 `references/sources.md`.
+
+## 25. 2026-12-28 enrichment of the foundation (ideas only)
+
+| Upstream skill | Now in |
+|---|---|
+| ecc `security-review`, ponytail `ponytail-review` | `reviewing-changes` |
+| ecc `intent-driven-development`, `contract-first` | `designing-changes` |
+| ecc `error-handling`, ponytail `ponytail`, mattpocock `codebase-design` | `engineering-principles` |
+| mattpocock `diagnosing-bugs` | `principle-fix-root-causes` |
+| chrome-devtools-mcp skills (BSD-3-Clause, The Chromium Authors) | `verifying-work` |
+| ecc `database-migrations` | `principle-migrate-callers-then-delete-legacy-apis` |
+| mattpocock `pr`, `handoff` | `shipping-changes`, `poteto-mode` |
+
+MIT sources: ecc (Affaan Mustafa), ponytail (DietrichGebert), mattpocock/skills (Matt Pocock); licences in `upstream/`.
+What was not adopted: [integration matrix](docs/explanation/integration-matrix.md).

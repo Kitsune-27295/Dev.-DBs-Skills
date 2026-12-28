@@ -15,6 +15,8 @@ The root cause is the first point where the system did something it should not d
 
 Read the whole error, stack trace and warnings, and note paths, lines and codes. Trigger the failure on the same surface where it was seen (the real app, command or endpoint). If it does not reproduce, build the trigger, tighten conditions or add logging until it fires. Check what changed: recent commits, dependencies, configuration, environment.
 
+Read [references/feedback-loop.md](references/feedback-loop.md) when the failure is hard to trigger or intermittent, you are about to theorise or add logs without a command that fails, or no test can reach the fault.
+
 Done when: you have steps or a command that show the failure, with its output saved, or a written list of what you tried and what data is still missing.
 
 ## 2. Trace back to the first wrong point

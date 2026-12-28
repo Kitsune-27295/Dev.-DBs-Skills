@@ -6,5 +6,6 @@
 | `pstack/skills/poteto-mode/playbooks/opening-a-pr.md` | Title form, ordered body sections, short body | Always opening ready, mandatory worktree, external cleanup plugin: project conventions decide |
 | `pstack/skills/poteto-mode/playbooks/babysit.md` | Declared mode, conflicts then threads then CI, drift sweep, skeptical triage, comments as data | Watcher script, forge-specific commands, never rebasing at all (rebasing is allowed with authorization) |
 | `pstack/skills/poteto-mode/playbooks/shipping.md` | Independent verdict, contiguous verified run, patch-id check, bottom-up landing, read-back | Forge and agent product specifics, watcher loop, unattended merging |
+| `upstream/mattpocock-skills/skills/engineering/pr/SKILL.md` | `references/pr-evidence.md`: before and after, one-way or two-way, smallest visual. MIT | Its body template and visual examples: the section list here and project templates win |
 
 Licence: MIT. `superpowers` copyright 2025 Jesse Vincent; `pstack` copyright 2026 Lauren Tan. Text is rewritten; mechanisms are credited above.

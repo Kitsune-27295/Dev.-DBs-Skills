@@ -12,5 +12,6 @@
 | upstream/superpowers/skills/systematic-debugging/defense-in-depth.md | Guards at boundaries and destructive operations | "Validate at every layer": conflicts with removing guards for impossible states |
 | upstream/superpowers/skills/systematic-debugging/condition-based-waiting.md and condition-based-waiting-example.ts | Condition polling, timeout, justified fixed delay | Project-specific helper code |
 | upstream/superpowers/skills/systematic-debugging/find-polluter.sh | One-file-at-a-time search | The script itself: tied to one test runner |
+| upstream/mattpocock-skills/skills/engineering/diagnosing-bugs/SKILL.md and scripts/hitl-loop.template.sh (MIT) | Red-capable command before theory, minimising, raising a flake's rate, ranked falsifiable hypotheses, tagged logs, redaction, missing test seam as a finding, checking that a forced failure landed | The script itself, glossary and ADR lookup, fixed hypothesis count (3 to 5), absolute wording |
 
 Licence: MIT for both upstream trees (copyright 2025 and 2026; holders named in each upstream LICENSE). Restated in own words.

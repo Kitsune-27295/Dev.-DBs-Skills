@@ -9,3 +9,14 @@
 | `upstream/pstack/skills/blast-radius/SKILL.md` | where search stops, the one safety fact, evidence ladder, risks versus cleared | companion skill names, writing-style pass |
 
 Licence: both upstreams are MIT (Jesse Vincent 2025; Lauren Tan 2026). Text here is restated in new words.
+
+## Later additions (paths from the repository root)
+
+Ideas restated in new words; no text or code copied.
+
+| Path | Contributed | Licence |
+|---|---|---|
+| `archive/skills/01-dev/engineering-security/github-actions-security-and-ci/` | CI checks in `references/security-and-limits.md`: expression injection, env/output files, privileged triggers, token scope, action pins | MIT (repository `LICENSE`) |
+| `archive/skills/01-dev/architecture/backend-and-api-engineering/` | owner or tenant check on by-id access, boundary validation, rate limit keys | MIT (repository `LICENSE`) |
+| `upstream/ecc/skills/security-review/` | authorization before sensitive operations, probes for missing credential and bad input | MIT |
+| `upstream/ponytail/skills/ponytail-review/SKILL.md` | assumed load, probes around limits, no concrete case no finding, marked shortcuts | MIT |

@@ -9,7 +9,7 @@ One idea: get the data shape and ownership right and delete before adding, so th
 
 > **Kind:** procedure, model-invoked. **Role:** design lens for the author or reviewer of a structural change.
 
-Apply the steps that touch your change; say which were skipped. Faults go to `principle-fix-root-causes`, undecided behavior to `designing-changes`. When behavior must stay identical while structure moves, read [references/refactoring.md](references/refactoring.md) first.
+Apply the steps that touch your change; say which were skipped. Faults go to `principle-fix-root-causes`, undecided behavior to `designing-changes`. When behavior must stay identical while structure moves, read [references/refactoring.md](references/refactoring.md) first. For a port to another language, runtime or framework, read [references/port-parity.md](references/port-parity.md) before writing the new code.
 
 ## 1. Design as if the requirement had always existed
 
@@ -31,11 +31,15 @@ Done when: the types are written down and each invariant has one enforcer.
 
 Parse external data (arguments, configuration, environment, network, database rows) into domain types where it enters, and handle errors there. Inside, trust the types: a repeated check hides which layer owns the rule. Keep transport and framework types off the public surface. Business logic is pure functions under a thin shell that calls them.
 
+Read [references/failure-handling.md](references/failure-handling.md) when code can fail on I/O, adds a retry or defines the errors a caller sees.
+
 Done when: each check sits where data crosses a boundary, or has a reason.
 
 ## 4. Subtract, then add the least
 
 Remove dead code, redundant validators and stubs first, then build on the simpler base; verify no static, configuration or runtime reference remains before deleting. Make the smallest change that solves the problem, design for observed use, and add no layer or option for a future nobody asked for. A decision made in several places moves to one source that passes on the result. Replacing an interface with callers follows `principle-migrate-callers-then-delete-legacy-apis`.
+
+Read [references/reuse-and-seams.md](references/reuse-and-seams.md) when about to write new code, add a dependency, or add or keep a module or adapter.
 
 Done when: every added part traces to the requirement, and removable parts are gone.
 

@@ -50,6 +50,8 @@ Each phase is deployable on its own and has a way back.
 
 Name the owner, the removal condition and the date for the temporary layer when you create it, so it does not stay. For external consumers, announce the removal and give them the window. Deploying, running a backfill against live data, dropping columns or deleting data needs the user's authorization; prepare the change and state its consequence and the way back.
 
+For a database in use, read [references/live-database-changes.md](references/live-database-changes.md) when the change touches schema, indexes or stored data: every migration ships with its way back, or says it cannot be undone and why.
+
 Done when: each phase has its check and rollback written, and contract has a measurable removal condition.
 
 ## 5. Verify zero references, then delete

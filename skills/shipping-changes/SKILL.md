@@ -56,6 +56,8 @@ The project's template and title convention win. Without them, title `type(scope
 
 Carry over deferred findings and decisions made on the user's behalf, since the request outlives the session. Before pushing, check the diff and any log for secrets and personal data. A separate upload or comment needs its own authorization. `technical-writing` covers the prose.
 
+Read [references/pr-evidence.md](references/pr-evidence.md) when behavior, a screen, data or a contract changes: before and after evidence, whether it can be undone, and when a diagram helps.
+
 Done when: every claim under Verification corresponds to a run you can show.
 
 ## 5. Follow up and land

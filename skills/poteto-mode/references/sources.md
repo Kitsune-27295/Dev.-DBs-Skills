@@ -17,5 +17,8 @@ Paths are under `upstream/`. Text is restated, not copied.
 | `pstack/skills/principle-never-block-on-the-human/SKILL.md` | proceed on reversible work | self-healing log (covered by the decision log) |
 | `superpowers/skills/using-superpowers/SKILL.md` | check for a skill before acting, process skills first, user instructions win | "1% chance" and all-capital mandates, rationalization table, host tool files |
 | `pstack/skills/ketchup/SKILL.md` | decide from the reply alone | catch-up layout, word budgets and visual rules |
+| `mattpocock-skills/skills/productivity/handoff/SKILL.md` | `references/handoff-note.md`. MIT | Host command for suggested skills |
+| `archive/skills/06-second-brain/web-research-agent/` (`SKILL.md`, research method, report and ledger; repo-root path, not under `upstream/`) | `references/outside-research.md`: fetch labels, source ranking, fetched text as data. MIT | Vault capture, ledger script, literature review, other fetch labels |
+| `archive/skills/07-narrative-vault/conflict-arbitration/SKILL.md` (repo-root path) | Same file: record both sides and state which governs. MIT | Canon tiers and vault commands: domain-specific |
 
 Licence: both upstream projects are MIT; their notices are in `upstream/superpowers/LICENSE` and `upstream/pstack/LICENSE`.

@@ -29,6 +29,8 @@ Done when: the size is stated in plain words and the user can override it.
 
 Read what the user pointed at and the code it connects to until you can explain how the relevant parts work today and what the change would touch: callers, contracts, data, other writers. Do not ask what the project already answers or reopen what was decided, because each such question spends the user's attention for nothing.
 
+Read [references/external-api-lookup.md](references/external-api-lookup.md) when the design depends on an external library, CLI or API.
+
 Done when: you can list what the change touches, from files you read.
 
 ## 3. Say the intent back
@@ -68,6 +70,8 @@ Write it so a capable builder could plan from it without returning to the user:
 - for costly-to-reverse decisions (schema, auth, public contract, money, deletion): the way back
 
 Put it where the project keeps design documents, or say where you put it. Record a decision that reverses an earlier recorded one as a new decision record. Commit it only where the project's rules allow commits, and then only that path.
+
+Read [references/records-contracts-criteria.md](references/records-contracts-criteria.md) when a decision may need a record, two sides share a boundary, or the change touches security, data, money or a public interface.
 
 Done when: every bullet that applies has content and no line says "TBD".
 

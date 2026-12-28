@@ -41,6 +41,8 @@ Questions about code need no other stage: how it works, why it is that way, or t
 
 When no stage fits a large or cross-cutting task, design the phases yourself before any code: see [references/long-runs.md](references/long-runs.md).
 
+Read [references/outside-research.md](references/outside-research.md) when the answer depends on sources outside the project.
+
 Done when: the stage is named and its skill loaded, or the reason none applies is stated.
 
 ## 3. Decide what to do without asking
@@ -58,6 +60,8 @@ Done when: every action taken is inside the gates, and every pending one is list
 Put multi-step work in the task list, one item per verifiable unit, and check each unit before starting the next. Work unattended, long or multi-phase also keeps a decision log and a resume note. Read [references/long-runs.md](references/long-runs.md) when a run is unattended, spans sessions, is being paused, or is picked up from an earlier one.
 
 Delegation is inline by default. A subagent starts in a fresh context with a brief that opens with the goal and a report file; give a retry or follow-up to a new one. Read the diff and artifacts yourself, since a report is a claim and not proof.
+
+Read [references/handoff-note.md](references/handoff-note.md) when writing a note for another session or agent to continue from.
 
 Done when: someone with only the task list and the written notes could continue the work.
 

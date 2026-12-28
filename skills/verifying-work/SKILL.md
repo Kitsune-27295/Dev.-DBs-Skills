@@ -46,8 +46,9 @@ Done when: you saw the failing result, or the report states why you could not an
 
 - The claim contains a number you measured, or you are about to measure one: read [references/trusting-a-number.md](references/trusting-a-number.md) before the first run. It also covers optimizing toward a metric over many attempts.
 - The claim is that an app, CLI or service behaves correctly and there is no scripted way to drive it, or that driver has drifted: read [references/proving-an-app.md](references/proving-an-app.md).
+- The claim is about a web page (looks right, accessible, faster to load or respond): read [references/web-ui-and-web-performance.md](references/web-ui-and-web-performance.md).
 
-Done when: the matching reference was followed, or neither case applies.
+Done when: the matching reference was followed, or no case applies.
 
 ## 5. Report the status the evidence earns
 

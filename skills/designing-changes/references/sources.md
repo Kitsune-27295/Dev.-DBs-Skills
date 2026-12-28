@@ -14,3 +14,14 @@
 Not read: the scripts folder of the brainstorming skill.
 
 Licence: both upstream repositories are MIT; their copyright notices are in each repository's `LICENSE` under `upstream/`. Text here is rewritten.
+
+## Later additions (paths from the repository root)
+
+Ideas restated in new words; no text or code copied.
+
+| Path | Contributed | Licence |
+|---|---|---|
+| `archive/skills/01-dev/documentation/official-docs-research/` | `references/external-api-lookup.md` | MIT (repository `LICENSE`) |
+| `archive/skills/01-dev/documentation/technical-writing/references/adr-and-living-docs.md` | when a decision earns a record, fields, lifecycle | MIT (repository `LICENSE`) |
+| `upstream/ecc/skills/intent-driven-development/SKILL.md` | acceptance criteria, forbidden side effect, rules not inferred from code | MIT |
+| `upstream/ecc/skills/contract-first/SKILL.md` | one authoritative contract, changed first, both sides verified | MIT |

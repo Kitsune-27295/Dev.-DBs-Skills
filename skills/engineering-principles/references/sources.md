@@ -19,3 +19,15 @@
 Not adopted: links to a language-specific skill, host-specific model ids for delegation, routing to other upstream playbooks, and the demand that any non-trivial work produce a tool file without exception (a stated reason is accepted).
 
 Licence: the upstream repository is MIT; its copyright notice is in `upstream/pstack/LICENSE`. Text here is rewritten.
+
+## Later additions (paths from the repository root)
+
+Ideas restated in new words; no text or code copied.
+
+| Path | Contributed | Licence |
+|---|---|---|
+| `upstream/ponytail/skills/ponytail/SKILL.md` | reuse ladder, shortcut marker (`references/reuse-and-seams.md`) | MIT |
+| `upstream/mattpocock-skills/skills/engineering/codebase-design/` (`SKILL.md`, `DEEPENING.md`) | interface as all a caller must know, deletion test, adapter rule, test at the interface | MIT |
+| `upstream/ecc/skills/error-handling/SKILL.md` | retriable errors only, backoff with cap and jitter, error contract, no silent catch (`references/failure-handling.md`) | MIT |
+| `archive/skills/01-dev/architecture/backend-and-api-engineering/references/rate-limiting.md` | `Retry-After`, idempotent-only retries, total time limit | MIT (repository `LICENSE`) |
+| `archive/skills/01-dev/architecture/codebase-migration-protocol/` | `references/port-parity.md` | MIT (repository `LICENSE`) |

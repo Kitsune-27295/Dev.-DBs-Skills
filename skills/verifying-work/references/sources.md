@@ -10,5 +10,8 @@
 | `upstream/pstack/skills/maintain-verification-skill/SKILL.md` | maintenance pass, drift triage, three outcomes | fixed PR step and slash commands: shipping owns it |
 | `upstream/pstack/skills/poteto-mode/playbooks/perf-issue.md` | ordered remedies, baseline first | model ids, named companion skills, PR step |
 | `upstream/pstack/skills/poteto-mode/playbooks/hillclimb.md` | frozen harness, stop condition, attempt log, keep or revert | model ids, unattended wake mechanism, unconditional commits: the project's rules decide |
+| `archive/skills/01-dev/documentation/ui-design-system/references/visual-verification-checklist.md` (MIT, repository) | valid page first, three widths, overflow and image checks, focus, states | 44 px target size (sources disagree; project rule decides), waiver process |
+| `archive/skills/01-dev/web-quality/performance/references/MEASUREMENT.md` and `RUM.md`, `archive/skills/01-dev/web-quality/core-web-vitals/SKILL.md`, `archive/skills/01-dev/web-quality/accessibility/SKILL.md`, `archive/skills/01-dev/web-quality/web-quality-audit/SKILL.md` (MIT) | field against lab, conditions to record, thresholds, partial automated scores, reload modes | optimization recipes, collection code, SEO and best-practices |
+| `upstream/chrome-devtools-mcp/skills/` `a11y-debugging`, `chrome-devtools`, `chrome-devtools-cli/references/debugging-and-network.md`, `debug-optimize-lcp` (BSD-3-Clause) | preserved console and network entries, accessibility tree, keyboard walk, LCP parts | tool call syntax and snippets: host-specific |
 
 Licence: both upstreams are MIT (Jesse Vincent 2025; Lauren Tan 2026). Text here is restated in new words.

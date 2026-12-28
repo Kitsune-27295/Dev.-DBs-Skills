@@ -59,6 +59,8 @@ To run several candidates at the same task, or race them, read [references/compa
 
 While they run, do not repeat their work and do not guess their results. A wait is bounded: check on anything that should have reported.
 
+Read [references/agent-cli-subprocess.md](references/agent-cli-subprocess.md) when a worker is an agent command-line tool started from a shell, script or CI job.
+
 Done when: every worker is running with its own output location.
 
 ## 5. Handle each status

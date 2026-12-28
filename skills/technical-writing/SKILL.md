@@ -13,6 +13,8 @@ One idea: a tired reader should understand the text on the first read and be abl
 
 Name who reads it, what they already know and what they will do next. Follow the project's existing style, language and templates where they exist, because consistency beats these defaults. Product interface strings follow the product's copy guide, not this.
 
+Read [references/diagrams-and-long-documents.md](references/diagrams-and-long-documents.md) when you will edit existing text, add or restyle a diagram, or deliver a long document.
+
 Done when: the reader and their next action are stated in one sentence.
 
 ## 2. Pick one mode per document
