@@ -41,6 +41,8 @@ Restate in your own words the goal, who it is for and why, in the user's vocabul
 
 Ask a question only when its answer would change what gets built and neither request nor project answers it. Ask one at a time, the one that changes most first; until the why is known, ask it open, without example answers that would steer. Otherwise state your call and its reason, and continue. Process choices (where files go, what else to read) are yours.
 
+Read [references/interviews-and-questionnaires.md](references/interviews-and-questionnaires.md) when the user asks to be grilled on a plan, or the answers sit with someone outside the conversation.
+
 Done when: goal, user and purpose are written, with assumptions marked, and no open question would change the build.
 
 ## 4. Define the experience and the done check

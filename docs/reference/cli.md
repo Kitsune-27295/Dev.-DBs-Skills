@@ -7,7 +7,7 @@
 | `doctor` | Checks Node, the catalog and both handshakes; prints the client configuration |
 | `check` | Validates the repository (rules below) |
 | `check --redundancy` | Paragraphs repeated across skills: 90% overlap fails, 55% is listed for review |
-| `install (--project DIR \| --user \| --target PATH)` | Copies the skills. `--agent claude\|agents\|antigravity`, `--dry-run`, `--force` |
+| `install (--project DIR \| --user \| --target PATH)` | Copies the skills. `--agent claude\|agents\|antigravity`, `--pack a,b\|all` ([domain packs](../../packs/README.md)), `--dry-run`, `--force` |
 | `sync [--dir PATH]` | Updates an installed clone, see [Release and sync](../how-to/release-and-sync.md) |
 
 ## What `check` rejects

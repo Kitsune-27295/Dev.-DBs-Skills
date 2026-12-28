@@ -43,3 +43,13 @@ MIT. Licences: `upstream/superpowers/LICENSE`, `upstream/pstack/LICENSE`.
 | `pstack/skills/make-bot-ui/SKILL.md` | `references/webhook-ui.md` |
 | `pstack/skills/architect/SKILL.md` | competing candidates, staying with the design |
 | `pstack/skills/principle-experience-first/SKILL.md` | interface details, build order against target |
+
+## Methods from mattpocock/skills (2026-12-28)
+
+MIT (`upstream/mattpocock-skills/LICENSE`). Restated in own words. Paths under `upstream/mattpocock-skills/skills/`.
+
+| Path | Contributed, and what was not adopted |
+|---|---|
+| `engineering/grill-with-docs/SKILL.md`, `engineering/grill-with-docs/agents/openai.yaml` | `references/interviews-and-questionnaires.md`: an interview that leaves a glossary and records. The manifest contributed nothing |
+| `productivity/grill-me/SKILL.md`, `productivity/grill-me/agents/openai.yaml` | Same file: the interview that saves nothing. Both skills only call an interview skill that was not among these sources. The manifest contributed nothing |
+| `productivity/to-questionnaire/SKILL.md`, `productivity/to-questionnaire/agents/openai.yaml` | Same file: interview about the send, document structure. Not adopted: the fixed file name; the manifest contributed nothing |

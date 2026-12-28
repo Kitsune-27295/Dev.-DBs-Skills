@@ -45,3 +45,12 @@ MIT; restated in own words, except `scripts/log.sh`, vendored unchanged (see `sc
 - `upstream/pstack/skills/principle-never-block-on-the-human/SKILL.md`, `principle-guard-the-context-window/SKILL.md`
 - `upstream/superpowers/skills/using-superpowers/` with its host references
 - `upstream/superpowers/skills/{finishing-a-development-branch,using-git-worktrees}/SKILL.md`
+
+## Methods from mattpocock/skills (2026-12-28)
+
+MIT (`upstream/mattpocock-skills/LICENSE`). Restated in own words. Paths under `upstream/mattpocock-skills/skills/`.
+
+| Path | Contributed, and what was not adopted |
+|---|---|
+| `engineering/ask-matt/SKILL.md`, `engineering/ask-matt/PHASE-BOUNDARIES.md`, `engineering/ask-matt/agents/openai.yaml` | `references/phase-boundaries.md`: order of the boundary choice, design and task split kept together, the prototype detour. Not adopted: the router (step 2 routes), slash commands, the context-size figure; the manifest contributed nothing |
+| `productivity/wait-what/SKILL.md`, `productivity/wait-what/agents/openai.yaml` | `references/phase-boundaries.md`: re-explain with the missing context and the glossary. Not adopted: the named controlled-English standard; the manifest contributed nothing |

@@ -15,3 +15,11 @@ Paths are under `upstream/` unless they start with `archive/`. Text is restated,
 The named outside standards in the upstream skill (Diátaxis, Google developer style, Simplified Technical English, Global English) were not read directly.
 
 Licence: MIT; the notice is in `upstream/pstack/LICENSE`.
+
+## Methods from mattpocock/skills (2026-12-28)
+
+MIT (`upstream/mattpocock-skills/LICENSE`). Restated in own words. Paths under `upstream/mattpocock-skills/skills/`.
+
+| Path | Contributed, and what was not adopted |
+|---|---|
+| `misc/scaffold-exercises/SKILL.md`, `misc/scaffold-exercises/agents/openai.yaml` | `references/course-exercises.md`: layout, variants, stubs, renaming. Not adopted: one vendor's lint command, the automatic commit; the manifest contributed nothing |

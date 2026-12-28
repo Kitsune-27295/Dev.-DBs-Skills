@@ -2,6 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { isCache, openCatalog } from "./catalog.mjs";
+import { packNames, skillRoots } from "./paths.mjs";
 
 const MAX_DESCRIPTION = 1000;
 const MAX_LINES = 500;
@@ -10,6 +11,8 @@ const MAX_BYTES = 20_000;
 // A host lists skills in about 1% of its context (some 6,000 characters on a 200k window, bundled skills included);
 // past that a skill is listed by name alone and stops firing.
 const MAX_LISTING = 5000;
+// Per pack: a pack is turned on whole, on top of the core.
+const MAX_PACK_LISTING = 3000;
 // A comment above `---` inside an example makes whoever copies it ship a file whose front matter is ignored.
 const LATE_FRONTMATTER = /^[ \t]*```(?:ya?ml|markdown|md)\n(?:[ \t]*(?:#[^\n]*)?\n)+[ \t]*---\n[ \t]*[A-Za-z_-]+:/m;
 const LINK = /\]\(([^)#\s]+)(?:#[^)\s]*)?(?:\s+"[^"]*")?\)/g;
@@ -75,23 +78,34 @@ function bodyProblems(name, text) {
  * @returns {Promise<string[]>} One line per problem; empty when the repository is sound.
  */
 export async function checkRepository(root, { documents: withDocuments = true } = {}) {
-  const skillsDir = path.join(root, "skills");
+  const roots = skillRoots(root, ["all"]);
   const problems = [];
+  /** @type {Map<string, string>} name to the root that holds it */
+  const owners = new Map();
 
-  for (const entry of readdirSync(skillsDir, { withFileTypes: true })) {
-    const folder = path.join(skillsDir, entry.name);
-    if (entry.isDirectory() && walk(folder).length && !existsSync(path.join(folder, "SKILL.md"))) {
-      problems.push(`skills/${entry.name}: no SKILL.md`);
+  for (const skillsDir of roots) {
+    for (const entry of readdirSync(skillsDir, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const folder = path.join(skillsDir, entry.name);
+      if (!walk(folder).length) continue;
+      if (!existsSync(path.join(folder, "SKILL.md"))) {
+        problems.push(`${posix(path.relative(root, folder))}: no SKILL.md`);
+      }
+      if (owners.has(entry.name)) problems.push(`${entry.name}: the name is used in more than one place`);
+      owners.set(entry.name, skillsDir);
     }
   }
 
-  /** @type {import("./catalog.mjs").Catalog | undefined} */
-  let catalog;
-  try {
-    catalog = await openCatalog(skillsDir);
-  } catch (error) {
-    const details = /** @type {{ problems?: { path: string, message: string }[] }} */ (error).problems;
-    problems.push(...(details?.map((p) => `skills/${p.path}: ${p.message}`) ?? [String(error)]));
+  /** @type {{ skillsDir: string, catalog: import("./catalog.mjs").Catalog }[]} */
+  const loaded = [];
+  for (const skillsDir of roots) {
+    try {
+      loaded.push({ skillsDir, catalog: await openCatalog(skillsDir) });
+    } catch (error) {
+      const details = /** @type {{ problems?: { path: string, message: string }[] }} */ (error).problems;
+      const where = posix(path.relative(root, skillsDir));
+      problems.push(...(details?.map((p) => `${where}/${p.path}: ${p.message}`) ?? [String(error)]));
+    }
   }
 
   const archived = new Set(
@@ -99,33 +113,20 @@ export async function checkRepository(root, { documents: withDocuments = true } 
       .filter((file) => path.basename(file) === "SKILL.md")
       .map((file) => path.basename(path.dirname(file)))
       // A name taken again by an active skill refers to the active one.
-      .filter((name) => !catalog?.list().some((skill) => skill.name === name)),
+      .filter((name) => !owners.has(name)),
   );
 
-  for (const skill of catalog?.list() ?? []) {
-    const folder = path.join(skillsDir, skill.name);
-    if (skill.description.length > MAX_DESCRIPTION) {
-      problems.push(`${skill.name}: description is ${skill.description.length} characters (limit ${MAX_DESCRIPTION})`);
-    }
-    const text = readFileSync(path.join(folder, "SKILL.md"), "utf8").replace(/\r\n/g, "\n");
-    problems.push(...bodyProblems(skill.name, text));
-    const lines = text.trimEnd().split("\n").length;
-    if (lines > MAX_LINES) problems.push(`${skill.name}/SKILL.md: ${lines} lines (limit ${MAX_LINES})`);
-    for (const file of walk(folder).filter((f) => f.endsWith(".md"))) {
-      const label = `${skill.name}/${posix(path.relative(folder, file))}`;
-      problems.push(...linkProblems(file, label, folder));
-      if (LATE_FRONTMATTER.test(readFileSync(file, "utf8").replace(/\r\n/g, "\n"))) {
-        problems.push(`${label}: front matter must be the first line of the code block`);
-      }
-      const mentions = new Set([...readFileSync(file, "utf8").matchAll(SKILL_MENTION)].map((match) => match[1]));
-      for (const name of mentions) {
-        if (archived.has(name)) problems.push(`${label}: names the archived skill \`${name}\``);
-      }
+  for (const { skillsDir, catalog } of loaded) {
+    for (const skill of catalog.list())
+      problems.push(...skillProblems(path.join(skillsDir, skill.name), skill, archived));
+    const listed = catalog.list().reduce((sum, skill) => sum + skill.description.length, 0);
+    const pack = path.basename(path.dirname(skillsDir));
+    const core = skillsDir === path.join(root, "skills");
+    const limit = core ? MAX_LISTING : MAX_PACK_LISTING;
+    if (listed > limit) {
+      problems.push(`${core ? "" : `pack ${pack}: `}descriptions total ${listed} characters (limit ${limit})`);
     }
   }
-
-  const listed = (catalog?.list() ?? []).reduce((sum, skill) => sum + skill.description.length, 0);
-  if (listed > MAX_LISTING) problems.push(`descriptions total ${listed} characters (limit ${MAX_LISTING})`);
 
   const documents = [
     ...readdirSync(root).filter((name) => name.endsWith(".md")),
@@ -137,6 +138,38 @@ export async function checkRepository(root, { documents: withDocuments = true } 
   const market = JSON.parse(readFileSync(path.join(root, ".claude-plugin", "marketplace.json"), "utf8"));
   if (market.metadata?.version !== version) {
     problems.push(`marketplace.json: version ${market.metadata?.version} differs from package.json ${version}`);
+  }
+  const published = new Set((market.plugins ?? []).flatMap((/** @type {{ skills?: string[] }} */ p) => p.skills ?? []));
+  for (const name of packNames(root)) {
+    if (!published.has(`./packs/${name}/skills`)) problems.push(`marketplace.json: pack ${name} has no plugin`);
+  }
+  return problems;
+}
+
+/**
+ * @param {string} folder
+ * @param {{ name: string, description: string }} skill
+ * @param {Set<string>} archived
+ */
+function skillProblems(folder, skill, archived) {
+  const problems = [];
+  if (skill.description.length > MAX_DESCRIPTION) {
+    problems.push(`${skill.name}: description is ${skill.description.length} characters (limit ${MAX_DESCRIPTION})`);
+  }
+  const text = readFileSync(path.join(folder, "SKILL.md"), "utf8").replace(/\r\n/g, "\n");
+  problems.push(...bodyProblems(skill.name, text));
+  const lines = text.trimEnd().split("\n").length;
+  if (lines > MAX_LINES) problems.push(`${skill.name}/SKILL.md: ${lines} lines (limit ${MAX_LINES})`);
+  for (const file of walk(folder).filter((f) => f.endsWith(".md"))) {
+    const label = `${skill.name}/${posix(path.relative(folder, file))}`;
+    problems.push(...linkProblems(file, label, folder));
+    if (LATE_FRONTMATTER.test(readFileSync(file, "utf8").replace(/\r\n/g, "\n"))) {
+      problems.push(`${label}: front matter must be the first line of the code block`);
+    }
+    const mentions = new Set([...readFileSync(file, "utf8").matchAll(SKILL_MENTION)].map((match) => match[1]));
+    for (const name of mentions) {
+      if (archived.has(name)) problems.push(`${label}: names the archived skill \`${name}\``);
+    }
   }
   return problems;
 }
@@ -161,12 +194,13 @@ function shingles(/** @type {string} */ text) {
 /**
  * First pass of the redundancy review: paragraphs repeated across skills, or restated between a SKILL.md and its
  * own reference. At 90% overlap it fails; from 55% it is listed for a reviewer.
- * @param {string} skillsDir
+ * @param {...string} skillsDirs
  */
-export function findRedundancy(skillsDir) {
-  const items = walk(skillsDir)
-    .filter((file) => file.endsWith(".md") && !/(sources|trigger-evals)\.md$/.test(file))
-    .flatMap((file) => {
+export function findRedundancy(...skillsDirs) {
+  const items = skillsDirs
+    .flatMap((skillsDir) => walk(skillsDir).map((file) => ({ skillsDir, file })))
+    .filter(({ file }) => file.endsWith(".md") && !/(sources|trigger-evals)\.md$/.test(file))
+    .flatMap(({ skillsDir, file }) => {
       const [skill, ...rest] = posix(path.relative(skillsDir, file)).split("/");
       return paragraphs(readFileSync(file, "utf8")).map((text) => ({
         skill,

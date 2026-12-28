@@ -59,3 +59,12 @@ Mechanisms restated in own words.
 - `archive/skills/01-dev/cloud-native-ai/headless-agent-driving/` (MIT (repository `LICENSE`))
 - `archive/skills/01-dev/cloud-native-ai/mcp-server-architect/references/safe-client-config-merge.md` (MIT (repository `LICENSE`))
 - `archive/skills/01-dev/architecture/knowledge-map/references/build-gates.md` (MIT (repository `LICENSE`))
+
+## Methods from mattpocock/skills (2026-12-28)
+
+MIT (`upstream/mattpocock-skills/LICENSE`). Restated in own words. Paths under `upstream/mattpocock-skills/skills/`.
+
+| Path | Contributed, and what was not adopted |
+|---|---|
+| `engineering/domain-modeling/SKILL.md`, `engineering/domain-modeling/GLOSSARY-FORMAT.md`, `engineering/domain-modeling/ADR-FORMAT.md`, `engineering/domain-modeling/agents/openai.yaml` | `references/domain-language-and-deepening.md`: glossary rules and the bar for a record. Not adopted: deleting superseded records (`designing-changes` keeps them); the manifest contributed nothing |
+| `engineering/improve-codebase-architecture/SKILL.md`, `engineering/improve-codebase-architecture/HTML-REPORT.md`, `engineering/improve-codebase-architecture/agents/openai.yaml` | Same file: hot-spot scoping, friction signals, candidate fields, ask before designing. Not adopted: the CDN page scaffold and its fixed vocabulary; the manifest contributed nothing |

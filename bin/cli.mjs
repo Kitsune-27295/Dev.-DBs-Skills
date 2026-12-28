@@ -7,7 +7,8 @@ import { parseArgs } from "node:util";
 const USAGE = `Usage: node bin/cli.mjs <command>
   doctor                      verify this checkout and print the client configuration
   check [--redundancy]        validate skills, references and documentation links
-  install (--project DIR | --user | --target PATH) [--agent claude|agents|antigravity] [--dry-run] [--force]
+  install (--project DIR | --user | --target PATH) [--agent claude|agents|antigravity] [--pack a,b|all]
+          [--dry-run] [--force]
   sync [--dir PATH]           fast-forward an installed clone (default ~/.gemini/mcp-servers/dev-dbs-skills)`;
 
 async function main() {
@@ -22,12 +23,13 @@ async function main() {
       "dry-run": { type: "boolean" },
       force: { type: "boolean" },
       dir: { type: "string" },
+      pack: { type: "string" },
       help: { type: "boolean", short: "h" },
     },
   });
   const [command] = positionals;
   if (values.help || !command) return console.log(USAGE);
-  const { ROOT, SKILLS_DIR } = await import("../src/paths.mjs");
+  const { ROOT } = await import("../src/paths.mjs");
 
   if (command === "doctor") {
     const { doctor } = await import("../src/doctor.mjs");
@@ -37,7 +39,8 @@ async function main() {
     const { checkRepository, findRedundancy } = await import("../src/check.mjs");
     let problems;
     if (values.redundancy) {
-      const { failures, findings } = findRedundancy(SKILLS_DIR);
+      const { skillRoots } = await import("../src/paths.mjs");
+      const { failures, findings } = findRedundancy(...skillRoots(ROOT, ["all"]));
       for (const line of findings) console.log(`  [REVIEW] ${line}`);
       problems = failures;
     } else {
@@ -54,8 +57,17 @@ async function main() {
     }
     const { installSkills, targetFolder } = await import("../src/install.mjs");
     const dryRun = values["dry-run"];
-    const result = installSkills(SKILLS_DIR, targetFolder(values), { force: values.force, dryRun });
-    return console.log(JSON.stringify({ dryRun: Boolean(dryRun), ...result }, null, 2));
+    const { skillRoots } = await import("../src/paths.mjs");
+    const results = skillRoots(ROOT, values.pack?.split(",") ?? []).map((from) =>
+      installSkills(from, targetFolder(values), { force: values.force, dryRun }),
+    );
+    const merged = {
+      target: results[0]?.target,
+      installed: results.flatMap((r) => r.installed),
+      upToDate: results.flatMap((r) => r.upToDate),
+      skipped: results.flatMap((r) => r.skipped),
+    };
+    return console.log(JSON.stringify({ dryRun: Boolean(dryRun), ...merged }, null, 2));
   }
   if (command === "sync") {
     const { syncClone } = await import("../src/sync.mjs");

@@ -1,0 +1,13 @@
+# Sources
+
+Rewritten by task; no file or paragraph copied.
+
+| Source | Contributed, or why not | Licence |
+|---|---|---|
+| `archive/skills/03-game-dev/phaser-animations/SKILL.md` | Global versus per-sprite state, frame defaults, event traps | MIT (repository) |
+| `archive/.../phaser-animations/references/sources.md`, `trigger-evals.md` | Provenance and trigger examples only; no rule | MIT (repository) |
+| `archive/skills/04-cad-and-3d/freecad-python-scripting/SKILL.md`, `references/geometry-sketcher-and-featurepython.md` | Headless discipline, booleans, Sketcher indices, persistence, export | MIT (repository) |
+| `archive/.../freecad-python-scripting/references/sources.md`, `trigger-evals.md` | Provenance and trigger examples only; no rule | MIT (repository) |
+| `upstream/ecc/skills/blender-motion-state-inspection/SKILL.md` | Structured-state method, thresholds, report shape | MIT |
+
+Added from general tool knowledge, not from these sources and not run here: evaluated-depsgraph reading, `scene.frame_set`, untrusted-file auto-execution, module path for reloading FeaturePython classes, listener cleanup.

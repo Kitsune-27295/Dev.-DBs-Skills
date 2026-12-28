@@ -28,15 +28,36 @@ function matcher(/** @type {string} */ term) {
 }
 
 /**
- * Load `<skillsDir>/<name>/SKILL.md` folders. Throws on the first invalid skill, so a broken catalog never serves.
- * @param {string} skillsDir
+ * One file source over several skill roots. A skill name may live in one root only.
+ * @param {string[]} dirs
  */
-export async function openCatalog(skillsDir) {
-  const disk = nodeSkillFiles(skillsDir);
-  const files = {
-    list: async (/** @type {string} */ dir) => (await disk.list(dir)).filter((entry) => !isCache(entry.name)),
-    read: (/** @type {string} */ file) => disk.read(file),
+async function overlay(dirs) {
+  const roots = dirs.map((dir) => nodeSkillFiles(dir));
+  /** @type {Map<string, ReturnType<typeof nodeSkillFiles>>} */
+  const owner = new Map();
+  /** @type {Awaited<ReturnType<ReturnType<typeof nodeSkillFiles>["list"]>>} */
+  const top = [];
+  for (const disk of roots) {
+    for (const entry of await disk.list("")) {
+      if (owner.has(entry.name)) throw new Error(`${entry.name}: the name is used in more than one place`);
+      owner.set(entry.name, disk);
+      top.push(entry);
+    }
+  }
+  const of = (/** @type {string} */ file) => owner.get(file.split("/")[0] ?? "") ?? roots[0];
+  return {
+    list: async (/** @type {string} */ dir) =>
+      (dir === "" || dir === "." ? top : await of(dir).list(dir)).filter((entry) => !isCache(entry.name)),
+    read: (/** @type {string} */ file) => of(file).read(file),
   };
+}
+
+/**
+ * Load `<root>/<name>/SKILL.md` folders. Throws on the first invalid skill, so a broken catalog never serves.
+ * @param {string | string[]} skillsDirs
+ */
+export async function openCatalog(skillsDirs) {
+  const files = await overlay(typeof skillsDirs === "string" ? [skillsDirs] : skillsDirs);
   const sdk = await SkillCatalog.load(files, { strict: true });
 
   /** @type {Map<string, Skill>} */
@@ -70,7 +91,7 @@ export async function openCatalog(skillsDir) {
     if (!skill.files.includes(file)) {
       throw new Error(`File not found in skill ${name}: ${file}. Files: ${skill.files.join(", ")}`);
     }
-    const data = Buffer.from(await disk.read(`${name}/${file}`));
+    const data = Buffer.from(await files.read(`${name}/${file}`));
     return data.includes(0) ? `[binary file omitted: ${file}, ${data.length} bytes]` : data.toString("utf8");
   }
 

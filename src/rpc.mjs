@@ -18,8 +18,8 @@ export const MODERN_META = {
  * @param {string} script
  * @returns {Connection}
  */
-export function connect(script) {
-  const child = spawn(process.execPath, [script], { stdio: ["pipe", "pipe", "inherit"] });
+export function connect(script, args = /** @type {string[]} */ ([])) {
+  const child = spawn(process.execPath, [script, ...args], { stdio: ["pipe", "pipe", "inherit"] });
   const waiting = new Map();
   let nextId = 0;
   createInterface({ input: child.stdout }).on("line", (/** @type {string} */ line) => {
