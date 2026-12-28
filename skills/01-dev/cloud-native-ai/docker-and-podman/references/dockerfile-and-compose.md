@@ -6,6 +6,7 @@ Read when authoring or refactoring `Dockerfile` / `Containerfile` stages (Go/Rus
 - Base image selection matrix
 - Language multi-stage templates
 - Compose service & network hardening
+- One workspace shared by host and container
 
 ## Base image selection matrix
 
@@ -82,3 +83,11 @@ CMD ["python", "-m", "uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "
 - **Health-gated startup:** pair `healthcheck` (concrete HTTP/TCP/DB readiness probe) with `depends_on: { db: { condition: service_healthy } }`.
 - **Profile / override separation:** reserve `compose.override.yml` or `profiles: [dev]` for bind mounts and debug ports; production keeps named volumes, `restart: unless-stopped`, `cap_drop: [ALL]`, `read_only: true` + `tmpfs: [/tmp]`, and `deploy.resources.limits` (or `mem_limit` / `cpus`).
 - **BuildKit secret mounts:** pass private registry auth via `RUN --mount=type=secret,id=npmrc,target=/root/.npmrc ...` instead of `ARG NPM_TOKEN` (BuildKit secrets never enter image layer history).
+
+## One workspace shared by host and container
+
+Observed with Docker Desktop on a Windows host (2026-12-23); repeat the probe on your own platform.
+
+- A file lock held on the host was also granted inside the container: the two sides do not see each other's locks. Let only one side write, and make the tool refuse the mix.
+- SQLite in WAL mode took 4 writers and 400 writes inside one container without error, on a Windows bind mount and on a volume. Host and container writing the same database was not tested.
+- A tool that records absolute paths or the interpreter at setup is bound to the side that ran setup. Run setup inside the container and check for the mismatch at startup.

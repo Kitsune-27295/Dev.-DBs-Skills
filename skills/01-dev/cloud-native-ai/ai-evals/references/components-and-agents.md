@@ -8,9 +8,9 @@ Read in step 5 of `SKILL.md`: when answers are wrong and you do not know which s
 - 3. Tool calls
 - 4. Trajectory and outcome
 - 5. Agents across turns
-- 6. Stage attribution and sub-components
 - 6. Several agents
 - 7. Repeated runs: pass@k and pass^k
+- 8. Stage attribution and sub-components
 
 ## 1. Retrieval
 
@@ -25,6 +25,16 @@ Without labeled questions, flip it: take each chunk, have a model write question
 | nDCG | Order and partial relevance | Only with graded labels; skip at first |
 
 Deduplicate by section before scoring, and try chunk size and K changes against the same labeled set.
+
+### Index invariants
+
+Deterministic tests on the store itself, no judge and no labels. A metric on a small set passes while each of these is broken:
+
+- **Delete leaves no trace:** text, vectors, links and caches of a removed document are gone from every search route.
+- **Filter before top-K:** permission or tenant filters run inside the search. Filtering afterwards returns too few results and can leak through counts.
+- **Model change:** stored vectors carry the embedding model id; a different model rebuilds them or refuses, never mixes.
+- **Query plan:** a test reads the plan and fails on a full scan, which is fast on test data and slow in production.
+- **Limit after grouping:** cutting chunks and then grouping by document returns fewer documents than asked.
 
 ## 2. Generation: groundedness
 
@@ -62,6 +72,6 @@ Outputs vary, so run each case several times (3 to 5 to start). **pass@k**: at l
 
 **Executable retrieval & groundedness contracts:** compute `hit_rate`, `recall`, `precision`, `mrr`, and `ndcg` (with `--dedup-section` when multiple chunks from the same document/section should count once) via `python eval_stats.py retrieval --csv retrieval.csv --k 5 --dedup-section`. For claim-level groundedness judges, require JSON output as `{"claims": [{"claim": "...", "supported": true}]}` so you can derive both continuous support ratio and a binary `flagged` gate (and count parse errors as flagged).
 
-## 6. Stage attribution and sub-components
+## 8. Stage attribution and sub-components
 
 When an end-to-end failure happens, isolate which stage broke before editing prompts: (1) missing/wrong retrieved context -> fix chunking/query/reranking; (2) relevant context retrieved but ignored -> fix prompt instructions or grounding; (3) missing rule for an edge case -> add explicit policy; (4) wrong tool or bad arguments -> fix tool schema/descriptions. Also test deterministic or classifier sub-components (intent routers, product/category classifiers) against their own labeled golden CSVs and summarize multi-column failure rates with `python eval_stats.py failures --csv runs.csv --cols c1,c2`.

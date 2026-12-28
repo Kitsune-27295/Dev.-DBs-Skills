@@ -60,7 +60,7 @@ aca0649b9b5e520c44611375aac600aceb0821e64cdf8db79dacf10981049607  skills/01-dev/
 a3225ac2f932dd307b4e808980124d534c592e50a8799c8b9cd5e5c0cd157da1  skills/01-dev/cloud-native-ai/agent-rules-authoring/references/triggers-budgets-and-permissions.md
 0a9949d45fd8211259ea6a4075e0562ddccb2e8fd5e6cd02d4f2d56b6afe7f91  skills/01-dev/cloud-native-ai/agent-rules-authoring/SKILL.md
 3ed47a0e64a76252afa5412f2395f144b9e72693a306e0023a467616cbec4ca9  skills/01-dev/cloud-native-ai/ai-evals/references/agent-stack-layer-audit.md
-e3ac56686a524c2f83e63f727a3f358b60874fee8510923c9b3d70505a5b051c  skills/01-dev/cloud-native-ai/ai-evals/references/components-and-agents.md
+ff93be1d2d0ef41301deb29fe8ea637dfb28fea27d219da2c014a17576834e7c  skills/01-dev/cloud-native-ai/ai-evals/references/components-and-agents.md
 a45f93c0ab2fab485a190e2bdae07c5bae63888c93d2df7c5d5c293e2e841f39  skills/01-dev/cloud-native-ai/ai-evals/references/error-analysis-and-rubrics.md
 16798d595f3b09f4ae117705e0b8fe5ea632617961a528534960638608665bae  skills/01-dev/cloud-native-ai/ai-evals/references/judges-and-calibration.md
 61e354d253055b09818f5180b8a78ef9a64605c038a688429c3521e87633a02d  skills/01-dev/cloud-native-ai/ai-evals/references/production-ci-and-improvement.md
@@ -73,7 +73,7 @@ a45f93c0ab2fab485a190e2bdae07c5bae63888c93d2df7c5d5c293e2e841f39  skills/01-dev/
 13f53b14f10f01f706f1f3e1d29e2318ead09561a893dcdb64b0d2348f6b5f59  skills/01-dev/cloud-native-ai/deliverable-formats/references/fallbacks-and-sources.md
 9da66f2e6355cb1f676d8bdc4dcf0db4cac2f0ebe6d36bb712d7ebb54ca0c49c  skills/01-dev/cloud-native-ai/deliverable-formats/references/trigger-evals.md
 8250af6a99bb4ea8709bcb4a87a81188c0b73c0434f538394e74ab66a03ba3f8  skills/01-dev/cloud-native-ai/deliverable-formats/SKILL.md
-878489b8b713faafc793f99f6f39cd69d59373b258c690005330b4464e3907bf  skills/01-dev/cloud-native-ai/docker-and-podman/references/dockerfile-and-compose.md
+6e3f0fc217b3339f0ca5bd98657c720135bf72ad696ec0418e9655ae08d5dbd0  skills/01-dev/cloud-native-ai/docker-and-podman/references/dockerfile-and-compose.md
 8c787f947d7f83f4383d9376c06a311f576e1081ab35b84dea58609cb1362660  skills/01-dev/cloud-native-ai/docker-and-podman/references/podman-rootless-and-quadlet.md
 f8e2c243ee66fb290c8ab567aa5044712916e595654617b8a2a29db4404c9383  skills/01-dev/cloud-native-ai/docker-and-podman/references/sources.md
 4af40cc1585f45a6b4bee2784a5e11fbe704310306087e1071e734b89e4cfa3d  skills/01-dev/cloud-native-ai/docker-and-podman/references/trigger-evals.md
@@ -95,7 +95,7 @@ cdea6f6b6ae747f6ac664d28af87b27778a5100bf8014599bdaa1f653212e56e  skills/01-dev/
 20a02aa30dd7a299911f14160ee1eb287c00bd43a5859490984729874cb5e627  skills/01-dev/cloud-native-ai/ketchup/SKILL.md
 859a50162241e10b9dcaec5fe09cd6032cdefb363ca54817261df2355a134552  skills/01-dev/cloud-native-ai/make-bot-ui/references/pack-synthesis.md
 e74fe6d89aa006a920ec32b7d69a828e9e579ee5fef27170b61715f7cd15df38  skills/01-dev/cloud-native-ai/make-bot-ui/SKILL.md
-b3b6046ee31bdc8a63d669c0d3cc940a96d28e7d0192ec088f4c9932dccb6663  skills/01-dev/cloud-native-ai/mcp-server-architect/references/evidence-returning-tools.md
+06fe3a0570eb84c7972b41db1a5a26eeb103e5832efc5e86854c79775eccc63a  skills/01-dev/cloud-native-ai/mcp-server-architect/references/evidence-returning-tools.md
 cbb621f526eabb4b603137cd7a7bf25bd657502444feeb47ea6f5976fb4b9ed5  skills/01-dev/cloud-native-ai/mcp-server-architect/references/safe-client-config-merge.md
 23daf58b14dc2f6ff02894fa4036d9f267ce12cfc591fd9b96844ab0359ed49a  skills/01-dev/cloud-native-ai/mcp-server-architect/references/sources.md
 b042c663c8cc934c58c9d7517e0bfc7cafdd7a482cc20e23ffc2bf6132fdfcf9  skills/01-dev/cloud-native-ai/mcp-server-architect/references/trigger-evals.md
@@ -255,7 +255,7 @@ b5ff131f7e3d1bb61d7a0a6c247cd04153647f406900816b5361a24c34a3feb2  skills/01-dev/
 f153c4547de34d92afa47329e7e7827fb5f182537329c79c7a3758d33dc33a21  skills/01-dev/documentation/ui-design-system/references/sources.md
 25753f5cf5714f8385f59e5bccc56e343328838089fe94ce74e702767db5c88d  skills/01-dev/documentation/ui-design-system/references/tokens-scales-and-accessibility.md
 14787b5ee7c6455e034e93dd76df7d4edc7dfbe2c7795cf8918eb5a60329ef81  skills/01-dev/documentation/ui-design-system/references/trigger-evals.md
-5a801fcd2b79d6ceca670329461002c7a5a27505e59767aed0917682a2ffc838  skills/01-dev/documentation/ui-design-system/references/visual-verification-checklist.md
+cb8709dce8b248f9aa1e2e5ac47f0f79c95382149df095dee43bc2294b741e7b  skills/01-dev/documentation/ui-design-system/references/visual-verification-checklist.md
 4c3832640e287517826835ae04a94176f6330d119b9558ea6495d5f1f7515fb5  skills/01-dev/documentation/ui-design-system/scripts/design_tokens.py
 31514a1bfa8f6a92a140a8e9951c165e7fdbb3662a43d4b4e452787a9561a1a3  skills/01-dev/documentation/ui-design-system/SKILL.md
 58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd  skills/01-dev/documentation/xlsx/LICENSE.txt
@@ -455,7 +455,7 @@ c1fa0b9beb2d8d481f0eab78a19a695a43e1a6ed58060bb0e357c2d6146758f7  skills/01-dev/
 883bed85dd3fcaadfb8bfd34b139167250a1460d225d6e1841b2e1d6824875ff  skills/01-dev/engineering-security/interrogate/references/pack-synthesis.md
 2d38b124ebad8591d0bb5bb99010e691fe0ec9d5fa8ea9a180c8951d888fed01  skills/01-dev/engineering-security/interrogate/references/project-foundations-checklist.md
 107a7f7a9795cd5d82b864308be33d62d83d9c3e79e00f0a6a1cc13e477666b7  skills/01-dev/engineering-security/interrogate/references/repo-quality-audit.md
-93b5ae8c4ed7e356c803ffd43f4091aa3f53e38d1a1f99dfb994f051e939aaab  skills/01-dev/engineering-security/interrogate/references/security-attack-classes.md
+46122b24469796ac4427595e8b5b2b5994ddc0c952bcb2f5885517caa461e1b9  skills/01-dev/engineering-security/interrogate/references/security-attack-classes.md
 5ecfdb77bf3a04c6a9c8dd32811b323e9348ecaa317234259551bf1bbf0e9bae  skills/01-dev/engineering-security/interrogate/references/security-audit-eval-notes.md
 bb47436005ace40d48666528d94783217bae19c5d4a68f7874418ad94457a92f  skills/01-dev/engineering-security/interrogate/references/security-audit-method.md
 63626dec8060c2400e2a1228b3e4a4930fe76b41b3494498d5670b469bf6e57d  skills/01-dev/engineering-security/interrogate/references/trigger-evals.md
@@ -1023,9 +1023,10 @@ eef74c219ab32bb3c78b4a67993a4c6b2024bbda300342bfc6a5334756835d13  skills/01-dev/
 a05cc169f430cf170e77f6679e2922353defb436ceeee7f9761c20317583402f  skills/01-dev/principles/principle-fix-root-causes/SKILL.md
 0a1b40d1e016be95b944614a518d05c364fb6cb4b333db0578c81b6815f9cd86  skills/01-dev/principles/principle-foundational-thinking/references/pack-synthesis.md
 39fe44c3b65bdd39a93318aa803aa1567eccbf3fbe43d4a41de909d817f29dcb  skills/01-dev/principles/principle-foundational-thinking/SKILL.md
-4609be3f7b2e7c0cbd8bc3b040d9b11a5d55087c7b4f00dc32ba83be41eed893  skills/01-dev/principles/principle-guard-the-context-window/references/context-harness-and-rag.md
-8f3f3c88c55c9eb32606ddb641e6688705ad72012b66d3dd547467447f9211bc  skills/01-dev/principles/principle-guard-the-context-window/references/pack-synthesis.md
+82edaeee2a64125f2a0760a188a29ad20355086e5a626d0affaedb727fd52831  skills/01-dev/principles/principle-guard-the-context-window/references/context-harness-and-rag.md
+c1525224a43ea6e618effef33ea5b2173912f5f01e17fe584adf9b7d347563e0  skills/01-dev/principles/principle-guard-the-context-window/references/pack-synthesis.md
 0d914a8ca5d16aa0beedee122a06b859cedadbaacb09ac4cb5331f83b3d7db52  skills/01-dev/principles/principle-guard-the-context-window/references/resident-context-and-retrieval.md
+4e649e05846c6005a1ae324a822dc6fa2d2e651fc38c210ebae1aa4eef47f9fd  skills/01-dev/principles/principle-guard-the-context-window/references/tool-output-offload.md
 46b5fa31e17808f5662303627001d856618280452e141ebbd1a7421edf53a09f  skills/01-dev/principles/principle-guard-the-context-window/references/trigger-evals.md
 3635f4277ec17c169f0c406657c10011acfa9bd9104bcb055584dc0180307511  skills/01-dev/principles/principle-guard-the-context-window/SKILL.md
 4ea6c16add4b65bf689791596515047259df9f5dde330fc1526817d79c9a1446  skills/01-dev/principles/principle-laziness-protocol/references/pack-synthesis.md
@@ -1171,7 +1172,8 @@ a2d5e20b544835755407b9bdd945e2b595d2e5f826b44c438cbadf92e7efd797  skills/01-dev/
 2d4d3dcc9e4ddff4770c5f2a254c7915e6bbed968861cfa0c3c45bd04f99b3a5  skills/01-dev/workflow-mattpocock/poteto-mode/playbooks/worktree-cleanup.md
 e7d5c4d6cb376c9baca76827abc367bfc7b588d46414e39541ef9939deeb8e56  skills/01-dev/workflow-mattpocock/poteto-mode/references/agent-loops-design-and-recovery.md
 13b52dd8ae99aa97fb469d937e44eb617e8ff24ab0b3305cb6734c79cb494a49  skills/01-dev/workflow-mattpocock/poteto-mode/references/bugbot-triage.md
-1e5c36cf1b34aafdfbb60514bfb9302d6250d53917caaacafb342ddf1f699f0f  skills/01-dev/workflow-mattpocock/poteto-mode/references/pack-synthesis.md
+a103f88aecb1e25c5407efe1e718f1787aae6075b10e2684950f360f207f7c6f  skills/01-dev/workflow-mattpocock/poteto-mode/references/implementer-reviewer-handoff.md
+79fecadbb004c9a54e2616157c31592970e1868257857e98ebd257521495faf6  skills/01-dev/workflow-mattpocock/poteto-mode/references/pack-synthesis.md
 7406db9ec46e3f6adbd5cd76a04800dadeea5de594fef07c97a8a2c217bb444c  skills/01-dev/workflow-mattpocock/poteto-mode/references/smell-to-refactoring-catalog.md
 b5acbb0a5ebb893fc7981352951335edce92b2ef22150218ca3979ea6ec03433  skills/01-dev/workflow-mattpocock/poteto-mode/references/spec-to-ticket-flow.md
 11e1713ebf97d181358d588b7acec896394a941994f2c08d2b9f90f15d415124  skills/01-dev/workflow-mattpocock/poteto-mode/references/trigger-evals.md

@@ -69,3 +69,7 @@ Before handing a repeating task to a loop, when a loop spins or games its check,
 - [`smell-to-refactoring-catalog.md`](smell-to-refactoring-catalog.md)
 - [`worker.md`](../worker.md)
 - [`agent-loops-design-and-recovery.md`](agent-loops-design-and-recovery.md)
+
+## Implementer and reviewer hand-off
+
+When one agent implements and another reviews, read [implementer-reviewer-handoff.md](implementer-reviewer-handoff.md).
