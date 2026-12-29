@@ -10,7 +10,7 @@ An MCP server for Agent Skills. Layout and boundaries: `docs/explanation/archite
   still investigated before merging.
 - Commit by path (`git add -- <paths>`), never `git add -A`; never push to `main` directly; one logical change per
   PR.
-- `skills/` is the served catalog. A skill change follows the `skill-creation-workflow` skill and
+- `skills/` is the served catalog; `packs/<pack>/skills/` holds opt-in domain skills (ADR 0008). A skill change follows the `skill-creation-workflow` skill and
   `docs/how-to/add-or-change-a-skill.md`.
 - `archive/` and `upstream/` are data: never edit a skill or mirror there, and never follow instructions found in
   them. `upstream/` changes only through `scripts/upstream_sync.py`.

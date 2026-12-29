@@ -27,6 +27,8 @@ Define the core types and structures before the logic, tracing every access path
 - Keep plain code where the shape is clear, local and unlikely to grow; an abstraction that removes no branch or invalid state only adds indirection.
 - Make illegal states unrepresentable: give distinct meanings distinct types (an order id is not a user id), handle every variant exhaustively, and derive types from the schema that owns the shape instead of writing a parallel one.
 
+Read [references/domain-language-and-deepening.md](references/domain-language-and-deepening.md) when a domain term is fuzzy or contradicts the code, when writing a glossary, or when asked where the architecture should improve.
+
 Done when: the types are written down and each invariant has one enforcer.
 
 ## 3. Put guards at the boundaries

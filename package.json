@@ -19,6 +19,7 @@
     "bin/",
     "src/",
     "skills/",
+    "packs/",
     ".claude-plugin/",
     "NOTICE.md",
     "!**/__pycache__/"

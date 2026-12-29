@@ -9,3 +9,11 @@
 | `superpowers/skills/subagent-driven-development/scripts/task-brief` | task heading form that can be extracted | the script lives in `executing-plans` |
 
 Licence: both upstream repositories are MIT; their copyright notices are in each repository's `LICENSE` under `upstream/`. Text here is rewritten.
+
+## Methods from mattpocock/skills (2026-12-28)
+
+MIT (`upstream/mattpocock-skills/LICENSE`). Restated in own words. Paths under `upstream/mattpocock-skills/skills/`.
+
+| Path | Contributed, and what was not adopted |
+|---|---|
+| `engineering/wayfinder/SKILL.md`, `engineering/wayfinder/agents/openai.yaml` | `references/decision-maps.md`: map sections, ticket kinds, the sharp-question test, claiming. Not adopted: tracker labels, setup command, the session token figure; the manifest contributed nothing |

@@ -8,8 +8,9 @@
 3. `npm run verify`, push, open the pull request.
 4. Merge only when the required `verify` check passes, then tag `vX.Y.Z`.
 
-`npx github:` users follow `main`, so a merge is a release for them. Pin a tag for a stable install:
-`npx -y github:Kitsune-27295/Dev.-DBs-Skills#v7.0.0`.
+`npx github:` users follow `main`, so a merge is a release for them. For a stable install pin a commit or a tag:
+`npx -y github:Kitsune-27295/Dev.-DBs-Skills#<commit>`. There is no `v7.*` tag yet; `legacy-v6.0.0` is the last
+catalog of 150 skills.
 
 ## Update an installed clone
 

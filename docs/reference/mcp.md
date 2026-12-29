@@ -29,3 +29,8 @@ One per skill, named after it, with an optional `context` argument.
 
 `skill://<name>/<path>`. Each `SKILL.md` appears in `resources/list`. The server declares
 `io.modelcontextprotocol/skills` and answers `skills/list` and `skills/get` with a SHA-256 digest per file.
+
+## Domain packs
+
+The server serves `skills/` only. Start it with `--packs a,b` (or `all`), or set `DEVDBS_PACKS`, to add the opt-in
+[domain packs](../../packs/README.md). A skill name exists once across the core and the packs.

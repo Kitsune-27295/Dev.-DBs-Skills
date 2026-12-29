@@ -9,6 +9,7 @@ flowchart LR
   L[bin/cli.mjs] --> CK[check, doctor, install, sync]
   CK --> K
   K --> D[(skills/)]
+  K -. --packs .-> P[(packs/*/skills/)]
 ```
 
 ## Boundaries
@@ -28,7 +29,8 @@ CI runs the Python checks bundled in `skill-creation-workflow`, and `check` read
 
 | Invariant | Held by |
 |---|---|
-| Only skills under `skills/` are served | The loader reads that folder; the contract test lists the names |
+| Only skills under `skills/` are served, plus the packs asked for | `skillRoots`; the contract test lists the core names |
+| A skill name exists once across the core and the packs | The catalog throws; `check` reports it |
 | A read cannot leave a skill | `catalog.read` accepts only paths the loader listed |
 | A broken catalog never serves | Strict loading throws at startup |
 | stdout carries only protocol frames | Diagnostics use stderr |

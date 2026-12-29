@@ -1,6 +1,6 @@
 ---
 name: shipping-changes
-description: "Use when finished work needs a pull request, follow-up on CI or comments, or integration and cleanup. Covers the branch options, the PR text and landing. Not for deployment."
+description: "Use when finished work needs a pull request, follow-up on CI or comments, or integration and cleanup, to triage or label incoming issues, or to walk a person through creating keys and setting secrets. Covers branch options, PR text, landing. Not for deployment."
 ---
 
 # Shipping Changes
@@ -73,6 +73,8 @@ For CI failures and review comments, read [references/pr-follow-up.md](reference
 - Read [references/pr-watcher.md](references/pr-watcher.md) when waiting on checks, threads or a merge queue on GitHub.
 - Read [references/verdicts.md](references/verdicts.md) when deciding a request is proven enough to merge, after a new head or when trunk moved.
 - Read [references/request-programs.md](references/request-programs.md) when several requests are built and landed together or stacked.
+- Read [references/issue-triage.md](references/issue-triage.md) when asked to assess or label incoming issues or pull requests.
+- Read [references/manual-step-wizard.md](references/manual-step-wizard.md) when the work waits on steps only a person can take, such as creating keys or setting secrets.
 
 Done when: the request is merged and read back as merged, or handed back with its state.
 

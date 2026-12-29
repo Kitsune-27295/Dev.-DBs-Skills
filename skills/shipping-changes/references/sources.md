@@ -35,3 +35,11 @@ MIT. Restated in own words; the watcher is vendored (see `scripts/UPSTREAM.md`).
 Upstream behaviors that commit, push, merge or post unprompted are written with authorization required. The watcher and
 forge rows adopted here supersede "not adopted" entries above.
 
+## Methods from mattpocock/skills (2026-12-28)
+
+MIT (`upstream/mattpocock-skills/LICENSE`). Restated in own words. Paths under `upstream/mattpocock-skills/skills/`.
+
+| Path | Contributed, and what was not adopted |
+|---|---|
+| `engineering/triage/SKILL.md`, `engineering/triage/AGENT-BRIEF.md`, `engineering/triage/OUT-OF-SCOPE.md`, `engineering/triage/agents/openai.yaml` | `references/issue-triage.md`: states, verify first, brief, rejection record. Added: authorization and untrusted-code gates. Not adopted: fixed label names, setup command; the manifest contributed nothing |
+| `engineering/wizard/SKILL.md`, `engineering/wizard/template.sh`, `engineering/wizard/agents/openai.yaml` | `references/manual-step-wizard.md`: scoping from the repository, safe writes, static check; the snippet is new and shorter. Not adopted: the template library; the manifest contributed nothing |

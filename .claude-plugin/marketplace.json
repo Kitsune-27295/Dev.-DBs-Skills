@@ -15,6 +15,97 @@
       "source": "./",
       "strict": false,
       "skills": ["./skills"]
+    },
+    {
+      "name": "dev-dbs-pack-ai-engineering",
+      "description": "LLM application cost and design, agent harness tooling, machine-learning engineering.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./packs/ai-engineering/skills"]
+    },
+    {
+      "name": "dev-dbs-pack-apps",
+      "description": "Apple, Android and cross-platform application work.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./packs/apps/skills"]
+    },
+    {
+      "name": "dev-dbs-pack-backend",
+      "description": "Services, databases, containers and deployment, networking, observability, MCP servers.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./packs/backend/skills"]
+    },
+    {
+      "name": "dev-dbs-pack-business",
+      "description": "Marketing, sales, operations, billing, office work and healthcare compliance.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./packs/business/skills"]
+    },
+    {
+      "name": "dev-dbs-pack-documents",
+      "description": "Word, spreadsheet, presentation and PDF files, and other deliverables.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./packs/documents/skills"]
+    },
+    {
+      "name": "dev-dbs-pack-knowledge",
+      "description": "Markdown vaults, capture of notes and meetings, maps of a folder.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./packs/knowledge/skills"]
+    },
+    {
+      "name": "dev-dbs-pack-languages",
+      "description": "Python, Go, Rust, JVM, .NET, C++, Perl, PHP and Ruby.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./packs/languages/skills"]
+    },
+    {
+      "name": "dev-dbs-pack-media",
+      "description": "Video, images and 3D or game assets.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./packs/media/skills"]
+    },
+    {
+      "name": "dev-dbs-pack-reverse-engineering",
+      "description": "Authorized analysis and rebuilding of software.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./packs/reverse-engineering/skills"]
+    },
+    {
+      "name": "dev-dbs-pack-science",
+      "description": "Literature research and public scientific databases.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./packs/science/skills"]
+    },
+    {
+      "name": "dev-dbs-pack-web",
+      "description": "React, Vue, Angular, JavaScript tooling, interface design, motion and web quality.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./packs/web/skills"]
+    },
+    {
+      "name": "dev-dbs-pack-web3",
+      "description": "Smart contracts, wallets, markets and trading agents.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./packs/web3/skills"]
+    },
+    {
+      "name": "dev-dbs-pack-writing",
+      "description": "Fiction and essay writing.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./packs/writing/skills"]
     }
   ]
 }

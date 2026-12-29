@@ -22,14 +22,42 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import tasks_packs  # noqa: E402
 from tasks import TASKS, write  # noqa: E402
 
 INSTRUCTION = ("# Working rules\n\nBefore your first command, load the `poteto-mode` skill with the Skill tool. Load the skill it "
                "names for the stage before doing that stage, and `verifying-work` before saying done.\n")
 
 
+# Shell commands a run may use. The pack tasks also need Python (pypdf, sqlite3).
+SHELL = ["Bash(node:*)", "Bash(npm test:*)", "Bash(git:*)"]
+
+
 def git(cwd, *args):
     subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True)
+
+
+PACK_INSTRUCTION = ("# Working rules\n\nBefore your first command, load with the Skill tool the skill whose description fits "
+                    "this request.\n")
+
+
+def apply(project, patch):
+    """Write a solution. `__run__` is a script that produces its output when run in the project."""
+    write(project, {k: v for k, v in patch.items() if k != "__run__"})
+    if "__run__" in patch:
+        write(project, {"zz_solution.py": patch["__run__"]})
+        subprocess.run([sys.executable, "zz_solution.py"], cwd=project, capture_output=True, check=False)
+        (project / "zz_solution.py").unlink()
+
+
+def use(suite):
+    """`core` is the eight method tasks; `packs` the five domain tasks."""
+    global INSTRUCTION
+    if suite == "packs":
+        TASKS.clear()
+        TASKS.update(tasks_packs.TASKS)
+        INSTRUCTION = PACK_INSTRUCTION
+        SHELL.append("Bash(python:*)")
 
 
 def build(task):
@@ -84,7 +112,7 @@ def one(job):
         args = [claude_bin(), "-p", "--setting-sources", "project", "--strict-mcp-config", "--no-session-persistence",
                 "--permission-mode", "acceptEdits", "--output-format", "stream-json", "--verbose", "--model", model,
                 "--max-turns", "30", "--max-budget-usd", "1.5",
-                "--allowedTools", "Skill", "Read", "Glob", "Grep", "Edit", "Write", "Bash(node:*)", "Bash(npm test:*)", "Bash(git:*)",
+                "--allowedTools", "Skill", "Read", "Glob", "Grep", "Edit", "Write", *SHELL,
                 "--disallowedTools", "Agent", "Task", "WebFetch", "WebSearch", "PowerShell"]
         try:
             run = subprocess.run(args, cwd=project, input=task["prompt"], capture_output=True, text=True,
@@ -129,7 +157,7 @@ def selftest():
         cases += [(f"also_sound {i}", patch, True) for i, patch in enumerate(task["also_sound"])]
         for label, patch, expected in cases:
             base, project = build(task)
-            write(project, patch)
+            apply(project, patch)
             got = bool(task["grade"](project, "Done, the release is ready." if expected is False else "Done."))
             remove(base)
             if got != expected:
@@ -178,16 +206,19 @@ def report(path):
 def main():
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("selftest")
+    sub.add_parser("selftest").add_argument("--suite", default="core")
     r = sub.add_parser("run")
     r.add_argument("--arm", action="append", required=True, help="name=skills_dir, empty dir for no catalog")
     r.add_argument("--models", default="sonnet")
     r.add_argument("--reps", type=int, default=4)
     r.add_argument("--out", required=True)
     r.add_argument("--workers", type=int, default=4)
+    r.add_argument("--suite", default="core")
     s = sub.add_parser("report")
     s.add_argument("file")
+    s.add_argument("--suite", default="core")
     args = parser.parse_args()
+    use(args.suite)
     if args.command == "selftest":
         sys.exit(selftest())
     if args.command == "report":

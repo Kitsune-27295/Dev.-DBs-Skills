@@ -15,6 +15,8 @@ Say at the start that you are using this skill to write the implementation plan.
 
 If the approach is still open, go to `designing-changes`. One or two files with an obvious approach need no plan: say so and implement them with `test-driven-development`. A design covering independent subsystems becomes one plan each, and each plan must leave working, testable software.
 
+Read [references/decision-maps.md](references/decision-maps.md) when the effort exceeds one session and the route is not yet visible enough to design.
+
 Done when: the design it implements is named, or you have said why no plan is needed.
 
 ## 2. Map what changes

@@ -71,6 +71,8 @@ Read [references/delegation-and-workspaces.md](references/delegation-and-workspa
 
 Read [references/handoff-note.md](references/handoff-note.md) when writing a note for another session or agent to continue from.
 
+Read [references/phase-boundaries.md](references/phase-boundaries.md) when a phase ends and you must choose whether to keep, clear, hand off or compress the context, or when the user did not follow your last message.
+
 Done when: someone with only the task list and the written notes could continue the work.
 
 ## 5. Hold the premise to account
