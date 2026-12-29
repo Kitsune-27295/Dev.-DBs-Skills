@@ -27,6 +27,12 @@ function verifyPackageContents() {
       'out/Default/gen/src/third_party/devtools-heap-snapshot-worker.js',
       'out/Default/gen/src/third_party/lighthouse-devtools-mcp-bundle.js',
       'out/Default/gen/src/third_party/THIRD_PARTY_NOTICES',
+      'out/Default/gen/src/third_party/notices/browser.js.THIRD_PARTY_NOTICES',
+      'out/Default/gen/src/third_party/notices/cli.js.THIRD_PARTY_NOTICES',
+      'out/Default/gen/src/third_party/notices/devtools-formatter-worker.js.THIRD_PARTY_NOTICES',
+      'out/Default/gen/src/third_party/notices/devtools-heap-snapshot-worker.js.THIRD_PARTY_NOTICES',
+      'out/Default/gen/src/third_party/notices/index.js.THIRD_PARTY_NOTICES',
+      'out/Default/gen/src/third_party/notices/lighthouse-devtools-mcp-bundle.js.THIRD_PARTY_NOTICES',
       'out/Default/gen/src/third_party/issue-descriptions/',
     ];
     for (const requiredPath of requiredPaths) {
@@ -47,6 +53,8 @@ function verifyPackageContents() {
       '.meta.json',
       '.stamp',
       '.d',
+      '.test.js',
+      '.snapshot',
     ];
     for (const file of files) {
       if (forbiddenSuffixes.some(suffix => file.endsWith(suffix))) {

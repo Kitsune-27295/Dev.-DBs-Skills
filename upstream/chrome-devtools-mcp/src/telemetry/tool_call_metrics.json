@@ -17,6 +17,10 @@
       {
         "name": "button",
         "argType": "string"
+      },
+      {
+        "name": "wait_for_network_idle",
+        "argType": "boolean"
       }
     ]
   },
@@ -202,6 +206,10 @@
       {
         "name": "page_id",
         "argType": "number"
+      },
+      {
+        "name": "submit",
+        "argType": "boolean"
       }
     ]
   },
@@ -245,6 +253,10 @@
       {
         "name": "page_id",
         "argType": "number"
+      },
+      {
+        "name": "include_all_headers",
+        "argType": "boolean"
       }
     ]
   },
@@ -348,6 +360,10 @@
       {
         "name": "page_id",
         "argType": "number"
+      },
+      {
+        "name": "since_msg_id",
+        "argType": "number"
       }
     ]
   },
@@ -428,6 +444,10 @@
       {
         "name": "page_id",
         "argType": "number"
+      },
+      {
+        "name": "include_snapshot",
+        "argType": "boolean"
       }
     ]
   },
@@ -449,6 +469,10 @@
       {
         "name": "timeout",
         "argType": "number"
+      },
+      {
+        "name": "include_snapshot",
+        "argType": "boolean"
       }
     ]
   },
@@ -661,6 +685,10 @@
         "name": "selector_length",
         "argType": "number",
         "isDeprecated": true
+      },
+      {
+        "name": "root_uid_length",
+        "argType": "number"
       }
     ]
   },
@@ -738,6 +766,14 @@
       },
       {
         "name": "visible",
+        "argType": "boolean"
+      },
+      {
+        "name": "disappear",
+        "argType": "boolean"
+      },
+      {
+        "name": "include_snapshot",
         "argType": "boolean"
       }
     ]
@@ -1310,6 +1346,18 @@
       {
         "name": "computed_properties_count",
         "argType": "number"
+      },
+      {
+        "name": "properties_count",
+        "argType": "number"
+      },
+      {
+        "name": "include_user_agent_styles",
+        "argType": "boolean"
+      },
+      {
+        "name": "include_unused_custom_properties",
+        "argType": "boolean"
       }
     ]
   },
@@ -1524,6 +1572,19 @@
       {
         "name": "page_idx",
         "argType": "number"
+      }
+    ]
+  },
+  {
+    "name": "get_memory_metrics",
+    "args": [
+      {
+        "name": "page_id",
+        "argType": "number"
+      },
+      {
+        "name": "collect_garbage",
+        "argType": "boolean"
       }
     ]
   }

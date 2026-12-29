@@ -24,6 +24,7 @@ for_agents_module("formatters") {
     "ConsoleFormatter.ts",
     "IssueFormatter.ts",
     "LogpointFormatter.ts",
+    "MemoryMetricsFormatter.ts",
     "NetworkFormatter.ts",
     "NetworkOverridesFormatter.ts",
     "RemoteObjectFormatter.ts",
@@ -41,4 +42,12 @@ for_agents_module("formatters") {
     "../tools:definition",
     "../utils",
   ]
+}
+
+for_agents_test_module("unittests") {
+  sources = [ "WebAuthnFormatter.test.ts" ]
+
+  data = [ "WebAuthnFormatter.test.js.snapshot" ]
+
+  ts_deps = [ ":formatters" ]
 }
