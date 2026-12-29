@@ -1,5 +1,6 @@
 // Domain packs (ADR 0008): opt-in, checked like the core, and every left-out source has a destination.
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -130,4 +131,19 @@ test("every left-out source skill has a destination that exists, or a reason", (
       assert.ok(existsSync(path.join(ROOT, folder, "SKILL.md")), `${source}: ${folder} does not exist`);
     }
   }
+});
+
+test("installing many packs warns that the host listing gets crowded", () => {
+  const target = mkdtempSync(path.join(os.tmpdir(), "dbs-warn-"));
+  const install = (/** @type {string} */ pack) =>
+    spawnSync(
+      process.execPath,
+      [path.join(ROOT, "bin", "cli.mjs"), "install", "--target", target, "--pack", pack, "--dry-run"],
+      { encoding: "utf8" },
+    );
+  const all = install("all");
+  assert.equal(all.status, 0, all.stderr);
+  assert.match(all.stderr, /descriptions.*stop loading/);
+  assert.equal(install("web").stderr, "");
+  rmSync(target, { recursive: true, force: true });
 });

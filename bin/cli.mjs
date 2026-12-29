@@ -11,6 +11,21 @@ const USAGE = `Usage: node bin/cli.mjs <command>
           [--dry-run] [--force]
   sync [--dir PATH]           fast-forward an installed clone (default ~/.gemini/mcp-servers/dev-dbs-skills)`;
 
+// Measured on Claude Code (docs/packs/trigger-evals.md): past about this many characters of descriptions, skills are
+// listed by name alone and stop loading.
+const CROWDED = 15_000;
+
+/** @param {string[]} roots */
+async function warnIfCrowded(roots) {
+  const { openCatalog } = await import("../src/catalog.mjs");
+  const total = (await openCatalog(roots)).list().reduce((sum, skill) => sum + skill.description.length, 0);
+  if (total > CROWDED) {
+    console.error(
+      `warning: ${total} characters of skill descriptions; past about ${CROWDED} a host lists names only and skills stop loading. Install the packs you use.`,
+    );
+  }
+}
+
 async function main() {
   const { positionals, values } = parseArgs({
     allowPositionals: true,
@@ -62,9 +77,9 @@ async function main() {
       .split(",")
       .map((name) => name.trim())
       .filter(Boolean);
-    const results = skillRoots(ROOT, packs).map((from) =>
-      installSkills(from, targetFolder(values), { force: values.force, dryRun }),
-    );
+    const roots = skillRoots(ROOT, packs);
+    await warnIfCrowded(roots);
+    const results = roots.map((from) => installSkills(from, targetFolder(values), { force: values.force, dryRun }));
     const merged = {
       target: results[0]?.target,
       installed: results.flatMap((r) => r.installed),
