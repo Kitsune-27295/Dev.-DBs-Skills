@@ -46,8 +46,7 @@
   - [`set_logpoints`](#set_logpoints)
   - [`take_screenshot`](#take_screenshot)
   - [`take_snapshot`](#take_snapshot)
-- **[Memory](#memory)** (14 tools)
-  - [`take_heapsnapshot`](#take_heapsnapshot)
+- **[Memory](#memory)** (15 tools)
   - [`analyze_heapsnapshot_contexts`](#analyze_heapsnapshot_contexts)
   - [`close_heapsnapshot`](#close_heapsnapshot)
   - [`compare_heapsnapshots`](#compare_heapsnapshots)
@@ -60,7 +59,9 @@
   - [`get_heapsnapshot_retainers`](#get_heapsnapshot_retainers)
   - [`get_heapsnapshot_retaining_paths`](#get_heapsnapshot_retaining_paths)
   - [`get_heapsnapshot_summary`](#get_heapsnapshot_summary)
+  - [`get_memory_metrics`](#get_memory_metrics)
   - [`query_heapsnapshot_objects`](#query_heapsnapshot_objects)
+  - [`take_heapsnapshot`](#take_heapsnapshot)
 - **[Network mocks](#network-mocks)** (2 tools)
   - [`mock_network`](#mock_network)
   - [`remove_network_mock`](#remove_network_mock)
@@ -97,6 +98,7 @@
 - **button** (enum: "left", "right", "middle") _(optional)_: The mouse button to press. Default is "left".
 - **dblClick** (boolean) _(optional)_: Set to true for double clicks. Default is false.
 - **includeSnapshot** (boolean) _(optional)_: Whether to include a snapshot in the response. Default is false.
+- **waitForNetworkIdle** (boolean) _(optional)_: If true, wait briefly for network activity triggered by the [`click`](#click) to settle before returning. Default is false.
 
 ---
 
@@ -121,8 +123,9 @@
 
 - **pageId** (number) **(required)**: Targets a specific page by ID.
 - **uid** (string) **(required)**: The uid of an element on the page from the page content snapshot
-- **value** (string) **(required)**: The value to [`fill`](#fill) in. "true" or "false" for checkboxes and toggles, "true" for radio buttons.
+- **value** (string) **(required)**: Value to [`fill`](#fill) in. Use visible option text for &lt;select&gt;, "HH:MM" (24-hour) for time inputs, "true"/"false" for checkboxes/toggles, and "true" for radio buttons.
 - **includeSnapshot** (boolean) _(optional)_: Whether to include a snapshot in the response. Default is false.
+- **submit** (boolean) _(optional)_: If true, press Enter after filling the element to submit the form or search. Default is false.
 
 ---
 
@@ -243,6 +246,7 @@
 - **pageId** (number) **(required)**: Targets a specific page by ID.
 - **handleBeforeUnload** (enum: "accept", "dismiss") _(optional)_: Whether to auto accept or beforeunload dialogs triggered by this navigation. Default is accept.
 - **ignoreCache** (boolean) _(optional)_: Whether to ignore cache on reload.
+- **includeSnapshot** (boolean) _(optional)_: Whether to include a snapshot in the response. Default is false.
 - **initScript** (string) _(optional)_: A JavaScript script to be executed on each new document before any other scripts for the next navigation.
 - **timeout** (integer) _(optional)_: Maximum wait time in milliseconds. If set to 0, the default timeout will be used.
 - **type** (enum: "url", "back", "forward", "reload") _(optional)_: Navigate the page by URL, back or forward in history, or reload.
@@ -258,6 +262,7 @@
 
 - **url** (string) **(required)**: URL to load in a new page.
 - **background** (boolean) _(optional)_: Whether to open the page in the background without bringing it to the front. Default is false (foreground).
+- **includeSnapshot** (boolean) _(optional)_: Whether to include a snapshot in the response. Default is false.
 - **isolatedContext** (string) _(optional)_: If specified, the page is created in an isolated browser context with the given name. Pages in the same browser context share cookies and storage. Pages in different browser contexts are fully isolated (useful for clean-slate testing of cookies and authentication).
 - **timeout** (integer) _(optional)_: Maximum wait time in milliseconds. If set to 0, the default timeout will be used.
 
@@ -276,14 +281,16 @@
 
 ### `wait_for`
 
-**Description:** Wait for the specified text to appear on the selected page. By default, hidden text is also matched. Set visible to true to wait until the matched text is visible.
+**Description:** Wait for the specified text to appear (or disappear when disappear is true) on the selected page. By default, hidden text is also matched. Set visible to true to match only visible text.
 
 **Parameters:**
 
 - **pageId** (number) **(required)**: Targets a specific page by ID.
-- **text** (array) **(required)**: Non-empty list of texts. Resolves when any value matches an accessible name exactly or is a substring of DOM text. Matching is case-sensitive and normalizes ASCII whitespace.
+- **text** (array) **(required)**: Non-empty list of texts. Each value matches an accessible name exactly or is a substring of DOM text. Matching is case-sensitive and normalizes ASCII whitespace. Resolves when any value appears, or when all values disappear if disappear is true.
+- **disappear** (boolean) _(optional)_: If true, wait until none of the specified texts are present on the page (for example, waiting for a loading spinner to disappear). Default is false.
+- **includeSnapshot** (boolean) _(optional)_: Whether to include a page snapshot in the response. Default is true. Set to false to avoid extra tokens when only waiting for a condition.
 - **timeout** (integer) _(optional)_: Maximum wait time in milliseconds. If set to 0, the default timeout will be used.
-- **visible** (boolean) _(optional)_: If true, wait until the matching text is visible. By default, hidden text also counts.
+- **visible** (boolean) _(optional)_: If true, match only visible text (wait until matching text becomes visible, or no longer visible when disappear is true). By default, hidden text also counts.
 
 ---
 
@@ -385,6 +392,7 @@
 **Parameters:**
 
 - **pageId** (number) **(required)**: Targets a specific page by ID.
+- **includeAllHeaders** (boolean) _(optional)_: Include all request headers including boilerplate browser headers (sec-ch-ua*, sec-fetch-*, user-agent). Default is false.
 - **reqid** (number) _(optional)_: The reqid of the network request. If omitted returns the currently selected request in the DevTools Network panel.
 - **requestFilePath** (string) _(optional)_: The absolute or relative path to a .network-request file to save the request body to. If omitted, the body is returned inline.
 - **responseFilePath** (string) _(optional)_: The absolute or relative path to a .network-response file to save the response body to. If omitted, the body is returned inline.
@@ -426,7 +434,7 @@
 - **pageId** (number) _(optional)_: Targets a specific page by ID. Required when not evaluating in a service worker.
 - **serviceWorkerId** (string) _(optional)_: The optional service worker id to evaluate the script in. If provided, 'pageId' should be omitted. Note: 'args' (element UIDs) cannot be used when evaluating in a service worker.
 - **sourcePath** (string) _(optional)_: The absolute or relative path to a JavaScript file on the MCP server's local filesystem. Provide either this or function, but not both.
-- **waitForStableDom** (boolean) _(optional)_: Whether to wait for the DOM to settle. Pass false if the script only reads data. Defaults to true.
+- **waitForStableDom** (boolean) _(optional)_: Wait for DOM stability after execution. Pass false for read-only scripts to avoid unnecessary latency. Defaults to true.
 
 ---
 
@@ -446,7 +454,7 @@
 
 **Description:** Retrieve computed styles, matched CSS rules, inline styles (element.style), inherited styles, custom properties, and cascade wrappers (@layer, @media, @container, @scope) for an element identified by its UID.
 Computed styles for the target element itself (not its pseudo-elements) appears as the first entry, showing display, width, height, and properties from matched or inherited rules; pass computedProperties to include additional CSS properties in Computed styles.
-Matched CSS rules follow from highest to lowest cascade precedence and include source line numbers (e.g. index:196). Active (winning) declarations have no prefix tag, while (losing) overridden declarations are prefixed with [overloaded]. Declarations referencing custom properties via var() include their resolved token values as inline comments (e.g. color: var(--brand); /* #ff0000 */). Computed styles shows final browser-computed longhand values.
+Matched CSS rules follow from highest to lowest cascade precedence and include source line numbers (e.g. index:196). Active (winning) declarations have no prefix tag, shorthands whose longhands are partially overridden are prefixed with [partially overloaded: ...], and fully overridden declarations are prefixed with [overloaded]. Declarations referencing custom properties via var() include their resolved token values as inline comments (e.g. color: var(--brand); /* #ff0000 */). Computed styles shows final browser-computed longhand values.
 Treat the matched cascade and computed values as authoritative.
 Results are paginated (10 entries per page by default); use pageIdx to page through the remaining rules. Requires a UID from [`take_snapshot`](#take_snapshot).
 
@@ -455,8 +463,11 @@ Results are paginated (10 entries per page by default); use pageIdx to page thro
 - **pageId** (number) **(required)**: Targets a specific page by ID.
 - **uid** (string) **(required)**: The uid of the element on the page from the page content snapshot to inspect CSS styles for
 - **computedProperties** (array) _(optional)_: Additional CSS property names (in kebab-case, e.g. "position", "z-index", "overflow") to include in Computed styles even when not matched by any CSS rule.
+- **includeUnusedCustomProperties** (boolean) _(optional)_: Include unreferenced inherited CSS custom properties (--*). Default is false.
+- **includeUserAgentStyles** (boolean) _(optional)_: Include user-agent stylesheet rules. Default is false.
 - **pageIdx** (integer) _(optional)_: Page number to return (0-based). Defaults to 0 (the first page).
 - **pageSize** (integer) _(optional)_: Maximum number of CSS rules to return per page. Defaults to 10.
+- **properties** (array) _(optional)_: Filter Computed styles and matched/inherited CSS rules to only these property names (shorthands and custom properties supported).
 
 ---
 
@@ -497,6 +508,7 @@ Results are paginated (10 entries per page by default); use pageIdx to page thro
 - **pageIdx** (integer) _(optional)_: Page number to return (0-based). When omitted, returns the first page. Ignored unless pageSize is set.
 - **pageSize** (integer) _(optional)_: Maximum number of messages to return. When omitted, returns all messages.
 - **serviceWorkerId** (string) _(optional)_: Filter messages by the service worker ID shown by [`list_pages`](#list_pages) (sw-N).
+- **sinceMsgId** (integer) _(optional)_: Only return console messages with msgid greater than this value.
 - **types** (array) _(optional)_: Filter messages to only return messages of the specified resource types. When omitted or empty, returns all messages.
 
 ---
@@ -595,26 +607,16 @@ in the DevTools Elements panel (if any).
 
 - **pageId** (number) **(required)**: Targets a specific page by ID.
 - **filePath** (string) _(optional)_: The absolute path, or a path relative to the current working directory, to save the snapshot to instead of attaching it to the response.
+- **rootUid** (string) _(optional)_: Optional uid of an element from a previous snapshot to scope the snapshot to that element subtree.
 - **verbose** (boolean) _(optional)_: Whether to include all possible information available in the full a11y tree. Default is false.
 
 ---
 
 ## Memory
 
-### `take_heapsnapshot`
-
-**Description:** Capture a heap snapshot of the target page. Use to analyze the memory distribution of JavaScript objects and debug memory leaks.
-
-**Parameters:**
-
-- **filePath** (string) **(required)**: A path to a .heapsnapshot file to save the heapsnapshot to.
-- **pageId** (number) **(required)**: Targets a specific page by ID.
-
----
-
 ### `analyze_heapsnapshot_contexts`
 
-**Description:** Loads and caches a memory heapsnapshot to identify and rank closure contexts holding dead captured fields—variables no remaining live closure can read. Scopes are ranked globally by the retained size of these dead values to provide a prioritizing heuristic, rather than an exact measure of reclaimable bytes. (requires flag: --memoryDebugging=true)
+**Description:** Loads and caches a memory heapsnapshot to identify and rank closure contexts holding dead captured fields—variables no remaining live closure can read. Scopes are ranked globally by the retained size of these dead values to provide a prioritizing heuristic, rather than an exact measure of reclaimable bytes.
 
 **Parameters:**
 
@@ -629,7 +631,7 @@ in the DevTools Elements panel (if any).
 
 ### `close_heapsnapshot`
 
-**Description:** Closes a previously loaded and cached memory heapsnapshot, freeing its memory. (requires flag: --memoryDebugging=true)
+**Description:** Closes a previously loaded and cached memory heapsnapshot, freeing its memory.
 
 **Parameters:**
 
@@ -639,7 +641,7 @@ in the DevTools Elements panel (if any).
 
 ### `compare_heapsnapshots`
 
-**Description:** Loads and caches two memory heapsnapshots and returns the comparison. If classIndex is provided, returns detailed diff for that class, otherwise returns summary diff. (requires flag: --memoryDebugging=true)
+**Description:** Loads and caches two memory heapsnapshots and returns the comparison. If classIndex is provided, returns detailed diff for that class, otherwise returns summary diff.
 
 **Parameters:**
 
@@ -654,7 +656,7 @@ in the DevTools Elements panel (if any).
 
 ### `get_heapsnapshot_class_nodes`
 
-**Description:** Loads and caches a memory heapsnapshot and returns instances of a specific class with their IDs. (requires flag: --memoryDebugging=true)
+**Description:** Loads and caches a memory heapsnapshot and returns instances of a specific class with their IDs.
 
 **Parameters:**
 
@@ -670,7 +672,7 @@ in the DevTools Elements panel (if any).
 
 ### `get_heapsnapshot_details`
 
-**Description:** Loads and caches a memory heapsnapshot and returns all available information including statistics, static data, and aggregated node information. Supports pagination for aggregates. (requires flag: --memoryDebugging=true)
+**Description:** Loads and caches a memory heapsnapshot and returns all available information including statistics, static data, and aggregated node information. Supports pagination for aggregates.
 
 **Parameters:**
 
@@ -685,7 +687,7 @@ in the DevTools Elements panel (if any).
 
 ### `get_heapsnapshot_dominators`
 
-**Description:** Loads and caches a memory heapsnapshot and returns the dominator chain for a specific node ID. This helps to identify which objects are keeping the target node alive. (requires flag: --memoryDebugging=true)
+**Description:** Loads and caches a memory heapsnapshot and returns the dominator chain for a specific node ID. This helps to identify which objects are keeping the target node alive.
 
 **Parameters:**
 
@@ -697,7 +699,7 @@ in the DevTools Elements panel (if any).
 
 ### `get_heapsnapshot_duplicate_strings`
 
-**Description:** Loads and caches a memory heapsnapshot and returns duplicate strings grouped by their value. (requires flag: --memoryDebugging=true)
+**Description:** Loads and caches a memory heapsnapshot and returns duplicate strings grouped by their value.
 
 **Parameters:**
 
@@ -711,7 +713,7 @@ in the DevTools Elements panel (if any).
 
 ### `get_heapsnapshot_edges`
 
-**Description:** Loads and caches a memory heapsnapshot and returns outgoing edges (references) for a specific node ID. (requires flag: --memoryDebugging=true)
+**Description:** Loads and caches a memory heapsnapshot and returns outgoing edges (references) for a specific node ID.
 
 **Parameters:**
 
@@ -728,7 +730,7 @@ in the DevTools Elements panel (if any).
 
 ### `get_heapsnapshot_object_details`
 
-**Description:** Loads and caches a memory heapsnapshot and returns detailed information about a specific object by its node ID, including size, type, distance, and DOM detachedness. (requires flag: --memoryDebugging=true)
+**Description:** Loads and caches a memory heapsnapshot and returns detailed information about a specific object by its node ID, including size, type, distance, and DOM detachedness.
 
 **Parameters:**
 
@@ -740,7 +742,7 @@ in the DevTools Elements panel (if any).
 
 ### `get_heapsnapshot_retainers`
 
-**Description:** Loads and caches a memory heapsnapshot and returns retainers for a specific node ID. (requires flag: --memoryDebugging=true)
+**Description:** Loads and caches a memory heapsnapshot and returns retainers for a specific node ID.
 
 **Parameters:**
 
@@ -754,7 +756,7 @@ in the DevTools Elements panel (if any).
 
 ### `get_heapsnapshot_retaining_paths`
 
-**Description:** Loads and caches a memory heapsnapshot and returns retaining paths for a specific node ID. This helps to understand why a node is not being garbage collected. (requires flag: --memoryDebugging=true)
+**Description:** Loads and caches a memory heapsnapshot and returns retaining paths for a specific node ID. This helps to understand why a node is not being garbage collected.
 
 **Parameters:**
 
@@ -769,7 +771,7 @@ in the DevTools Elements panel (if any).
 
 ### `get_heapsnapshot_summary`
 
-**Description:** Loads and caches a memory heapsnapshot and returns snapshot summary stats, including native contexts and their sizes, and retained by context summary. (requires flag: --memoryDebugging=true)
+**Description:** Loads and caches a memory heapsnapshot and returns snapshot summary stats, including native contexts and their sizes, and retained by context summary.
 
 **Parameters:**
 
@@ -778,9 +780,20 @@ in the DevTools Elements panel (if any).
 
 ---
 
+### `get_memory_metrics`
+
+**Description:** Return lightweight JS heap and DOM memory metrics for the target page via CDP Performance.getMetrics, optionally forcing garbage collection first.
+
+**Parameters:**
+
+- **pageId** (number) **(required)**: Targets a specific page by ID.
+- **collectGarbage** (boolean) _(optional)_: If true, trigger V8 garbage collection (HeapProfiler.collectGarbage) before reading metrics. Default is false.
+
+---
+
 ### `query_heapsnapshot_objects`
 
-**Description:** Loads and caches a memory heapsnapshot and queries objects matching specific filters (className, propertyName, nodeType, retainedSize, selfSize, isDetached, sortBy). (requires flag: --memoryDebugging=true)
+**Description:** Loads and caches a memory heapsnapshot and queries objects matching specific filters (className, propertyName, nodeType, retainedSize, selfSize, isDetached, sortBy).
 
 **Parameters:**
 
@@ -795,6 +808,17 @@ in the DevTools Elements panel (if any).
 - **retainedSize** (string) _(optional)_: Inclusive retained size range (e.g. "1MB-2MB", "-1MB", or "1MB-"). A single value is treated as a minimum.
 - **selfSize** (string) _(optional)_: Inclusive self size range (e.g. "1MB-2MB", "-1MB", or "1MB-"). A single value is treated as a minimum.
 - **sortBy** (enum: "retainedSize", "selfSize", "id") _(optional)_: Sort order for results. Default is retainedSize.
+
+---
+
+### `take_heapsnapshot`
+
+**Description:** Capture a heap snapshot of the target page. Use to analyze the memory distribution of JavaScript objects and debug memory leaks.
+
+**Parameters:**
+
+- **filePath** (string) **(required)**: A path to a .heapsnapshot file to save the heapsnapshot to.
+- **pageId** (number) **(required)**: Targets a specific page by ID.
 
 ---
 

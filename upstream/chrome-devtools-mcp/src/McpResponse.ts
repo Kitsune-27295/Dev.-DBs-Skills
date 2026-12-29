@@ -27,6 +27,7 @@ import {
   isNodeLike,
 } from './formatters/HeapSnapshotFormatter.js';
 import {IssueFormatter} from './formatters/IssueFormatter.js';
+import {MemoryMetricsFormatter} from './formatters/MemoryMetricsFormatter.js';
 import {NetworkFormatter} from './formatters/NetworkFormatter.js';
 import {SnapshotFormatter} from './formatters/SnapshotFormatter.js';
 import {WebAuthnFormatter} from './formatters/WebAuthnFormatter.js';
@@ -73,6 +74,7 @@ import type {
   Response,
   SnapshotParams,
   WebAuthnAuthenticatorState,
+  MemoryMetrics,
 } from './tools/ToolDefinition.js';
 import {LIST_CONSOLE_MESSAGES_TOOL_NAME} from './tools/toolNames.js';
 import type {CD4ACommentThread, PaginationOptions} from './types.js';
@@ -106,6 +108,7 @@ interface ContextAnalysisOptions
 
 export class McpResponse implements Response {
   #includePages = false;
+  #includePagesOnlyPageId?: number;
   #includeExtensionServiceWorkers = false;
   #includeExtensionPages = false;
   #snapshotParams?: SnapshotParams;
@@ -113,6 +116,7 @@ export class McpResponse implements Response {
   #attachedNetworkRequestOptions?: {
     requestFilePath?: string;
     responseFilePath?: string;
+    includeAllHeaders?: boolean;
     serviceWorkerId?: string;
   };
   #attachedConsoleMessageId?: number;
@@ -156,6 +160,7 @@ export class McpResponse implements Response {
     types?: string[];
     includePreservedMessages?: boolean;
     includeStackTraces?: boolean;
+    sinceMsgId?: number;
     serviceWorkerId?: string;
   };
   #cssStylesData?: {
@@ -175,6 +180,7 @@ export class McpResponse implements Response {
   #reconnectNotice = false;
   #devToolsComments?: CD4ACommentThread[];
   #webAuthnFormatter?: WebAuthnFormatter;
+  #memoryMetricsFormatter?: MemoryMetricsFormatter;
 
   get #deviceScope(): DevTools.CrUXManager.DeviceScope {
     return this.#page?.viewport?.isMobile ? 'PHONE' : 'DESKTOP';
@@ -204,8 +210,9 @@ export class McpResponse implements Response {
     this.#tabId = tabId;
   }
 
-  setIncludePages(value: boolean): void {
+  setIncludePages(value: boolean, options?: {onlyPageId?: number}): void {
     this.#includePages = value;
+    this.#includePagesOnlyPageId = value ? options?.onlyPageId : undefined;
 
     if (this.#config.resolved.categoryExtensions) {
       this.#includeExtensionServiceWorkers = value;
@@ -273,6 +280,7 @@ export class McpResponse implements Response {
       types?: string[];
       includePreservedMessages?: boolean;
       includeStackTraces?: boolean;
+      sinceMsgId?: number;
       serviceWorkerId?: string;
     },
   ): void {
@@ -293,6 +301,7 @@ export class McpResponse implements Response {
       types: options?.types,
       includePreservedMessages: options?.includePreservedMessages,
       includeStackTraces: options?.includeStackTraces,
+      sinceMsgId: options?.sinceMsgId,
       serviceWorkerId: options?.serviceWorkerId,
     };
   }
@@ -323,6 +332,7 @@ export class McpResponse implements Response {
     options?: {
       requestFilePath?: string;
       responseFilePath?: string;
+      includeAllHeaders?: boolean;
       serviceWorkerId?: string;
     },
   ): void {
@@ -342,6 +352,10 @@ export class McpResponse implements Response {
     authenticator: WebAuthnAuthenticatorState | undefined,
   ): void {
     this.#webAuthnFormatter = new WebAuthnFormatter(authenticator);
+  }
+
+  attachMemoryMetrics(metrics: MemoryMetrics): void {
+    this.#memoryMetricsFormatter = new MemoryMetricsFormatter(metrics);
   }
 
   attachTraceSummary(result: TraceResult): void {
@@ -591,8 +605,12 @@ export class McpResponse implements Response {
     if (!this.#page) {
       throw new Error('Response must have a page');
     }
+    const scope =
+      this.#snapshotParams.rootUid !== undefined
+        ? {rootUid: this.#snapshotParams.rootUid}
+        : {selector: this.#snapshotParams.selector};
     this.#page.textSnapshot = await TextSnapshot.create(this.#page, {
-      selector: this.#snapshotParams.selector,
+      ...scope,
       verbose: this.#snapshotParams.verbose,
       devtoolsData: this.#devToolsData,
     });
@@ -636,6 +654,7 @@ export class McpResponse implements Response {
       fetchData: true,
       requestFilePath: this.#attachedNetworkRequestOptions?.requestFilePath,
       responseFilePath: this.#attachedNetworkRequestOptions?.responseFilePath,
+      includeAllHeaders: this.#attachedNetworkRequestOptions?.includeAllHeaders,
       saveFile: (data, filename, extension) =>
         context.saveFile(data, filename, extension),
       redactNetworkHeaders: this.#config.resolved.redactNetworkHeaders,
@@ -742,6 +761,13 @@ export class McpResponse implements Response {
       );
     }
 
+    if (this.#consoleDataOptions.sinceMsgId !== undefined) {
+      const sinceId = this.#consoleDataOptions.sinceMsgId;
+      messages = messages.filter(
+        m => this.getConsoleMessageStableId(m) > sinceId,
+      );
+    }
+
     return await this.#formatConsoleData(
       messages,
       page,
@@ -766,7 +792,7 @@ export class McpResponse implements Response {
     return await this.#formatConsoleData(
       errorsFrom.page.getConsoleDataAfter(errorsFrom.lastMessageId),
       errorsFrom.page,
-      {types: ['error']},
+      {types: ['error'], includeTopStackFrame: true},
     );
   }
 
@@ -775,7 +801,11 @@ export class McpResponse implements Response {
       ConsoleMessage | Error | DevTools.AggregatedIssue | UncaughtError
     >,
     page: McpPage | undefined,
-    options: {types?: string[]; includeStackTraces?: boolean},
+    options: {
+      types?: string[];
+      includeStackTraces?: boolean;
+      includeTopStackFrame?: boolean;
+    },
   ): Promise<Array<ConsoleFormatter | IssueFormatter>> {
     if (options.types?.length) {
       const normalizedTypes = new Set(options.types);
@@ -801,6 +831,7 @@ export class McpResponse implements Response {
                 id: consoleMessageStableId,
                 fetchDetailedData: false,
                 fetchStackTrace: options.includeStackTraces,
+                includeTopStackFrame: options.includeTopStackFrame,
                 devTools: page ? page.devtoolsUniverse : undefined,
               });
             }
@@ -1080,6 +1111,7 @@ export class McpResponse implements Response {
       commentsSnapshotRegenerated?: 'standard' | 'verbose';
       matchedStyles?: object;
       webauthnAuthenticator?: WebAuthnAuthenticatorState | null;
+      memoryMetrics?: MemoryMetrics;
       errorMessage?: string;
       navigatedToUrl?: string;
       sameDocument?: boolean;
@@ -1239,7 +1271,15 @@ Call ${handleDialog(this.#config.resolved).name} to handle it before continuing.
     }
 
     if (this.#includePages) {
-      const allPages = context.getPages();
+      const contextPages = context.getPages();
+      const visiblePages = this.#includeExtensionPages
+        ? contextPages
+        : contextPages.filter(p => !p.url().startsWith('chrome-extension://'));
+      const filteredPages =
+        this.#includePagesOnlyPageId !== undefined
+          ? visiblePages.filter(p => p.id === this.#includePagesOnlyPageId)
+          : visiblePages;
+      const allPages = filteredPages.length > 0 ? filteredPages : visiblePages;
 
       const {regularPages, extensionPages} = allPages.reduce(
         (
@@ -1294,6 +1334,16 @@ Call ${handleDialog(this.#config.resolved).name} to handle it before continuing.
           structured: page.structured,
         };
       };
+      const omittedCount =
+        this.#includePagesOnlyPageId !== undefined &&
+        filteredPages.length > 0 &&
+        filteredPages.length < visiblePages.length
+          ? visiblePages.length - allPages.length
+          : 0;
+      const omittedNote =
+        omittedCount > 0
+          ? `(${omittedCount} other open ${omittedCount === 1 ? 'page' : 'pages'} omitted; call list_pages to see all)`
+          : undefined;
       if (regularPages.length) {
         const parts = [`## Pages`];
         const structuredPages = [];
@@ -1301,6 +1351,9 @@ Call ${handleDialog(this.#config.resolved).name} to handle it before continuing.
           const entry = formatPageEntry(mcpPage);
           parts.push(entry.text);
           structuredPages.push(entry.structured);
+        }
+        if (omittedNote) {
+          parts.push(omittedNote);
         }
         response.push(...parts);
         structuredContent.pages = structuredPages;
@@ -1313,6 +1366,9 @@ Call ${handleDialog(this.#config.resolved).name} to handle it before continuing.
           const entry = formatPageEntry(mcpPage);
           response.push(entry.text);
           structuredExtensionPages.push(entry.structured);
+        }
+        if (!regularPages.length && omittedNote) {
+          response.push(omittedNote);
         }
         structuredContent.extensionPages = structuredExtensionPages;
       }
@@ -1931,6 +1987,15 @@ Call ${handleDialog(this.#config.resolved).name} to handle it before continuing.
         compactEncode
           ? compactEncode(structuredContent.webauthnAuthenticator)
           : this.#webAuthnFormatter.toString(),
+      );
+    }
+
+    if (this.#memoryMetricsFormatter) {
+      structuredContent.memoryMetrics = this.#memoryMetricsFormatter.toJSON();
+      response.push(
+        compactEncode
+          ? compactEncode(structuredContent.memoryMetrics)
+          : this.#memoryMetricsFormatter.toString(),
       );
     }
 
