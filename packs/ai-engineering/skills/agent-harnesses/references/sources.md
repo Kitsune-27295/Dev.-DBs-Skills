@@ -23,3 +23,8 @@
 | `upstream/mattpocock-skills/skills/in-progress/software-factory` | vocabulary, brakes, slot questions; product lists and prices not carried | MIT |
 
 Additional checks, 2026-12-28: Claude Code hooks documentation (first part of the page); local `claude`, `gh` 2.108 help. Text is rewritten.
+
+## Executed 2026-12-29
+
+Hook and its two test commands with Python 3.13; regex widened to `-uf` and `+branch`. `gh` flags checked with
+`gh --help` 2.108. Not run: the hook inside a harness, `gh` writes, GitLab.

@@ -18,3 +18,9 @@ Synthesised and rewritten; no paragraph or script copied. Read 2026-12-28.
 
 Ran here (pypdf 6.16.2, pypdfium2): black box and crop keep text, rasterising removes it, default encryption is
 128-bit RC4, form fill, flatten and render snippets. Not run: pdfplumber, OCR, e-signature composers, XFA.
+
+## Executed 2026-12-29
+
+Fill, flatten, render and encryption snippets in `python:3.13-slim` with pypdf 7.4.2 and 6.16.2, pypdfium2 5.16.1.
+Widgets-only removal differs between the two versions (reference updated). Not run: pdfplumber, OCR, e-signature
+vendors, XFA.

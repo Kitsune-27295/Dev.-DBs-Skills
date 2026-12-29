@@ -1,6 +1,6 @@
 # gget
 
-Read before installing or running `gget`. Checked against release v0.30.9 (December 2026); not executed here. Check the
+Read before installing or running `gget`. The three commands below ran on v0.30.9 (December 2026). Check the
 current documentation at pachterlab.github.io/gget and the release notes.
 
 ## Setup
@@ -22,7 +22,8 @@ gget info ENSG00000012048 -o brca1-info.json
 gget seq ENSG00000012048 -o brca1.fa
 ```
 
-CLI output is JSON unless `-csv`; Python returns data frames by default.
+`search` needs the extra above; without it the command fails with an `ImportError`. Table modules print JSON unless
+`-csv`, and `seq` writes FASTA. In Python, `info` returns a data frame and `seq` a list of FASTA lines.
 
 ## Changes that alter results
 

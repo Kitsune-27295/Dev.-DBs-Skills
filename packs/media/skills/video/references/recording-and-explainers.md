@@ -39,4 +39,4 @@ For graphs, system diagrams, math and state changes where precision matters more
 4. `Text` works without LaTeX; `Tex` and `MathTex` need a LaTeX installation.
 5. Check frames for overlapping labels and off-screen objects; position with `next_to`, `to_edge` and `VGroup.arrange` rather than hand coordinates where possible.
 
-Manim commands were not run here (not installed in the authoring environment).
+`manim -ql` and `-s` ran on Manim Community 0.22.1; `manimgl` was not run.

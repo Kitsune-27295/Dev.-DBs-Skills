@@ -16,3 +16,8 @@ Synthesised and rewritten; no paragraph or script copied. Read 2026-12-28. All u
 
 Ran here: the audit function on a synthetic package and the CSV writer. Not run: openpyxl, pandas, LibreOffice,
 Excel. Workbooks have no source on pivot tables, so none is claimed beyond preservation.
+
+## Executed 2026-12-29
+
+CSV writer and audit in `python:3.13-slim` (openpyxl 3.1.5); recalculation with LibreOffice 26.8.3 in
+`debian:trixie-slim`. Fixed: the audit reported no uncached formulas for openpyxl files (empty `<v>`). Not run: Excel.

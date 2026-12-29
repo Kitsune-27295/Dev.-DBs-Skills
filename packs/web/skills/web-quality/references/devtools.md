@@ -16,6 +16,8 @@
 | `--categoryExtensions`, `--categoryPwa` | extension and installed-app tools |
 | `--experimentalVision` | `click_at` |
 
+The `chrome-devtools` CLI has `--memoryDebugging` on by default; the MCP server does not.
+
 `--slim` leaves only navigation, script evaluation and screenshots. A client in read-only or plan mode hides state-changing tools.
 
 ## CLI
@@ -24,13 +26,13 @@ With the user's agreement: `npm i -g chrome-devtools-mcp`, which provides `chrom
 
 ```bash
 chrome-devtools new_page "https://example.com"
-chrome-devtools take_snapshot 1                  # element uids from the a11y tree
-chrome-devtools click 1 "uid"
-chrome-devtools list_console_messages 1 --types error
-chrome-devtools list_network_requests 1 --resourceTypes fetch
-chrome-devtools performance_start_trace 1 --reload true --autoStop true
-chrome-devtools performance_analyze_insight 1 "NAVIGATION_0" "LCPBreakdown"
-chrome-devtools lighthouse_audit 1 --mode snapshot --outputDirPath ./out
+chrome-devtools take_snapshot 2                  # 2 = the id new_page printed; lists element uids
+chrome-devtools click 2 "2_1"                    # a uid from that snapshot
+chrome-devtools list_console_messages 2 --types error
+chrome-devtools list_network_requests 2 --resourceTypes fetch
+chrome-devtools performance_start_trace 2 --reload true --autoStop true
+chrome-devtools performance_analyze_insight 2 "NAVIGATION_0" "LCPBreakdown"
+chrome-devtools lighthouse_audit 2 --mode snapshot --outputDirPath ./out
 ```
 
 - Calls time out after 180s; `--rpc-timeout=5m` raises it.

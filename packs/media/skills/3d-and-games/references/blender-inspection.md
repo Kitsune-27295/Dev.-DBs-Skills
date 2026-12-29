@@ -1,6 +1,6 @@
 # Blender motion and model inspection
 
-Not run here (Blender was not installed). API names change across releases (actions, render engine identifiers): check the installed version's docs.
+Only the basic calls (background run, `frame_set`, pose head, evaluated mesh) ran, on Blender 4.3.2. API names change across releases (actions, render engine identifiers): check the installed version's docs.
 
 ## Contents
 - Method

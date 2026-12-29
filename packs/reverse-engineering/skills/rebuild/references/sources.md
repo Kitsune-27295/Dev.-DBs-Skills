@@ -9,3 +9,7 @@ Rewritten by task; no text or code copied. Product facts were source readings of
 | `archive/skills/01-dev/reverse-engineering/craft-anything-setup-and-operation` (skill, references, `check_env.py`) | supply-chain review, setup overwriting flags, live tool list, key handling; client table, paths, variables and the checker were product-bound and not carried | MIT OR Apache-2.0 |
 
 The pixel snippet is this skill's own and measures less than the structural score described around it.
+
+## Executed 2026-12-29
+
+`differing_share` with Pillow 13.0.0 (`python:3.13-slim`).

@@ -32,7 +32,7 @@ services:
 | Reload DNS | `pihole reloaddns` |
 | Refresh blocklists | `pihole -g` |
 | Live log | `pihole tail` |
-| Set password without echo | `pihole setpassword` |
+| Set password without echo | `pihole setpassword` (refused while `FTLCONF_webserver_api_password` sets it) |
 
 ## Rollout
 

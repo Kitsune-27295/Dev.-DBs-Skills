@@ -11,3 +11,8 @@ Rewritten by task; no file or paragraph copied.
 | `upstream/ecc/skills/blender-motion-state-inspection/SKILL.md` | Structured-state method, thresholds, report shape | MIT |
 
 Added from general tool knowledge, not from these sources and not run here: evaluated-depsgraph reading, `scene.frame_set`, untrusted-file auto-execution, module path for reloading FeaturePython classes, listener cleanup.
+
+## Executed 2026-12-29
+
+FreeCAD 1.0.0 and Blender 4.3.2 headless (`debian:trixie-slim`); Phaser 4.3.0 snippet in Chromium (Playwright image
+v1.66.1-noble). Not run: GUI behavior, exporters beyond STEP and STL, Phaser statements outside the snippet.

@@ -1,6 +1,6 @@
 # PyTorch pitfalls
 
-Behaviour as of the PyTorch 2.x line; check current docs for the installed version. Not executed here (PyTorch not installed).
+Behaviour as of the PyTorch 2.x line; check current docs for the installed version. The seed function and several points below ran on 2.16.0 (CPU only).
 
 ## Loop
 
@@ -10,7 +10,7 @@ Behaviour as of the PyTorch 2.x line; check current docs for the installed versi
 - Mixed precision with float16 uses a `GradScaler`: `scale(loss).backward()`, `unscale_(opt)` before clipping, `step`, `update`. bfloat16 normally needs no scaler. Gate autocast on the device actually used.
 - Step the scheduler after the optimizer, at the unit (step or epoch) it was configured for.
 - Keeping `loss` tensors in a list keeps their graphs and grows memory; store `.item()` or `.detach()`.
-- Output shape `(N,1)` against target `(N,)` broadcasts silently in regression losses.
+- Output shape `(N,1)` against target `(N,)` broadcasts to `(N,N)`: built-in losses only warn, a hand-written `pred - y` is silent.
 - `CrossEntropyLoss` takes raw logits; do not apply softmax first.
 
 ## Reproducibility

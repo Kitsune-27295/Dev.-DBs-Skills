@@ -1,6 +1,6 @@
 # Phaser frame animations
 
-Written for Phaser 4; much is shared with Phaser 3. Not run here: check the installed version and current docs.
+Written for Phaser 4; much is shared with Phaser 3. The snippet ran on Phaser 4.3.0; check the installed version and current docs.
 
 ## Contents
 - Definitions and playback

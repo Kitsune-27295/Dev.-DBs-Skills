@@ -24,8 +24,11 @@ Check current guides for the installed version.
 - Exclude with a subquery, not `pluck`, which loads every id into memory:
 
 ```ruby
-scope.where.not(id: Payment.where(created_at: ..as_of).select(:invoice_id))
+paid = Payment.where(created_at: ..as_of).where.not(invoice_id: nil)
+scope.where.not(id: paid.select(:invoice_id))
 ```
+
+Keep the `nil` filter: SQL `NOT IN` over a list holding one `NULL` returns no rows.
 
 - A counter cache added to a table with rows needs a backfill (`reset_counters`).
 
@@ -39,7 +42,7 @@ scope.where.not(id: Payment.where(created_at: ..as_of).select(:invoice_id))
 
 ## Views and Hotwire
 
-- A failed form must render with status `:unprocessable_entity`, or Turbo ignores the response; redirect after `DELETE` or `PATCH` with `:see_other`.
+- A failed form must render with status 422 (`:unprocessable_content`; `:unprocessable_entity` before Rack 3.1, deprecated since), or Turbo ignores the response; redirect after `DELETE` or `PATCH` with `:see_other`.
 - Turbo Frames for partial replacement, Streams for server updates, Stimulus for small behaviors. ViewComponent, if used, for view logic that needs tests.
 
 ## Laravel equivalents

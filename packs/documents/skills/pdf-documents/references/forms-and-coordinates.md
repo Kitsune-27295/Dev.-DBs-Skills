@@ -21,11 +21,12 @@ def fill(src, dst, values, flatten=False):
     writer.write(dst)
 ```
 
-Ran with pypdf 6.16.2 on a one-field text form; check current docs.
+Ran with pypdf 6.16.2 and 7.4.2 on a text field and a checkbox; check current docs.
 
-- In that version `flatten=True` draws the value into the page but leaves the widget and field in place, still
+- In both versions `flatten=True` draws the value into the page but leaves the widget and field in place, still
   editable. To finish flattening, also `writer.remove_annotations(subtypes="/Widget")` and delete
-  `writer.root_object["/AcroForm"]`; removing only the widgets left a form tree that made `get_fields` raise.
+  `writer.root_object["/AcroForm"]`; removing only the widgets left a broken form tree
+  (`get_fields` raised in 6.16.2; 7.4.2 warns and returns nothing).
 - Without flattening, some viewers need `writer.set_need_appearances_writer(True)` to show values.
 - To render a filled, unflattened form with pypdfium2, call `doc.init_forms()` first:
 

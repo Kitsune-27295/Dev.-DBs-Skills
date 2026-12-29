@@ -22,3 +22,9 @@ Added from general knowledge, not from these sources: the Remotion licence note 
 Review pass, 2026-12-28: Remotion trim, loop, pitch and licence rules from `remotion.dev/docs/media/video`,
 `.../media/audio` and the licence pricing page; VideoDB legacy indexing note from `pypi.org/project/videodb`;
 the still-overlay rule corrected after running it on FFmpeg 9.0.2.
+
+## Executed 2026-12-29
+
+All FFmpeg commands on FFmpeg 9.0.2 with generated media; `remotion render` and `remotion add` with Remotion
+4.0.552 (Playwright image v1.66.1-noble); `manim -ql`/`-s` with Manim 0.22.1 (`python:3.13-slim`).
+Not run: `manimgl`, paid video services (account and money).

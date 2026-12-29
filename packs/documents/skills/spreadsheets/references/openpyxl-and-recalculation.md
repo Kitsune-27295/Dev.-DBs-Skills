@@ -1,6 +1,7 @@
 # openpyxl and recalculation
 
-openpyxl behaviours come from the source skill and were not run here (not installed); check current docs.
+Checked with openpyxl 3.1.5 and LibreOffice 26.8: cached values, `rich_text`, merged ranges, quoted sheet names and
+the `_xlfn.` prefix. The rest comes from the source skill and was not run; check current docs.
 
 ## Reading
 
@@ -26,7 +27,7 @@ and cannot follow links to other workbooks, so an error there may be the tool's,
 recalculates on load depends on its settings: confirm the values changed. Do not write the converted file back
 over the original.
 
-## Scan for errors and missing results (standard library; tested on a synthetic package)
+## Scan for errors and missing results (standard library)
 
 ```python
 import re, zipfile
@@ -45,10 +46,11 @@ def audit(path):
                     errors.append((where, value))
                 if c.find(M + "f") is not None:
                     total += 1
-                    if value is None:
+                    # openpyxl leaves an empty <v>; t="str" marks a real empty-string result
+                    if value is None or (value == "" and c.get("t") != "str"):
                         uncached.append(where)
     return {"formulas": total, "errors": errors, "uncached": uncached}
 ```
 
 Part names are not tab names; map them through the workbook relationships when reporting to the user. A formula
-whose result is an empty string can also appear without a value.
+whose result is an empty string may be listed as uncached by some writers: open the cell before calling it broken.

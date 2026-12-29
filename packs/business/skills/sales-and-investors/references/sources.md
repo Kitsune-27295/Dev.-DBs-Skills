@@ -22,3 +22,7 @@ Rewritten; no text copied. All under `upstream/ecc/skills/`, licence MIT (`upstr
 - https://www.sec.gov/smallbusiness/rule506b and https://www.sec.gov/smallbusiness/rule506c
 - https://help.x.com/en/rules-and-policies/x-automation
 - https://www.linkedin.com/help/linkedin/answer/a1341387
+
+## Executed 2026-12-29
+
+`bridge` with Python 3.13 (`python:3.13-slim`).

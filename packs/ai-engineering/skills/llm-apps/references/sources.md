@@ -10,3 +10,7 @@
 | `upstream/ecc/skills/token-budget-advisor` | depth choice kept for the session; multiplier table and accuracy claim not traceable, not carried | MIT |
 
 Provider behaviour (caching, SDK retries) was checked against Anthropic's bundled API reference dated December 2026. Text and code are rewritten.
+
+## Executed 2026-12-29
+
+Both Python snippets with Python 3.13 (`python:3.13-slim`). Not run: provider APIs (paid).

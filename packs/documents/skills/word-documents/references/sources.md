@@ -19,3 +19,8 @@ Synthesised and rewritten; no paragraph or script copied. Read 2026-12-28. All u
 Ran here with python-docx 1.2.0: page size default, `.text` skipping `w:ins`, table cells absent from
 `document.paragraphs`, `add_comment` writing `word/comments.xml`, the tracked replacement and both text views.
 Not run: the npm package docx, LibreOffice, Microsoft Word.
+
+## Executed 2026-12-29
+
+Both python-docx 1.2.0 snippets in `python:3.13-slim`; `soffice --convert-to docx` with LibreOffice 26.8.3.
+Not run: the npm package docx, Microsoft Word.

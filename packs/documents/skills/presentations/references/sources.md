@@ -20,3 +20,8 @@ Synthesised and rewritten; no paragraph or script copied. Read 2026-12-28. Paths
 
 Ran here: the slide-order function on a synthetic package. Not run: PptxGenJS, python-pptx, LibreOffice,
 PowerPoint, a browser.
+
+## Executed 2026-12-29
+
+Slide-order function on a python-pptx 1.0.2 deck; `.slide` CSS in Chromium (Playwright image v1.66.1-noble).
+Not run: PptxGenJS, PowerPoint.

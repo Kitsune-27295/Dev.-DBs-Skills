@@ -21,3 +21,8 @@ Rewritten; no text copied. All under `upstream/ecc/skills/`, licence MIT (`upstr
 ## Checked 2026-12-28
 - https://support.google.com/a/answer/81126 (read)
 - Jira search removal (https://confluence.atlassian.com/jirakb/run-jql-search-query-using-jira-cloud-rest-api-1289424308.html), Stripe idempotency and cancellation (https://docs.stripe.com/billing/subscriptions/canceling), Mailtrap endpoints (https://docs.mailtrap.io/developers): search summaries; the Mailtrap sandbox host was confirmed only by third-party pages and the source skill.
+
+## Executed 2026-12-29
+
+Locale check (matching and broken files) with Python 3.13; `Intl.PluralRules` with Node in the Playwright image
+v1.66.1-noble. Not run: mail, billing and work-tool services (accounts).

@@ -44,6 +44,7 @@
   name checks stay (`verifying-work`).
 
 ```ts
+// toHaveAccessibleDescription comes from @testing-library/jest-dom (`/vitest` entry under Vitest)
 const user = userEvent.setup();
 render(<SignupForm />);
 await user.click(screen.getByRole('button', { name: /save/i }));

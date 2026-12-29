@@ -1,6 +1,7 @@
 # FreeCAD scripting
 
-Not run here (FreeCAD was not installed). Check the installed version and current docs.
+The snippets and the sketch, FeaturePython and STEP calls ran headless on FreeCAD 1.0.0. Check the installed version
+and current docs.
 
 ## Contents
 - Headless discipline

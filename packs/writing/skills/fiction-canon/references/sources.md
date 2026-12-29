@@ -12,3 +12,7 @@ Paths are relative to the repository root; rewritten by task, nothing copied. Ea
 | `archive/skills/07-narrative-vault/fact-placement/SKILL.md` | one home, search first, extend/merge/split, rule design | folder map, product visibility flag, numeric note sizes | MIT |
 
 The psychological constructs (five factors, HEXACO, schemas, attachment, defences, moral foundations, self-determination, narrative identity) come from the profiler's source list, retrieved 2026-12-13 and not re-verified by this skill's writer. Re-check a source before presenting a theory claim as fact. The Fandom licence statement is from the same list.
+
+## Executed 2026-12-29
+
+`check_profile_tags.py --selftest` and one bad table with Python 3.12.

@@ -25,10 +25,12 @@ Facts below are Claude Code's hook documentation as read on 2026-12-28; check cu
 import json, re, sys
 event = json.load(sys.stdin)
 command = event.get("tool_input", {}).get("command", "")
-if re.search(r"\bgit\s+push\b.*(--force\b|\s-f\b)", command):
+if re.search(r"\bgit\s+push\b.*\s(--force\b|-[a-zA-Z]*f|\+\S)", command):
     print("Force push is blocked here; ask the user.", file=sys.stderr)
     sys.exit(2)
 ```
+
+It also catches `-uf` and `+branch` refspecs; it is still a speed bump, not a sandbox (an alias or script gets past it).
 
 Test by piping one blocked and one allowed event into it, then repeat through the harness:
 

@@ -14,3 +14,8 @@ Checked: 45 CFR 164.404, 164.408, 164.502, 164.514; HHS cloud FAQ and Security R
 PostgreSQL row security documentation; RCP NEWS2 report (text extracted); FDA CDS guidance revision (search
 summaries); Jest 30 upgrade guide. GDPR articles, DPDP, 6-year retention and EU MDR classification are from general
 knowledge, not fetched.
+
+## Executed 2026-12-29
+
+`gate.mjs` against Jest 30 (Playwright image v1.66.1-noble): pass, failure, skip, todo and load error gave the
+expected exit codes. Not run: clinical systems.
