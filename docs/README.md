@@ -19,6 +19,7 @@ Organised by what the reader needs ([Diátaxis](https://diataxis.fr/)).
 | Study: whether the inherited rules change outcomes | [Rules effect eval](explanation/rules-effect-eval.md) |
 | Do: turn on a domain pack | [Domain packs](../packs/README.md) |
 | Study: the repository audited with its own skills | [Repository audit](explanation/repo-audit.md) |
+| Study: whether the domain packs change outcomes | [Pack effect eval](packs/effect-eval.md) |
 | Resume: what is pending or open | [Open items](explanation/open-items.md) |
 | Study: two public skill frameworks, skill by skill | [Framework audit](explanation/agent-framework-audit.md) |
 

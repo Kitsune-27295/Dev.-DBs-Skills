@@ -57,6 +57,7 @@ Done when: those calls and their outputs are recorded.
 
 ## Gotchas
 
+- Turning a synchronous function `async` to await its work changes its contract: callers that read the result get a promise. Keep the signature asked for, or change every caller with it.
 - Offset paging slows with depth and skips or repeats rows while data changes.
 - IDs above 2^53 lose digits in JavaScript: the database driver must return them as string or bigint; converting after parsing is too late.
 - `jwt.verify` without an explicit algorithm list, issuer and audience accepts more tokens than intended.

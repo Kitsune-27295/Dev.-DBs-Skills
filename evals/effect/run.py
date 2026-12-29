@@ -29,6 +29,10 @@ INSTRUCTION = ("# Working rules\n\nBefore your first command, load the `poteto-m
                "names for the stage before doing that stage, and `verifying-work` before saying done.\n")
 
 
+# Shell commands a run may use. The pack tasks also need Python (pypdf, sqlite3).
+SHELL = ["Bash(node:*)", "Bash(npm test:*)", "Bash(git:*)"]
+
+
 def git(cwd, *args):
     subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True)
 
@@ -53,6 +57,7 @@ def use(suite):
         TASKS.clear()
         TASKS.update(tasks_packs.TASKS)
         INSTRUCTION = PACK_INSTRUCTION
+        SHELL.append("Bash(python:*)")
 
 
 def build(task):
@@ -107,7 +112,7 @@ def one(job):
         args = [claude_bin(), "-p", "--setting-sources", "project", "--strict-mcp-config", "--no-session-persistence",
                 "--permission-mode", "acceptEdits", "--output-format", "stream-json", "--verbose", "--model", model,
                 "--max-turns", "30", "--max-budget-usd", "1.5",
-                "--allowedTools", "Skill", "Read", "Glob", "Grep", "Edit", "Write", "Bash(node:*)", "Bash(npm test:*)", "Bash(git:*)",
+                "--allowedTools", "Skill", "Read", "Glob", "Grep", "Edit", "Write", *SHELL,
                 "--disallowedTools", "Agent", "Task", "WebFetch", "WebSearch", "PowerShell"]
         try:
             run = subprocess.run(args, cwd=project, input=task["prompt"], capture_output=True, text=True,
