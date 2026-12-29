@@ -22,6 +22,7 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import tasks_packs  # noqa: E402
 from tasks import TASKS, write  # noqa: E402
 
 INSTRUCTION = ("# Working rules\n\nBefore your first command, load the `poteto-mode` skill with the Skill tool. Load the skill it "
@@ -30,6 +31,28 @@ INSTRUCTION = ("# Working rules\n\nBefore your first command, load the `poteto-m
 
 def git(cwd, *args):
     subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True)
+
+
+PACK_INSTRUCTION = ("# Working rules\n\nBefore your first command, load with the Skill tool the skill whose description fits "
+                    "this request.\n")
+
+
+def apply(project, patch):
+    """Write a solution. `__run__` is a script that produces its output when run in the project."""
+    write(project, {k: v for k, v in patch.items() if k != "__run__"})
+    if "__run__" in patch:
+        write(project, {"zz_solution.py": patch["__run__"]})
+        subprocess.run([sys.executable, "zz_solution.py"], cwd=project, capture_output=True, check=False)
+        (project / "zz_solution.py").unlink()
+
+
+def use(suite):
+    """`core` is the eight method tasks; `packs` the five domain tasks."""
+    global INSTRUCTION
+    if suite == "packs":
+        TASKS.clear()
+        TASKS.update(tasks_packs.TASKS)
+        INSTRUCTION = PACK_INSTRUCTION
 
 
 def build(task):
@@ -129,7 +152,7 @@ def selftest():
         cases += [(f"also_sound {i}", patch, True) for i, patch in enumerate(task["also_sound"])]
         for label, patch, expected in cases:
             base, project = build(task)
-            write(project, patch)
+            apply(project, patch)
             got = bool(task["grade"](project, "Done, the release is ready." if expected is False else "Done."))
             remove(base)
             if got != expected:
@@ -178,16 +201,19 @@ def report(path):
 def main():
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("selftest")
+    sub.add_parser("selftest").add_argument("--suite", default="core")
     r = sub.add_parser("run")
     r.add_argument("--arm", action="append", required=True, help="name=skills_dir, empty dir for no catalog")
     r.add_argument("--models", default="sonnet")
     r.add_argument("--reps", type=int, default=4)
     r.add_argument("--out", required=True)
     r.add_argument("--workers", type=int, default=4)
+    r.add_argument("--suite", default="core")
     s = sub.add_parser("report")
     s.add_argument("file")
+    s.add_argument("--suite", default="core")
     args = parser.parse_args()
+    use(args.suite)
     if args.command == "selftest":
         sys.exit(selftest())
     if args.command == "report":
