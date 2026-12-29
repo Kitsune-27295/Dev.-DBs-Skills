@@ -10,6 +10,7 @@ Organised by what the reader needs ([Diátaxis](https://diataxis.fr/)).
 | Do: move from the 150-skill catalog | [Migrate from v6](how-to/migrate-from-v6.md) |
 | Look up: MCP tools, prompts, resources, protocol | [MCP interface](reference/mcp.md) |
 | Look up: commands and checks | [CLI and checks](reference/cli.md) |
+| Look up: the three rule pillars every agent session loads (copies; the live files are in `~/.claude/rules/`) | [Operating contract](rules/operating-contract.md), [Born correct](rules/born-correct.md), [Know before asserting](rules/research-before-guessing.md) |
 | Understand: modules, boundaries, decisions | [Architecture](explanation/architecture.md) |
 | Understand: why it is this way | [Decision records](adr/) |
 | Study: what was integrated from upstream and the archive, and what was not | [Integration matrix](explanation/integration-matrix.md) |
