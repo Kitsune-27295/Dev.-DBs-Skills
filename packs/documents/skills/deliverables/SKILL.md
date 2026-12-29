@@ -1,6 +1,6 @@
 ---
 name: deliverables
-description: "Use when asked to make or redo a finished piece to hand over: a report or proposal with no file format named, a poster or one-page visual, a dashboard snapshot, a code tour for onboarding or a pull request, or when unsure which format or tool should produce it. Covers producer choice, render inspection, sourced numbers, reader test, visual art direction, CodeTour files. Not for work on a named Word, slide, spreadsheet or PDF file (`word-documents`, `presentations`, `spreadsheets`, `pdf-documents`) or for prose style alone (`technical-writing`)."
+description: "Use before making a finished piece to hand over: a report or proposal with no format named, a poster or one-page visual, a dashboard snapshot, a code tour, course exercise folders, or when unsure which format or tool fits. Covers producer choice, render inspection, sourced numbers, reader test, visual direction. Not for a named Word, slide, spreadsheet or PDF file (`word-documents`, `presentations`, `spreadsheets`, `pdf-documents`) or prose style (`technical-writing`)."
 ---
 
 # Deliverables
@@ -62,6 +62,8 @@ Done when: every path and line in the tour exists at the revision it names.
 Render the artifact to images (pages, slides, screenshots at the widths it will be seen) and look at each one. Fix overlap, clipping, unreadable contrast, missing glyphs and leftover placeholders, then render again. A file that opens is not a finished deliverable. If nothing here can render it, report the layout as unverified and say what to open it with.
 
 Done when: every page was looked at, or the report says which were not and why.
+
+Read [references/course-exercises.md](references/course-exercises.md) when creating, stubbing or renumbering course exercise folders.
 
 ## Gotchas
 

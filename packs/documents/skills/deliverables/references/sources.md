@@ -17,3 +17,14 @@ Synthesised and rewritten; no paragraph copied. Read 2026-12-28.
 | `https://raw.githubusercontent.com/microsoft/codetour/main/README.md` | field and `ref` behaviour, fetched 2026-12-28 | format facts only |
 
 Not run: CodeTour itself. The anchor check script was not run against a real tour.
+
+## Course exercise layout
+
+| Source | Contributed | Licence |
+|---|---|---|
+| `misc/scaffold-exercises/SKILL.md`, `misc/scaffold-exercises/agents/openai.yaml` | `course-exercises.md`: layout, variants, stubs, renaming | MIT |
+
+## Executed 2026-12-29
+
+Anchor check script and JSON sample with Python 3.13 (`python:3.13-slim`): good tour silent, bad line reported.
+Not run: the CodeTour extension (needs VS Code).

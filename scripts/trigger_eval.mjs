@@ -7,6 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { packNames } from "../src/paths.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { values } = parseArgs({
@@ -28,7 +29,9 @@ const claude = process.env.CLAUDE_BIN ?? (process.platform === "win32" && exists
 const project = mkdtempSync(path.join(os.tmpdir(), "trigger-eval-"));
 mkdirSync(path.join(project, ".claude"));
 const sources = [path.resolve(values.skills ?? path.join(ROOT, "skills"))];
-if (values.pack) sources.push(path.join(ROOT, "packs", values.pack, "skills"));
+// `all` installs every pack at once, where a crowded listing may shrink descriptions.
+const packs = values.pack === "all" ? packNames(ROOT) : (values.pack?.split(",") ?? []);
+sources.push(...packs.map((pack) => path.join(ROOT, "packs", pack, "skills")));
 for (const source of sources) cpSync(source, path.join(project, ".claude", "skills"), { recursive: true });
 // The skills under test; a host built-in that fires instead counts as none of ours.
 const ours = new Set(readdirSync(path.join(project, ".claude", "skills")));
@@ -46,7 +49,7 @@ const read = (/** @type {string} */ file) =>
     .map((line) => line.split("\t"));
 const rows = values.pack
   ? read("triggers-packs.tsv")
-      .filter((row) => row[0] === values.pack)
+      .filter((row) => packs.includes(row[0]))
       .map(([, id, expected, prompt]) => [id, expected, "pack", prompt])
   : // `obsolete` rows were labelled before other skills came to own them.
     read("triggers.tsv").filter((row) => (values.split ? row[2] === values.split : row[2] !== "obsolete"));

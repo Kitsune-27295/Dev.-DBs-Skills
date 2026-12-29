@@ -1,6 +1,6 @@
 ---
 name: capture-and-mapping
-description: "Use when the user pastes a messy brain dump, asks to organize their thoughts, wants minutes or action items from a meeting transcript or notes, needs local PDF, Office, HTML or zipped files turned into Markdown notes, or wants a map of a large folder showing what imports, calls, links to or connects with what. Covers zero-loss capture, decisions with owners and dates, lossy-conversion traps, sealed sources, link confidence tiers and map freshness. Not for note syntax, canvases, Bases or vault tooling (`markdown-vaults`), writing a design or report (`technical-writing`), or a single lookup that one search answers."
+description: "Use before turning raw material into structure, even one short note: notes or a transcript of a call or meeting into decisions, owners and dates, a pile of half ideas to organise without losing any, local PDF, Office or HTML files into Markdown, or a map of what links to what in a folder. Covers zero-loss capture, lossy conversion traps, sealed sources, link confidence, map freshness. Not for note syntax or vault tooling (`markdown-vaults`), writing a report (`technical-writing`) or a single lookup."
 ---
 
 # Capture and mapping

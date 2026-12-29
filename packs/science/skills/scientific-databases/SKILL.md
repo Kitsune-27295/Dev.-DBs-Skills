@@ -1,6 +1,6 @@
 ---
 name: scientific-databases
-description: "Use when the user wants records from PubMed or NCBI, US patents or trademarks from the USPTO, or gene, sequence, protein or expression lookups with gget, including a PMID, a MeSH query, a prior-art or patent-status check, a BLAST search or an Ensembl ID. Covers PubMed field tags and E-utilities limits, USPTO Open Data Portal, TSDR and assignment records, prior-art gaps, gget setup, version changes and data licences, and reproducible query logs. Not for planning, screening or appraising a literature review (`research`), and not clinical, legal or patentability advice."
+description: "Use before fetching any record from a public science or patent database, even a single one: PubMed or NCBI search, a PMID, a US patent or trademark number or its status at the USPTO, a gene or protein sequence, an Ensembl ID, BLAST. Covers field tags, E-utilities limits, USPTO APIs, prior-art gaps, gget, data licences, reproducible query logs. Not for screening or appraising a literature review (`research`), and not clinical, legal or patentability advice."
 ---
 
 # Scientific databases

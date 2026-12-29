@@ -54,3 +54,10 @@ backend	n03	none	What does HTTP status 418 mean?
 documents	n04	none	Summarize this sentence in five words.
 business	n05	none	What is 15% of 240?
 media	n06	none	What does the acronym FPS stand for?
+documents	p50	spreadsheets	Put these monthly expenses into a sheet with totals per category.
+documents	p51	spreadsheets	Our export CSV opens with broken dates in Excel, fix it.
+documents	p52	deliverables	Lay out the exercise folders for module 2 of the workshop, with problem and solution.
+knowledge	p53	capture-and-mapping	Here are my rough notes from today's call, who owes what by when?
+knowledge	p54	capture-and-mapping	I dumped a lot of half ideas here, organise them without losing any.
+science	p55	scientific-databases	Look up the patent status of this US application number.
+science	p56	scientific-databases	Get the protein sequence for this Ensembl ID.

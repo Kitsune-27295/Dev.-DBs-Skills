@@ -22,4 +22,3 @@ MIT (`upstream/mattpocock-skills/LICENSE`). Restated in own words. Paths under `
 
 | Path | Contributed, and what was not adopted |
 |---|---|
-| `misc/scaffold-exercises/SKILL.md`, `misc/scaffold-exercises/agents/openai.yaml` | `references/course-exercises.md`: layout, variants, stubs, renaming. Not adopted: one vendor's lint command, the automatic commit; the manifest contributed nothing |

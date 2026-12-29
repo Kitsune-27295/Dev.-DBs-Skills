@@ -38,8 +38,6 @@ Pull request text, commit messages and reports are briefings, not one of these f
 - Pull request: what changes for the user and why, how it was checked, what is risky or left out. It reads in under a minute. Link logs and tables instead of pasting them.
 - Report: the outcome first, then changes, checks actually run, limits and next steps. For a choice the reader must make, give every option weighed with its gain and cost, and the current state if there is one.
 
-Read [references/course-exercises.md](references/course-exercises.md) when creating, stubbing or renumbering course exercise folders.
-
 Done when: the mode or briefing type is chosen and no section belongs to another.
 
 ## 3. Shape the page

@@ -1,6 +1,6 @@
 ---
 name: spreadsheets
-description: "Use when a spreadsheet or tabular file is the input or output: opening, fixing, building or cleaning .xlsx, .xlsm, .csv or .tsv, adding formulas, formatting or charts, a financial model, or converting data for Excel. Covers formula writing and recalculation, preserving workbooks, type and encoding traps, CSV injection, model conventions, verification. Not for database loading, analysis that ends in a report (`deliverables`), or Word and slide files (`word-documents`, `presentations`)."
+description: "Use before making or changing any sheet, even a small one: a table of expenses or a budget with totals, an Excel model, a .xlsx or .csv to build, fix or clean, dates or numbers that open wrong. Covers formulas, recalculation, type and encoding traps, CSV injection, model conventions. Not for database loading, reports (`deliverables`) or Word and slide files (`word-documents`, `presentations`)."
 ---
 
 # Spreadsheets

@@ -18,7 +18,7 @@ all listed ones were fixed in the same change unless marked open.
 | `engineering-principles` | One home per fact in the new code (`skillRoots` shared by server, installer and checker) | The installer parsed `--pack` differently from the server |
 | `principle-migrate-callers-then-delete-legacy-apis` | Leftovers of the removed v6 interface in active code and docs | Nothing |
 | `technical-writing` | README and reference pages | CLI and how-to pages did not describe the pack rules |
-| `skill-creation-workflow` | Front matter and strict lint on every skill; trigger evals | Three new core references could not be reached by any description (0 of 6); two now trigger, course exercises still do not (open) |
+| `skill-creation-workflow` | Front matter and strict lint on every skill; trigger evals | Three new core references could not be reached by any description (0 of 6); two now trigger, course exercises moved to the `documents` pack |
 | `agent-rules-authoring` | `AGENTS.md` against the layout | It did not know about `packs/` |
 | `ai-evals` | Trigger and effect harnesses in `evals/` | Trigger harness could not run a pack |
 | `formal-verification` | Concurrent `install` runs (staged copy and rename) | No model was needed; nothing found by reading |
@@ -26,7 +26,7 @@ all listed ones were fixed in the same change unless marked open.
 
 ## Open
 
-- Course exercise requests do not load `technical-writing`; the reference is read only once the skill is loaded.
-- Three pack skills did not trigger on their prompt ([pack trigger evals](../packs/trigger-evals.md)).
+- `scientific-databases` triggers weakly ([pack trigger evals](../packs/trigger-evals.md)).
+- With every pack installed at once, descriptions are crowded out; the installer warns.
 - No `v7.*` release tag exists.
 - No behavior gain from the catalog or the packs is shown ([rules effect eval](rules-effect-eval.md)).
