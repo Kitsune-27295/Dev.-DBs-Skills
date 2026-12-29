@@ -27,3 +27,10 @@ Retrieved 2026-12-28. Text and code are new; no source text was copied.
 
 Not checked against primary docs: RFC 8212 behaviour per vendor, RouterOS Safe Mode for this use, new-interface
 default rules on pfSense and OPNsense.
+
+## Executed 2026-12-29
+
+Netmiko 4.8.0 snippet against a fake SSH device (`python:3.12-slim`: dry run, apply, rejected line); the config
+check on Python 3.12; both WireGuard configs with a handshake and ping (`alpine:3.22`, `NET_ADMIN`); Pi-hole
+commands on `pihole/pihole:latest` (core 6.7, FTL 6.9.1) and its Compose file through `config`; `ip` and `ethtool`.
+Not run: Cisco IOS and RouterOS commands (no device).

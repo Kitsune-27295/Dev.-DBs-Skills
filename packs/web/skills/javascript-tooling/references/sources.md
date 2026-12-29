@@ -31,4 +31,12 @@ Text is rewritten.
 - https://playwright.dev/docs/api/class-page#page-wait-for-load-state
 
 Run locally (Bun 1.3.14, Node 26): `bun test` against `bun run test`, no type check on `bun` run, `.env` autoload,
-and the search pattern. Vite, Next.js, Playwright and shoehorn were not run.
+and the search pattern.
+
+## Executed 2026-12-29
+
+Containers `oven/bun:1.3` (Bun 1.3.14), `node:24-bookworm-slim` (Vite 8.4.6) and
+`mcr.microsoft.com/playwright:v1.58.2-noble`: frozen lockfile, `bun test` against `bun run test`, `.env` loading,
+shoehorn type check and search pattern, env precedence, `loadEnv`, refused empty `envPrefix`, `vite --profile`,
+`vite preview`, `npm pack --dry-run`, the Playwright snippet (20 repeats), `show-trace --help`.
+Not run: Next.js with Turbopack, Vite library mode.

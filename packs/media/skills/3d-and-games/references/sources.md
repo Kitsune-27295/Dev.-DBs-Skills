@@ -10,7 +10,7 @@ Rewritten by task; no file or paragraph copied.
 | `archive/.../freecad-python-scripting/references/sources.md`, `trigger-evals.md` | Provenance and trigger examples only; no rule | MIT (repository) |
 | `upstream/ecc/skills/blender-motion-state-inspection/SKILL.md` | Structured-state method, thresholds, report shape | MIT |
 
-Added from general tool knowledge, not from these sources and not run here: evaluated-depsgraph reading, `scene.frame_set`, untrusted-file auto-execution, module path for reloading FeaturePython classes, listener cleanup.
+Added from general tool knowledge, not from these sources: evaluated-depsgraph reading and `scene.frame_set` (run later, below); untrusted-file auto-execution, module path for reloading FeaturePython classes and listener cleanup (not run).
 
 ## Executed 2026-12-29
 

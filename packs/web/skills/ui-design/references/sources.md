@@ -11,4 +11,9 @@ Rewritten by task; no paragraph or theme file was copied. Read on 2026-12-28.
 | `upstream/ecc/skills/frontend-design-direction` | tool versus expressive surfaces, stable layout | MIT |
 | `upstream/ecc/skills/make-interfaces-feel-better` | polish details | MIT |
 
-Checked against: WCAG 2.2 (https://www.w3.org/TR/WCAG22/) for 1.4.3, 2.5.5 and 2.5.8. The Python snippets were run; CSS was not rendered.
+Checked against: WCAG 2.2 (https://www.w3.org/TR/WCAG22/) for 1.4.3, 2.5.5 and 2.5.8.
+
+## Executed 2026-12-29
+
+Both Python snippets on Python 3.12 (printed values match); the outline CSS in Chromium
+(`mcr.microsoft.com/playwright:v1.58.2-noble`).

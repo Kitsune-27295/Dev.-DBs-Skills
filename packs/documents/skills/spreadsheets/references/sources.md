@@ -14,10 +14,9 @@ Synthesised and rewritten; no paragraph or script copied. Read 2026-12-28. All u
 | `https://support.microsoft.com/en-us/office/excel-specifications-and-limits-1672b34d-7043-467e-8e27-269d656771c3` | row, column and precision limits | facts only |
 | `https://community.owasp.org/attacks/CSV_Injection` | injection characters and the limits of mitigation | facts only |
 
-Ran here: the audit function on a synthetic package and the CSV writer. Not run: openpyxl, pandas, LibreOffice,
-Excel. Workbooks have no source on pivot tables, so none is claimed beyond preservation.
+Workbooks have no source on pivot tables, so none is claimed beyond preservation.
 
 ## Executed 2026-12-29
 
 CSV writer and audit in `python:3.13-slim` (openpyxl 3.1.5); recalculation with LibreOffice 26.8.3 in
-`debian:trixie-slim`. Fixed: the audit reported no uncached formulas for openpyxl files (empty `<v>`). Not run: Excel.
+`debian:trixie-slim`. Fixed: the audit reported no uncached formulas for openpyxl files (empty `<v>`). Not run: pandas, Excel.

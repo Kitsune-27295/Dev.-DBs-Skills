@@ -28,4 +28,9 @@
 - https://react.dev/blog/2025/10/01/react-19-2 and https://react.dev/blog/2026/09/09/react-19-3
 - https://nextjs.org/blog/next-16 (caching APIs, `proxy.ts`, async request APIs); a search showed 16.5 as latest.
 
-Run locally: the unhandled-rejection behavior (Node 26). React, Next.js and testing snippets were not run.
+Run locally: the unhandled-rejection behavior (Node 26).
+
+## Executed 2026-12-29
+
+In `mcr.microsoft.com/playwright:v1.58.2-noble` (Node 24.13): the promise snippet, and the Testing Library snippet
+with React 19.3.1, Vitest 5.1.2, jsdom and jest-dom. Not run: Next.js APIs.

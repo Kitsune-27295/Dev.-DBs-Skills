@@ -21,4 +21,11 @@ All repository sources are from `upstream/ecc` (MIT, Copyright (c) 2026 Affaan M
 
 ## Not verified
 
-No Kotlin, Dart, Flutter or TypeScript toolchain and no pywinauto here: those snippets were not compiled or run. Android target-SDK behavior, Ktor, Room, Compose, go_router, Dio, FlashList, TanStack Query, WPF, WinForms and Windows Sandbox points come from general knowledge. The job-object lines are an excerpt of the script that was run.
+No Android SDK, Flutter or pywinauto here (see the run below). Android target-SDK behavior, Ktor, Room, Compose, go_router, Dio, FlashList, TanStack Query, WPF, WinForms and Windows Sandbox points come from general knowledge. The job-object lines are an excerpt of the script that was run.
+
+## Executed 2026-12-29
+
+Images `gradle:jdk21` (Kotlin 2.3.0), `dart:stable` (Dart 3.14.5), `node:22` (Expo 58.1, expo-router 58.1); local Python 3.12 on Windows.
+
+- Ran: the Kotlin `resultOf` function; the Dart adapter with a stand-in `ChangeNotifier` (no official Flutter image); the route block type-checked in a new Expo app, `expo-doctor` and the `expo install` commands; the job-object excerpt (child killed on close).
+- Not run: Android build, lint and tests (no Android SDK), Flutter commands, devices, simulators, pywinauto UI steps.

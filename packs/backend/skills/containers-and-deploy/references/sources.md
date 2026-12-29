@@ -31,3 +31,12 @@ Retrieved 2026-12-28. Text and code in this skill are new; no source text was co
 - https://flox.dev/docs/reference/command-reference/manifest.toml/
 
 Not checked against primary docs: Uncloud behaviour (from its source skill only).
+
+## Executed 2026-12-29
+
+The Dockerfile and Compose file built and ran healthy (Docker 29.9.3, `python:3.12-slim`, `postgres:18`), with the
+secret build. `securityContext` passed `ghcr.io/yannh/kubeconform`; the `kubectl` commands ran against a kwok fake
+cluster without nodes (`diff` needs a local `diff` binary, absent from that client image). Quadlet files passed the
+generator dry run (`quay.io/podman/stable`, Podman 6.2.1). Nuitka command and `git archive` pipe in
+`python:3.12-slim` (Linux build). Not run: `systemctl`, `loginctl`, rootless runtime, the Windows installer, Flox,
+Uncloud.

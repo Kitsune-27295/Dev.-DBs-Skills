@@ -1,6 +1,6 @@
 # Generating a .pptx
 
-Library behaviours below come from the source skills and were not run here (neither library is installed); check
+Library behaviours below come from the source skills and were not run here; check
 current docs for the installed version.
 
 ## PptxGenJS

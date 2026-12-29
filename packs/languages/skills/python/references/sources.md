@@ -12,3 +12,10 @@ Synthesised by task in own words; no text or snippet copied. All under `upstream
 | `upstream/ecc/skills/fastapi-patterns/SKILL.md` | schema, dependency, service, pagination and test topics. `python-jose`, `passlib` and startup `create_all` not adopted | MIT |
 | `upstream/ecc/skills/python-patterns/SKILL.md` | language traps, typing, concurrency topics. Idiom tutorials dropped | MIT |
 | `upstream/ecc/skills/python-testing/SKILL.md` | fixtures, mocking, parametrisation and async topics. Basics dropped | MIT |
+
+## Executed 2026-12-29
+
+Image `python:3.12` (Django 6.1.4, Celery, pytest, pip-audit).
+
+- Ran: the gate commands on a new project, the conditional-update claim called twice (second call did nothing), the parametrised test. No correction needed.
+- Not run: a Celery worker or broker, PostgreSQL, FastAPI points.

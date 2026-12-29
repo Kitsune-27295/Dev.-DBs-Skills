@@ -49,4 +49,8 @@ Rows below are under `E/angular-developer/references/`.
 - https://angular.dev/guide/signals/resource, https://angular.dev/guide/forms/signals/form-submission
 - Searches (secondary): Nuxt 4 shared keys and shallow data, Nuxt 3 end of life, Nuxt 5 alpha, Vue 3.6 status.
 
-No Vue, Nuxt or Angular snippet was run: the packages are not available locally.
+## Executed 2026-12-29
+
+`node:24-bookworm-slim`. Angular 22.3: the signal-form and `linkedSignal` snippets (test and `ng build`), `ng add
+tailwindcss`, `ng update`, `ng generate`, `ng mcp --help`. Nuxt 4.7.1: the data-fetching snippet (build and
+server render). Not run: Pinia, router guards, test utilities.

@@ -15,4 +15,7 @@ The sources are thin on measurement; query, alert and routing facts come from:
 - https://grafana.com/docs/grafana/latest/datasources/prometheus/template-variables/
 - https://sre.google/workbook/alerting-on-slos/
 
-Not run: `promtool`, Alertmanager and Grafana were not available; the queries and rule YAML are unexecuted.
+## Executed 2026-12-29
+
+`prom/prometheus` (promtool 3.17.0): the alert rule passed `check rules` and `test rules`; the three queries and
+the fill pattern loaded as recording rules. Not run: Alertmanager, Grafana, queries on real series.

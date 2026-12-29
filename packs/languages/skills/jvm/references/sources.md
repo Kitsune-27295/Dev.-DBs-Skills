@@ -33,4 +33,11 @@ Paths are from the repository root. `ecc` is `upstream/ecc/skills/` (affaan-m/EC
 
 ## Not verified
 
-Everything else comes from the sources above or general knowledge of these libraries and was not run: no Kotlin compiler or framework build was available. Only the record snippet was compiled and run (javac 21).
+Everything else comes from the sources above or general knowledge of these libraries and no Spring, Quarkus, Ktor or JPA application was built.
+
+## Executed 2026-12-29
+
+Images `gradle:jdk21` (Gradle 9.9.4, Kotlin 2.3.0, kotlinx.coroutines 1.10.2, Exposed 1.0.0, H2) and `maven:3-eclipse-temurin-21` (Maven 3.10.3).
+
+- Ran: the record and the three Kotlin blocks (compiled and executed); Gradle test, SpotBugs, PMD, Checkstyle, JaCoCo, Kover, detekt, ktlint and Spotless tasks; Maven `verify`, one-test, and, with the plugins declared, SpotBugs, PMD and Checkstyle. Findings on the throwaway code are expected.
+- Not run: OWASP dependency check (needs the NVD feed), Spring, Quarkus, Ktor, JPA and tinystruct points, native builds.

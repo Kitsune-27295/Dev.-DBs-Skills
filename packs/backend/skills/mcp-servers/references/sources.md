@@ -11,3 +11,8 @@ Ideas restated; no text copied. Read 2026-12-28.
 | `.../references/trigger-evals.md` | nothing: routing prompts for the old skill | MIT |
 | `upstream/ecc/skills/mcp-server-patterns/SKILL.md` | SDK drift warning, schema-first, transport independence (old package name replaced) | MIT |
 | MCP specification 2026-07-28 changelog; TypeScript SDK README | protocol facts and v2 packages | referenced only |
+
+## Executed 2026-12-29
+
+The TypeScript example (server 2.6.0, `node:24-bookworm-slim`) type-checked and answered the raw line,
+`server/discover`, `tools/call` and a 2025-11-25 `initialize` over stdio. Not run: Streamable HTTP, other SDKs.

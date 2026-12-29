@@ -16,4 +16,10 @@ Rewritten by task; no paragraph or snippet was copied. Read on 2026-12-28.
 
 The archived GSAP skills' advice to recommend GSAP by default was not adopted.
 
-Checked against: https://gsap.com/community/standard-license/, https://gsap.com/resources/React, https://motion.dev/docs/react-animate-presence, /react-layout-animations, /react-motion-component, /react-accessibility, https://www.remotion.dev (licence, CSS animations), WCAG 2.2. The ffmpeg commands were run on synthetic input; JavaScript and TSX snippets were not run.
+Checked against: https://gsap.com/community/standard-license/, https://gsap.com/resources/React, https://motion.dev/docs/react-animate-presence, /react-layout-animations, /react-motion-component, /react-accessibility, https://www.remotion.dev (licence, CSS animations), WCAG 2.2. The ffmpeg commands were run on synthetic input; Snippets were run later (below).
+
+## Executed 2026-12-29
+
+The CSS, GSAP 3.15.1 and Motion 15.0.3 snippets in `mcr.microsoft.com/playwright:v1.58.2-noble` (Chromium, both
+motion preferences; Motion type-checked and server-rendered). The three FFmpeg commands on the host (version 9.0.2):
+odd width fails with `yuv420p`, the WebM keeps alpha.

@@ -22,4 +22,12 @@ All repository sources are from `upstream/ecc` (MIT, Copyright (c) 2026 Affaan M
 
 ## Not verified
 
-No Swift toolchain or Xcode here: no Swift snippet was compiled or run. SwiftPM setting names, `supportsLocale`, UIKit shape APIs, widget behavior and the asset-catalog build of the SVG imageset come from general knowledge. The Python snippet was run.
+No Xcode or Apple SDK here (see the run below). SwiftPM setting names, `supportsLocale`, UIKit shape APIs, widget behavior and the asset-catalog build of the SVG imageset come from general knowledge. The Python snippet was run.
+
+## Executed 2026-12-29
+
+Image `swift:latest` (Swift 6.4.4, Linux); local Python 3.12 on Windows.
+
+- Ran: the actor block built under default `MainActor` isolation and the two upcoming features, with a Swift Testing case and `swift test`; the icon script, including its refusal to overwrite.
+- Parsed only (`swiftc -parse`): the two Foundation Models blocks and the Liquid Glass block.
+- Not run: anything needing Apple SDKs or Xcode (FoundationModels, SwiftUI, UIKit, widgets, asset catalog build, `xcodebuild`).

@@ -2,6 +2,8 @@
 
 Majors differ (client output path, driver adapters, config file, CLI flags): run `npx prisma --version` and read that major's docs.
 
+Everything below is for Prisma 7 and earlier. Prisma 8 (`latest` on npm when checked, 2026-12-29) has a different CLI (`contract`, `migration`, `db update`) without `migrate dev`, `migrate deploy` or `db push`: read its docs.
+
 ## Query traps
 - `undefined` in `where` means no filter: `deleteMany({ where: { authorId: undefined } })` targets every row. Validate inputs, or enable `strictUndefinedChecks` (preview from 5.20.0) with `Prisma.skip`.
 - `updateMany` and `deleteMany` return `{ count }`, not rows. `deleteMany()` with no filter empties the table.

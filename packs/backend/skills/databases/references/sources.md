@@ -21,3 +21,10 @@ Ideas restated and queries rewritten; no text or scripts copied. Read 2026-12-28
 | `upstream/ecc/skills/prisma-patterns/SKILL.md` | ORM traps; `updateMany` timestamp and `findUnique` claims not adopted, `undefined` filter added | MIT |
 | `upstream/ecc/skills/redis-patterns/SKILL.md` | cache, lock, stream topics; write-through and lock caveats added | MIT |
 | Prisma docs (null and undefined, client and schema reference), ClickHouse docs (primary key, ReplacingMergeTree), MySQL 8.4.0 release notes | verification | referenced only |
+
+## Executed 2026-12-29
+
+Every SQL block: `postgres:18` (18.7, also as a `pg_monitor` role) and SQLite 3.49.2 on `alpine:3.22`. Statements
+named in the references: `mysql:8.4`, `mariadb:lts` (12.3), `redis:8`, `clickhouse/clickhouse-server` (26.12), and
+the PostgreSQL migration and restore rules. Prisma CLI help on 7.10.1 and 8.0.1; a version note was added.
+Not run: SQL Server (needs a licence acceptance), Supabase, Prisma client queries.
