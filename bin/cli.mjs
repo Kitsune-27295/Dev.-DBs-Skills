@@ -58,7 +58,11 @@ async function main() {
     const { installSkills, targetFolder } = await import("../src/install.mjs");
     const dryRun = values["dry-run"];
     const { skillRoots } = await import("../src/paths.mjs");
-    const results = skillRoots(ROOT, values.pack?.split(",") ?? []).map((from) =>
+    const packs = (values.pack ?? "")
+      .split(",")
+      .map((name) => name.trim())
+      .filter(Boolean);
+    const results = skillRoots(ROOT, packs).map((from) =>
       installSkills(from, targetFolder(values), { force: values.force, dryRun }),
     );
     const merged = {

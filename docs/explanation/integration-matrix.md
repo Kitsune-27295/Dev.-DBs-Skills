@@ -72,6 +72,12 @@ repeats they became the additions below. Still no new skill and no description c
 | `shipping-changes` | Fork target repository, zero checks is not green, pagination, people's threads |
 | `poteto-mode`, `delegating-work`, `principle-migrate-callers-then-delete-legacy-apis`, `ai-evals` | Persisted loop counters, verified read coverage, table rebuilds, prompt and eval-set hashes |
 
+## Domain packs
+
+What the three passes left out as domain, format or product specific became 49 skills in opt-in
+[packs](../../packs/README.md), rewritten by task ([ADR 0008](../adr/0008-domain-packs.md)). Destination per source:
+[packs ledger](../packs/ledger.tsv). The list below says why they are not in the core.
+
 ## Left in the archive
 
 - **Stack or library specific:** .NET, Rust, Spring Boot, React, GSAP, Phaser, FreeCAD, FFmpeg, Docker, MCP servers.

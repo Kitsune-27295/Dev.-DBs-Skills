@@ -181,3 +181,12 @@
 522	none	formal-fresh	What does the CAP theorem say?
 523	test-driven-development	formal-fresh	Fix the rounding bug in the invoice total, starting with a failing test.
 524	verifying-work	formal-fresh	You said the migration is done. Prove it on the database.
+
+525	shipping-changes	core-new	Go through the new issues on the repo and label each one.
+526	shipping-changes	core-new	I need to create an API key and set it as a CI secret, walk me through it.
+527	technical-writing	core-new	Set up the exercise folders for lesson 3 of my course.
+528	shipping-changes	core-fresh	Our bug tracker has 30 unlabelled issues, sort them by type and state.
+529	shipping-changes	core-fresh	The deploy needs a Stripe webhook secret that only I can create; guide me.
+530	technical-writing	core-fresh	Create the problem and solution folders for the next section of the workshop.
+531	shipping-changes	core-fresh	An outside contributor opened an issue with no repro, what do we do with it?
+532	none	core-fresh	What is a webhook?

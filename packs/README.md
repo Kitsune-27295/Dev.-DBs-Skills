@@ -8,7 +8,8 @@ node bin/cli.mjs install --user --pack documents
 ```
 
 In Claude Code, install the plugin `dev-dbs-pack-<name>` from this marketplace. What each left-out source became:
-[the packs ledger](../docs/packs/ledger.tsv).
+[the packs ledger](../docs/packs/ledger.tsv). How often each skill loads:
+[trigger evals](../docs/packs/trigger-evals.md). Turn on the packs you use, not all of them.
 
 | Pack | Covers |
 |---|---|

@@ -354,3 +354,16 @@ changes, where portable: `skills/designing-changes`, `executing-plans`, `formal-
 `principle-fix-root-causes`, `shipping-changes` and `skill-creation-workflow`, each with `scripts/UPSTREAM.md` holding
 the source path, the changes and the licence text. Copyright (c) 2025 Jesse Vincent (superpowers), 2026 Lauren Tan
 (pstack). Rule-by-rule record: `docs/parity/ledger.tsv`.
+
+## 29. 2026-12-28 domain packs
+
+`packs/` holds skills rewritten in this library's words from sources left out of the core; no file was copied from
+them. Per skill sources and licences: each `references/sources.md`; per source destination: `docs/packs/ledger.tsv`.
+
+- `upstream/ecc` (MIT, Copyright (c) 2026 Affaan Mustafa).
+- `upstream/mattpocock-skills` (MIT), `upstream/chrome-devtools-mcp` (BSD-3-Clause, The Chromium Authors),
+  `upstream/ponytail` (MIT).
+- `archive/skills` (MIT, this repository), including folders that came from third parties under their own licences:
+  `anthropics/skills` (`docx`, `pptx`, `xlsx`, `pdf`, `frontend-design`, `theme-factory`, `canvas-design`,
+  Apache-2.0, Anthropic, PBC; see section 15 onwards), the GSAP skills, web-quality skills and reverse-engineering
+  folders (MIT or Apache-2.0, as their own licence files state).

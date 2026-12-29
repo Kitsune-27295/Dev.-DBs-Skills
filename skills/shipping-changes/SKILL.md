@@ -1,6 +1,6 @@
 ---
 name: shipping-changes
-description: "Use when finished work needs a pull request, follow-up on CI or comments, or integration and cleanup. Covers the branch options, the PR text and landing. Not for deployment."
+description: "Use when finished work needs a pull request, follow-up on CI or comments, or integration and cleanup, to triage or label incoming issues, or to walk a person through creating keys and setting secrets. Covers branch options, PR text, landing. Not for deployment."
 ---
 
 # Shipping Changes

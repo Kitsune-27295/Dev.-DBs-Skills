@@ -18,6 +18,7 @@ Organised by what the reader needs ([Diátaxis](https://diataxis.fr/)).
 | Study: where each pstack and superpowers rule lives in the catalog | [Parity ledger](parity/ledger.tsv) |
 | Study: whether the inherited rules change outcomes | [Rules effect eval](explanation/rules-effect-eval.md) |
 | Do: turn on a domain pack | [Domain packs](../packs/README.md) |
+| Study: the repository audited with its own skills | [Repository audit](explanation/repo-audit.md) |
 | Study: two public skill frameworks, skill by skill | [Framework audit](explanation/agent-framework-audit.md) |
 
 Keep one home per fact: a page links to the owner instead of repeating it. `npm run check` fails on a broken link.
