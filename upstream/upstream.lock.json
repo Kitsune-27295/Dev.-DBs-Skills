@@ -15,18 +15,18 @@
       "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp.git",
       "ref": "main",
       "distribution": "public",
-      "commit": "c60bef609dba73193c03dae940c9dddcc22d33a9",
-      "committed_at": "2026-12-29T07:52:48-08:00",
+      "commit": "c8b74b6ef217e6471ead2cb8eeb490b365ad89ae",
+      "committed_at": "2026-12-30T04:28:40-08:00",
       "dest": "upstream/chrome-devtools-mcp",
-      "file_count": 252,
-      "tree_sha256": "89891169db3fade21897107c5edaa1cabd1de5fd2cee9f03fa9603e991567d0e"
+      "file_count": 350,
+      "tree_sha256": "719a31112c4763c1a96c43a7f9e8b1cb010aebe6a6e8fd285a58799b53d5ba8f"
     },
     "cursor-pstack": {
       "url": "https://github.com/cursor/plugins.git",
       "ref": "main",
       "distribution": "public",
-      "commit": "21a2ea88a5d73022a8f8079f6a710399e343113b",
-      "committed_at": "2026-12-29T14:50:19+05:30",
+      "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+      "committed_at": "2026-12-29T12:19:08-08:00",
       "dest": "upstream/pstack",
       "file_count": 607,
       "tree_sha256": "ba9dce920f768323ae5a9f091c9ce8dc51ac51c3039880890f14afb5e867537c"

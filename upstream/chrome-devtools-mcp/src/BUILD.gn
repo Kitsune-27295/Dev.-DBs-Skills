@@ -110,7 +110,60 @@ group("all") {
   ]
 }
 
+for_agents_test_module("root_unittests") {
+  sources = [
+    "AuthTokenFile.test.ts",
+    "AuthTokenStore.test.ts",
+    "BrowserManager.test.ts",
+    "LogpointManager.test.ts",
+    "McpContext.test.ts",
+    "McpPage.test.ts",
+    "McpResponse.test.ts",
+    "McpWorker.test.ts",
+    "NetworkOverrideManager.test.ts",
+    "SlimMcpResponse.test.ts",
+    "TextSnapshot.test.ts",
+    "ToolHandler.test.ts",
+  ]
+
+  data = [ "McpResponse.test.js.snapshot" ]
+
+  ts_deps = [
+    ":core",
+    ":mcp_lib",
+    ":page",
+    ":types",
+    "../tests:helpers",
+    "../tests/trace-processing/fixtures",
+    "collectors",
+    "config",
+    "devtools",
+    "formatters",
+    "processors",
+    "telemetry",
+    "telemetry:types",
+    "third_party",
+    "tools",
+    "tools:categories",
+    "tools:definition",
+    "utils",
+  ]
+}
+
 group("unittests") {
   testonly = true
-  public_deps = [ "formatters:unittests" ]
+  public_deps = [
+    ":root_unittests",
+    "collectors:unittests",
+    "config:unittests",
+    "daemon:unittests",
+    "devtools:unittests",
+    "formatters:unittests",
+    "processors:unittests",
+    "telemetry:unittests",
+    "telemetry/watchdog:unittests",
+    "tools:unittests",
+    "tools/slim:unittests",
+    "utils:unittests",
+  ]
 }

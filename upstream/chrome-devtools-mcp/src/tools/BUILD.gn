@@ -68,3 +68,47 @@ for_agents_module("tools") {
     "slim",
   ]
 }
+
+for_agents_test_module("unittests") {
+  sources = [
+    "comments.test.ts",
+    "console.test.ts",
+    "css.test.ts",
+    "emulation.test.ts",
+    "extensions.test.ts",
+    "input.test.ts",
+    "lighthouse.test.ts",
+    "logpoints.test.ts",
+    "memory.test.ts",
+    "network.test.ts",
+    "pages.test.ts",
+    "performance.test.ts",
+    "pwa.test.ts",
+    "screencast.test.ts",
+    "screenshot.test.ts",
+    "script.test.ts",
+    "snapshot.test.ts",
+    "thirdPartyDeveloper.test.ts",
+    "tools.test.ts",
+    "webauthn.test.ts",
+    "webmcp.test.ts",
+  ]
+
+  data = [ "comments.test.js.snapshot" ]
+
+  ts_deps = [
+    ":definition",
+    ":tools",
+    "..:core",
+    "..:mcp_lib",
+    "..:page",
+    "../../tests:helpers",
+    "../../tests/trace-processing/fixtures",
+    "../config",
+    "../devtools",
+    "../formatters",
+    "../processors",
+    "../third_party",
+    "../utils",
+  ]
+}
