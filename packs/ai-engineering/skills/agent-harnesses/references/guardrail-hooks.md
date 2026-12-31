@@ -18,6 +18,19 @@ Facts below are Claude Code's hook documentation as read on 2026-12-28; check cu
 - Watching `.env` by path misses `cat > .env`; guard the file tools and the shell, or make the file unreadable by permission.
 - Gitignore personal rule files.
 
+## Budget guards
+
+A `PreToolUse` guard can steer instead of block: count broad searches or reads per session, nudge until a cap (one
+implementation used 5), and in a strict mode deny once per session. The counter is session state. Reset it when the
+context is compacted (a `SessionStart` hook for the `compact` source), because the earlier results the nudge refers to
+are gone. Read the harness's current docs for the exact event and matcher names; this was not checked against them.
+
+## Cheap probes
+
+A hook runs on every matching tool call, so it must start fast. To test whether an optional Python package is installed,
+call `importlib.util.find_spec("pkg")`; do not import it, which can cost seconds. When the package is missing, a
+nudge hook exits 0 silently, but a must-hold policy still blocks (see `onFailure` above).
+
 ## Minimal hook
 
 ```python

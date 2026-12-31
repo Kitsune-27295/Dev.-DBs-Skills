@@ -23,6 +23,27 @@ Severity: a usable secret, an allow-everything rule or command injection is crit
 
 Report separately: installed, authenticated, server running, telemetry on. Telemetry and data sharing are opt-in and disclosed.
 
+## Packaging a plugin for distribution
+
+Build the archive with a script that fails on any of these, so a bad package cannot ship:
+
+1. An exact allowlist of files; a file outside it fails the build, it is not skipped.
+2. No symlinks.
+3. JSON manifests parsed with duplicate keys rejected.
+4. An icon whose PNG signature and dimensions are checked (square, at least 128 px in the implementation read).
+5. A deterministic ZIP: sorted entries, fixed modification time (1980-01-01) and modes, and a `.sha256` file beside it.
+   Build twice and compare the digests.
+
+(From `braintrust-coding-agent-plugins` at `34b28be`, `mcp_package.py`; second-hand reading.)
+
+## Layered configuration
+
+Merge layers in a fixed order, for example user, then the repository's shared file, then a per-run environment
+override. Merge objects recursively, append arrays and let the later scalar win. Give a layer a boolean to stop
+inheriting the one below. Keep secrets out of every layer: read credentials from the environment or a store at the
+moment of use, never copy them into a merged result, an envelope or a log. The shared repository file is input from
+whoever can push; it must not add commands that run with the user's credentials without approval.
+
 ## Sharing a private workflow publicly
 
 Replace absolute paths with repository-relative ones or placeholders, account and client names with roles, credentials with the provider name. Strip raw logs, tool output, contact, health, revenue and customer data. Run a secret scan and a path scan before any push; if the workflow only makes sense with the private data, keep it local.

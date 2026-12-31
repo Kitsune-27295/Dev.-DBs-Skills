@@ -14,7 +14,7 @@ One idea: **a harness is code that runs with the user's credentials: inventory w
 | Request | Steps | Read when |
 |---|---|---|
 | "What do I have / what should I load here?" | 2 | |
-| "Is this config, hook or server safe?" | 2, 3 | [references/config-security.md](references/config-security.md): auditing or installing any third-party hook, server, plugin or tool |
+| "Is this config, hook or server safe?" | 2, 3 | [references/config-security.md](references/config-security.md): auditing, installing or packaging any third-party hook, server, plugin or tool |
 | "Block or warn on X" | 4 | [references/guardrail-hooks.md](references/guardrail-hooks.md): writing or debugging a hook or pattern rule |
 | Parallel agents, unattended or scheduled runs, software factory | 5 | [references/unattended-runs.md](references/unattended-runs.md): anything runs without a person watching, or several agents write |
 | Tracker, triage labels, glossary; plan review canvas; open a terminal | 6 | [references/repo-setup-and-surfaces.md](references/repo-setup-and-surfaces.md): wiring a repository or a review surface |

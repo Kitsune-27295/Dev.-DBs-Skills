@@ -45,7 +45,7 @@ Done when: every event family has a row (source, severity, channel, owner, actio
 
 ## 6. Watch long-running workers and agents
 
-Besides service signals: task success rate, retries per task, time to recover, cost per successful task and failures by class. Give them hard timeouts, retry and spend budgets, least-privilege credentials, an audit log for high-risk actions and a tested way to stop them. When failures spike: freeze the rollout, keep representative traces, isolate the failing path, make the smallest fix, rerun the checks, resume gradually.
+Besides service signals: task success rate, retries per task, time to recover, cost per successful task and failures by class. Give them hard timeouts, retry and spend budgets, least-privilege credentials, an audit log for high-risk actions and a tested way to stop them. Read [references/coding-agent-tracing.md](references/coding-agent-tracing.md) when turning a coding agent's hooks or transcripts into traces. When failures spike: freeze the rollout, keep representative traces, isolate the failing path, make the smallest fix, rerun the checks, resume gradually.
 
 Done when: the stop command was exercised, and each budget has a value and an alert.
 

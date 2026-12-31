@@ -39,6 +39,8 @@ Feed the judge only the slice it needs (for "assumed the device", the first mess
 
 Ask for JSON only: `{"reasoning": "<one to three sentences>", "judgment": "PASS" or "FAIL"}`. Parse defensively (`parse_verdict` in the script): first JSON object with a judgment or verdict, then a phrase like "judgment: PASS", then a lone label, else ERROR. Count ERROR as a wrong verdict in TPR and TNR and report the number of judge errors; a judge that cannot answer in the contract is not ready.
 
+**Forced tool-call verdicts:** a judge made to answer through a tool call with a binary field (a `submit_judgment` tool) is easy to parse but often has no place to reason before the verdict, which drops step 5 of the skeleton. Put a `reasoning` string before the verdict in the tool schema, and read a sample to confirm it is filled. Otherwise treat the judge as unvalidated until step 5 of the calibration protocol passes. (Seen in the scorers of `braintrust-coding-agent-plugins` at `34b28be`, `scorers.py`; second-hand reading.)
+
 ## 5. Calibration protocol
 
 1. Label about 100 to 200 traces by hand with a decent number of both passes and fails (a rare failure may need more examples than real traffic would give).

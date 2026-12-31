@@ -54,6 +54,8 @@ Every call can look right and the run still fail, so check the ordered steps: di
 
 Score three things apart: the end state, the steps taken and what the answer claims. An empty expected end state passes a run that invented everything, and a right end state can hide a skipped lookup.
 
+**Query the real store, not the agent's report.** Read the end state from the system that holds it (database, API, the eval backend's own query interface), never from the agent's summary or the harness exit code. In Braintrust's coding-agent plugin evals (`braintrust-coding-agent-plugins` at `34b28be`, `EVAL_RESULTS.md`), querying the backend through its query API caught an `Eval(project_name=...)` `TypeError`, and the checked result went from 0 to 100 percent once it was fixed. Second-hand reading of that file, not re-run here.
+
 Test against a fake system that is **as permissive as the real one** (if the real API accepts a late return, so does the fake: the policy is the agent's job), reset it for every case, and pin "today" so date rules do not rot.
 
 **Keep outcome and process as two scores.** A return can exist and be right while the bot skipped the lookup and got lucky; one merged "task success" number hides it. Each evaluator gets only the scope its question needs: a tool call is one span, an ordering rule is the trajectory, a remembered fact is the whole session, an end state is the database.

@@ -20,6 +20,7 @@ State the question, what decision it feeds, the date window and what would chang
 | Understand a supplied book, paper or document set | deep read | [references/reading-and-recall.md](references/reading-and-recall.md) when building an argument tree, a map or a recall test |
 | Judge one work, or compare a few | appraisal | [references/appraisal.md](references/appraisal.md) when scoring or reviewing |
 | Emerging patterns across notes or sources | signals | [references/weak-signals.md](references/weak-signals.md) when projecting forward |
+| Numbers, dates or entity records combined from several web pages | web synthesis | [references/web-and-entity-research.md](references/web-and-entity-research.md) when comparing figures or dates across pages, or enriching a list in bulk |
 | Collect public data on a schedule | monitor | [references/monitoring-pipelines.md](references/monitoring-pipelines.md) before writing any collector |
 
 Match rigor to the stake. Call a review "systematic" only with a protocol written before searching; otherwise call it scoping or narrative.

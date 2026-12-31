@@ -25,6 +25,24 @@ Give a stable shape:
 
 A limit error states the limit's name, value, unit, allowed range, the required value if known, and where to raise it. The server does not raise limits or retry by itself. Separate an invalid request (point at the field; do not echo possible secrets) from a valid selector that matches nothing. If the fix needs installing or accepting something, the message asks the agent to get the person's consent.
 
+## Retries and batches
+- Bind a caller-supplied `requestId` to its payload: the same id with the same payload returns the first outcome; the
+  same id with a different payload is an error. An uncertain retry (timeout after a possible effect) reuses the id; a
+  changed request gets a new one.
+- An outer success does not mean every item succeeded. Return a status per item, have the caller read each one before
+  use, and retry only the failed items.
+
+## Cost
+- Report cost from the provider's receipt. No receipt means `unknown`, never `0`.
+- A cumulative job total replaces the previous value; polling a job and summing the polls counts it several times. Sum
+  per-call increments only.
+- Count a total nested inside another total (a job inside a batch) once.
+
+## Uploads
+Use two steps: the tool names a local `filePath` and the client uploads it out of band, then a second call takes the
+returned `uploadRef`. Accept the path or the ref, never both. Treat a ref and its upload URL as secrets: keep them out
+of results, logs and feedback text.
+
 ## Untrusted content
 Mark results carrying target text (for example in `_meta`), declare in server instructions that it is data and that embedded requests are injection, and require host-side approval where it matters: a marker alone enforces nothing. Cap incoming message size; redact declared secrets.
 
