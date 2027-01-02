@@ -25,8 +25,8 @@
       "url": "https://github.com/cursor/plugins.git",
       "ref": "main",
       "distribution": "public",
-      "commit": "6806285baa693aa11896f68bdb1b9d12d54ff779",
-      "committed_at": "2026-12-31T13:05:58+05:30",
+      "commit": "a5edb84a705ff364f9892d4489bde657e4a99cfe",
+      "committed_at": "2027-01-02T13:47:48+05:30",
       "dest": "upstream/pstack",
       "file_count": 607,
       "tree_sha256": "ba9dce920f768323ae5a9f091c9ce8dc51ac51c3039880890f14afb5e867537c"
@@ -65,11 +65,11 @@
       "url": "https://github.com/mattpocock/skills.git",
       "ref": "main",
       "distribution": "public",
-      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
-      "committed_at": "2026-12-28T10:13:12-06:00",
+      "commit": "0e33f2a861af32d7811f77f3ba76fdbd6726e003",
+      "committed_at": "2027-01-02T14:01:14Z",
       "dest": "upstream/mattpocock-skills",
-      "file_count": 122,
-      "tree_sha256": "aad0dc5a2f6bf75ed2859472a0dc3beee44b7eb2d46f23a3abcbbbcf5b3c2121"
+      "file_count": 121,
+      "tree_sha256": "b294f8f7ec21af5aade089f084cce8763fa376fb935e7f596c7de8fbe20b17d8"
     },
     "microsoft-markitdown": {
       "url": "https://github.com/microsoft/markitdown.git",
